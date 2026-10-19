@@ -58,6 +58,8 @@ class Renderer {
 	 * Absolute URL for a third-party brand SVG, or empty when missing.
 	 *
 	 * Files live in assets/admin/images/plugins/ or assets/admin/images/services/.
+	 *
+	 * @param string $brand Brand.
 	 */
 	public static function get_plugin_brand_icon_url( string $brand ): string {
 		$brand = sanitize_file_name( $brand );
@@ -197,6 +199,7 @@ class Renderer {
 	/**
 	 * Current TopBar label and SubBar description for an Aegis admin screen.
 	 *
+	 * @param string $page Page.
 	 * @return array{label: string, description: string}
 	 */
 	private function current_admin_chrome( string $page ): array {
@@ -269,6 +272,8 @@ class Renderer {
 
 	/**
 	 * Settings screen for the current Aegis page, if it has one.
+	 *
+	 * @param string $page Page.
 	 */
 	private function settings_url_for_page( string $page ): string {
 		if ( $page === 'aegis-snippets' ) {
@@ -291,6 +296,13 @@ class Renderer {
 		return $urls[ $page ] ?? '';
 	}
 
+	/**
+	 * Tabs key for page.
+	 *
+	 * @param string $page Page.
+	 *
+	 * @return string
+	 */
 	private function tab_key_for_page( string $page ): string {
 		$map = array(
 			'aegis-dashboard'          => 'dashboard',
@@ -342,6 +354,8 @@ class Renderer {
 
 	/**
 	 * Dashicon slug for a primary admin navigation item.
+	 *
+	 * @param string $tab_key Tab key.
 	 */
 	private function get_tab_icon( string $tab_key ): string {
 		$icons = array(
@@ -363,6 +377,8 @@ class Renderer {
 
 	/**
 	 * Default page description for primary admin screens.
+	 *
+	 * @param string $tab_key Tab key.
 	 */
 	private function get_admin_page_description( string $tab_key ): string {
 		$descriptions = array(
@@ -441,7 +457,10 @@ class Renderer {
 			$plugin_check = \Aegis\Plugin\Conditionals\Settings::plugin_check_for( $group, $key );
 		}
 
-		$plugin_status = $plugin_check !== '' ? $this->get_plugin_status( $plugin_check ) : array( 'class' => '', 'label' => '' );
+		$plugin_status = $plugin_check !== '' ? $this->get_plugin_status( $plugin_check ) : array(
+			'class' => '',
+			'label' => '',
+		);
 		$plugin_active = $plugin_check === '' || $plugin_status['class'] === 'active';
 		$is_pro        = $option_name === SettingsRepository::OPTION_NAME
 			&& class_exists( '\Aegis\Plugin\Conditionals\Settings' )
@@ -483,7 +502,7 @@ class Renderer {
 				</div>
 			</div>
 			<label class="aegis-toggle">
-				<input type="checkbox" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $checked ); ?> <?php disabled( $is_disabled ); ?>>
+				<input type="checkbox" aria-label="<?php echo esc_attr( $label ); ?>" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $checked ); ?> <?php disabled( $is_disabled ); ?>>
 				<span class="aegis-toggle-slider"></span>
 			</label>
 		</div>
@@ -517,7 +536,7 @@ class Renderer {
 				</div>
 			</div>
 			<label class="aegis-toggle">
-				<input type="checkbox" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $checked ); ?>>
+				<input type="checkbox" aria-label="<?php echo esc_attr( $label ); ?>" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $checked ); ?>>
 				<span class="aegis-toggle-slider"></span>
 			</label>
 		</div>
@@ -551,7 +570,7 @@ class Renderer {
 				</div>
 			</div>
 			<label class="aegis-toggle">
-				<input type="checkbox" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $checked ); ?> class="aegis-block-main-toggle">
+				<input type="checkbox" aria-label="<?php echo esc_attr( $label ); ?>" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $checked ); ?> class="aegis-block-main-toggle">
 				<span class="aegis-toggle-slider"></span>
 			</label>
 		</div>
@@ -605,7 +624,7 @@ class Renderer {
 				</div>
 			</div>
 			<label class="aegis-toggle">
-				<input type="checkbox" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $checked ); ?> <?php disabled( $is_disabled ); ?>>
+				<input type="checkbox" aria-label="<?php echo esc_attr( $label ); ?>" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $checked ); ?> <?php disabled( $is_disabled ); ?>>
 				<span class="aegis-toggle-slider"></span>
 			</label>
 		</div>
@@ -664,7 +683,7 @@ class Renderer {
 				</div>
 			</div>
 			<label class="aegis-toggle">
-				<input type="checkbox" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $is_enabled ); ?> <?php disabled( ! $is_installed ); ?>>
+				<input type="checkbox" aria-label="<?php echo esc_attr( $label ); ?>" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $is_enabled ); ?> <?php disabled( ! $is_installed ); ?>>
 				<span class="aegis-toggle-slider"></span>
 			</label>
 		</div>
@@ -1172,7 +1191,10 @@ class Renderer {
 	 */
 	public function render_section_header( string $title, string $description, bool $show_bulk_actions = true, string $icon = '', string $plugin_check = '', string $brand = '', bool $append_inactive_notice = true ): void {
 		$pro_installed = $this->is_aegis_pro_active() ? 'true' : 'false';
-		$plugin_status = $plugin_check !== '' ? $this->get_plugin_status( $plugin_check ) : array( 'class' => '', 'label' => '' );
+		$plugin_status = $plugin_check !== '' ? $this->get_plugin_status( $plugin_check ) : array(
+			'class' => '',
+			'label' => '',
+		);
 		$plugin_active = $plugin_check === '' || $plugin_status['class'] === 'active';
 
 		if ( ! $plugin_active && $append_inactive_notice ) {

@@ -40,8 +40,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class FrontendOptimizations {
 
+	/**
+	 * Initializes.
+	 *
+	 * @return void
+	 */
 	public function init(): void {
-		add_action( 'init', [ $this, 'bootstrap' ], 20 );
+		add_action( 'init', array( $this, 'bootstrap' ), 20 );
 	}
 
 	/**
@@ -68,7 +73,7 @@ final class FrontendOptimizations {
 		}
 
 		if ( Settings::is_enabled( 'perf_disable_dashicons' ) && ! is_user_logged_in() ) {
-			add_action( 'wp_enqueue_scripts', [ $this, 'deregister_dashicons' ], 100 );
+			add_action( 'wp_enqueue_scripts', array( $this, 'deregister_dashicons' ), 100 );
 		}
 
 		if ( Settings::is_enabled( 'perf_disable_frontend_heartbeat' ) && ! is_user_logged_in() ) {
@@ -101,15 +106,15 @@ final class FrontendOptimizations {
 
 		if ( WooCommerceHelper::is_plugin_active() ) {
 			if ( Settings::is_enabled( 'perf_woo_disable_cart_fragments' ) ) {
-				add_action( 'wp_enqueue_scripts', [ $this, 'dequeue_woo_cart_fragments' ], 100 );
+				add_action( 'wp_enqueue_scripts', array( $this, 'dequeue_woo_cart_fragments' ), 100 );
 			}
 
 			if ( Settings::is_enabled( 'perf_woo_disable_assets_elsewhere' ) ) {
-				add_action( 'wp_enqueue_scripts', [ $this, 'dequeue_woo_assets_elsewhere' ], 99 );
+				add_action( 'wp_enqueue_scripts', array( $this, 'dequeue_woo_assets_elsewhere' ), 99 );
 			}
 
 			if ( Settings::is_enabled( 'perf_woo_disable_password_strength' ) ) {
-				add_action( 'wp_print_scripts', [ $this, 'dequeue_woo_password_strength' ], 100 );
+				add_action( 'wp_print_scripts', array( $this, 'dequeue_woo_password_strength' ), 100 );
 			}
 		}
 	}
@@ -214,7 +219,7 @@ final class FrontendOptimizations {
 			return;
 		}
 
-		$styles = [
+		$styles = array(
 			'woocommerce-general',
 			'woocommerce-layout',
 			'woocommerce-smallscreen',
@@ -223,13 +228,13 @@ final class FrontendOptimizations {
 			'wc-blocks-style',
 			'wc-blocks-vendors-style',
 			'wc-all-blocks-style',
-		];
+		);
 
 		foreach ( $styles as $handle ) {
 			wp_dequeue_style( $handle );
 		}
 
-		$scripts = [
+		$scripts = array(
 			'woocommerce',
 			'wc-add-to-cart',
 			'wc-cart',
@@ -239,7 +244,7 @@ final class FrontendOptimizations {
 			'wc-single-product',
 			'wc-order-attribution',
 			'sourcebuster-js',
-		];
+		);
 
 		foreach ( $scripts as $handle ) {
 			wp_dequeue_script( $handle );

@@ -62,7 +62,7 @@ Enable at **Aegis → Performance → WooCommerce** (`#woocommerce`). Detection 
 
 ## Query Loop Performance (Pro)
 
-The **Query Loop Performance** toggle unlocks the **Performance (Pro)** sidebar on `core/query` blocks. See [[../../aegis-pro/docs/features/query-performance|Query Performance Pro]].
+The **Query Loop Performance** toggle unlocks the **Performance (Pro)** sidebar on `core/query` blocks. See [Query Performance Pro](../../../aegis-pro/docs/features/query-performance.md).
 
 When the toggle is off, Pro does not apply cache, lazy-load overrides, skeleton, or prefetch. WordPress still lazy-loads Query Loop images. The Performance panel also stays hidden unless the admin gate is on (editor feature flags default off when localization is missing).
 
@@ -94,11 +94,11 @@ Performance keys are stored in the `aegis_blocks` option and included in the glo
 
 ## Relationship to Theme Performance
 
-The theme uses a zero-base loading strategy — see [[../../themes/aegis/docs/features/performance|Theme Performance]] for conditional assets, fonts, and Core Web Vitals guidance.
+The theme uses a zero-base loading strategy — see [Theme Performance](../../../../themes/aegis/docs/features/performance.md) for conditional assets, fonts, and Core Web Vitals guidance.
 
 ## Next Steps
 
-- [[../../themes/aegis/docs/features/performance|Theme Performance]]
-- [[../../aegis-pro/docs/features/query-performance|Query Performance (Pro)]]
+- [Theme Performance](../../../../themes/aegis/docs/features/performance.md)
+- [Query Performance (Pro)](../../../aegis-pro/docs/features/query-performance.md)
 - [[connectors]] — BunnyCDN Stream credentials and extras
 - [[integrations-dashboard|Integrations Dashboard]] — Third-party plugin toggles

@@ -1,15 +1,8 @@
 <?php
 /**
- * Main Index File
+ * Prevents directory browsing.
  *
- * This file is intentionally left blank. As a block-based theme, Aegis uses the
- * `templates/index.html` file as its main template.
- *
- * This file is required for theme validation and to prevent directory browsing.
- *
- * @package Aegis
- * @since 1.0.0
+ * @package Aegis\Plugin
  */
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
+
+// Silence is golden.

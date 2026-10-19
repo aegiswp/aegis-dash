@@ -53,9 +53,9 @@ Each SEO adapter exposes a filter hook to allow custom modification of schema da
 
 ## Video Schema
 
-Basic video schema is handled by the free plugin `Seo\VideoSchema`. Video sitemap adapters require **Aegis Pro**. See [[../../aegis-pro/docs/features/video-stack|Video Stack]].
+Basic video schema is handled by the free plugin `Aegis\Plugin\Blocks\VideoSchema`. Video sitemap adapters require **Aegis Pro**. See [Video Stack](../../../aegis-pro/docs/features/video-stack.md).
 
 ## Next Steps
 
 - [[integrations-dashboard]] — Enable SEO integrations and Co-Authors Plus Author Schema
-- [[../../aegis-pro/docs/features/video-stack|Video Stack]] — Video sitemap adapters
+- [Video Stack](../../../aegis-pro/docs/features/video-stack.md) — Video sitemap adapters

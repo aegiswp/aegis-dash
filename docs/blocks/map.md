@@ -25,7 +25,7 @@ The theme does not register this block. Enable it (or any Map extra) at **Aegis 
 | Server API key | Server-side geocoding (editor address search, Directions resolve, Test Connection) |
 | Save / Test | Save when either key is set (masked values preserved); Test requires the server key (toggle not required first) |
 
-See [[../features/connectors#maps]].
+See [Connectors](../features/connectors.md#maps).
 
 ### OpenStreetMap
 
@@ -74,7 +74,7 @@ Pro inspector panels and frontend output follow these toggles. Schema markup is 
 3. Configure Maps under **Aegis → Connectors → Google Maps** (optional if you only use OSM).
 4. Insert the **Map** block and set location, zoom, and extras.
 
-Google Maps uses a click-to-load facade (static preview with the same style presets as the interactive map, then the JS API). Contact patterns `aegis/form-map` and `aegis/form-map-overlay` register only while the Map block is enabled — see [[../features/plugin-patterns]].
+Google Maps uses a click-to-load facade (static preview with the same style presets as the interactive map, then the JS API). Contact patterns `aegis/form-map` and `aegis/form-map-overlay` register only while the Map block is enabled — see [Plugin Patterns](../features/plugin-patterns.md).
 
 ## Rendering
 
@@ -96,5 +96,5 @@ Clustering uses a vendored MarkerClusterer (`@googlemaps/markerclusterer` 2.5.3)
 
 - [[custom-blocks]] — All plugin blocks
 - [[integrations-dashboard]] — Integrations overview
-- [[../../aegis-pro/docs/features/block-extensions|Pro Block Extensions]]
-- [[../../themes/aegis/docs/blocks/custom-blocks|Theme Custom Blocks]]
+- [Pro Block Extensions](../../../aegis-pro/docs/features/block-extensions.md)
+- [Theme Custom Blocks](../../../../themes/aegis/docs/blocks/custom-blocks.md)

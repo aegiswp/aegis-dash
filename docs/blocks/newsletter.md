@@ -67,5 +67,5 @@ The form does not POST to WordPress search. Submit is `preventDefault`. On **sig
 ## Next Steps
 
 - [[block-variations]] — All variation toggles
-- [[../../themes/aegis/docs/blocks/block-variations|Theme Block Variations]] — Editor usage
+- [Theme Block Variations](../../../../themes/aegis/docs/blocks/block-variations.md) — Editor usage
 - [[modal]] — Modal Newsletter starter

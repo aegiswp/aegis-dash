@@ -56,6 +56,8 @@ final class SettingsController {
 	}
 
 	/**
+	 * Persists settings.
+	 *
 	 * @param array<string, mixed> $input Raw settings input.
 	 */
 	public function persist_settings( array $input ): void {

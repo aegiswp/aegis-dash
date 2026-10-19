@@ -45,10 +45,16 @@ final class Settings {
 
 	public const OPTION = 'aegis_snippets_settings';
 
-	/** @var array<string, mixed>|null */
+	/**
+	 * Settings cached for the current request.
+	 *
+	 * @var array<string, mixed>|null
+	 */
 	private static ?array $cache = null;
 
 	/**
+	 * Gets settings.
+	 *
 	 * @return array<string, mixed>
 	 */
 	public static function get_settings(): array {
@@ -82,6 +88,8 @@ final class Settings {
 	}
 
 	/**
+	 * Gets disabled locations.
+	 *
 	 * @return array<int, string>
 	 */
 	public static function get_disabled_locations(): array {
@@ -90,12 +98,24 @@ final class Settings {
 		return is_array( $settings['disabled_locations'] ?? null ) ? $settings['disabled_locations'] : array();
 	}
 
+	/**
+	 * Checks whether it is PHP enabled.
+	 *
+	 * @return bool
+	 */
 	public static function is_php_enabled(): bool {
 		$settings = self::get_settings();
 
 		return ! empty( $settings['php_enabled'] );
 	}
 
+	/**
+	 * Checks whether it is location enabled.
+	 *
+	 * @param string $hook Hook.
+	 *
+	 * @return bool
+	 */
 	public static function is_location_enabled( string $hook ): bool {
 		$hook = sanitize_key( $hook );
 
@@ -106,6 +126,11 @@ final class Settings {
 		return ! in_array( $hook, self::get_disabled_locations(), true );
 	}
 
+	/**
+	 * Checks whether it is safe mode.
+	 *
+	 * @return bool
+	 */
 	public static function is_safe_mode(): bool {
 		if ( self::is_forced_by_constant() ) {
 			return true;
@@ -116,10 +141,20 @@ final class Settings {
 		return ! empty( $settings['safe_mode'] );
 	}
 
+	/**
+	 * Checks whether it is forced by constant.
+	 *
+	 * @return bool
+	 */
 	public static function is_forced_by_constant(): bool {
 		return defined( 'AEGIS_DISABLE_SNIPPETS' ) && AEGIS_DISABLE_SNIPPETS;
 	}
 
+	/**
+	 * Gets safe mode token.
+	 *
+	 * @return string
+	 */
 	public static function get_safe_mode_token(): string {
 		$settings = self::get_settings();
 		$token    = self::normalize_token( (string) ( $settings['safe_mode_token'] ?? '' ) );
@@ -127,6 +162,11 @@ final class Settings {
 		return $token !== '' ? $token : self::generate_token();
 	}
 
+	/**
+	 * Gets safe mode URL.
+	 *
+	 * @return string
+	 */
 	public static function get_safe_mode_url(): string {
 		return add_query_arg( 'aegis_safe_mode', self::get_safe_mode_token(), home_url( '/' ) );
 	}
@@ -214,6 +254,8 @@ final class Settings {
 	}
 
 	/**
+	 * Gets all location keys.
+	 *
 	 * @return array<int, string>
 	 */
 	public static function get_all_location_keys(): array {
@@ -229,6 +271,8 @@ final class Settings {
 	}
 
 	/**
+	 * Saves.
+	 *
 	 * @param array<string, mixed> $input Raw input.
 	 */
 	public static function save( array $input ): void {
@@ -264,6 +308,11 @@ final class Settings {
 		self::$cache = null;
 	}
 
+	/**
+	 * Generates token.
+	 *
+	 * @return string
+	 */
 	private static function generate_token(): string {
 		if ( function_exists( 'wp_generate_password' ) ) {
 			return self::normalize_token( \wp_generate_password( 20, false, false ) );
@@ -272,6 +321,13 @@ final class Settings {
 		return self::normalize_token( bin2hex( random_bytes( 10 ) ) );
 	}
 
+	/**
+	 * Normalizes token.
+	 *
+	 * @param string $token Token.
+	 *
+	 * @return string
+	 */
 	private static function normalize_token( string $token ): string {
 		return sanitize_key( $token );
 	}

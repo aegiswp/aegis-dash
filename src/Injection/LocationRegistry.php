@@ -38,7 +38,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class LocationRegistry {
 
-	/** @var array<string, array<string, array{label: string, scope: string, requires: string|null}>>|null */
+	/**
+	 * Injection locations cached for the current request.
+	 *
+	 * @var array<string, array<string, array{label: string, scope: string, requires: string|null}>>|null
+	 */
 	private static ?array $locations = null;
 
 	/**
@@ -172,6 +176,8 @@ final class LocationRegistry {
 	}
 
 	/**
+	 * Gets global locations.
+	 *
 	 * @return array<string, array{label: string, scope: string, requires: string|null}>
 	 */
 	private static function get_global_locations(): array {
@@ -200,6 +206,8 @@ final class LocationRegistry {
 	}
 
 	/**
+	 * Gets admin locations.
+	 *
 	 * @return array<string, array{label: string, scope: string, requires: string|null}>
 	 */
 	private static function get_admin_locations(): array {
@@ -223,6 +231,8 @@ final class LocationRegistry {
 	}
 
 	/**
+	 * Gets login locations.
+	 *
 	 * @return array<string, array{label: string, scope: string, requires: string|null}>
 	 */
 	private static function get_login_locations(): array {
@@ -241,6 +251,8 @@ final class LocationRegistry {
 	}
 
 	/**
+	 * Gets editor locations.
+	 *
 	 * @return array<string, array{label: string, scope: string, requires: string|null}>
 	 */
 	private static function get_editor_locations(): array {
@@ -254,6 +266,8 @@ final class LocationRegistry {
 	}
 
 	/**
+	 * Gets theme locations.
+	 *
 	 * @return array<string, array{label: string, scope: string, requires: string|null}>
 	 */
 	private static function get_theme_locations(): array {
@@ -300,6 +314,8 @@ final class LocationRegistry {
 	}
 
 	/**
+	 * Collects template part slugs.
+	 *
 	 * @return list<string>
 	 */
 	private static function collect_template_part_slugs(): array {
@@ -338,6 +354,8 @@ final class LocationRegistry {
 	}
 
 	/**
+	 * Flattens group.
+	 *
 	 * @param array<string, array{label: string, scope: string, requires: string|null}> $group Group data.
 	 * @return array<string, string>
 	 */

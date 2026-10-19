@@ -45,74 +45,277 @@ final class Styles {
 	 * @return array<string, array<int, array<string, mixed>>>
 	 */
 	public static function presets(): array {
-		return [
-			'default'   => [],
-			'silver'    => [
-				[ 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#f5f5f5' ] ] ],
-				[ 'elementType' => 'labels.icon', 'stylers' => [ [ 'visibility' => 'off' ] ] ],
-				[ 'elementType' => 'labels.text.fill', 'stylers' => [ [ 'color' => '#616161' ] ] ],
-				[ 'elementType' => 'labels.text.stroke', 'stylers' => [ [ 'color' => '#f5f5f5' ] ] ],
-				[ 'featureType' => 'administrative.land_parcel', 'elementType' => 'labels.text.fill', 'stylers' => [ [ 'color' => '#bdbdbd' ] ] ],
-				[ 'featureType' => 'poi', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#eeeeee' ] ] ],
-				[ 'featureType' => 'poi', 'elementType' => 'labels.text.fill', 'stylers' => [ [ 'color' => '#757575' ] ] ],
-				[ 'featureType' => 'road', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#ffffff' ] ] ],
-				[ 'featureType' => 'road.arterial', 'elementType' => 'labels.text.fill', 'stylers' => [ [ 'color' => '#757575' ] ] ],
-				[ 'featureType' => 'road.highway', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#dadada' ] ] ],
-				[ 'featureType' => 'water', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#c9c9c9' ] ] ],
-				[ 'featureType' => 'water', 'elementType' => 'labels.text.fill', 'stylers' => [ [ 'color' => '#9e9e9e' ] ] ],
-			],
-			'dark'      => [
-				[ 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#212121' ] ] ],
-				[ 'elementType' => 'labels.icon', 'stylers' => [ [ 'visibility' => 'off' ] ] ],
-				[ 'elementType' => 'labels.text.fill', 'stylers' => [ [ 'color' => '#757575' ] ] ],
-				[ 'elementType' => 'labels.text.stroke', 'stylers' => [ [ 'color' => '#212121' ] ] ],
-				[ 'featureType' => 'administrative', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#757575' ] ] ],
-				[ 'featureType' => 'poi', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#181818' ] ] ],
-				[ 'featureType' => 'road', 'elementType' => 'geometry.fill', 'stylers' => [ [ 'color' => '#2c2c2c' ] ] ],
-				[ 'featureType' => 'road', 'elementType' => 'geometry.stroke', 'stylers' => [ [ 'color' => '#212121' ] ] ],
-				[ 'featureType' => 'road.highway', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#3c3c3c' ] ] ],
-				[ 'featureType' => 'water', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#000000' ] ] ],
-				[ 'featureType' => 'water', 'elementType' => 'labels.text.fill', 'stylers' => [ [ 'color' => '#3d3d3d' ] ] ],
-			],
-			'retro'     => [
-				[ 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#ebe3cd' ] ] ],
-				[ 'elementType' => 'labels.text.fill', 'stylers' => [ [ 'color' => '#523735' ] ] ],
-				[ 'elementType' => 'labels.text.stroke', 'stylers' => [ [ 'color' => '#f5f1e6' ] ] ],
-				[ 'featureType' => 'administrative', 'elementType' => 'geometry.stroke', 'stylers' => [ [ 'color' => '#c9b2a6' ] ] ],
-				[ 'featureType' => 'poi', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#dfd2ae' ] ] ],
-				[ 'featureType' => 'road', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#f5f1e6' ] ] ],
-				[ 'featureType' => 'road.highway', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#f8c967' ] ] ],
-				[ 'featureType' => 'road.highway', 'elementType' => 'geometry.stroke', 'stylers' => [ [ 'color' => '#e9bc62' ] ] ],
-				[ 'featureType' => 'water', 'elementType' => 'geometry.fill', 'stylers' => [ [ 'color' => '#b9d3c2' ] ] ],
-			],
-			'night'     => [
-				[ 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#242f3e' ] ] ],
-				[ 'elementType' => 'labels.text.fill', 'stylers' => [ [ 'color' => '#746855' ] ] ],
-				[ 'elementType' => 'labels.text.stroke', 'stylers' => [ [ 'color' => '#242f3e' ] ] ],
-				[ 'featureType' => 'administrative.locality', 'elementType' => 'labels.text.fill', 'stylers' => [ [ 'color' => '#d59563' ] ] ],
-				[ 'featureType' => 'poi', 'elementType' => 'labels.text.fill', 'stylers' => [ [ 'color' => '#d59563' ] ] ],
-				[ 'featureType' => 'road', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#38414e' ] ] ],
-				[ 'featureType' => 'road', 'elementType' => 'geometry.stroke', 'stylers' => [ [ 'color' => '#212a37' ] ] ],
-				[ 'featureType' => 'road.highway', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#746855' ] ] ],
-				[ 'featureType' => 'transit', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#2f3948' ] ] ],
-				[ 'featureType' => 'water', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#17263c' ] ] ],
-				[ 'featureType' => 'water', 'elementType' => 'labels.text.fill', 'stylers' => [ [ 'color' => '#515c6d' ] ] ],
-			],
-			'aubergine' => [
-				[ 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#1d2c4d' ] ] ],
-				[ 'elementType' => 'labels.text.fill', 'stylers' => [ [ 'color' => '#8ec3b9' ] ] ],
-				[ 'elementType' => 'labels.text.stroke', 'stylers' => [ [ 'color' => '#1a3646' ] ] ],
-				[ 'featureType' => 'administrative.country', 'elementType' => 'geometry.stroke', 'stylers' => [ [ 'color' => '#4b6878' ] ] ],
-				[ 'featureType' => 'land_parcel', 'elementType' => 'labels.text.fill', 'stylers' => [ [ 'color' => '#64779e' ] ] ],
-				[ 'featureType' => 'poi', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#283d6a' ] ] ],
-				[ 'featureType' => 'road', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#304a7d' ] ] ],
-				[ 'featureType' => 'road', 'elementType' => 'geometry.stroke', 'stylers' => [ [ 'color' => '#255763' ] ] ],
-				[ 'featureType' => 'road.highway', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#2c6675' ] ] ],
-				[ 'featureType' => 'transit', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#182d57' ] ] ],
-				[ 'featureType' => 'water', 'elementType' => 'geometry', 'stylers' => [ [ 'color' => '#0e1626' ] ] ],
-				[ 'featureType' => 'water', 'elementType' => 'labels.text.fill', 'stylers' => [ [ 'color' => '#4e6d70' ] ] ],
-			],
-		];
+		return array(
+			'default'   => array(),
+			'silver'    => array(
+				array(
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#f5f5f5' ) ),
+				),
+				array(
+					'elementType' => 'labels.icon',
+					'stylers' => array( array( 'visibility' => 'off' ) ),
+				),
+				array(
+					'elementType' => 'labels.text.fill',
+					'stylers' => array( array( 'color' => '#616161' ) ),
+				),
+				array(
+					'elementType' => 'labels.text.stroke',
+					'stylers' => array( array( 'color' => '#f5f5f5' ) ),
+				),
+				array(
+					'featureType' => 'administrative.land_parcel',
+					'elementType' => 'labels.text.fill',
+					'stylers' => array( array( 'color' => '#bdbdbd' ) ),
+				),
+				array(
+					'featureType' => 'poi',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#eeeeee' ) ),
+				),
+				array(
+					'featureType' => 'poi',
+					'elementType' => 'labels.text.fill',
+					'stylers' => array( array( 'color' => '#757575' ) ),
+				),
+				array(
+					'featureType' => 'road',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#ffffff' ) ),
+				),
+				array(
+					'featureType' => 'road.arterial',
+					'elementType' => 'labels.text.fill',
+					'stylers' => array( array( 'color' => '#757575' ) ),
+				),
+				array(
+					'featureType' => 'road.highway',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#dadada' ) ),
+				),
+				array(
+					'featureType' => 'water',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#c9c9c9' ) ),
+				),
+				array(
+					'featureType' => 'water',
+					'elementType' => 'labels.text.fill',
+					'stylers' => array( array( 'color' => '#9e9e9e' ) ),
+				),
+			),
+			'dark'      => array(
+				array(
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#212121' ) ),
+				),
+				array(
+					'elementType' => 'labels.icon',
+					'stylers' => array( array( 'visibility' => 'off' ) ),
+				),
+				array(
+					'elementType' => 'labels.text.fill',
+					'stylers' => array( array( 'color' => '#757575' ) ),
+				),
+				array(
+					'elementType' => 'labels.text.stroke',
+					'stylers' => array( array( 'color' => '#212121' ) ),
+				),
+				array(
+					'featureType' => 'administrative',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#757575' ) ),
+				),
+				array(
+					'featureType' => 'poi',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#181818' ) ),
+				),
+				array(
+					'featureType' => 'road',
+					'elementType' => 'geometry.fill',
+					'stylers' => array( array( 'color' => '#2c2c2c' ) ),
+				),
+				array(
+					'featureType' => 'road',
+					'elementType' => 'geometry.stroke',
+					'stylers' => array( array( 'color' => '#212121' ) ),
+				),
+				array(
+					'featureType' => 'road.highway',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#3c3c3c' ) ),
+				),
+				array(
+					'featureType' => 'water',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#000000' ) ),
+				),
+				array(
+					'featureType' => 'water',
+					'elementType' => 'labels.text.fill',
+					'stylers' => array( array( 'color' => '#3d3d3d' ) ),
+				),
+			),
+			'retro'     => array(
+				array(
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#ebe3cd' ) ),
+				),
+				array(
+					'elementType' => 'labels.text.fill',
+					'stylers' => array( array( 'color' => '#523735' ) ),
+				),
+				array(
+					'elementType' => 'labels.text.stroke',
+					'stylers' => array( array( 'color' => '#f5f1e6' ) ),
+				),
+				array(
+					'featureType' => 'administrative',
+					'elementType' => 'geometry.stroke',
+					'stylers' => array( array( 'color' => '#c9b2a6' ) ),
+				),
+				array(
+					'featureType' => 'poi',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#dfd2ae' ) ),
+				),
+				array(
+					'featureType' => 'road',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#f5f1e6' ) ),
+				),
+				array(
+					'featureType' => 'road.highway',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#f8c967' ) ),
+				),
+				array(
+					'featureType' => 'road.highway',
+					'elementType' => 'geometry.stroke',
+					'stylers' => array( array( 'color' => '#e9bc62' ) ),
+				),
+				array(
+					'featureType' => 'water',
+					'elementType' => 'geometry.fill',
+					'stylers' => array( array( 'color' => '#b9d3c2' ) ),
+				),
+			),
+			'night'     => array(
+				array(
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#242f3e' ) ),
+				),
+				array(
+					'elementType' => 'labels.text.fill',
+					'stylers' => array( array( 'color' => '#746855' ) ),
+				),
+				array(
+					'elementType' => 'labels.text.stroke',
+					'stylers' => array( array( 'color' => '#242f3e' ) ),
+				),
+				array(
+					'featureType' => 'administrative.locality',
+					'elementType' => 'labels.text.fill',
+					'stylers' => array( array( 'color' => '#d59563' ) ),
+				),
+				array(
+					'featureType' => 'poi',
+					'elementType' => 'labels.text.fill',
+					'stylers' => array( array( 'color' => '#d59563' ) ),
+				),
+				array(
+					'featureType' => 'road',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#38414e' ) ),
+				),
+				array(
+					'featureType' => 'road',
+					'elementType' => 'geometry.stroke',
+					'stylers' => array( array( 'color' => '#212a37' ) ),
+				),
+				array(
+					'featureType' => 'road.highway',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#746855' ) ),
+				),
+				array(
+					'featureType' => 'transit',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#2f3948' ) ),
+				),
+				array(
+					'featureType' => 'water',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#17263c' ) ),
+				),
+				array(
+					'featureType' => 'water',
+					'elementType' => 'labels.text.fill',
+					'stylers' => array( array( 'color' => '#515c6d' ) ),
+				),
+			),
+			'aubergine' => array(
+				array(
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#1d2c4d' ) ),
+				),
+				array(
+					'elementType' => 'labels.text.fill',
+					'stylers' => array( array( 'color' => '#8ec3b9' ) ),
+				),
+				array(
+					'elementType' => 'labels.text.stroke',
+					'stylers' => array( array( 'color' => '#1a3646' ) ),
+				),
+				array(
+					'featureType' => 'administrative.country',
+					'elementType' => 'geometry.stroke',
+					'stylers' => array( array( 'color' => '#4b6878' ) ),
+				),
+				array(
+					'featureType' => 'land_parcel',
+					'elementType' => 'labels.text.fill',
+					'stylers' => array( array( 'color' => '#64779e' ) ),
+				),
+				array(
+					'featureType' => 'poi',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#283d6a' ) ),
+				),
+				array(
+					'featureType' => 'road',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#304a7d' ) ),
+				),
+				array(
+					'featureType' => 'road',
+					'elementType' => 'geometry.stroke',
+					'stylers' => array( array( 'color' => '#255763' ) ),
+				),
+				array(
+					'featureType' => 'road.highway',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#2c6675' ) ),
+				),
+				array(
+					'featureType' => 'transit',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#182d57' ) ),
+				),
+				array(
+					'featureType' => 'water',
+					'elementType' => 'geometry',
+					'stylers' => array( array( 'color' => '#0e1626' ) ),
+				),
+				array(
+					'featureType' => 'water',
+					'elementType' => 'labels.text.fill',
+					'stylers' => array( array( 'color' => '#4e6d70' ) ),
+				),
+			),
+		);
 	}
 
 	/**
@@ -128,20 +331,20 @@ final class Styles {
 			if ( is_string( $json ) && $json !== '' ) {
 				$decoded = json_decode( $json, true );
 
-				if ( is_array( $decoded ) && array_is_list( $decoded ) && $decoded !== [] ) {
+				if ( is_array( $decoded ) && array_is_list( $decoded ) && $decoded !== array() ) {
 					return $decoded;
 				}
 			}
 		}
 
 		if ( ! ServiceProvider::is_block_enabled( 'map_styles' ) ) {
-			return [];
+			return array();
 		}
 
 		$preset  = (string) ( $attributes['mapStyle'] ?? 'default' );
 		$presets = self::presets();
 
-		return $presets[ $preset ] ?? [];
+		return $presets[ $preset ] ?? array();
 	}
 
 	/**
@@ -149,15 +352,15 @@ final class Styles {
 	 *
 	 * Do not pass `style` through `add_query_arg()` — WordPress would emit `style[0]=`.
 	 *
-	 * @param string                            $url   Static Maps URL.
+	 * @param string                           $url   Static Maps URL.
 	 * @param array<int, array<string, mixed>> $rules Google Maps JS style rules.
 	 */
 	public static function append_to_static_url( string $url, array $rules ): string {
-		if ( $url === '' || $rules === [] ) {
+		if ( $url === '' || $rules === array() ) {
 			return $url;
 		}
 
-		$params = [];
+		$params = array();
 
 		foreach ( $rules as $rule ) {
 			if ( ! is_array( $rule ) ) {
@@ -171,7 +374,7 @@ final class Styles {
 			}
 		}
 
-		if ( $params === [] ) {
+		if ( $params === array() ) {
 			return $url;
 		}
 
@@ -194,7 +397,7 @@ final class Styles {
 	 * @param array<string, mixed> $rule Style rule.
 	 */
 	public static function rule_to_static_param( array $rule ): string {
-		$parts = [];
+		$parts = array();
 
 		$feature = self::sanitize_type( $rule['featureType'] ?? '' );
 		if ( $feature !== '' ) {
@@ -206,7 +409,7 @@ final class Styles {
 			$parts[] = 'element:' . $element;
 		}
 
-		$stylers = $rule['stylers'] ?? [];
+		$stylers = $rule['stylers'] ?? array();
 		if ( is_array( $stylers ) ) {
 			foreach ( $stylers as $styler ) {
 				if ( ! is_array( $styler ) ) {
@@ -228,6 +431,8 @@ final class Styles {
 
 	/**
 	 * Sanitize featureType / elementType tokens.
+	 *
+	 * @param mixed $value Value.
 	 */
 	private static function sanitize_type( mixed $value ): string {
 		if ( ! is_string( $value ) ) {
@@ -239,6 +444,9 @@ final class Styles {
 
 	/**
 	 * Encode a single styler key/value for Static Maps.
+	 *
+	 * @param string $key Key.
+	 * @param mixed  $value Value.
 	 */
 	private static function styler_pair( string $key, mixed $value ): ?string {
 		$key = strtolower( $key );
@@ -258,10 +466,10 @@ final class Styles {
 		if ( $key === 'visibility' ) {
 			$token = strtolower( trim( (string) $value ) );
 
-			return in_array( $token, [ 'on', 'off', 'simplified' ], true ) ? $key . ':' . $token : null;
+			return in_array( $token, array( 'on', 'off', 'simplified' ), true ) ? $key . ':' . $token : null;
 		}
 
-		if ( in_array( $key, [ 'lightness', 'saturation', 'gamma', 'weight' ], true ) ) {
+		if ( in_array( $key, array( 'lightness', 'saturation', 'gamma', 'weight' ), true ) ) {
 			return is_numeric( $value ) ? $key . ':' . (string) $value : null;
 		}
 
@@ -270,6 +478,8 @@ final class Styles {
 
 	/**
 	 * Convert CSS hex to Static Maps `0xRRGGBB`.
+	 *
+	 * @param string $color Color.
 	 */
 	private static function to_static_color( string $color ): string {
 		$color = trim( $color );
@@ -295,6 +505,8 @@ final class Styles {
 
 	/**
 	 * Convert a boolean-like value to `true` / `false`.
+	 *
+	 * @param mixed $value Value.
 	 */
 	private static function to_static_bool( mixed $value ): ?string {
 		if ( is_bool( $value ) ) {
@@ -303,11 +515,11 @@ final class Styles {
 
 		$token = strtolower( trim( (string) $value ) );
 
-		if ( in_array( $token, [ 'true', '1' ], true ) ) {
+		if ( in_array( $token, array( 'true', '1' ), true ) ) {
 			return 'true';
 		}
 
-		if ( in_array( $token, [ 'false', '0' ], true ) ) {
+		if ( in_array( $token, array( 'false', '0' ), true ) ) {
 			return 'false';
 		}
 

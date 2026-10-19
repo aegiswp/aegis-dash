@@ -55,7 +55,7 @@ final class Settings {
 	 *
 	 * @var array<string, mixed>
 	 */
-	public const DEFAULTS = [
+	public const DEFAULTS = array(
 		'ga4_enabled'           => false,
 		'ga4_measurement_id'    => '',
 		'ga4_anonymize_ip'      => false,
@@ -83,7 +83,7 @@ final class Settings {
 		'ga4_consent_mode'      => false,
 		'gtm_data_layer'        => false,
 		'gdpr_debug_mode'       => false,
-	];
+	);
 
 	/**
 	 * Get all settings merged with defaults.
@@ -91,8 +91,8 @@ final class Settings {
 	 * @return array<string, mixed>
 	 */
 	public static function get_settings(): array {
-		$stored = get_option( self::OPTION, [] );
-		$stored = is_array( $stored ) ? $stored : [];
+		$stored = get_option( self::OPTION, array() );
+		$stored = is_array( $stored ) ? $stored : array();
 
 		// Legacy key from before Privacy Mode rename.
 		if ( ! array_key_exists( 'matomo_privacy_mode', $stored )
@@ -134,7 +134,7 @@ final class Settings {
 		}
 
 		$parts      = array_map( 'trim', explode( ',', $domain ) );
-		$normalized = [];
+		$normalized = array();
 
 		foreach ( $parts as $part ) {
 			if ( $part === '' ) {
@@ -165,7 +165,7 @@ final class Settings {
 			$normalized[] = $part;
 		}
 
-		return $normalized !== [] ? implode( ',', $normalized ) : '';
+		return $normalized !== array() ? implode( ',', $normalized ) : '';
 	}
 
 	/**
@@ -187,7 +187,7 @@ final class Settings {
 
 		$scheme = strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) );
 
-		if ( ! in_array( $scheme, [ 'http', 'https' ], true ) ) {
+		if ( ! in_array( $scheme, array( 'http', 'https' ), true ) ) {
 			return '';
 		}
 
@@ -289,22 +289,22 @@ final class Settings {
 	 * Fields omitted from the request (e.g. Pro-only Meta Pixel inputs when
 	 * Pro is inactive) keep their previously stored values.
 	 *
-	 * @param array<string, mixed> $input    Raw input.
+	 * @param array<string, mixed>    $input    Raw input.
 	 * @param array<int, string>|null $warnings Optional list of user-facing warnings.
 	 * @return array<string, mixed>
 	 */
 	public static function sanitize( array $input, ?array &$warnings = null ): array {
 		$defaults  = self::DEFAULTS;
 		$existing  = self::get_settings();
-		$sanitized = [];
-		$notes     = [];
+		$sanitized = array();
+		$notes     = array();
 
 		// Accept legacy field name from older exports / POSTs.
 		if ( array_key_exists( 'matomo_anonymize_ip', $input ) && ! array_key_exists( 'matomo_privacy_mode', $input ) ) {
 			$input['matomo_privacy_mode'] = $input['matomo_anonymize_ip'];
 		}
 
-		$booleans = [
+		$booleans = array(
 			'ga4_enabled',
 			'ga4_anonymize_ip',
 			'gtm_enabled',
@@ -322,7 +322,7 @@ final class Settings {
 			'ga4_consent_mode',
 			'gtm_data_layer',
 			'gdpr_debug_mode',
-		];
+		);
 
 		foreach ( $booleans as $key ) {
 			if ( array_key_exists( $key, $input ) ) {
@@ -332,7 +332,7 @@ final class Settings {
 			}
 		}
 
-		$text_fields = [
+		$text_fields = array(
 			'ga4_measurement_id',
 			'gtm_container_id',
 			'clarity_project_id',
@@ -343,7 +343,7 @@ final class Settings {
 			'matomo_url',
 			'matomo_site_id',
 			'meta_pixel_id',
-		];
+		);
 
 		foreach ( $text_fields as $key ) {
 			if ( array_key_exists( $key, $input ) ) {
@@ -596,7 +596,7 @@ final class Settings {
 	 * @return array<int, string> User-facing warnings (empty when none).
 	 */
 	public static function save( array $input ): array {
-		$warnings  = [];
+		$warnings  = array();
 		$sanitized = self::sanitize( $input, $warnings );
 
 		update_option( self::OPTION, $sanitized, false );

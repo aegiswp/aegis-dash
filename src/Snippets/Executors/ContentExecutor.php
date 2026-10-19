@@ -32,6 +32,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class ContentExecutor {
 
 	/**
+	 * Renders.
+	 *
 	 * @param array<string, mixed> $snippet Snippet manifest entry.
 	 */
 	public function render( array $snippet ): void {
@@ -40,6 +42,8 @@ final class ContentExecutor {
 	}
 
 	/**
+	 * Gets output.
+	 *
 	 * @param array<string, mixed> $snippet Snippet manifest entry.
 	 */
 	public function get_output( array $snippet ): string {
@@ -68,6 +72,7 @@ final class ContentExecutor {
 	 *
 	 * @param array<string, mixed>  $snippet Snippet manifest entry.
 	 * @param array<string, string> $atts    Shortcode attributes, including `id`.
+	 * @param string|null           $content Content.
 	 * @return string|null Null when the snippet produced nothing valid.
 	 */
 	public function get_shortcode_output( array $snippet, array $atts, ?string $content ): ?string {

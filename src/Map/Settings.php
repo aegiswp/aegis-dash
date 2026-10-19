@@ -45,16 +45,20 @@ final class Settings {
 	 *
 	 * @var array<string, string>
 	 */
-	public const DEFAULTS = [
+	public const DEFAULTS = array(
 		'browser_api_key' => '',
 		'server_api_key'  => '',
-	];
+	);
 
-	/** @var array<int, string> */
-	private const SECRET_KEYS = [
+	/**
+	 * Keys that hold secrets and are never shown in full.
+	 *
+	 * @var array<int, string>
+	 */
+	private const SECRET_KEYS = array(
 		'browser_api_key',
 		'server_api_key',
-	];
+	);
 
 	/**
 	 * Get all settings merged with defaults.
@@ -62,10 +66,10 @@ final class Settings {
 	 * @return array<string, string>
 	 */
 	public static function get_settings(): array {
-		$stored = get_option( self::OPTION_KEY, [] );
+		$stored = get_option( self::OPTION_KEY, array() );
 		$merged = array_merge(
 			self::DEFAULTS,
-			is_array( $stored ) ? $stored : []
+			is_array( $stored ) ? $stored : array()
 		);
 
 		return array_intersect_key(
@@ -97,7 +101,7 @@ final class Settings {
 	public static function sanitize( array $input ): array {
 		$existing  = self::get_settings();
 		$merged    = Secrets::merge_on_save( $existing, $input, self::SECRET_KEYS );
-		$sanitized = [];
+		$sanitized = array();
 
 		foreach ( self::DEFAULTS as $key => $default ) {
 			// Partial AJAX payloads omit unchanged masked secrets — keep stored values.
@@ -153,9 +157,9 @@ final class Settings {
 			return;
 		}
 
-		$stored = get_option( self::OPTION_KEY, [] );
+		$stored = get_option( self::OPTION_KEY, array() );
 		if ( ! is_array( $stored ) ) {
-			$stored = [];
+			$stored = array();
 		}
 
 		$changed = false;
@@ -170,7 +174,7 @@ final class Settings {
 			$changed = true;
 		}
 
-		$aegis = get_option( 'aegis', [] );
+		$aegis = get_option( 'aegis', array() );
 		if ( is_array( $aegis ) && array_key_exists( 'googleMaps', $aegis ) ) {
 			$legacy = sanitize_text_field( (string) $aegis['googleMaps'] );
 			if ( $legacy !== '' && empty( $stored['browser_api_key'] ) ) {

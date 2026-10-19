@@ -28,33 +28,51 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Manager {
 
-	/** @var array<string, class-string<SeoAdapterInterface>> */
-	private const ADAPTERS = [
+	/**
+	 * SEO plugin adapters by slug.
+	 *
+	 * @var array<string, class-string<SeoAdapterInterface>>
+	 */
+	private const ADAPTERS = array(
 		'rank_math'  => RankMathAdapter::class,
 		'yoast_seo'  => YoastAdapter::class,
 		'aioseo'     => AioseoAdapter::class,
 		'seopress'   => SeopressAdapter::class,
 		'tsf'        => TsfAdapter::class,
-	];
+	);
 
-	/** @var array<int, string> */
-	private const PRIORITY = [
+	/**
+	 * SEO plugins in detection order.
+	 *
+	 * @var array<int, string>
+	 */
+	private const PRIORITY = array(
 		'rank_math',
 		'yoast_seo',
 		'aioseo',
 		'seopress',
 		'tsf',
-	];
+	);
 
+	/**
+	 * Slug of the active SEO plugin.
+	 *
+	 * @var string|null
+	 */
 	private static ?string $active_slug = null;
 
+	/**
+	 * Whether the active SEO plugin has been resolved.
+	 *
+	 * @var bool
+	 */
 	private static bool $resolved = false;
 
 	/**
 	 * Register bootstrap hooks.
 	 */
 	public function init(): void {
-		add_action( 'init', [ $this, 'boot_adapter' ], 5 );
+		add_action( 'init', array( $this, 'boot_adapter' ), 5 );
 	}
 
 	/**
@@ -108,7 +126,7 @@ final class Manager {
 	 * @return array<int, string>
 	 */
 	public static function get_detected_slugs(): array {
-		$detected = [];
+		$detected = array();
 
 		foreach ( self::PRIORITY as $slug ) {
 			$class = self::ADAPTERS[ $slug ] ?? null;

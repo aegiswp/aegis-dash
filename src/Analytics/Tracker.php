@@ -55,6 +55,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Prints analytics provider snippets, consent defaults, and the data layer.
+ */
 class Tracker {
 
 	/**
@@ -97,12 +100,12 @@ class Tracker {
 
 		$this->proxy->init();
 
-		add_action( 'wp_head', [ $this, 'render_dns_prefetch' ], 0 );
-		add_action( 'wp_head', [ $this, 'render_head_early' ], 1 );
-		add_action( 'wp_head', [ $this, 'render_head_scripts' ], 5 );
-		add_action( 'wp_body_open', [ $this, 'render_body_open' ] );
-		add_action( 'wp_footer', [ $this, 'render_footer_scripts' ], 20 );
-		add_action( 'woocommerce_add_to_cart', [ $this, 'capture_meta_pixel_add_to_cart' ], 10, 6 );
+		add_action( 'wp_head', array( $this, 'render_dns_prefetch' ), 0 );
+		add_action( 'wp_head', array( $this, 'render_head_early' ), 1 );
+		add_action( 'wp_head', array( $this, 'render_head_scripts' ), 5 );
+		add_action( 'wp_body_open', array( $this, 'render_body_open' ) );
+		add_action( 'wp_footer', array( $this, 'render_footer_scripts' ), 20 );
+		add_action( 'woocommerce_add_to_cart', array( $this, 'capture_meta_pixel_add_to_cart' ), 10, 6 );
 	}
 
 	/**
@@ -233,7 +236,7 @@ class Tracker {
 		}
 
 		$s       = $this->get_settings();
-		$domains = [];
+		$domains = array();
 
 		// GA4/GTM — prefetch CDN hosts when not serving a fresh local file.
 		if ( ! empty( $s['ga4_enabled'] ) && ! empty( $s['ga4_measurement_id'] )
@@ -472,21 +475,23 @@ class Tracker {
 	 */
 	private function render_ga4(): void {
 		$s   = $this->get_settings();
-		$id  = esc_attr( $s['ga4_measurement_id'] );
 		$url = $this->get_ga4_script_url();
 
 		$type   = $this->get_script_type();
 		$cmplz  = $this->get_complianz_attrs( 'google-analytics' );
 
 		// External library — async.
-		echo '<script type="' . $type . '" async src="' . esc_url( $url ) . '"' . $cmplz . '></script>' . "\n";
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cmplz comes from get_complianz_attrs(), which escapes each attribute.
+		echo '<script type="' . esc_attr( $type ) . '" async src="' . esc_url( $url ) . '"' . $cmplz . '></script>' . "\n";
 
 		// Inline config. GA4 anonymizes IPs by default; this flag keeps the legacy gtag option for older setups.
 		$anon   = ! empty( $s['ga4_anonymize_ip'] ) ? "'anonymize_ip':true" : '';
 		$config = $anon ? ',{' . $anon . '}' : '';
 
-		echo '<script type="' . $type . '"' . $cmplz . '>' . "\n";
-		echo "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','" . $id . "'" . $config . ");\n";
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cmplz comes from get_complianz_attrs(), which escapes each attribute.
+		echo '<script type="' . esc_attr( $type ) . '"' . $cmplz . '>' . "\n";
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the ID is JSON-encoded for JavaScript; $config is a fixed string.
+		echo "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config'," . wp_json_encode( (string) $s['ga4_measurement_id'] ) . $config . ");\n";
 		echo '</script>' . "\n";
 	}
 
@@ -525,6 +530,7 @@ class Tracker {
 		$type  = $this->get_script_type();
 		$cmplz = $this->get_complianz_attrs( 'google-tag-manager' );
 
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cmplz comes from get_complianz_attrs(), which escapes each attribute; script bodies use fixed strings and wp_json_encode().
 		echo '<script type="' . esc_attr( $type ) . '"' . $cmplz . '>' . "\n";
 		echo '(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({\'gtm.start\':new Date().getTime(),event:\'gtm.js\'});';
 		echo 'var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!=\'dataLayer\'?\'&l=\'+l:\'\',u=' . wp_json_encode( $src ) . ';';
@@ -578,10 +584,11 @@ class Tracker {
 		$type  = $this->get_script_type();
 		$cmplz = $this->get_complianz_attrs( 'clarity' );
 
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cmplz comes from get_complianz_attrs(), which escapes each attribute; script bodies use fixed strings and wp_json_encode().
 		echo '<script type="' . esc_attr( $type ) . '"' . $cmplz . '>' . "\n";
-		echo "(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};";
+		echo '(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};';
 		echo "t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;";
-		echo "y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);";
+		echo 'y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);';
 		echo "})(window,document,'clarity','script'," . wp_json_encode( $project_id ) . ");\n";
 		echo '</script>' . "\n";
 	}
@@ -607,6 +614,7 @@ class Tracker {
 		$type  = $this->get_script_type();
 		$cmplz = $this->get_complianz_attrs( 'plausible' );
 
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cmplz comes from get_complianz_attrs(), which escapes each attribute; script bodies use fixed strings and wp_json_encode().
 		echo '<script type="' . esc_attr( $type ) . '" defer data-domain="' . esc_attr( $domain ) . '" src="' . esc_url( $script_url ) . '"' . $cmplz . '></script>' . "\n";
 	}
 
@@ -631,6 +639,7 @@ class Tracker {
 		$type  = $this->get_script_type();
 		$cmplz = $this->get_complianz_attrs( 'fathom' );
 
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cmplz comes from get_complianz_attrs(), which escapes each attribute; script bodies use fixed strings and wp_json_encode().
 		echo '<script type="' . esc_attr( $type ) . '" src="' . esc_url( $script_url ) . '" data-site="' . esc_attr( $site_id ) . '" defer' . $cmplz . '></script>' . "\n";
 	}
 
@@ -712,9 +721,9 @@ class Tracker {
 	 * @return void
 	 */
 	private function render_data_layer(): void {
-		$data = [
+		$data = array(
 			'pageType' => $this->get_page_type(),
-		];
+		);
 
 		if ( is_singular() ) {
 			$post = get_post();
@@ -755,6 +764,7 @@ class Tracker {
 		$type  = $this->get_script_type();
 		$cmplz = $this->get_complianz_attrs( 'matomo' );
 
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cmplz comes from get_complianz_attrs(), which escapes each attribute; script bodies use fixed strings and wp_json_encode().
 		echo '<script type="' . esc_attr( $type ) . '"' . $cmplz . '>' . "\n";
 		echo "var _paq=window._paq=window._paq||[];\n";
 		if ( $anon ) {
@@ -787,8 +797,8 @@ class Tracker {
 		$product_id,
 		$quantity,
 		$variation_id = 0,
-		$variation = [],
-		$cart_item_data = []
+		$variation = array(),
+		$cart_item_data = array()
 	): void {
 		unset( $cart_item_key, $variation, $cart_item_data );
 
@@ -822,14 +832,14 @@ class Tracker {
 
 		WC()->session->set(
 			'aegis_meta_pixel_add_to_cart',
-			[
-				'content_ids'  => [ (string) $product->get_id() ],
+			array(
+				'content_ids'  => array( (string) $product->get_id() ),
 				'content_name' => $product->get_name(),
 				'content_type' => 'product',
 				'value'        => $price * $qty,
 				'currency'     => function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : '',
 				'num_items'    => $qty,
-			]
+			)
 		);
 	}
 
@@ -849,6 +859,7 @@ class Tracker {
 		$type  = $this->get_script_type();
 		$cmplz = $this->get_complianz_attrs( 'facebook', 'marketing' );
 
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cmplz comes from get_complianz_attrs(), which escapes each attribute; script bodies use fixed strings and wp_json_encode().
 		echo '<script type="' . esc_attr( $type ) . '"' . $cmplz . '>' . "\n";
 		echo "!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');\n";
 		echo 'fbq(\'init\',' . wp_json_encode( $pixel_id ) . ");\n";
@@ -876,13 +887,13 @@ class Tracker {
 		if ( function_exists( 'is_product' ) && is_product() && function_exists( 'wc_get_product' ) ) {
 			$product = wc_get_product();
 			if ( $product ) {
-				$payload = [
+				$payload = array(
 					'content_name' => $product->get_name(),
-					'content_ids'  => [ (string) $product->get_id() ],
+					'content_ids'  => array( (string) $product->get_id() ),
 					'content_type' => 'product',
 					'value'        => (float) $product->get_price(),
 					'currency'     => function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : '',
-				];
+				);
 				$events .= 'fbq(\'track\',\'ViewContent\',' . wp_json_encode( $payload ) . ");\n";
 			}
 		}
@@ -890,20 +901,20 @@ class Tracker {
 		// AddToCart from the last woocommerce_add_to_cart (fires once on the next view).
 		if ( function_exists( 'WC' ) && WC()->session ) {
 			$pending = WC()->session->get( 'aegis_meta_pixel_add_to_cart' );
-			if ( is_array( $pending ) && $pending !== [] ) {
+			if ( is_array( $pending ) && $pending !== array() ) {
 				$events .= 'fbq(\'track\',\'AddToCart\',' . wp_json_encode( $pending ) . ");\n";
 				WC()->session->set( 'aegis_meta_pixel_add_to_cart', null );
 			}
 		}
 
 		if ( function_exists( 'is_checkout' ) && is_checkout() && ! is_order_received_page() ) {
-			$payload = [ 'content_type' => 'product' ];
+			$payload = array( 'content_type' => 'product' );
 			if ( function_exists( 'WC' ) && WC()->cart ) {
 				$payload['value']     = (float) WC()->cart->get_total( 'edit' );
 				$payload['currency']  = function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : '';
 				$payload['num_items'] = (int) WC()->cart->get_cart_contents_count();
-				$ids                  = [];
-		// Prefer variation IDs when present (matches AddToCart / Purchase payloads).
+				$ids                  = array();
+				// Prefer variation IDs when present (matches AddToCart / Purchase payloads).
 				foreach ( WC()->cart->get_cart() as $item ) {
 					$pid = isset( $item['variation_id'] ) && (int) $item['variation_id'] > 0
 						? (int) $item['variation_id']
@@ -912,7 +923,7 @@ class Tracker {
 						$ids[] = (string) $pid;
 					}
 				}
-				if ( $ids !== [] ) {
+				if ( $ids !== array() ) {
 					$payload['content_ids'] = array_values( array_unique( $ids ) );
 				}
 			}
@@ -925,7 +936,7 @@ class Tracker {
 
 			// Skip when the order is missing or Purchase was already emitted for this order.
 			if ( $order && ! $order->get_meta( '_aegis_meta_pixel_purchase_tracked' ) ) {
-				$ids = [];
+				$ids = array();
 				foreach ( $order->get_items() as $item ) {
 					$variation_id = (int) $item->get_variation_id();
 					$pid          = $variation_id > 0 ? $variation_id : (int) $item->get_product_id();
@@ -933,13 +944,13 @@ class Tracker {
 						$ids[] = (string) $pid;
 					}
 				}
-				$payload = [
+				$payload = array(
 					'value'        => (float) $order->get_total(),
 					'currency'     => $order->get_currency(),
 					'content_type' => 'product',
 					'content_ids'  => array_values( array_unique( $ids ) ),
 					'num_items'    => (int) $order->get_item_count(),
-				];
+				);
 				$events .= 'fbq(\'track\',\'Purchase\',' . wp_json_encode( $payload ) . ");\n";
 
 				$order->update_meta_data( '_aegis_meta_pixel_purchase_tracked', (string) time() );
@@ -950,6 +961,7 @@ class Tracker {
 		if ( $events !== '' ) {
 			$type  = $this->get_script_type();
 			$cmplz = $this->get_complianz_attrs( 'facebook', 'marketing' );
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cmplz comes from get_complianz_attrs(), which escapes each attribute; script bodies use fixed strings and wp_json_encode().
 			echo '<script type="' . esc_attr( $type ) . '"' . $cmplz . '>' . "\n" . $events . '</script>' . "\n";
 		}
 	}
@@ -962,7 +974,7 @@ class Tracker {
 	private function render_debug(): void {
 		$s = $this->get_settings();
 
-		$providers = [];
+		$providers = array();
 		if ( ! empty( $s['ga4_enabled'] ) && ! empty( $s['ga4_measurement_id'] ) ) {
 			$providers[] = 'GA4';
 		}
@@ -997,7 +1009,7 @@ class Tracker {
 			$providers[] = 'Meta Pixel';
 		}
 
-		$list = $providers !== [] ? implode( ', ', $providers ) : '(none with valid credentials)';
+		$list = $providers !== array() ? implode( ', ', $providers ) : '(none with valid credentials)';
 
 		$dnt_header = sanitize_text_field( wp_unslash( $_SERVER['HTTP_DNT'] ?? '' ) );
 		$gpc_header = sanitize_text_field( wp_unslash( $_SERVER['HTTP_SEC_GPC'] ?? '' ) );
@@ -1005,12 +1017,12 @@ class Tracker {
 		echo '<script>' . "\n";
 		echo "console.log('%c[Aegis Analytics Debug]','color:#3b82f6;font-weight:bold','Active providers:'," . wp_json_encode( $list ) . ");\n";
 		echo "console.log('%c[Aegis Analytics Debug]','color:#3b82f6;font-weight:bold',"
-			. "'Consent Mode:'," . ( $this->should_render_consent_mode() ? 'true' : 'false' ) . ","
-			. "'Consent required:'," . ( ! empty( $s['gdpr_consent_required'] ) ? 'true' : 'false' ) . ","
-			. "'Complianz:'," . ( $this->is_complianz_active() ? 'true' : 'false' ) . ","
-			. "'Respect DNT/GPC:'," . ( ! empty( $s['gdpr_respect_dnt'] ) ? 'true' : 'false' ) . ","
-			. "'DNT header:'," . wp_json_encode( $dnt_header ) . ","
-			. "'GPC header:'," . wp_json_encode( $gpc_header ) . ","
+			. "'Consent Mode:'," . ( $this->should_render_consent_mode() ? 'true' : 'false' ) . ','
+			. "'Consent required:'," . ( ! empty( $s['gdpr_consent_required'] ) ? 'true' : 'false' ) . ','
+			. "'Complianz:'," . ( $this->is_complianz_active() ? 'true' : 'false' ) . ','
+			. "'Respect DNT/GPC:'," . ( ! empty( $s['gdpr_respect_dnt'] ) ? 'true' : 'false' ) . ','
+			. "'DNT header:'," . wp_json_encode( $dnt_header ) . ','
+			. "'GPC header:'," . wp_json_encode( $gpc_header ) . ','
 			. "'Local scripts:'," . ( ! empty( $s['local_scripts'] ) ? 'true' : 'false' ) . ");\n";
 		echo '</script>' . "\n";
 	}

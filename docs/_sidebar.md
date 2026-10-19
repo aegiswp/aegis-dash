@@ -22,6 +22,7 @@
 ## Features
 
 - [[integrations-dashboard|Integrations Dashboard]]
+- [[connectors|Connectors]]
 - [[analytics|Analytics]]
 - [[conditional-logic|Conditional Logic]]
 - [[code-snippets|Code Snippets]]
@@ -43,6 +44,10 @@
 - [Contributing](../CONTRIBUTING.md)
 - [GitHub Workflows](../.github/WORKFLOWS.md)
 
+## Reference
+
+- [Code Snippets Reference](reference/code-snippets.md)
+
 ## Help
 
 - [[faq|FAQ]]
@@ -51,5 +56,5 @@
 
 - [Plugin Wiki](https://github.com/aegiswp/plugin/wiki)
 - [Pro Wiki](https://github.com/aegiswp/pro/wiki)
-- [Theme docs](../../themes/aegis/docs/home.md)
+- [Theme docs](../../../themes/aegis/docs/home.md)
 - [Pro docs](../../aegis-pro/docs/home.md)

@@ -54,7 +54,7 @@ Offset and sticky-post handling have no extra of their own. They apply whenever 
 | Carousel Layout | Slider with navigation, dots, autoplay, and loop. |
 | Product Query | Product query filters (also requires **Aegis → Integrations → E-commerce → WooCommerce** and WooCommerce active). Attributes still register when those are off so saved settings are not stripped. |
 
-**Query Loop Performance** (caching, lazy-load, skeleton, prefetch) lives at **Aegis → Performance**, not on the Blocks page. See [[../features/performance]].
+**Query Loop Performance** (caching, lazy-load, skeleton, prefetch) lives at **Aegis → Performance**, not on the Blocks page. See [Performance](../features/performance.md).
 
 ## Usage
 
@@ -75,7 +75,7 @@ Layout CSS (`query-layout.css`, class `aegis-query-layout`) loads on the fronten
 ## Next Steps
 
 - [[block-variations]] — Variation and enhancement toggles
-- [[../../themes/aegis/docs/blocks/block-variations|Theme Block Variations]]
-- [[../../aegis-pro/docs/features/query-loop-pro|Query Loop Pro]]
-- [Theme Related Posts](../../themes/aegis/docs/blocks/related-posts.md) — Theme `aegis/related-posts` (not Query Loop)
-- [[../features/performance|Performance]] — Query Loop Performance
+- [Theme Block Variations](../../../../themes/aegis/docs/blocks/block-variations.md)
+- [Query Loop Pro](../../../aegis-pro/docs/features/query-loop-pro.md)
+- [Theme Related Posts](../../../../themes/aegis/docs/blocks/related-posts.md) — Theme `aegis/related-posts` (not Query Loop)
+- [Performance](../features/performance.md) — Query Loop Performance

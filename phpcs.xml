@@ -33,7 +33,7 @@
 
 	<!-- Gate CI on errors only; warnings stay visible in reports. -->
 	<config name="ignore_warnings_on_exit" value="1"/>
-	<config name="minimum_wp_version" value="6.9"/>
+	<config name="minimum_wp_version" value="7.0"/>
 
 	<rule ref="WordPress-Core"/>
 	<rule ref="WordPress-Docs"/>
@@ -55,13 +55,15 @@
 		</properties>
 	</rule>
 
-	<!-- Patterns and block render templates are included inside function scope. -->
+	<!-- Patterns, admin page templates, and block render templates are included inside function scope. -->
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
 		<exclude-pattern>*/patterns/*</exclude-pattern>
+		<exclude-pattern>*/templates/*</exclude-pattern>
 		<exclude-pattern>*/src/Blocks/*/render.php</exclude-pattern>
 	</rule>
 	<rule ref="WordPress.WP.GlobalVariablesOverride.Prohibited">
 		<exclude-pattern>*/patterns/*</exclude-pattern>
+		<exclude-pattern>*/templates/*</exclude-pattern>
 		<exclude-pattern>*/src/Blocks/*/render.php</exclude-pattern>
 	</rule>
 

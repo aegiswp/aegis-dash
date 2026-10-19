@@ -143,7 +143,7 @@ Block visibility uses the framework **Visibility** block setting plus the plugin
 
 ## Pro Query Conditions
 
-Advanced block-level query conditions (cookies, ACF, Meta Box, referral URL, WooCommerce customer history, EDD customer/download, AffiliateWP referral/affiliate/earnings, WP Fusion tags/lists/CRM logged-in, etc.) require **Aegis Pro**. See [[../../aegis-pro/docs/features/query-conditions|Query Conditions]].
+Advanced block-level query conditions (cookies, ACF, Meta Box, referral URL, WooCommerce customer history, EDD customer/download, AffiliateWP referral/affiliate/earnings, WP Fusion tags/lists/CRM logged-in, etc.) require **Aegis Pro**. See [Query Conditions](../../../aegis-pro/docs/features/query-conditions.md).
 
 ## Page-Level Conditions
 
@@ -177,7 +177,7 @@ Hook pattern HTML is cached for one hour when that setting is on. Saving **Aegis
 
 ## Next Steps
 
-- [[../../aegis-pro/docs/features/query-conditions|Pro Query Conditions]]
+- [Pro Query Conditions](../../../aegis-pro/docs/features/query-conditions.md)
 - [[visibility-presets]] — Saved visibility rule sets (Pro)
 - [[hook-patterns]] — Inject content at hook locations
 - [[code-snippets]] — Snippet Smart Logic

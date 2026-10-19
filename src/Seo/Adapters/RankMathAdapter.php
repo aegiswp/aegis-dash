@@ -27,6 +27,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class RankMathAdapter implements SeoAdapterInterface {
 
+	/**
+	 * Checks whether it is active.
+	 *
+	 * @return bool
+	 */
 	public static function is_active(): bool {
 		if ( class_exists( RankMath::class ) ) {
 			return RankMath::is_plugin_active();
@@ -40,19 +45,36 @@ final class RankMathAdapter implements SeoAdapterInterface {
 			|| function_exists( 'rank_math' );
 	}
 
+	/**
+	 * Gets slug.
+	 *
+	 * @return string
+	 */
 	public static function get_slug(): string {
 		return 'rank_math';
 	}
 
+	/**
+	 * Gets label.
+	 *
+	 * @return string
+	 */
 	public static function get_label(): string {
 		return 'Rank Math';
 	}
 
+	/**
+	 * Registers hooks.
+	 *
+	 * @return void
+	 */
 	public function register_hooks(): void {
-		add_filter( 'rank_math/json_ld', [ $this, 'filter_json_ld' ], 20, 2 );
+		add_filter( 'rank_math/json_ld', array( $this, 'filter_json_ld' ), 20, 2 );
 	}
 
 	/**
+	 * Filters JSON ld.
+	 *
 	 * @param array<string, mixed> $data    JSON-LD graph.
 	 * @param mixed                $context Rank Math context.
 	 * @return array<string, mixed>

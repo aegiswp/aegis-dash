@@ -31,15 +31,32 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class AdminPage {
 
-	/** @var \Aegis\Plugin\Admin\Renderer|null */
+	/**
+	 * Shared admin page renderer.
+	 *
+	 * @var \Aegis\Plugin\Admin\Renderer|null
+	 */
 	private $renderer = null;
 
+	/**
+	 * Settings controller.
+	 *
+	 * @var SettingsController
+	 */
 	private SettingsController $controller;
 
+	/**
+	 * Constructor.
+	 */
 	public function __construct() {
 		$this->controller = new SettingsController();
 	}
 
+	/**
+	 * Renderers.
+	 *
+	 * @return \Aegis\Plugin\Admin\Renderer
+	 */
 	private function renderer(): \Aegis\Plugin\Admin\Renderer {
 		if ( null === $this->renderer ) {
 			$this->renderer = new \Aegis\Plugin\Admin\Renderer();
@@ -48,16 +65,23 @@ final class AdminPage {
 		return $this->renderer;
 	}
 
+	/**
+	 * Initializes.
+	 *
+	 * @return void
+	 */
 	public function init(): void {
-		add_action( 'admin_menu', [ $this, 'register_menu' ] );
-		add_action( 'admin_init', [ $this, 'register_settings' ] );
-		add_action( 'wp_ajax_aegis_save_integrations', [ $this->controller, 'ajax_save_integrations' ] );
-		add_action( 'wp_ajax_aegis_save_bunnycdn', [ $this->controller, 'ajax_save_bunnycdn' ] );
-		add_action( 'wp_ajax_aegis_test_bunnycdn', [ $this->controller, 'ajax_test_bunnycdn' ] );
-		add_filter( 'aegis_admin_tabs', [ $this, 'register_admin_tab' ] );
+		add_action( 'admin_menu', array( $this, 'register_menu' ) );
+		add_action( 'admin_init', array( $this, 'register_settings' ) );
+		add_action( 'wp_ajax_aegis_save_integrations', array( $this->controller, 'ajax_save_integrations' ) );
+		add_action( 'wp_ajax_aegis_save_bunnycdn', array( $this->controller, 'ajax_save_bunnycdn' ) );
+		add_action( 'wp_ajax_aegis_test_bunnycdn', array( $this->controller, 'ajax_test_bunnycdn' ) );
+		add_filter( 'aegis_admin_tabs', array( $this, 'register_admin_tab' ) );
 	}
 
 	/**
+	 * Registers admin tab.
+	 *
 	 * @param array<string, array{label: string, url: string}> $tabs Registered tabs.
 	 * @return array<string, array{label: string, url: string}>
 	 */
@@ -70,6 +94,11 @@ final class AdminPage {
 		return $tabs;
 	}
 
+	/**
+	 * Registers menu.
+	 *
+	 * @return void
+	 */
 	public function register_menu(): void {
 		$hook = add_submenu_page(
 			'aegis-dashboard',
@@ -77,7 +106,7 @@ final class AdminPage {
 			__( 'Integrations', 'aegis' ),
 			'manage_options',
 			'aegis-integrations',
-			[ $this, 'render' ]
+			array( $this, 'render' )
 		);
 
 		if ( is_string( $hook ) && $hook !== '' ) {
@@ -85,47 +114,58 @@ final class AdminPage {
 				"load-{$hook}",
 				static function (): void {
 					global $title;
+					// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- sets the admin page title core prints.
 					$title = __( 'Integrations', 'aegis' );
 				}
 			);
 		}
 	}
 
+	/**
+	 * Registers settings.
+	 *
+	 * @return void
+	 */
 	public function register_settings(): void {
 		register_setting(
 			'aegis_integrations_group',
 			Settings::OPTION,
-			[
+			array(
 				'type'              => 'array',
-				'sanitize_callback' => [ Settings::class, 'sanitize' ],
+				'sanitize_callback' => array( Settings::class, 'sanitize' ),
 				'default'           => Settings::INTEGRATION_DEFAULTS,
-			]
+			)
 		);
 
 		register_setting(
 			'aegis_integrations_group',
 			Settings::PATTERN_CONTROL_OPTION,
-			[
+			array(
 				'type'              => 'array',
-				'sanitize_callback' => [ Settings::class, 'sanitize_pattern_control' ],
+				'sanitize_callback' => array( Settings::class, 'sanitize_pattern_control' ),
 				'default'           => Settings::PATTERN_CONTROL_DEFAULTS,
-			]
+			)
 		);
 
 		register_setting(
 			'aegis_integrations_group',
 			Settings::BUNNYCDN_OPTION,
-			[
+			array(
 				'type'              => 'array',
-				'sanitize_callback' => [ Settings::class, 'sanitize_bunnycdn' ],
+				'sanitize_callback' => array( Settings::class, 'sanitize_bunnycdn' ),
 				'default'           => Settings::BUNNYCDN_DEFAULTS,
-			]
+			)
 		);
 
 		Settings::migrate_legacy_bunnycdn_option();
 		\Aegis\Plugin\Map\Settings::migrate_legacy_options();
 	}
 
+	/**
+	 * Renders.
+	 *
+	 * @return void
+	 */
 	public function render(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You do not have permission to access this page.', 'aegis' ) );

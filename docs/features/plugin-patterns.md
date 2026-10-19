@@ -45,11 +45,11 @@ Generic commerce marketing patterns without WooCommerce blocks (trust badges, ca
 
 ## Pattern audit
 
-The theme tool `tools/audit-patterns.php` scans plugin `patterns/woocommerce/` and `patterns/wishlist/` for slug integrity. See [[../../themes/aegis/docs/development/tools|Theme Development Tools]].
+The theme tool `tools/audit-patterns.php` scans plugin `patterns/woocommerce/` and `patterns/wishlist/` for slug integrity. See [Theme Development Tools](../../../../themes/aegis/docs/development/tools.md).
 
 ## Pro Patterns
 
-Marketing and premium layout patterns live in **Aegis Pro**. See [[../../aegis-pro/docs/patterns/pro-patterns|Pro Patterns]].
+Marketing and premium layout patterns live in **Aegis Pro**. See [Pro Patterns](../../../aegis-pro/docs/patterns/pro-patterns.md).
 
 Do not duplicate Pro pattern slugs in the theme or free plugin.
 
@@ -61,5 +61,5 @@ Related Posts grid, list, cards, and minimal layouts live in the **theme** (`pat
 
 ## Next Steps
 
-- [[../../themes/aegis/docs/using-the-theme/block-patterns|Theme Block Patterns]]
-- [[../../aegis-pro/docs/patterns/pro-patterns|Pro Patterns]]
+- [Theme Block Patterns](../../../../themes/aegis/docs/using-the-theme/block-patterns.md)
+- [Pro Patterns](../../../aegis-pro/docs/patterns/pro-patterns.md)

@@ -35,13 +35,25 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class SmartConditionsEvaluator {
 
+	/**
+	 * Visibility condition evaluator.
+	 *
+	 * @var Evaluator
+	 */
 	private Evaluator $evaluator;
 
+	/**
+	 * Constructor.
+	 *
+	 * @param Evaluator|null $evaluator Evaluator.
+	 */
 	public function __construct( ?Evaluator $evaluator = null ) {
 		$this->evaluator = $evaluator ?? new Evaluator();
 	}
 
 	/**
+	 * Checks whether it should render.
+	 *
 	 * @param array<string, mixed> $conditions Raw conditions array.
 	 */
 	public function should_render( array $conditions ): bool {
@@ -124,6 +136,8 @@ final class SmartConditionsEvaluator {
 	}
 
 	/**
+	 * Matches rule.
+	 *
 	 * @param array<string, mixed> $rule Rule definition.
 	 */
 	private function match_rule( array $rule ): bool {
@@ -161,7 +175,7 @@ final class SmartConditionsEvaluator {
 				return $this->compare_bool( $has, $operator );
 
 			case 'post_type':
-				$current = (string) ( get_post_type() ?: '' );
+				$current = (string) get_post_type();
 				$types   = array_filter( array_map( 'trim', explode( ',', strtolower( $value ) ) ) );
 				$has     = in_array( strtolower( $current ), $types, true );
 				if ( $operator === 'contains' ) {
@@ -213,7 +227,9 @@ final class SmartConditionsEvaluator {
 	/**
 	 * Whether the Conditionals extra for a smart-logic field is on.
 	 *
-	 * post_type is the core builder field and is always available.
+	 * The post_type field is the core builder field and is always available.
+	 *
+	 * @param string $field Field.
 	 */
 	private function field_extra_enabled( string $field ): bool {
 		if ( $field === 'wp_fusion_logged_in' ) {
@@ -246,6 +262,14 @@ final class SmartConditionsEvaluator {
 		return Settings::is_enabled( $extra[0], $extra[1] );
 	}
 
+	/**
+	 * Compares bool.
+	 *
+	 * @param bool   $actual Actual.
+	 * @param string $operator Operator.
+	 *
+	 * @return bool
+	 */
 	private function compare_bool( bool $actual, string $operator ): bool {
 		return match ( $operator ) {
 			'is'    => $actual,
@@ -254,6 +278,15 @@ final class SmartConditionsEvaluator {
 		};
 	}
 
+	/**
+	 * Compares string.
+	 *
+	 * @param string $actual Actual.
+	 * @param string $operator Operator.
+	 * @param string $expected Expected.
+	 *
+	 * @return bool
+	 */
 	private function compare_string( string $actual, string $operator, string $expected ): bool {
 		return match ( $operator ) {
 			'is'        => $actual === $expected,

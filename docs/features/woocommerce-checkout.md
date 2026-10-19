@@ -28,7 +28,7 @@ Assets are loaded by `Aegis\Plugin\Integrations\WooCommerce\MultiStepCheckout` w
 1. Enable WooCommerce integration at **Aegis → Integrations → E-commerce**.
 2. In the Site Editor, assign the **Multi-Step Checkout** template to your checkout page.
 
-See [[../../themes/aegis/docs/features/woocommerce-integration|Theme WooCommerce Integration]] for template details.
+See [Theme WooCommerce Integration](../../../../themes/aegis/docs/features/woocommerce-integration.md) for template details.
 
 ## Injection Hooks
 
@@ -39,6 +39,6 @@ When WooCommerce integration is active, the plugin bridges these snippet/hook lo
 
 ## Next Steps
 
-- [[../../themes/aegis/docs/features/woocommerce-integration|Theme WooCommerce Templates]]
+- [Theme WooCommerce Templates](../../../../themes/aegis/docs/features/woocommerce-integration.md)
 - [[integrations-dashboard]] — Enable WooCommerce integration
 - [[conditional-logic]] — WooCommerce conditions

@@ -1,6 +1,6 @@
 # Aegis Plugin Documentation
 
-Welcome to the documentation for the **Aegis** companion plugin. The plugin requires the [Aegis theme](../../themes/aegis/docs/home.md) and adds Map and Modal blocks, a unified admin dashboard, integrations, conditionals, code snippets, hook references, and privacy-friendly analytics.
+Welcome to the documentation for the **Aegis** companion plugin. The plugin requires the [Aegis theme](../../../themes/aegis/docs/home.md) and adds Map and Modal blocks, a unified admin dashboard, integrations, conditionals, code snippets, hook references, and privacy-friendly analytics.
 
 **Canonical sources**
 
@@ -39,12 +39,15 @@ Video is the WordPress **`core/video`** block (enhanced by the theme framework a
 - [[map]] — Map block
 - [[modal]] — Modal block
 - [[marquee]] — Group Marquee variation
+- [[newsletter]] — Newsletter block variation
+- [[query-loop]] — Query Loop (`core/query`) extensions
 - [[block-variations]] — Feature toggles for framework block variations
 - [[modals]] — Modals admin tab overview
 
 ### Features
 
 - [[integrations-dashboard]] — Third-party plugin toggles
+- [[connectors]] — BunnyCDN, Google Maps, and analytics connectors
 - [[analytics]] — Analytics providers and privacy settings
 - [[conditional-logic]] — Block and page visibility rules
 - [[code-snippets]] — CSS, JS, HTML, and PHP snippets
@@ -66,6 +69,10 @@ Video is the WordPress **`core/video`** block (enhanced by the theme framework a
 - [CONTRIBUTING.md](../CONTRIBUTING.md) — Local setup, PHPCS, branch strategy
 - [.github/WORKFLOWS.md](../.github/WORKFLOWS.md) — CI and GitHub Release zip contents
 
+### Reference
+
+- [Code Snippets Reference](reference/code-snippets.md) — Copy-paste code examples for developers
+
 ### Help
 
 - [[faq]] — Frequently asked questions
@@ -73,9 +80,9 @@ Video is the WordPress **`core/video`** block (enhanced by the theme framework a
 ---
 
 **Plugin Version:** 1.0.0  
-**Requires WordPress:** 6.9 or later  
-**Requires PHP:** 7.4 or later  
+**Requires WordPress:** 7.0 or later  
+**Requires PHP:** 8.1 or later  
 **Requires Theme:** Aegis theme (required)  
 **License:** GPL-2.0-or-later  
-**Theme docs:** [Aegis Theme Documentation](../../themes/aegis/docs/home.md)  
+**Theme docs:** [Aegis Theme Documentation](../../../themes/aegis/docs/home.md)  
 **Pro docs:** [Aegis Pro](../../aegis-pro/docs/home.md) · [Pro Wiki](https://github.com/aegiswp/pro/wiki)

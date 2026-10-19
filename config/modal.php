@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$modal_block = new Block();
-$modal_block->init();
+$aegis_modal_block = new Block();
+$aegis_modal_block->init();
 InstanceRepository::init();
 Shortcode::init();
 

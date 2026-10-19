@@ -11,14 +11,6 @@ declare( strict_types=1 );
 
 use Aegis\Plugin\Blocks\Settings as BlocksSettings;
 use Aegis\Plugin\Integrations\WooCommerce as WooCommerceHelper;
-use function __;
-use function admin_url;
-use function esc_attr_e;
-use function esc_html__;
-use function esc_html_e;
-use function esc_url;
-use function submit_button;
-use function wp_parse_args;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

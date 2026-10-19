@@ -58,10 +58,18 @@ final class Preview {
 	public const META_SNIPPETS  = 'aegis_preview_snippet_positions';
 	public const META_ADMIN_BAR = 'aegis_preview_admin_bar_shortcuts';
 
-	/** @var array<string, int>|null */
+	/**
+	 * Snippet counts per location, cached for the current request.
+	 *
+	 * @var array<string, int>|null
+	 */
 	private static ?array $snippet_counts = null;
 
-	/** @var array<string, int>|null */
+	/**
+	 * Hook pattern counts per location, cached for the current request.
+	 *
+	 * @var array<string, int>|null
+	 */
 	private static ?array $hook_counts = null;
 
 	/**
@@ -108,6 +116,8 @@ final class Preview {
 	}
 
 	/**
+	 * Registers admin bar.
+	 *
 	 * @param WP_Admin_Bar $admin_bar Admin bar instance.
 	 */
 	public function register_admin_bar( WP_Admin_Bar $admin_bar ): void {
@@ -309,6 +319,8 @@ final class Preview {
 	}
 
 	/**
+	 * Gets frontend hooks.
+	 *
 	 * @return array<string, string> Hook => label.
 	 */
 	private function get_frontend_hooks(): array {
@@ -332,6 +344,8 @@ final class Preview {
 	}
 
 	/**
+	 * Builds marker HTML.
+	 *
 	 * @param string $hook       Hook name.
 	 * @param string $label      Human label.
 	 * @param bool   $hooks_on   Show hook layer.
@@ -393,6 +407,8 @@ final class Preview {
 	}
 
 	/**
+	 * Gets snippet counts.
+	 *
 	 * @return array<string, int>
 	 */
 	private function get_snippet_counts(): array {
@@ -441,6 +457,8 @@ final class Preview {
 	}
 
 	/**
+	 * Gets hook pattern counts.
+	 *
 	 * @return array<string, int>
 	 */
 	private function get_hook_pattern_counts(): array {
@@ -503,6 +521,13 @@ final class Preview {
 		return $count;
 	}
 
+	/**
+	 * Toggles URL.
+	 *
+	 * @param string $type Type.
+	 *
+	 * @return string
+	 */
 	private function toggle_url( string $type ): string {
 		return wp_nonce_url(
 			add_query_arg( 'aegis_preview_toggle', $type ),

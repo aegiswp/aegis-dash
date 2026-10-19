@@ -48,6 +48,13 @@ final class Uninstall {
 		return (bool) get_option( self::REMOVE_DATA_OPTION );
 	}
 
+	/**
+	 * Sets remove data.
+	 *
+	 * @param bool $remove Remove.
+	 *
+	 * @return void
+	 */
 	public static function set_remove_data( bool $remove ): void {
 		if ( $remove ) {
 			update_option( self::REMOVE_DATA_OPTION, '1', false );
@@ -80,6 +87,8 @@ final class Uninstall {
 	}
 
 	/**
+	 * Options names.
+	 *
 	 * @return array<int, string>
 	 */
 	public static function option_names(): array {
@@ -130,6 +139,8 @@ final class Uninstall {
 			'aegis_pro_license_key',
 			'aegis-pro_license_key',
 			'aegis-pro_license_data',
+			'aegis_pro_license_data',
+			'aegis-pro_license_message',
 			'aegis',
 		) as $option ) {
 			delete_option( $option );
@@ -139,12 +150,22 @@ final class Uninstall {
 		$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'aegis_video_user_analytics' ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 	}
 
+	/**
+	 * Purges options.
+	 *
+	 * @return void
+	 */
 	private static function purge_options(): void {
 		foreach ( self::option_names() as $option ) {
 			delete_option( (string) $option );
 		}
 	}
 
+	/**
+	 * Purges hook patterns.
+	 *
+	 * @return void
+	 */
 	private static function purge_hook_patterns(): void {
 		global $wpdb;
 
@@ -164,6 +185,11 @@ final class Uninstall {
 		}
 	}
 
+	/**
+	 * Purges user meta.
+	 *
+	 * @return void
+	 */
 	private static function purge_user_meta(): void {
 		delete_metadata( 'user', 0, 'aegis_preview_hook_positions', '', true );
 		delete_metadata( 'user', 0, 'aegis_preview_snippet_positions', '', true );
@@ -200,6 +226,11 @@ final class Uninstall {
 		}
 	}
 
+	/**
+	 * Purges transients and cron.
+	 *
+	 * @return void
+	 */
 	private static function purge_transients_and_cron(): void {
 		delete_transient( 'aegis_injection_locations' );
 		delete_transient( 'aegis_modal_block_count' );
@@ -215,6 +246,13 @@ final class Uninstall {
 		wp_clear_scheduled_hook( 'aegis_pro_analytics_cleanup' );
 	}
 
+	/**
+	 * Purges upload directory.
+	 *
+	 * @param string $subdir Subdir.
+	 *
+	 * @return void
+	 */
 	private static function purge_upload_directory( string $subdir ): void {
 		$upload = wp_upload_dir();
 		$base   = isset( $upload['basedir'] ) ? (string) $upload['basedir'] : '';
@@ -238,6 +276,13 @@ final class Uninstall {
 		self::delete_directory( $dir );
 	}
 
+	/**
+	 * Deletes directory.
+	 *
+	 * @param string $dir Dir.
+	 *
+	 * @return void
+	 */
 	private static function delete_directory( string $dir ): void {
 		if ( ! is_dir( $dir ) || is_link( $dir ) ) {
 			return;

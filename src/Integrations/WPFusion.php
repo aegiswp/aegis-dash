@@ -117,6 +117,8 @@ final class WPFusion {
 
 	/**
 	 * Whether the current WP Fusion contact is on a CRM list.
+	 *
+	 * @param string $list_id List ID.
 	 */
 	public static function user_has_list( string $list_id ): bool {
 		$list_id = trim( $list_id );
@@ -137,12 +139,24 @@ final class WPFusion {
 		return self::$list_cache[ $cache ];
 	}
 
+	/**
+	 * Checks whether it should localize.
+	 *
+	 * @return bool
+	 */
 	private static function should_localize(): bool {
 		return self::is_plugin_active()
 			&& class_exists( Settings::class )
 			&& Settings::is_integration_enabled( 'wp_fusion' );
 	}
 
+	/**
+	 * Resolves list membership.
+	 *
+	 * @param string $list_id List ID.
+	 *
+	 * @return bool
+	 */
 	private static function resolve_list_membership( string $list_id ): bool {
 		$crm = ( function_exists( 'wp_fusion' ) && is_object( \wp_fusion() ) ) ? \wp_fusion()->crm : null;
 		$slug = ( is_object( $crm ) && isset( $crm->slug ) ) ? (string) $crm->slug : '';
@@ -204,6 +218,9 @@ final class WPFusion {
 	}
 
 	/**
+	 * Ids in list values.
+	 *
+	 * @param string                   $list_id List ID.
 	 * @param array<int|string, mixed> $lists CRM list IDs or id => label map.
 	 */
 	private static function id_in_list_values( string $list_id, array $lists ): bool {
@@ -221,6 +238,8 @@ final class WPFusion {
 	}
 
 	/**
+	 * Choiceses from map.
+	 *
 	 * @param array<int|string, mixed> $raw ID => label or nested label array.
 	 * @return list<array{label: string, value: string}>
 	 */

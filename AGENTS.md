@@ -7,7 +7,8 @@ Companion plugin for the Aegis theme. **Will not bootstrap without the Aegis the
 - **Plugin name:** Aegis
 - **Namespace:** `Aegis\Plugin\` → `src/`
 - **Text domain:** `aegis`
-- **Minimum PHP:** 7.4 (theme requires 8.1)
+- **Minimum PHP:** 8.1 (same as the theme)
+- **Minimum WordPress:** 7.0 (tested up to 7.1.3)
 
 ## Block ownership
 

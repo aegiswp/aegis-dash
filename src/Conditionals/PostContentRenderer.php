@@ -30,6 +30,8 @@ class PostContentRenderer {
 
 	/**
 	 * Conditions evaluator.
+	 *
+	 * @var Evaluator
 	 */
 	private Evaluator $evaluator;
 
@@ -82,6 +84,9 @@ class PostContentRenderer {
 	}
 
 	/**
+	 * Conditionses for post.
+	 *
+	 * @param int $post_id Post ID.
 	 * @return array<string, mixed>
 	 */
 	private static function conditions_for_post( int $post_id ): array {

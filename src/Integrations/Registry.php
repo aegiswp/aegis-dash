@@ -29,7 +29,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Registry {
 
-	/** @var array<string, array{key: string, label: string, section: string, plugin_check: string, is_plugin_active: callable, plugin_files?: array<int, string>}>|null */
+	/**
+	 * Integration definitions cached for the current request.
+	 *
+	 * @var array<string, array{key: string, label: string, section: string, plugin_check: string, is_plugin_active: callable, plugin_files?: array<int, string>}>|null
+	 */
 	private static ?array $integrations = null;
 
 	/**
@@ -42,243 +46,245 @@ final class Registry {
 			return self::$integrations;
 		}
 
-		self::$integrations = [
-			'woocommerce' => [
+		self::$integrations = array(
+			'woocommerce' => array(
 				'key'              => 'woocommerce',
 				'label'            => __( 'WooCommerce', 'aegis' ),
 				'section'          => 'ecommerce',
 				'plugin_check'     => 'woocommerce',
-				'plugin_files'     => [ 'woocommerce/woocommerce.php' ],
+				'plugin_files'     => array( 'woocommerce/woocommerce.php' ),
 				'is_plugin_active' => static fn(): bool => WooCommerce::is_plugin_active(),
-			],
-			'easy_digital_downloads' => [
+			),
+			'easy_digital_downloads' => array(
 				'key'              => 'easy_digital_downloads',
 				'label'            => __( 'Easy Digital Downloads', 'aegis' ),
 				'section'          => 'ecommerce',
 				'plugin_check'     => 'easy_digital_downloads',
-				'plugin_files'     => [
+				'plugin_files'     => array(
 					'easy-digital-downloads/easy-digital-downloads.php',
 					'easy-digital-downloads-pro/easy-digital-downloads.php',
-				],
+				),
 				'is_plugin_active' => static fn(): bool => EasyDigitalDownloads::is_plugin_active(),
-			],
-			'wp_fusion' => [
+			),
+			'wp_fusion' => array(
 				'key'              => 'wp_fusion',
 				'label'            => __( 'WP Fusion', 'aegis' ),
 				'section'          => 'crm',
 				'plugin_check'     => 'wp_fusion',
-				'plugin_files'     => [
+				'plugin_files'     => array(
 					'wp-fusion/wp-fusion.php',
 					'wp-fusion-lite/wp-fusion-lite.php',
-				],
+				),
 				'is_plugin_active' => static fn(): bool => WPFusion::is_plugin_active(),
-			],
-			'affiliate_wp' => [
+			),
+			'affiliate_wp' => array(
 				'key'              => 'affiliate_wp',
 				'label'            => __( 'AffiliateWP', 'aegis' ),
 				'section'          => 'ecommerce',
 				'plugin_check'     => 'affiliate_wp',
-				'plugin_files'     => [ 'affiliate-wp/affiliate-wp.php' ],
+				'plugin_files'     => array( 'affiliate-wp/affiliate-wp.php' ),
 				'is_plugin_active' => static fn(): bool => AffiliateWP::is_plugin_active(),
-			],
-			'learndash' => [
+			),
+			'learndash' => array(
 				'key'              => 'learndash',
 				'label'            => __( 'LearnDash', 'aegis' ),
 				'section'          => 'lms',
 				'plugin_check'     => 'learndash',
-				'plugin_files'     => [
+				'plugin_files'     => array(
 					'sfwd-lms/sfwd_lms.php',
 					'learndash/sfwd_lms.php',
-				],
+				),
 				'is_plugin_active' => static fn(): bool => LearnDash::is_plugin_active(),
-			],
-			'lifter_lms' => [
+			),
+			'lifter_lms' => array(
 				'key'              => 'lifter_lms',
 				'label'            => __( 'LifterLMS', 'aegis' ),
 				'section'          => 'lms',
 				'plugin_check'     => 'lifter_lms',
-				'plugin_files'     => [ 'lifterlms/lifterlms.php' ],
+				'plugin_files'     => array( 'lifterlms/lifterlms.php' ),
 				'is_plugin_active' => static fn(): bool => LifterLMS::is_plugin_active(),
-			],
-			'sensei_lms' => [
+			),
+			'sensei_lms' => array(
 				'key'              => 'sensei_lms',
 				'label'            => __( 'Sensei LMS', 'aegis' ),
 				'section'          => 'lms',
 				'plugin_check'     => 'sensei_lms',
-				'plugin_files'     => [
+				'plugin_files'     => array(
 					'sensei-lms/sensei-lms.php',
 					'sensei/sensei.php',
 					'woothemes-sensei/woothemes-sensei.php',
-				],
+				),
 				'is_plugin_active' => static fn(): bool => SenseiLMS::is_plugin_active(),
-			],
-			'fluent_forms' => [
+			),
+			'fluent_forms' => array(
 				'key'              => 'fluent_forms',
 				'label'            => __( 'Fluent Forms', 'aegis' ),
 				'section'          => 'forms',
 				'plugin_check'     => 'fluent_forms',
-				'plugin_files'     => [
+				'plugin_files'     => array(
 					'fluentform/fluentform.php',
 					'fluentformpro/fluentformpro.php',
-				],
+				),
 				'is_plugin_active' => static fn(): bool => FluentForms::is_plugin_active(),
-			],
-			'fluent_booking' => [
+			),
+			'fluent_booking' => array(
 				'key'              => 'fluent_booking',
 				'label'            => __( 'Fluent Booking', 'aegis' ),
 				'section'          => 'forms',
 				'plugin_check'     => 'fluent_booking',
-				'plugin_files'     => [
+				'plugin_files'     => array(
 					'fluent-booking/fluent-booking.php',
 					'fluent-booking-pro/fluent-booking-pro.php',
-				],
+				),
 				'is_plugin_active' => static fn(): bool => FluentBooking::is_plugin_active(),
-			],
-			'fluent_crm' => [
+			),
+			'fluent_crm' => array(
 				'key'              => 'fluent_crm',
 				'label'            => __( 'FluentCRM', 'aegis' ),
 				'section'          => 'crm',
 				'plugin_check'     => 'fluent_crm',
-				'plugin_files'     => [ 'fluent-crm/fluent-crm.php' ],
+				'plugin_files'     => array( 'fluent-crm/fluent-crm.php' ),
 				'is_plugin_active' => static fn(): bool => defined( 'FLUENTCRM' ),
-			],
-			'gravity_forms' => [
+			),
+			'gravity_forms' => array(
 				'key'              => 'gravity_forms',
 				'label'            => __( 'Gravity Forms', 'aegis' ),
 				'section'          => 'forms',
 				'plugin_check'     => 'gravity_forms',
-				'plugin_files'     => [ 'gravityforms/gravityforms.php' ],
+				'plugin_files'     => array( 'gravityforms/gravityforms.php' ),
 				'is_plugin_active' => static fn(): bool => GravityForms::is_plugin_active(),
-			],
-			'ninja_forms' => [
+			),
+			'ninja_forms' => array(
 				'key'              => 'ninja_forms',
 				'label'            => __( 'Ninja Forms', 'aegis' ),
 				'section'          => 'forms',
 				'plugin_check'     => 'ninja_forms',
-				'plugin_files'     => [ 'ninja-forms/ninja-forms.php' ],
+				'plugin_files'     => array( 'ninja-forms/ninja-forms.php' ),
 				'is_plugin_active' => static fn(): bool => NinjaForms::is_plugin_active(),
-			],
-			'co_authors_plus' => [
+			),
+			'co_authors_plus' => array(
 				'key'              => 'co_authors_plus',
 				'label'            => __( 'Co-Authors Plus', 'aegis' ),
 				'section'          => 'content',
 				'plugin_check'     => 'co_authors_plus',
-				'plugin_files'     => [ 'co-authors-plus/co-authors-plus.php' ],
+				'plugin_files'     => array( 'co-authors-plus/co-authors-plus.php' ),
 				'is_plugin_active' => static fn(): bool => function_exists( 'get_coauthors' ),
-			],
-			'bbpress' => [
+			),
+			'bbpress' => array(
 				'key'              => 'bbpress',
 				'label'            => __( 'bbPress', 'aegis' ),
 				'section'          => 'community',
 				'plugin_check'     => 'bbpress',
-				'plugin_files'     => [ 'bbpress/bbpress.php' ],
+				'plugin_files'     => array( 'bbpress/bbpress.php' ),
 				'is_plugin_active' => static fn(): bool => class_exists( 'bbPress' ),
-			],
-			'rank_math' => [
+			),
+			'rank_math' => array(
 				'key'              => 'rank_math',
 				'label'            => __( 'Rank Math', 'aegis' ),
 				'section'          => 'seo',
 				'plugin_check'     => 'rank_math',
-				'plugin_files'     => [
+				'plugin_files'     => array(
 					'seo-by-rank-math/rank-math.php',
 					'seo-by-rank-math-pro/rank-math-pro.php',
-				],
+				),
 				'is_plugin_active' => static fn(): bool => RankMath::is_plugin_active(),
-			],
-			'yoast_seo' => [
+			),
+			'yoast_seo' => array(
 				'key'              => 'yoast_seo',
 				'label'            => __( 'Yoast SEO', 'aegis' ),
 				'section'          => 'seo',
 				'plugin_check'     => 'yoast_seo',
-				'plugin_files'     => [
+				'plugin_files'     => array(
 					'wordpress-seo/wp-seo.php',
 					'wordpress-seo-premium/wp-seo-premium.php',
-				],
+				),
 				'is_plugin_active' => static fn(): bool => Yoast::is_plugin_active(),
-			],
-			'aioseo' => [
+			),
+			'aioseo' => array(
 				'key'              => 'aioseo',
 				'label'            => __( 'All in One SEO', 'aegis' ),
 				'section'          => 'seo',
 				'plugin_check'     => 'aioseo',
-				'plugin_files'     => [
+				'plugin_files'     => array(
 					'all-in-one-seo-pack/all_in_one_seo_pack.php',
 					'all-in-one-seo-pack-pro/all_in_one_seo_pack.php',
-				],
+				),
 				'is_plugin_active' => static fn(): bool => AllInOneSEO::is_plugin_active(),
-			],
-			'seopress' => [
+			),
+			'seopress' => array(
 				'key'              => 'seopress',
 				'label'            => __( 'SEOPress', 'aegis' ),
 				'section'          => 'seo',
 				'plugin_check'     => 'seopress',
-				'plugin_files'     => [
+				'plugin_files'     => array(
 					'wp-seopress/seopress.php',
 					'wp-seopress-pro/seopress-pro.php',
-				],
+				),
 				'is_plugin_active' => static fn(): bool => SEOPress::is_plugin_active(),
-			],
-			'advanced_custom_fields' => [
+			),
+			'advanced_custom_fields' => array(
 				'key'              => 'advanced_custom_fields',
 				'label'            => __( 'Advanced Custom Fields', 'aegis' ),
 				'section'          => 'developer',
 				'plugin_check'     => 'acf',
-				'plugin_files'     => [
+				'plugin_files'     => array(
 					'advanced-custom-fields/acf.php',
 					'advanced-custom-fields-pro/acf.php',
 					'secure-custom-fields/secure-custom-fields.php',
 					'secure-custom-fields/acf.php',
-				],
+				),
 				'is_plugin_active' => static fn(): bool => ACF::is_plugin_active(),
-			],
-			'meta_box' => [
+			),
+			'meta_box' => array(
 				'key'              => 'meta_box',
 				'label'            => __( 'Meta Box', 'aegis' ),
 				'section'          => 'developer',
 				'plugin_check'     => 'meta_box',
-				'plugin_files'     => [
+				'plugin_files'     => array(
 					'meta-box/meta-box.php',
 					'meta-box-aio/meta-box-aio.php',
-				],
+				),
 				'is_plugin_active' => static fn(): bool => MetaBox::is_plugin_active(),
-			],
-			'code_block_pro' => [
+			),
+			'code_block_pro' => array(
 				'key'              => 'code_block_pro',
 				'label'            => __( 'Code Block Pro', 'aegis' ),
 				'section'          => 'developer',
 				'plugin_check'     => 'code_block_pro',
-				'plugin_files'     => [ 'code-block-pro/code-block-pro.php' ],
+				'plugin_files'     => array( 'code-block-pro/code-block-pro.php' ),
 				'is_plugin_active' => static fn(): bool => CodeBlockPro::is_plugin_active(),
-			],
-			'syntax_highlighting' => [
+			),
+			'syntax_highlighting' => array(
 				'key'              => 'syntax_highlighting',
 				'label'            => __( 'Syntax Highlighting Code Block', 'aegis' ),
 				'section'          => 'developer',
 				'plugin_check'     => 'syntax_highlighting',
-				'plugin_files'     => [ 'syntax-highlighting-code-block/syntax-highlighting-code-block.php' ],
+				'plugin_files'     => array( 'syntax-highlighting-code-block/syntax-highlighting-code-block.php' ),
 				'is_plugin_active' => static fn(): bool => SyntaxHighlighting::is_plugin_active(),
-			],
-			'bunny_cdn' => [
+			),
+			'bunny_cdn' => array(
 				'key'              => 'bunny_cdn',
 				'label'            => __( 'BunnyCDN', 'aegis' ),
 				'section'          => 'bunnycdn',
 				'plugin_check'     => 'bunny_cdn',
 				'is_plugin_active' => static fn(): bool => BunnyCDN::is_plugin_active(),
-			],
-			'google_maps' => [
+			),
+			'google_maps' => array(
 				'key'              => 'google_maps',
 				'label'            => __( 'Google Maps', 'aegis' ),
 				'section'          => 'maps',
 				'plugin_check'     => 'google_maps',
 				'is_plugin_active' => static fn(): bool => true,
-			],
-		];
+			),
+		);
 
 		return self::$integrations;
 	}
 
 	/**
 	 * Settings-page hash for an integration key.
+	 *
+	 * @param string $key Key.
 	 */
 	public static function tab_id( string $key ): string {
 		$special = array(
@@ -389,6 +395,8 @@ final class Registry {
 
 	/**
 	 * Map a plugin hash onto its Integrations category tab.
+	 *
+	 * @param string $key Key.
 	 */
 	public static function section_id_for_plugin( string $key ): string {
 		$integration = self::get( $key );
@@ -397,6 +405,9 @@ final class Registry {
 	}
 
 	/**
+	 * Plugins admin row.
+	 *
+	 * @param string $key Key.
 	 * @return array{key: string, id: string, label: string, icon: string, brand: string, description: string, plugin_check: string}|null
 	 */
 	private static function plugin_admin_row( string $key ): ?array {
@@ -421,6 +432,8 @@ final class Registry {
 	}
 
 	/**
+	 * Plugins admin meta.
+	 *
 	 * @return array<string, array{icon: string, brand?: string, description: string}>
 	 */
 	private static function plugin_admin_meta(): array {
@@ -578,33 +591,35 @@ final class Registry {
 		$integration = self::get( $key ) ?? self::get_by_plugin_check( $key );
 
 		if ( $integration === null ) {
-			return [
+			return array(
 				'class' => 'not-installed',
 				'label' => __( 'Not Installed', 'aegis' ),
-			];
+			);
 		}
 
 		if ( ( $integration['is_plugin_active'] )() ) {
-			return [
+			return array(
 				'class' => 'active',
 				'label' => __( 'Active', 'aegis' ),
-			];
+			);
 		}
 
-		if ( self::plugin_files_installed( $integration['plugin_files'] ?? [] ) ) {
-			return [
+		if ( self::plugin_files_installed( $integration['plugin_files'] ?? array() ) ) {
+			return array(
 				'class' => 'inactive',
 				'label' => __( 'Inactive', 'aegis' ),
-			];
+			);
 		}
 
-		return [
+		return array(
 			'class' => 'not-installed',
 			'label' => __( 'Not Installed', 'aegis' ),
-		];
+		);
 	}
 
 	/**
+	 * Plugins files installed.
+	 *
 	 * @param array<int, string> $plugin_files Plugin basenames relative to WP_PLUGIN_DIR.
 	 */
 	private static function plugin_files_installed( array $plugin_files ): bool {

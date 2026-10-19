@@ -87,6 +87,10 @@ jobs:
 
           test -f "$PLUGIN_SLUG/aegis.php"
           test -f "$PLUGIN_SLUG/uninstall.php"
+          # Admin screens load these directly (src/Admin/Menu.php).
+          test -f "$PLUGIN_SLUG/assets/admin/src/js/admin-settings.js"
+          test -f "$PLUGIN_SLUG/assets/admin/src/css/admin-settings.css"
+          test -f "$PLUGIN_SLUG/assets/editor/build/video-editor.js"
           test -f "$PLUGIN_SLUG/index.php"
           test -f "$PLUGIN_SLUG/src/autoload.php"
           test ! -e "$PLUGIN_SLUG/vendor"

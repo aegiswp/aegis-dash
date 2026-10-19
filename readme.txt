@@ -1,9 +1,9 @@
 === Aegis ===
 Contributors: atmostfear
 Tags: blocks, gutenberg, integrations, woocommerce, seo
-Requires at least: 6.9
+Requires at least: 7.0
 Tested up to: 7.1.3
-Requires PHP: 7.4
+Requires PHP: 8.1
 Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -120,13 +120,8 @@ BunnyCDN Stream settings can be stored in this plugin’s integrations screen, b
 
 == Changelog ==
 
-= 1.0.0 - 2026-10-14 =
+= 1.0.0 - 2026-10-19 =
 * Initial release.
-* Integrations: bbPress under **Community**; Co-Authors Plus under **Content**.
-* Integrations: distinct SEO stack descriptions for Rank Math, Yoast, All in One SEO, and SEOPress.
-* Modal Modals tab, `[aegis_modal]` shortcode, and `aegis/modal-*` starter patterns.
-* Hooks location catalog; hook pattern CPT create/render requires Aegis Pro.
-* Repository tooling: Composer/PHPCS, GitHub Actions (CI, release, spelling, stale), `.distignore` release packaging.
 
 == Upgrade Notice ==
 

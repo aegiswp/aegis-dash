@@ -44,7 +44,11 @@ final class Storage {
 
 	public const MANIFEST = 'manifest.json';
 
-	/** @var array<string, mixed>|null */
+	/**
+	 * Snippet manifest cached for the current request.
+	 *
+	 * @var array<string, mixed>|null
+	 */
 	private static ?array $manifest_cache = null;
 
 	/**
@@ -81,6 +85,8 @@ final class Storage {
 	}
 
 	/**
+	 * Gets snippets.
+	 *
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function get_snippets(): array {
@@ -91,6 +97,8 @@ final class Storage {
 	}
 
 	/**
+	 * Normalizes snippet.
+	 *
 	 * @param array<string, mixed> $snippet Snippet entry.
 	 * @return array<string, mixed>
 	 */
@@ -135,6 +143,8 @@ final class Storage {
 
 	/**
 	 * Filename-style id from a title, unique among existing snippets.
+	 *
+	 * @param string $title Title.
 	 */
 	public static function unique_id_from_title( string $title ): string {
 		$base = Locations::id_from_title( $title );
@@ -151,6 +161,9 @@ final class Storage {
 
 	/**
 	 * Toggle snippet enabled state.
+	 *
+	 * @param string $id Id.
+	 * @param bool   $enabled Enabled.
 	 */
 	public static function toggle_snippet( string $id, bool $enabled ): bool {
 		$manifest = self::read_manifest();
@@ -168,6 +181,9 @@ final class Storage {
 	}
 
 	/**
+	 * Gets snippet.
+	 *
+	 * @param string $id Id.
 	 * @return array<string, mixed>|null
 	 */
 	public static function get_snippet( string $id ): ?array {
@@ -181,6 +197,8 @@ final class Storage {
 	}
 
 	/**
+	 * Saves snippet.
+	 *
 	 * @param array<string, mixed> $snippet Snippet manifest entry.
 	 */
 	public static function save_snippet( array $snippet ): bool {
@@ -219,6 +237,10 @@ final class Storage {
 
 	/**
 	 * Write snippet body to its typed file.
+	 *
+	 * @param string $id Id.
+	 * @param string $type Type.
+	 * @param string $content Content.
 	 */
 	public static function write_snippet_file( string $id, string $type, string $content ): bool {
 		if ( ! self::ensure_directory() ) {
@@ -236,6 +258,8 @@ final class Storage {
 
 	/**
 	 * Read snippet file contents.
+	 *
+	 * @param array $snippet Snippet.
 	 */
 	public static function read_snippet_file( array $snippet ): string {
 		$file = (string) ( $snippet['file'] ?? '' );
@@ -254,6 +278,9 @@ final class Storage {
 	}
 
 	/**
+	 * Exports payload.
+	 *
+	 * @param string|null $id Id.
 	 * @return array{version: int, plugin: string, snippets: array<int, array<string, mixed>>}
 	 */
 	public static function export_payload( ?string $id = null ): array {
@@ -278,6 +305,8 @@ final class Storage {
 	}
 
 	/**
+	 * Imports payload.
+	 *
 	 * @param array<string, mixed> $payload Export payload.
 	 */
 	public static function import_payload( array $payload ): int {
@@ -315,6 +344,13 @@ final class Storage {
 		return $count;
 	}
 
+	/**
+	 * Deletes snippet.
+	 *
+	 * @param string $id Id.
+	 *
+	 * @return bool
+	 */
 	public static function delete_snippet( string $id ): bool {
 		$manifest = self::read_manifest();
 		$snippets = is_array( $manifest['snippets'] ?? null ) ? $manifest['snippets'] : array();
@@ -341,6 +377,9 @@ final class Storage {
 
 	/**
 	 * Mark a snippet disabled and store last error message.
+	 *
+	 * @param string $id Id.
+	 * @param string $error Error.
 	 */
 	public static function disable_snippet( string $id, string $error ): void {
 		$manifest = self::read_manifest();
@@ -360,6 +399,8 @@ final class Storage {
 
 	/**
 	 * Validate that a file path stays inside the snippets directory.
+	 *
+	 * @param string $file_name File name.
 	 */
 	public static function resolve_snippet_path( string $file_name ): ?string {
 		$file_name = basename( $file_name );
@@ -403,6 +444,8 @@ final class Storage {
 	}
 
 	/**
+	 * Reads manifest.
+	 *
 	 * @return array<string, mixed>
 	 */
 	private static function read_manifest(): array {
@@ -415,7 +458,10 @@ final class Storage {
 		$path = self::get_dir() . '/' . self::MANIFEST;
 
 		if ( ! file_exists( $path ) ) {
-			self::$manifest_cache = array( 'version' => 1, 'snippets' => array() );
+			self::$manifest_cache = array(
+				'version' => 1,
+				'snippets' => array(),
+			);
 			return self::$manifest_cache;
 		}
 
@@ -423,12 +469,17 @@ final class Storage {
 
 		self::$manifest_cache = is_array( $decoded )
 			? $decoded
-			: array( 'version' => 1, 'snippets' => array() );
+			: array(
+				'version' => 1,
+				'snippets' => array(),
+			);
 
 		return self::$manifest_cache;
 	}
 
 	/**
+	 * Writes manifest.
+	 *
 	 * @param array<string, mixed> $manifest Manifest data.
 	 */
 	private static function write_manifest( array $manifest ): bool {
@@ -442,6 +493,13 @@ final class Storage {
 		);
 	}
 
+	/**
+	 * Extensions for type.
+	 *
+	 * @param string $type Type.
+	 *
+	 * @return string
+	 */
 	private static function extension_for_type( string $type ): string {
 		return match ( Locations::normalize_type( $type ) ) {
 			'css' => 'css',
@@ -451,6 +509,13 @@ final class Storage {
 		};
 	}
 
+	/**
+	 * Writes protection files.
+	 *
+	 * @param string $dir Dir.
+	 *
+	 * @return void
+	 */
 	private static function write_protection_files( string $dir ): void {
 		$htaccess = $dir . '/.htaccess';
 

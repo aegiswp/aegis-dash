@@ -126,7 +126,7 @@ Consent Mode v2 (Pro, under **Privacy**) also applies to GTM-only setups when GT
 
 **Save warnings:** Enabling without a usable Pixel ID warns. Invalid Pixel IDs keep a prior valid credential or clear if the stored value is also invalid.
 
-See [[../aegis-pro/docs/features/analytics-pro|Analytics Pro]] for Pro-only analytics features and video analytics.
+See [Analytics Pro](../../../aegis-pro/docs/features/analytics-pro.md) for Pro-only analytics features and video analytics.
 
 ## Performance
 
@@ -152,5 +152,5 @@ Provider settings live in `aegis_analytics` and are included in the global setti
 ## Next Steps
 
 - [[integrations-dashboard]] — Enable WooCommerce and other integrations
-- [[../aegis-pro/docs/features/analytics-pro|Analytics Pro]] — Pro analytics features
-- [[../../themes/aegis/docs/features/performance|Theme Performance]] — Overall loading strategy
+- [Analytics Pro](../../../aegis-pro/docs/features/analytics-pro.md) — Pro analytics features
+- [Theme Performance](../../../../themes/aegis/docs/features/performance.md) — Overall loading strategy

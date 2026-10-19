@@ -24,11 +24,18 @@ final class Capabilities {
 
 	public const MANAGE = 'aegis_manage_conditionals';
 
+	/**
+	 * Initializes.
+	 *
+	 * @return void
+	 */
 	public function init(): void {
 		add_filter( 'map_meta_cap', array( $this, 'map_meta_cap' ), 10, 4 );
 	}
 
 	/**
+	 * Maps meta cap.
+	 *
 	 * @param array<int, string> $caps    Required caps.
 	 * @param string             $cap     Capability.
 	 * @param int                $user_id User ID.
@@ -45,6 +52,11 @@ final class Capabilities {
 		return array( 'edit_posts' );
 	}
 
+	/**
+	 * Currents user can manage.
+	 *
+	 * @return bool
+	 */
 	public static function current_user_can_manage(): bool {
 		return current_user_can( self::MANAGE );
 	}

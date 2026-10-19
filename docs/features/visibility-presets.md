@@ -13,10 +13,10 @@ Without Pro, Add New links to **Aegis → License** (Get Pro upsell; the free pl
 
 Apply a preset from the block editor **Apply Preset** control.
 
-See [[../../aegis-pro/docs/features/visibility-presets|Visibility Presets (Pro)]].
+See [Visibility Presets (Pro)](../../../aegis-pro/docs/features/visibility-presets.md).
 
 ## Next Steps
 
 - [[conditional-logic]] — Condition type toggles
 - [[hook-patterns]] — Hook patterns with their own conditions
-- [[../../aegis-pro/docs/features/visibility-presets|Pro Visibility Presets]]
+- [Pro Visibility Presets](../../../aegis-pro/docs/features/visibility-presets.md)

@@ -24,7 +24,7 @@ Status **Disabled** means the instance toggle is off. Otherwise status is the po
 - New: `post-new.php?post_type=aegis_hook_pattern`
 - Frontend rendering: Pro `HookPatternsRenderer`
 
-See [[../../aegis-pro/docs/features/hook-patterns-pro|Hook Patterns Pro]].
+See [Hook Patterns Pro](../../../aegis-pro/docs/features/hook-patterns-pro.md).
 
 ## Injection Location Catalog
 
@@ -38,7 +38,7 @@ Snippets attach to any enabled location in this catalog.
 
 ## Framework-Fired Theme Hooks
 
-The Aegis framework fires these hooks automatically (see [[../../themes/aegis/docs/features/hook-patterns|Theme Hook Patterns]]):
+The Aegis framework fires these hooks automatically (see [Theme Hook Patterns](../../../../themes/aegis/docs/features/hook-patterns.md)):
 
 - `aegis_before_{template-part-slug}` / `aegis_after_{template-part-slug}`
 - `aegis_before_content` / `aegis_after_content`
@@ -56,10 +56,28 @@ Catalog labels: **Before Fluent Form**, **After Fluent Form**.
 
 When **Aegis → Integrations → Forms → Gravity Forms** is on, `IntegrationInjector` bridges (priority 99 on `gform_get_form_filter`):
 
-- `aegis_before_gform`
-- `aegis_after_gform`
+- `aegis_before_gform` (`$form`)
+- `aegis_after_gform` (`$form`)
 
-Catalog labels: **Before Gravity Form**, **After Gravity Form**.
+Both actions receive the Gravity Forms `$form` array passed to `gform_get_form_filter`. Catalog labels: **Before Gravity Form**, **After Gravity Form**.
+
+## Map Block Hooks
+
+When the Google Maps connector is on (**Aegis → Connectors → Maps**, setting `google_maps`), `IntegrationInjector` wraps the rendered `aegis/map` block (`render_block_aegis/map`, priority 4):
+
+- `aegis_before_map_block`
+- `aegis_after_map_block`
+
+Catalog labels: **Before map block**, **After map block**.
+
+## Video Block Hooks
+
+When the BunnyCDN connector is on (**Aegis → Connectors → BunnyCDN**, setting `bunny_cdn`), `IntegrationInjector` wraps the rendered `core/video` block (`render_block_core/video`, priority 99, so it runs after BunnyCDN and other video filters):
+
+- `aegis_before_video_block`
+- `aegis_after_video_block`
+
+Catalog labels: **Before video block**, **After video block**.
 
 ## Ninja Forms Integration Hooks
 
@@ -132,4 +150,4 @@ All actions pass `$post_id`. Catalog labels: **Before Sensei course**, **After S
 
 - [[code-snippets]] — Inject snippets at hooks
 - [[injection-preview]] — Preview hook positions
-- [[../../aegis-pro/docs/features/hook-patterns-pro|Pro Hook Pattern Management]]
+- [Pro Hook Pattern Management](../../../aegis-pro/docs/features/hook-patterns-pro.md)

@@ -11,7 +11,7 @@ git clone https://github.com/aegiswp/plugin.git
 cd plugin
 ```
 
-2. Install Node.js dependencies (Node 20 — see `.nvmrc`):
+2. Install Node.js dependencies (Node 22.13 or later — see `.nvmrc`):
 
 ```bash
 npm ci
@@ -34,6 +34,7 @@ npm run build
 ## Coding Standards
 
 ```bash
+npm run lint           # ESLint and package.json lint
 composer lint          # PHPCS (WordPress Coding Standards)
 ```
 

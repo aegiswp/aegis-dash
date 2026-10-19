@@ -45,8 +45,8 @@ final class Settings {
 	 *
 	 * @var array<string, array<string, bool>>
 	 */
-	public const DEFAULTS = [
-		'visibility'      => [
+	public const DEFAULTS = array(
+		'visibility'      => array(
 			'screen_size'        => false,
 			'custom_breakpoints' => false,
 			'page_type'          => false,
@@ -54,26 +54,26 @@ final class Settings {
 			'lockdown'           => false,
 			'query_string'       => false,
 			'specific_users'     => false,
-		],
-		'accessibility'   => [
+		),
+		'accessibility'   => array(
 			'reduced_motion'      => false,
 			'screen_reader_only'  => false,
 			'color_scheme'        => false,
 			'high_contrast'       => false,
 			'forced_colors'       => false,
-		],
-		'user'            => [
+		),
+		'user'            => array(
 			'user_status'     => false,
 			'user_role'       => false,
 			'user_capability' => false,
-		],
-		'schedule'        => [
+		),
+		'schedule'        => array(
 			'date_time'  => false,
 			'days_of_week' => false,
 			'time_range'   => false,
 			'timezone'     => false,
-		],
-		'pro_conditions'  => [
+		),
+		'pro_conditions'  => array(
 			'cookie'             => false,
 			'referral'           => false,
 			'acf_field'          => false,
@@ -81,69 +81,69 @@ final class Settings {
 			'post_meta'          => false,
 			'user_meta'          => false,
 			'advanced_location'  => false,
-		],
-		'woocommerce'     => [
+		),
+		'woocommerce'     => array(
 			'woo_cart'      => false,
 			'woo_customer'  => false,
 			'woo_product'   => false,
-		],
-		'learndash'       => [
+		),
+		'learndash'       => array(
 			'ld_enrollment' => false,
 			'ld_completion' => false,
 			'ld_progress'   => false,
 			'ld_quiz'       => false,
 			'ld_group'      => false,
-		],
-		'lifterlms'       => [
+		),
+		'lifterlms'       => array(
 			'llms_enrollment' => false,
 			'llms_completion' => false,
 			'llms_progress'   => false,
 			'llms_membership' => false,
-		],
-		'sensei'          => [
+		),
+		'sensei'          => array(
 			'sensei_enrollment' => false,
 			'sensei_completion' => false,
 			'sensei_progress'   => false,
 			'sensei_quiz'       => false,
-		],
-		'fluentforms'     => [
+		),
+		'fluentforms'     => array(
 			'ff_submitted' => false,
 			'ff_count'     => false,
 			'ff_field'     => false,
-		],
-		'fluentbooking'   => [
+		),
+		'fluentbooking'   => array(
 			'fb_has_booking' => false,
 			'fb_upcoming'    => false,
 			'fb_past'        => false,
 			'fb_status'      => false,
-		],
-		'wp_fusion'       => [
+		),
+		'wp_fusion'       => array(
 			'tags'  => false,
 			'lists' => false,
-		],
-		'edd'             => [
+		),
+		'edd'             => array(
 			'edd_cart'     => false,
 			'edd_customer' => false,
 			'edd_download' => false,
-		],
-		'affiliate_wp'    => [
+		),
+		'affiliate_wp'    => array(
 			'affwp_referral'  => false,
 			'affwp_affiliate' => false,
 			'affwp_earnings'  => false,
-		],
-		'image_source'    => [
+		),
+		'image_source'    => array(
 			'image_source_order' => false,
 			'acf'                => false,
 			'metabox'            => false,
-		],
-	];
+		),
+	);
 
 	/**
 	 * Conditional groups that require a third-party plugin (Integrations Registry key).
 	 *
 	 * @var array<string, string>
 	 */
-	public const PLUGIN_GROUPS = [
+	public const PLUGIN_GROUPS = array(
 		'woocommerce'   => 'woocommerce',
 		'learndash'     => 'learndash',
 		'lifterlms'     => 'lifter_lms',
@@ -153,23 +153,23 @@ final class Settings {
 		'wp_fusion'     => 'wp_fusion',
 		'edd'           => 'easy_digital_downloads',
 		'affiliate_wp'  => 'affiliate_wp',
-	];
+	);
 
 	/**
 	 * Per-key plugin requirements inside mixed groups.
 	 *
 	 * @var array<string, array<string, string>>
 	 */
-	public const PLUGIN_KEYS = [
-		'pro_conditions' => [
+	public const PLUGIN_KEYS = array(
+		'pro_conditions' => array(
 			'acf_field'     => 'advanced_custom_fields',
 			'metabox_field' => 'meta_box',
-		],
-		'image_source'   => [
+		),
+		'image_source'   => array(
 			'acf'     => 'advanced_custom_fields',
 			'metabox' => 'meta_box',
-		],
-	];
+		),
+	);
 
 	/**
 	 * Cached settings for the current request.
@@ -195,11 +195,11 @@ final class Settings {
 			return self::$cache;
 		}
 
-		$options = get_option( self::OPTION, [] );
-		$merged  = [];
+		$options = get_option( self::OPTION, array() );
+		$merged  = array();
 
 		foreach ( self::DEFAULTS as $group => $defaults ) {
-			$merged[ $group ] = [];
+			$merged[ $group ] = array();
 			foreach ( $defaults as $key => $default ) {
 				$merged[ $group ][ $key ] = isset( $options[ $group ][ $key ] )
 					? (bool) $options[ $group ][ $key ]
@@ -214,6 +214,9 @@ final class Settings {
 
 	/**
 	 * Whether this conditional feature requires Aegis Pro.
+	 *
+	 * @param string $group Group.
+	 * @param string $key Key.
 	 */
 	public static function is_pro_feature( string $group, string $key = '' ): bool {
 		unset( $key );
@@ -230,6 +233,9 @@ final class Settings {
 
 	/**
 	 * Registry key required to enable a conditional feature, or empty if none.
+	 *
+	 * @param string $group Group.
+	 * @param string $key Key.
 	 */
 	public static function plugin_check_for( string $group, string $key = '' ): string {
 		if ( $key !== '' && isset( self::PLUGIN_KEYS[ $group ][ $key ] ) ) {
@@ -241,6 +247,9 @@ final class Settings {
 
 	/**
 	 * Whether the third-party plugin for this feature is installed and active.
+	 *
+	 * @param string $group Group.
+	 * @param string $key Key.
 	 */
 	public static function is_plugin_requirement_met( string $group, string $key = '' ): bool {
 		$plugin_check = self::plugin_check_for( $group, $key );
@@ -283,6 +292,8 @@ final class Settings {
 	 * Whether a timezone string is a PHP IANA identifier.
 	 *
 	 * Abbreviations (EST) and offsets (UTC+2) are not IANA and return false.
+	 *
+	 * @param string $zone Zone.
 	 */
 	public static function is_valid_timezone( string $zone ): bool {
 		$zone = trim( $zone );
@@ -299,6 +310,9 @@ final class Settings {
 
 	/**
 	 * Whether a nested extra is currently enabled.
+	 *
+	 * @param string $group Group.
+	 * @param string $key Key.
 	 */
 	public static function is_enabled( string $group, string $key ): bool {
 		$settings = self::get_settings();
@@ -323,12 +337,12 @@ final class Settings {
 	 * @return array<string, array<string, bool>>
 	 */
 	public static function sanitize( array $input ): array {
-		$stored = get_option( self::OPTION, [] );
-		$stored = is_array( $stored ) ? $stored : [];
-		$sanitized = [];
+		$stored = get_option( self::OPTION, array() );
+		$stored = is_array( $stored ) ? $stored : array();
+		$sanitized = array();
 
 		foreach ( self::DEFAULTS as $group => $options ) {
-			$sanitized[ $group ] = [];
+			$sanitized[ $group ] = array();
 			$posted_group        = isset( $input[ $group ] ) && is_array( $input[ $group ] ) ? $input[ $group ] : null;
 
 			foreach ( $options as $key => $default ) {
@@ -380,6 +394,9 @@ final class Settings {
 
 	/**
 	 * Whether a feature can be enabled right now (plugin + Pro gates).
+	 *
+	 * @param string $group Group.
+	 * @param string $key Key.
 	 */
 	private static function is_feature_available( string $group, string $key ): bool {
 		if ( ! self::is_plugin_requirement_met( $group, $key ) ) {
@@ -418,6 +435,8 @@ final class Settings {
 	}
 
 	/**
+	 * Converts to bool.
+	 *
 	 * @param mixed $value Raw posted value.
 	 */
 	private static function to_bool( $value ): bool {

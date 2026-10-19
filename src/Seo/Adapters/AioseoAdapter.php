@@ -27,6 +27,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class AioseoAdapter implements SeoAdapterInterface {
 
+	/**
+	 * Checks whether it is active.
+	 *
+	 * @return bool
+	 */
 	public static function is_active(): bool {
 		if ( class_exists( AllInOneSEO::class ) ) {
 			return AllInOneSEO::is_plugin_active();
@@ -38,19 +43,36 @@ final class AioseoAdapter implements SeoAdapterInterface {
 			|| defined( 'AIOSEO_FILE' );
 	}
 
+	/**
+	 * Gets slug.
+	 *
+	 * @return string
+	 */
 	public static function get_slug(): string {
 		return 'aioseo';
 	}
 
+	/**
+	 * Gets label.
+	 *
+	 * @return string
+	 */
 	public static function get_label(): string {
 		return 'All in One SEO';
 	}
 
+	/**
+	 * Registers hooks.
+	 *
+	 * @return void
+	 */
 	public function register_hooks(): void {
-		add_filter( 'aioseo_schema_output', [ $this, 'filter_schema_output' ], 20, 1 );
+		add_filter( 'aioseo_schema_output', array( $this, 'filter_schema_output' ), 20, 1 );
 	}
 
 	/**
+	 * Filters schema output.
+	 *
 	 * @param array<int|string, mixed> $schema Schema output graphs.
 	 * @return array<int|string, mixed>
 	 */

@@ -16,7 +16,7 @@ use Aegis\Plugin\Map\Settings;
 use Aegis\Plugin\Map\Styles;
 
 // Exit if accessed directly.
-defined('ABSPATH') || exit;
+defined( 'ABSPATH' ) || exit;
 
 $api_key = Settings::get_browser_api_key();
 $has_key = $api_key !== '' && \Aegis\Plugin\Integrations\Settings::is_integration_enabled( 'google_maps' );
@@ -28,7 +28,7 @@ $zoom              = (int) ( $attributes['zoom'] ?? 15 );
 $height            = $attributes['height'] ?? '400px';
 $map_type          = $attributes['mapType'] ?? 'roadmap';
 $map_style         = $attributes['mapStyle'] ?? 'default';
-$markers           = is_array( $attributes['markers'] ?? null ) ? $attributes['markers'] : [];
+$markers           = is_array( $attributes['markers'] ?? null ) ? $attributes['markers'] : array();
 $show_zoom_control = $attributes['showZoomControl'] ?? true;
 $show_map_type     = $attributes['showMapType'] ?? false;
 $show_street_view  = $attributes['showStreetView'] ?? false;
@@ -38,7 +38,7 @@ $draggable         = $attributes['draggable'] ?? true;
 $provider          = $attributes['provider'] ?? 'google';
 
 if ( ! ServiceProvider::is_block_enabled( 'map_markers' ) ) {
-	$markers = [];
+	$markers = array();
 }
 
 if ( ! ServiceProvider::is_block_enabled( 'map_styles' ) ) {
@@ -61,32 +61,32 @@ $osm_fallback  = ServiceProvider::is_block_enabled( 'map_osm_fallback' );
 $use_osm       = $explicit_osm || ( $want_google && ! $has_key && $osm_fallback );
 
 if ( empty( $markers ) ) {
-	$markers = [
-		[
+	$markers = array(
+		array(
 			'lat'         => $lat,
 			'lng'         => $lng,
 			'title'       => $address,
 			'description' => '',
-		],
-	];
+		),
+	);
 }
 
-$shared_attrs = [
+$shared_attrs = array(
 	'class' => 'aegis-map',
 	'style' => '--aegis-map-height: ' . esc_attr( $height ) . ';',
-];
+);
 
 if ( $use_google ) :
 
 	$markers_json = wp_json_encode(
 		array_map(
 			static function ( $marker ) {
-				return [
+				return array(
 					'lat'         => (float) ( $marker['lat'] ?? 0 ),
 					'lng'         => (float) ( $marker['lng'] ?? 0 ),
 					'title'       => sanitize_text_field( $marker['title'] ?? '' ),
 					'description' => sanitize_text_field( $marker['description'] ?? '' ),
-				];
+				);
 			},
 			$markers
 		)
@@ -94,7 +94,7 @@ if ( $use_google ) :
 
 	$google_attrs = array_merge(
 		$shared_attrs,
-		[
+		array(
 			'data-lat'              => esc_attr( (string) $lat ),
 			'data-lng'              => esc_attr( (string) $lng ),
 			'data-zoom'             => esc_attr( (string) $zoom ),
@@ -107,21 +107,21 @@ if ( $use_google ) :
 			'data-fullscreen'       => $show_fullscreen ? 'true' : 'false',
 			'data-scroll-wheel'     => $scroll_wheel ? 'true' : 'false',
 			'data-draggable'        => $draggable ? 'true' : 'false',
-			'data-markers'          => esc_attr( $markers_json ?: '[]' ),
-		]
+			'data-markers'          => esc_attr( $markers_json ? $markers_json : '[]' ),
+		)
 	);
 	$wrapper_attributes = get_block_wrapper_attributes( $google_attrs );
 
-	$static_params = [
+	$static_params = array(
 		'center'  => $lat . ',' . $lng,
 		'zoom'    => $zoom,
 		'size'    => '640x' . max( 200, intval( $height ) ),
 		'maptype' => $map_type,
 		'key'     => $api_key,
 		'markers' => $lat . ',' . $lng,
-	];
+	);
 
-	$marker_params = [];
+	$marker_params = array();
 	foreach ( $markers as $marker ) {
 		$marker_params[] = ( $marker['lat'] ?? 0 ) . ',' . ( $marker['lng'] ?? 0 );
 	}
@@ -133,18 +133,18 @@ if ( $use_google ) :
 	$static_url = add_query_arg( $static_params, 'https://maps.googleapis.com/maps/api/staticmap' );
 	$static_url = Styles::append_to_static_url( $static_url, Styles::rules_for_block( $attributes ) );
 
-	$libraries = apply_filters( 'aegis_map_google_libraries', [], $attributes );
+	$libraries = apply_filters( 'aegis_map_google_libraries', array(), $attributes );
 	$libraries = array_values(
 		array_unique(
 			array_filter(
-				array_map( 'sanitize_key', is_array( $libraries ) ? $libraries : [] )
+				array_map( 'sanitize_key', is_array( $libraries ) ? $libraries : array() )
 			)
 		)
 	);
 
-	$api_query = [
+	$api_query = array(
 		'key' => $api_key,
-	];
+	);
 
 	if ( $libraries ) {
 		$api_query['libraries'] = implode( ',', $libraries );
@@ -155,14 +155,14 @@ if ( $use_google ) :
 		'https://maps.googleapis.com/maps/api/js'
 	);
 
-?>
+	?>
 <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
 
-	<div class="aegis-map__facade" role="img" aria-label="<?php echo esc_attr( $address ?: __( 'Interactive map', 'aegis' ) ); ?>">
+	<div class="aegis-map__facade" role="img" aria-label="<?php echo esc_attr( $address ? $address : __( 'Interactive map', 'aegis' ) ); ?>">
 		<img
 			class="aegis-map__static"
 			src="<?php echo esc_url( $static_url ); ?>"
-			alt="<?php echo esc_attr( $address ?: __( 'Map preview', 'aegis' ) ); ?>"
+			alt="<?php echo esc_attr( $address ? $address : __( 'Map preview', 'aegis' ) ); ?>"
 			loading="lazy"
 			width="640"
 			height="<?php echo esc_attr( (string) max( 200, intval( $height ) ) ); ?>"
@@ -185,15 +185,19 @@ if ( $use_google ) :
 
 </div>
 
-<?php elseif ( $use_osm ) :
+	<?php
+elseif ( $use_osm ) :
 
 	$delta    = 0.01 / max( 1, $zoom / 10 );
-	$bbox     = implode( '%2C', [
-		$lng - $delta,
-		$lat - $delta,
-		$lng + $delta,
-		$lat + $delta,
-	] );
+	$bbox     = implode(
+		'%2C',
+		array(
+			$lng - $delta,
+			$lat - $delta,
+			$lng + $delta,
+			$lat + $delta,
+		)
+	);
 	$osm_url  = sprintf(
 		'https://www.openstreetmap.org/export/embed.html?bbox=%s&layer=mapnik&marker=%s%%2C%s',
 		$bbox,
@@ -203,16 +207,16 @@ if ( $use_google ) :
 
 	$osm_attrs = array_merge(
 		$shared_attrs,
-		[
+		array(
 			'data-provider' => 'openstreetmap',
-		]
+		)
 	);
 	$wrapper_attributes = get_block_wrapper_attributes( $osm_attrs );
-?>
+	?>
 <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
 	<iframe
 		class="aegis-map__embed"
-		title="<?php echo esc_attr( $address ?: __( 'OpenStreetMap', 'aegis' ) ); ?>"
+		title="<?php echo esc_attr( $address ? $address : __( 'OpenStreetMap', 'aegis' ) ); ?>"
 		src="<?php echo esc_url( $osm_url ); ?>"
 		style="width: 100%; height: <?php echo esc_attr( $height ); ?>; border: none; border-radius: var(--aegis-map-radius, 4px);"
 		loading="lazy"
@@ -220,11 +224,12 @@ if ( $use_google ) :
 	></iframe>
 </div>
 
-<?php else :
+	<?php
+else :
 
 	$shared_attrs['class'] .= ' aegis-map--unavailable';
 	$wrapper_attributes     = get_block_wrapper_attributes( $shared_attrs );
-?>
+	?>
 <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
 	<p>
 		<?php if ( current_user_can( 'manage_options' ) ) : ?>

@@ -2,8 +2,6 @@
 
 Welcome to the Aegis companion plugin development repository.
 
-![Aegis](https://github.com/aegiswp/plugin/blob/main/_wordpress-org/screenshot-1.png)
-
 **Canonical repository:** [github.com/aegiswp/plugin](https://github.com/aegiswp/plugin)
 
 This directory is the local install path in WordPress Studio; the GitHub repo is the source of truth.
@@ -71,7 +69,7 @@ The Aegis stack splits registration across three layers. This plugin does **not*
 | Toggle Content | `aegis/toggle-content` | Toggle panel content |
 | Related Posts | `aegis/related-posts` | Theme-owned; extras at **Aegis → Blocks → Related Posts** |
 
-Theme docs: [Custom blocks](../themes/aegis/docs/blocks/custom-blocks.md)
+Theme docs: [Custom blocks](../../themes/aegis/docs/blocks/custom-blocks.md)
 
 #### Plugin (this repository)
 
@@ -120,9 +118,9 @@ Parent sections and sub-feature toggles live at **Aegis → Blocks** (`admin.php
 | Block | Name | Extras (summary) |
 |-------|------|------------------|
 | **Countdown** | `aegis/countdown` | Theme block; enable extras under **Blocks → Countdown** |
-| **Slider** | `aegis/slider` + `aegis/slide` | Free: slide/fade, arrows, dots, loop, keyboard, responsive. Pro: autoplay, thumbnails, lightbox, mousewheel, aspect ratio, lazy load, arrow/dot styles. Docs: [Theme Slider](../themes/aegis/docs/blocks/slider.md) |
+| **Slider** | `aegis/slider` + `aegis/slide` | Free: slide/fade, arrows, dots, loop, keyboard, responsive. Pro: autoplay, thumbnails, lightbox, mousewheel, aspect ratio, lazy load, arrow/dot styles. Docs: [Theme Slider](../../themes/aegis/docs/blocks/slider.md) |
 | **Toggle** | `aegis/toggle` + `aegis/toggle-content` | Theme disclosure; extras under **Blocks → Toggle** |
-| **Related Posts** | `aegis/related-posts` | Related By, Order By, Fallback, style variants. Docs: [Theme Related Posts](../themes/aegis/docs/blocks/related-posts.md) |
+| **Related Posts** | `aegis/related-posts` | Related By, Order By, Fallback, style variants. Docs: [Theme Related Posts](../../themes/aegis/docs/blocks/related-posts.md) |
 
 #### Core variations and enhancements (toggles here)
 
@@ -179,7 +177,7 @@ Manage compatibility from **Aegis → Integrations** (`admin.php?page=aegis-inte
 - Admin notices remind you when a supported plugin is present but its integration is disabled.
 - Stack headers and rows use brand marks when available; otherwise dashicons.
 - Categories and plugins in each category are listed alphabetically in the UI.
-- Full toggle / CSS / location details: [Integrations dashboard](docs/features/integrations-dashboard.md) · Theme CSS: [Plugin integrations](../themes/aegis/docs/features/plugin-integrations.md)
+- Full toggle / CSS / location details: [Integrations dashboard](docs/features/integrations-dashboard.md) · Theme CSS: [Plugin integrations](../../themes/aegis/docs/features/plugin-integrations.md)
 
 #### E-commerce
 
@@ -298,9 +296,9 @@ The free plugin is complete for Map/Modal, integrations toggles, snippets, condi
 | Requirement | Minimum |
 |-------------|---------|
 | **Aegis theme** | Required (activate first) |
-| WordPress | 6.9+ (tested up to 7.1.3) |
-| PHP | 7.4+ |
-| Node.js / npm | 20+ / 9+ (build only; see `.nvmrc`) |
+| WordPress | 7.0+ (tested up to 7.1.3) |
+| PHP | 8.1+ |
+| Node.js / npm | 22.13+ / 10+ (build only; see `.nvmrc`) |
 | Composer | 2+ (PHPCS / lint only; no production `vendor/` in release zips) |
 | License | [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html) |
 
@@ -328,6 +326,7 @@ cd wp-content/plugins/aegis
 npm ci
 composer install
 npm run build
+npm run lint
 composer lint
 ```
 
@@ -335,12 +334,13 @@ composer lint
 |---------|---------|
 | `npm run build` | Admin + video editor assets |
 | `npm run build:admin` / `build:editor` | Individual asset builds |
+| `npm run lint` | ESLint (video editor) and package.json lint |
 | `npm run translate` / `translate:studio` | Regenerate `languages/aegis.pot` |
 | `composer lint` | PHPCS (WordPress Coding Standards) |
 
 Text domain: `aegis`. PHP namespace: `Aegis\Plugin\`.
 
-Map and Modal block assets under `src/Blocks/map/` and `src/Blocks/modal/` are hand-maintained IIFEs — do not run `npm run build:blocks` unless you intend to replace those sources.
+Map and Modal block assets under `src/Blocks/map/` and `src/Blocks/modal/` are hand-maintained IIFEs and are not part of the build.
 
 Details: [CONTRIBUTING.md](CONTRIBUTING.md) · [Building assets](docs/development/building-assets.md)
 
@@ -363,7 +363,7 @@ Related repositories:
 |----------|------|
 | Plugin Wiki | https://github.com/aegiswp/plugin/wiki |
 | Plugin docs | [docs/home.md](docs/home.md) |
-| Theme docs | [../themes/aegis/docs/home.md](../themes/aegis/docs/home.md) |
+| Theme docs | [../themes/aegis/docs/home.md](../../themes/aegis/docs/home.md) |
 | Pro Wiki / docs | https://github.com/aegiswp/pro/wiki · [../aegis-pro/docs/home.md](../aegis-pro/docs/home.md) |
 | WordPress.org-style readme | [readme.txt](readme.txt) |
 | Changelog | [CHANGELOG.md](CHANGELOG.md) |

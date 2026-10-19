@@ -36,28 +36,58 @@ final class Repository {
 	public const SETTINGS_OPTION     = GeneralSettings::OPTION;
 	public const ANALYTICS_OPTION    = AnalyticsSettings::OPTION;
 
-	/** @var array<string, array<string, bool>> */
+	/**
+	 * Default values.
+	 *
+	 * @var array<string, array<string, bool>>
+	 */
 	public const DEFAULTS = ConditionalsSettings::DEFAULTS;
 
-	/** @var array<string, bool> */
+	/**
+	 * Integration toggle defaults.
+	 *
+	 * @var array<string, bool>
+	 */
 	public const INTEGRATION_DEFAULTS = IntegrationsSettings::INTEGRATION_DEFAULTS;
 
-	/** @var array<string, string> */
+	/**
+	 * BunnyCDN setting defaults.
+	 *
+	 * @var array<string, string>
+	 */
 	public const BUNNYCDN_DEFAULTS = IntegrationsSettings::BUNNYCDN_DEFAULTS;
 
-	/** @var array<string, bool> */
+	/**
+	 * General setting defaults.
+	 *
+	 * @var array<string, bool>
+	 */
 	public const SETTINGS_DEFAULTS = GeneralSettings::DEFAULTS;
 
-	/** @var array<string, mixed> */
+	/**
+	 * Analytics setting defaults.
+	 *
+	 * @var array<string, mixed>
+	 */
 	public const ANALYTICS_DEFAULTS = AnalyticsSettings::DEFAULTS;
 
-	/** @var array<string, bool> */
+	/**
+	 * Block toggle defaults.
+	 *
+	 * @var array<string, bool>
+	 */
 	public const BLOCKS_DEFAULTS = BlocksSettings::DEFAULTS;
 
-	/** @var array<int, string> */
+	/**
+	 * Block toggles that act as parents for feature toggles.
+	 *
+	 * @var array<int, string>
+	 */
 	public const PARENT_BLOCK_KEYS = BlocksSettings::PARENT_BLOCK_KEYS;
 
 	/**
+	 * Gets settings.
+	 *
 	 * @return array<string, array<string, bool>>
 	 */
 	public static function get_settings(): array {
@@ -65,12 +95,21 @@ final class Repository {
 	}
 
 	/**
+	 * Gets integration settings.
+	 *
 	 * @return array<string, bool>
 	 */
 	public static function get_integration_settings(): array {
 		return IntegrationsSettings::get_settings();
 	}
 
+	/**
+	 * Checks whether it is integration enabled.
+	 *
+	 * @param string $integration Integration.
+	 *
+	 * @return bool
+	 */
 	public static function is_integration_enabled( string $integration ): bool {
 		return IntegrationsSettings::is_integration_enabled( $integration );
 	}
@@ -90,15 +129,15 @@ final class Repository {
 	/**
 	 * Whether built-in schema output is delegated to the active SEO plugin.
 	 *
-	 * @param string $schema_type faq|event|local_business|video
+	 * @param string $schema_type One of faq, event, local_business, or video.
 	 */
 	public static function is_schema_delegated_to_seo( string $schema_type ): bool {
-		$schema_keys = [
+		$schema_keys = array(
 			'faq'            => 'seo_faq_schema',
 			'event'          => 'seo_event_schema',
 			'local_business' => 'seo_local_schema',
 			'video'          => 'seo_video_schema',
-		];
+		);
 
 		if ( ! isset( $schema_keys[ $schema_type ] ) ) {
 			return false;
@@ -110,7 +149,7 @@ final class Repository {
 			return false;
 		}
 
-		$seo_plugins = [ 'rank_math', 'yoast_seo', 'aioseo', 'seopress' ];
+		$seo_plugins = array( 'rank_math', 'yoast_seo', 'aioseo', 'seopress' );
 
 		if ( ! in_array( $active_slug, $seo_plugins, true ) ) {
 			return false;
@@ -139,12 +178,14 @@ final class Repository {
 	}
 
 	/**
+	 * Checks whether it is schema handled by rank math.
+	 *
 	 * @deprecated Use is_schema_delegated_to_seo() instead.
 	 *
 	 * @param string $schema_key Legacy rank_math_* or seo_* schema option key.
 	 */
 	public static function is_schema_handled_by_rank_math( string $schema_key ): bool {
-		$legacy_map = [
+		$legacy_map = array(
 			'rank_math_faq_schema'    => 'faq',
 			'rank_math_event_schema'  => 'event',
 			'rank_math_local_schema'  => 'local_business',
@@ -153,7 +194,7 @@ final class Repository {
 			'seo_event_schema'        => 'event',
 			'seo_local_schema'        => 'local_business',
 			'seo_video_schema'        => 'video',
-		];
+		);
 
 		if ( isset( $legacy_map[ $schema_key ] ) ) {
 			return self::is_schema_delegated_to_seo( $legacy_map[ $schema_key ] );
@@ -163,27 +204,48 @@ final class Repository {
 	}
 
 	/**
+	 * Gets block settings.
+	 *
 	 * @return array<string, bool>
 	 */
 	public static function get_block_settings(): array {
 		return BlocksSettings::get_settings();
 	}
 
+	/**
+	 * Checks whether it is block enabled.
+	 *
+	 * @param string $block Block.
+	 *
+	 * @return bool
+	 */
 	public static function is_block_enabled( string $block ): bool {
 		return BlocksSettings::is_enabled( $block );
 	}
 
 	/**
+	 * Gets general settings.
+	 *
 	 * @return array<string, bool>
 	 */
 	public static function get_general_settings(): array {
 		return GeneralSettings::get_settings();
 	}
 
+	/**
+	 * Checks whether it is SVG upload enabled.
+	 *
+	 * @return bool
+	 */
 	public static function is_svg_upload_enabled(): bool {
 		return GeneralSettings::is_svg_upload_enabled();
 	}
 
+	/**
+	 * Flushes cache.
+	 *
+	 * @return void
+	 */
 	public static function flush_cache(): void {
 		ConditionalsSettings::flush_cache();
 		BlocksSettings::flush_cache();

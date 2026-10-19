@@ -44,7 +44,7 @@ final class Settings {
 	 *
 	 * @var array<string, bool>
 	 */
-	public const INTEGRATION_DEFAULTS = [
+	public const INTEGRATION_DEFAULTS = array(
 		'advanced_custom_fields'     => false,
 		'affiliate_wp'               => false,
 		'aioseo'                     => false,
@@ -87,7 +87,7 @@ final class Settings {
 		'woocommerce'                => false,
 		'wp_fusion'                  => false,
 		'yoast_seo'                  => false,
-	];
+	);
 
 	/**
 	 * BunnyCDN API settings defaults.
@@ -98,7 +98,7 @@ final class Settings {
 	 *
 	 * @var array<string, string>
 	 */
-	public const BUNNYCDN_DEFAULTS = [
+	public const BUNNYCDN_DEFAULTS = array(
 		'api_key'             => '',
 		'cdn_pullzone'        => '',
 		'cdn_hostname'        => '',
@@ -109,10 +109,14 @@ final class Settings {
 		'stream_library_id'   => '',
 		'stream_api_key'      => '',
 		'webhook_secret'      => '',
-	];
+	);
 
-	/** @var array<int, string> Legacy storage regions kept for sanitize BC. */
-	private const BUNNYCDN_STORAGE_REGIONS = [
+	/**
+	 * Legacy BunnyCDN storage regions, kept for sanitizing older settings.
+	 *
+	 * @var array<int, string> Legacy storage regions kept for sanitize BC.
+	 */
+	private const BUNNYCDN_STORAGE_REGIONS = array(
 		'de',
 		'ny',
 		'la',
@@ -122,23 +126,27 @@ final class Settings {
 		'se',
 		'br',
 		'jh',
-	];
+	);
 
-	/** @var array<int, string> */
-	private const BUNNYCDN_SECRET_KEYS = [
+	/**
+	 * BunnyCDN keys that hold secrets and are never shown in full.
+	 *
+	 * @var array<int, string>
+	 */
+	private const BUNNYCDN_SECRET_KEYS = array(
 		'api_key',
 		'stream_api_key',
 		'cdn_token_auth_key',
 		'storage_api_key',
 		'webhook_secret',
-	];
+	);
 
 	/**
 	 * Pattern control defaults.
 	 *
 	 * @var array<string, bool>
 	 */
-	public const PATTERN_CONTROL_DEFAULTS = [
+	public const PATTERN_CONTROL_DEFAULTS = array(
 		'woocommerce_keep_patterns'   => false,
 		'woocommerce_keep_templates'  => false,
 		'learndash_keep_patterns'     => false,
@@ -147,10 +155,20 @@ final class Settings {
 		'fluentforms_keep_patterns'   => false,
 		'fluentbooking_keep_patterns' => false,
 		'coauthors_keep_patterns'     => false,
-	];
+	);
 
+	/**
+	 * Integration settings cached for the current request.
+	 *
+	 * @var array|null
+	 */
 	private static ?array $integrations_cache = null;
 
+	/**
+	 * BunnyCDN settings cached for the current request.
+	 *
+	 * @var array|null
+	 */
 	private static ?array $bunnycdn_cache = null;
 
 	/**
@@ -163,9 +181,9 @@ final class Settings {
 			return self::$integrations_cache;
 		}
 
-		$stored  = get_option( self::OPTION, [] );
-		$options = self::migrate_seo_settings( is_array( $stored ) ? $stored : [] );
-		$merged  = [];
+		$stored  = get_option( self::OPTION, array() );
+		$options = self::migrate_seo_settings( is_array( $stored ) ? $stored : array() );
+		$merged  = array();
 
 		foreach ( self::INTEGRATION_DEFAULTS as $key => $default ) {
 			$merged[ $key ] = isset( $options[ $key ] ) ? (bool) $options[ $key ] : $default;
@@ -186,10 +204,10 @@ final class Settings {
 			return self::$bunnycdn_cache;
 		}
 
-		$options = get_option( self::BUNNYCDN_OPTION, [] );
+		$options = get_option( self::BUNNYCDN_OPTION, array() );
 
 		self::$bunnycdn_cache = wp_parse_args(
-			is_array( $options ) ? $options : [],
+			is_array( $options ) ? $options : array(),
 			self::BUNNYCDN_DEFAULTS
 		);
 
@@ -216,13 +234,13 @@ final class Settings {
 	 * @return array<string, mixed>
 	 */
 	public static function migrate_seo_settings( array $options ): array {
-		$schema_map = [
+		$schema_map = array(
 			'seo_faq_schema'    => 'rank_math_faq_schema',
 			'seo_event_schema'  => 'rank_math_event_schema',
 			'seo_local_schema'  => 'rank_math_local_schema',
 			'seo_video_schema'  => 'rank_math_video_schema',
 			'seo_video_sitemap' => 'rank_math_video_sitemap',
-		];
+		);
 
 		foreach ( $schema_map as $new_key => $legacy_key ) {
 			if ( ! array_key_exists( $new_key, $options ) && array_key_exists( $legacy_key, $options ) ) {
@@ -230,10 +248,10 @@ final class Settings {
 			}
 		}
 
-		$plugin_map = [
+		$plugin_map = array(
 			'yoast_seo' => 'yoast',
 			'rank_math' => 'rank',
-		];
+		);
 
 		foreach ( $plugin_map as $new_key => $legacy_key ) {
 			if ( ! array_key_exists( $new_key, $options ) && array_key_exists( $legacy_key, $options ) ) {
@@ -262,9 +280,9 @@ final class Settings {
 	 * @return array<string, bool>
 	 */
 	public static function sanitize( array $input ): array {
-		$stored = get_option( self::OPTION, [] );
-		$stored = self::migrate_seo_settings( is_array( $stored ) ? $stored : [] );
-		$sanitized = [];
+		$stored = get_option( self::OPTION, array() );
+		$stored = self::migrate_seo_settings( is_array( $stored ) ? $stored : array() );
+		$sanitized = array();
 
 		foreach ( self::INTEGRATION_DEFAULTS as $key => $default ) {
 			if ( self::requires_active_plugin( $key ) && ! Registry::is_plugin_active( $key ) ) {
@@ -310,7 +328,7 @@ final class Settings {
 	 * @return array<string, bool>
 	 */
 	public static function sanitize_pattern_control( array $input ): array {
-		$sanitized = [];
+		$sanitized = array();
 		$has_pro   = defined( 'AEGIS_PRO_VERSION' );
 
 		foreach ( self::PATTERN_CONTROL_DEFAULTS as $key => $default ) {
@@ -336,7 +354,7 @@ final class Settings {
 	public static function sanitize_bunnycdn( array $input ): array {
 		$existing = self::get_bunnycdn_settings();
 		$merged   = Secrets::merge_on_save( $existing, $input, self::BUNNYCDN_SECRET_KEYS );
-		$sanitized = [];
+		$sanitized = array();
 
 		foreach ( self::BUNNYCDN_DEFAULTS as $key => $default ) {
 			if ( ! isset( $merged[ $key ] ) ) {
@@ -354,7 +372,7 @@ final class Settings {
 				continue;
 			}
 
-			if ( in_array( $key, [ 'cdn_pullzone', 'cdn_hostname', 'storage_zone' ], true ) && $value !== '' ) {
+			if ( in_array( $key, array( 'cdn_pullzone', 'cdn_hostname', 'storage_zone' ), true ) && $value !== '' ) {
 				$sanitized[ $key ] = preg_match( '/^[a-zA-Z0-9.-]+$/', $value ) ? $value : ( $existing[ $key ] ?? $default );
 				continue;
 			}
@@ -381,21 +399,21 @@ final class Settings {
 			return;
 		}
 
-		$legacy = get_option( 'aegis_pro_bunnycdn', [] );
+		$legacy = get_option( 'aegis_pro_bunnycdn', array() );
 
-		if ( is_array( $legacy ) && $legacy !== [] ) {
-			$current = get_option( self::BUNNYCDN_OPTION, [] );
-			$current = is_array( $current ) ? $current : [];
+		if ( is_array( $legacy ) && $legacy !== array() ) {
+			$current = get_option( self::BUNNYCDN_OPTION, array() );
+			$current = is_array( $current ) ? $current : array();
 
 			$mapped = array_filter(
-				[
+				array(
 					'api_key'            => $legacy['api_key'] ?? '',
 					'stream_library_id'  => $legacy['library_id'] ?? '',
 					'cdn_pullzone'       => $legacy['pull_zone'] ?? '',
 					// Legacy Pro stored CDN URL token auth as token_auth_key — not the Stream library AccessKey.
 					'cdn_token_auth_key' => $legacy['token_auth_key'] ?? '',
 					'webhook_secret'     => $legacy['webhook_secret'] ?? '',
-				],
+				),
 				static fn( $value ): bool => is_string( $value ) && $value !== ''
 			);
 
@@ -419,8 +437,8 @@ final class Settings {
 			return;
 		}
 
-		$settings = get_option( self::BUNNYCDN_OPTION, [] );
-		$settings = is_array( $settings ) ? $settings : [];
+		$settings = get_option( self::BUNNYCDN_OPTION, array() );
+		$settings = is_array( $settings ) ? $settings : array();
 
 		$stream = (string) ( $settings['stream_api_key'] ?? '' );
 		$token  = (string) ( $settings['cdn_token_auth_key'] ?? '' );
@@ -458,7 +476,7 @@ final class Settings {
 	 * @return array<string, string> Extra key => parent integration key.
 	 */
 	private static function extra_parent_map(): array {
-		return [
+		return array(
 			'cap_author_schema'            => 'co_authors_plus',
 			'cap_social_links'             => 'co_authors_plus',
 			'cap_role_badges'              => 'co_authors_plus',
@@ -467,7 +485,7 @@ final class Settings {
 			'bunny_cdn_hls_streaming'      => 'bunny_cdn',
 			'bunny_cdn_ai_transcription'   => 'bunny_cdn',
 			'bunny_cdn_video_thumbnails'   => 'bunny_cdn',
-		];
+		);
 	}
 
 	/**
@@ -488,6 +506,8 @@ final class Settings {
 
 	/**
 	 * Whether this option key is a third-party plugin integration that must be installed.
+	 *
+	 * @param string $key Key.
 	 */
 	private static function requires_active_plugin( string $key ): bool {
 		if ( $key === 'bunny_cdn' || $key === 'google_maps' ) {
@@ -499,6 +519,8 @@ final class Settings {
 
 	/**
 	 * Whether the third-party plugin for a pattern-control extra is active.
+	 *
+	 * @param string $key Key.
 	 */
 	private static function pattern_control_plugin_active( string $key ): bool {
 		$map = array(
@@ -525,16 +547,16 @@ final class Settings {
 			return;
 		}
 
-		$stored = get_option( self::OPTION, [] );
+		$stored = get_option( self::OPTION, array() );
 
-		if ( is_array( $stored ) && $stored !== [] ) {
+		if ( is_array( $stored ) && $stored !== array() ) {
 			update_option( self::OPTION, self::sanitize( $stored ) );
 			self::flush_cache();
 		}
 
-		$patterns = get_option( self::PATTERN_CONTROL_OPTION, [] );
+		$patterns = get_option( self::PATTERN_CONTROL_OPTION, array() );
 
-		if ( is_array( $patterns ) && $patterns !== [] ) {
+		if ( is_array( $patterns ) && $patterns !== array() ) {
 			update_option( self::PATTERN_CONTROL_OPTION, self::sanitize_pattern_control( $patterns ) );
 		}
 
@@ -547,7 +569,7 @@ final class Settings {
 	 * @return array<int, string>
 	 */
 	public static function connector_toggle_keys(): array {
-		return [
+		return array(
 			'bunny_cdn',
 			'bunny_cdn_stream_library',
 			'bunny_cdn_direct_upload',
@@ -555,15 +577,15 @@ final class Settings {
 			'bunny_cdn_ai_transcription',
 			'bunny_cdn_video_thumbnails',
 			'google_maps',
-		];
+		);
 	}
 
 	/**
 	 * Reset Connectors toggles and BunnyCDN credentials without touching other integrations.
 	 */
 	public static function reset_connectors(): void {
-		$stored = get_option( self::OPTION, [] );
-		$stored = is_array( $stored ) ? $stored : [];
+		$stored = get_option( self::OPTION, array() );
+		$stored = is_array( $stored ) ? $stored : array();
 
 		foreach ( self::connector_toggle_keys() as $key ) {
 			$stored[ $key ] = false;

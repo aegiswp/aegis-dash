@@ -56,7 +56,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 								<div class="aegis-settings-grid">
 									<?php $renderer->render_integration_toggle( 'bunny_cdn', __( 'BunnyCDN', 'aegis' ), __( 'Enable BunnyCDN Stream integration for the Video block.', 'aegis' ), $options, '', 'cloud', Settings::OPTION, 'bunnycdn' ); ?>
 
-									<?php foreach ( $extras as $extra_key => $extra_meta ) :
+									<?php
+									foreach ( $extras as $extra_key => $extra_meta ) :
 										$extra_locked  = ! $has_pro || ! $parent_on;
 										$extra_checked = ! $extra_locked && ! empty( $options[ $extra_key ] );
 										$card_class    = 'aegis-toggle-card aegis-toggle-subcard';

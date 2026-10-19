@@ -55,6 +55,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Registers admin tab.
+	 *
 	 * @param array<string, array{label: string, url: string}> $tabs Registered tabs.
 	 * @return array<string, array{label: string, url: string}>
 	 */
@@ -67,6 +69,11 @@ final class AdminPage {
 		return $tabs;
 	}
 
+	/**
+	 * Registers menu.
+	 *
+	 * @return void
+	 */
 	public function register_menu(): void {
 		add_submenu_page(
 			'aegis-dashboard',
@@ -79,6 +86,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Enqueues assets.
+	 *
 	 * @param string $hook_suffix Current admin page hook.
 	 */
 	public function enqueue_assets( string $hook_suffix ): void {
@@ -123,6 +132,11 @@ final class AdminPage {
 		);
 	}
 
+	/**
+	 * Renders.
+	 *
+	 * @return void
+	 */
 	public function render(): void {
 		$instances  = InstanceRepository::get_instances();
 		$pro_active = defined( 'AEGIS_PRO_VERSION' );
@@ -145,6 +159,11 @@ final class AdminPage {
 		<?php
 	}
 
+	/**
+	 * Handles the AJAX request to toggle.
+	 *
+	 * @return void
+	 */
 	public function ajax_toggle(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis' ) ) );
@@ -166,6 +185,11 @@ final class AdminPage {
 		wp_send_json_success( array( 'enabled' => $enabled ) );
 	}
 
+	/**
+	 * Handles the AJAX request to delete.
+	 *
+	 * @return void
+	 */
 	public function ajax_delete(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis' ) ) );

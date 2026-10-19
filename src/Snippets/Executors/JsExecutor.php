@@ -27,6 +27,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class JsExecutor {
 
 	/**
+	 * Renders.
+	 *
 	 * @param array<string, mixed> $snippet  Snippet manifest entry.
 	 * @param bool                 $in_footer Whether to print in the footer.
 	 */

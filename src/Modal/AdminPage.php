@@ -84,6 +84,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Registers admin tab.
+	 *
 	 * @param array<string, array{label: string, url: string}> $tabs Registered tabs.
 	 * @return array<string, array{label: string, url: string}>
 	 */
@@ -96,6 +98,11 @@ final class AdminPage {
 		return $tabs;
 	}
 
+	/**
+	 * Registers menu.
+	 *
+	 * @return void
+	 */
 	public function register_menu(): void {
 		add_submenu_page(
 			'aegis-dashboard',
@@ -108,6 +115,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Enqueues assets.
+	 *
 	 * @param string $hook_suffix Current admin page hook.
 	 */
 	public function enqueue_assets( string $hook_suffix ): void {
@@ -164,6 +173,11 @@ final class AdminPage {
 		);
 	}
 
+	/**
+	 * Ensures admin settings assets.
+	 *
+	 * @return void
+	 */
 	private function ensure_admin_settings_assets(): void {
 		if ( wp_style_is( 'aegis-admin-settings', 'registered' ) ) {
 			wp_enqueue_style( 'aegis-admin-settings' );
@@ -200,6 +214,11 @@ final class AdminPage {
 		wp_enqueue_script( 'aegis-admin-settings' );
 	}
 
+	/**
+	 * Renders.
+	 *
+	 * @return void
+	 */
 	public function render(): void {
 		$instances     = InstanceRepository::get_instances();
 		$modal_enabled = BlocksSettings::is_enabled( 'modal' );
@@ -294,6 +313,11 @@ final class AdminPage {
 		exit;
 	}
 
+	/**
+	 * Handles the AJAX request to toggle.
+	 *
+	 * @return void
+	 */
 	public function ajax_toggle(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis' ) ) );
@@ -317,6 +341,11 @@ final class AdminPage {
 		wp_send_json_success( array( 'enabled' => $enabled ) );
 	}
 
+	/**
+	 * Handles the AJAX request to delete.
+	 *
+	 * @return void
+	 */
 	public function ajax_delete(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis' ) ) );
@@ -340,6 +369,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Starterses.
+	 *
 	 * @return array<string, array{label: string, description: string, icon: string, pattern: ?string, feature: string, pro: bool, page_title: string}>
 	 */
 	private function starters(): array {
@@ -399,6 +430,9 @@ final class AdminPage {
 	}
 
 	/**
+	 * Starters content.
+	 *
+	 * @param string                                                                                                                                 $starter Starter.
 	 * @param array{pattern: ?string, page_title: string, feature: string, enable?: array<int, string>, enable_pro?: array<int, string>, pro?: bool} $config Starter config.
 	 */
 	private function starter_content( string $starter, array $config ): string {
@@ -428,6 +462,13 @@ final class AdminPage {
 		return $this->uniquify_modal_ids( $content );
 	}
 
+	/**
+	 * Patterns content.
+	 *
+	 * @param string $name Name.
+	 *
+	 * @return string
+	 */
 	private function pattern_content( string $name ): string {
 		if ( $name === '' || ! class_exists( WP_Block_Patterns_Registry::class ) ) {
 			return '';
@@ -458,6 +499,13 @@ final class AdminPage {
 		return trim( (string) ob_get_clean() );
 	}
 
+	/**
+	 * Uniquifies modal IDs.
+	 *
+	 * @param string $content Content.
+	 *
+	 * @return string
+	 */
 	private function uniquify_modal_ids( string $content ): string {
 		$blocks = parse_blocks( $content );
 		$this->replace_modal_ids( $blocks );
@@ -466,6 +514,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Replaces modal IDs.
+	 *
 	 * @param array<int, array<string, mixed>> $blocks Blocks.
 	 */
 	private function replace_modal_ids( array &$blocks ): void {
@@ -482,6 +532,13 @@ final class AdminPage {
 		}
 	}
 
+	/**
+	 * Enables feature.
+	 *
+	 * @param string $key Key.
+	 *
+	 * @return void
+	 */
 	private function enable_feature( string $key ): void {
 		$stored = get_option( BlocksSettings::OPTION, array() );
 		$stored = is_array( $stored ) ? $stored : array();
@@ -490,6 +547,11 @@ final class AdminPage {
 		BlocksSettings::flush_cache();
 	}
 
+	/**
+	 * Redirects error.
+	 *
+	 * @return void
+	 */
 	private function redirect_error(): void {
 		wp_safe_redirect( admin_url( 'admin.php?page=aegis-modals&aegis_modal_error=1' ) );
 		exit;

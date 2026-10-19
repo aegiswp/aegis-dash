@@ -38,6 +38,8 @@ final class Locations {
 	public const SHORTCODE_TAG = 'aegis_snippet';
 
 	/**
+	 * Typeses.
+	 *
 	 * @return array<string, string>
 	 */
 	public static function types(): array {
@@ -49,6 +51,13 @@ final class Locations {
 		);
 	}
 
+	/**
+	 * Normalizes type.
+	 *
+	 * @param string $type Type.
+	 *
+	 * @return string
+	 */
 	public static function normalize_type( string $type ): string {
 		if ( $type === 'html' ) {
 			return self::TYPE_CONTENT;
@@ -61,6 +70,13 @@ final class Locations {
 		return self::TYPE_CONTENT;
 	}
 
+	/**
+	 * Types label.
+	 *
+	 * @param string $type Type.
+	 *
+	 * @return string
+	 */
 	public static function type_label( string $type ): string {
 		$type   = self::normalize_type( $type );
 		$types  = self::types();
@@ -69,6 +85,8 @@ final class Locations {
 	}
 
 	/**
+	 * Phps locations.
+	 *
 	 * @return array<string, string>
 	 */
 	public static function php_locations(): array {
@@ -81,6 +99,8 @@ final class Locations {
 	}
 
 	/**
+	 * Contents locations.
+	 *
 	 * @return array<string, string>
 	 */
 	public static function content_locations(): array {
@@ -95,6 +115,8 @@ final class Locations {
 	}
 
 	/**
+	 * Csses locations.
+	 *
 	 * @return array<string, string>
 	 */
 	public static function css_locations(): array {
@@ -107,6 +129,8 @@ final class Locations {
 	}
 
 	/**
+	 * Jses locations.
+	 *
 	 * @return array<string, string>
 	 */
 	public static function js_locations(): array {
@@ -121,6 +145,8 @@ final class Locations {
 	}
 
 	/**
+	 * Locations help.
+	 *
 	 * @return array<string, string>
 	 */
 	public static function location_help(): array {
@@ -148,6 +174,13 @@ final class Locations {
 		);
 	}
 
+	/**
+	 * Helps for.
+	 *
+	 * @param string $location Location.
+	 *
+	 * @return string
+	 */
 	public static function help_for( string $location ): string {
 		$help = self::location_help();
 
@@ -157,6 +190,7 @@ final class Locations {
 	/**
 	 * Primary chooser cards for a snippet type (custom hooks stay in the select).
 	 *
+	 * @param string $type Type.
 	 * @return array<int, array{value: string, label: string, help: string, wide: bool}>
 	 */
 	public static function cards_for_type( string $type ): array {
@@ -188,6 +222,8 @@ final class Locations {
 	}
 
 	/**
+	 * Types badges.
+	 *
 	 * @return array<string, string>
 	 */
 	public static function type_badges(): array {
@@ -199,6 +235,13 @@ final class Locations {
 		);
 	}
 
+	/**
+	 * Starters.
+	 *
+	 * @param string $type Type.
+	 *
+	 * @return string
+	 */
 	public static function starter( string $type ): string {
 		return match ( self::normalize_type( $type ) ) {
 			self::TYPE_PHP => "<?php\n\n",
@@ -209,6 +252,8 @@ final class Locations {
 	}
 
 	/**
+	 * Fors editor.
+	 *
 	 * @param array<string, string> $custom_hooks Hook => description.
 	 * @return array<string, array<int, array{label: string, options: array<string, string>}>>
 	 */
@@ -288,6 +333,13 @@ final class Locations {
 		return $flat;
 	}
 
+	/**
+	 * Defaults location.
+	 *
+	 * @param string $type Type.
+	 *
+	 * @return string
+	 */
 	public static function default_location( string $type ): string {
 		return match ( self::normalize_type( $type ) ) {
 			self::TYPE_PHP => 'php_everywhere',
@@ -299,6 +351,8 @@ final class Locations {
 
 	/**
 	 * Stable filename-style id from a snippet title (hyphens kept).
+	 *
+	 * @param string $title Title.
 	 */
 	public static function id_from_title( string $title ): string {
 		$slug = sanitize_title( $title );
@@ -308,6 +362,13 @@ final class Locations {
 		return $slug !== '' ? $slug : 'snippet';
 	}
 
+	/**
+	 * Shortcodes markup.
+	 *
+	 * @param string $id Id.
+	 *
+	 * @return string
+	 */
 	public static function shortcode_markup( string $id ): string {
 		$id = trim( $id );
 
@@ -318,6 +379,13 @@ final class Locations {
 		return '[' . self::SHORTCODE_TAG . ' id="' . $id . '"]';
 	}
 
+	/**
+	 * Defaults shortcode.
+	 *
+	 * @param string $id Id.
+	 *
+	 * @return string
+	 */
 	public static function default_shortcode( string $id ): string {
 		$slug = sanitize_key( str_replace( '-', '', $id ) );
 
@@ -329,6 +397,8 @@ final class Locations {
 	}
 
 	/**
+	 * Migrates location.
+	 *
 	 * @param array<string, mixed> $snippet Snippet row.
 	 */
 	public static function migrate_location( array $snippet ): string {
@@ -377,6 +447,14 @@ final class Locations {
 		return $location !== '' ? $location : 'wp_head';
 	}
 
+	/**
+	 * Scopes from location.
+	 *
+	 * @param string $type Type.
+	 * @param string $location Location.
+	 *
+	 * @return string
+	 */
 	public static function scope_from_location( string $type, string $location ): string {
 		$type = self::normalize_type( $type );
 
@@ -409,6 +487,14 @@ final class Locations {
 		return 'frontend';
 	}
 
+	/**
+	 * Labels.
+	 *
+	 * @param string $location Location.
+	 * @param string $type Type.
+	 *
+	 * @return string
+	 */
 	public static function label( string $location, string $type = '' ): string {
 		$maps = array_merge(
 			self::php_locations(),
@@ -426,6 +512,13 @@ final class Locations {
 		return $location;
 	}
 
+	/**
+	 * Checks whether it is virtual.
+	 *
+	 * @param string $location Location.
+	 *
+	 * @return bool
+	 */
 	public static function is_virtual( string $location ): bool {
 		$maps = array_merge(
 			self::php_locations(),
@@ -439,6 +532,9 @@ final class Locations {
 
 	/**
 	 * Sanitize a shortcode tag.
+	 *
+	 * @param string $shortcode Shortcode.
+	 * @param string $fallback_id Fallback ID.
 	 */
 	public static function sanitize_shortcode( string $shortcode, string $fallback_id ): string {
 		$shortcode = sanitize_key( $shortcode );

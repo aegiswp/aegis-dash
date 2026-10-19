@@ -15,8 +15,9 @@ body.aegis-plugin-admin,
 	--aegis-accent-dim-20: var(--wpds-color-background-interactive-brand-weak-active, #e6eaf4);
 	--aegis-on-accent: var(--wpds-color-foreground-interactive-brand-strong, #fff);
 	--aegis-text: var(--wpds-color-foreground-content-neutral, #1e1e1e);
-	--aegis-text-secondary: var(--wpds-color-foreground-content-neutral-weak, #707070);
-	--aegis-text-muted: var(--wpds-color-foreground-content-neutral-weak, #707070);
+	/* Darker than the WordPress weak-neutral token (#707070), which falls below 4.5:1 on grey and tinted panels. */
+	--aegis-text-secondary: #5e5e5e;
+	--aegis-text-muted: #5e5e5e;
 	--aegis-border: var(--wpds-color-stroke-surface-neutral, #dbdbdb);
 	--aegis-border-subtle: var(--wpds-color-stroke-surface-neutral-weak, #f0f0f0);
 	--aegis-surface: var(--wpds-color-background-surface-neutral-strong, #fff);

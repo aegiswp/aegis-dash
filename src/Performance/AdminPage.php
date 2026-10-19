@@ -29,17 +29,33 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class AdminPage {
 
-	/** @var \Aegis\Plugin\Admin\Renderer|null */
+	/**
+	 * Shared admin page renderer.
+	 *
+	 * @var \Aegis\Plugin\Admin\Renderer|null
+	 */
 	private $renderer = null;
 
+	/**
+	 * Admin page hook suffix.
+	 *
+	 * @var string
+	 */
 	private string $hook_suffix = '';
 
+	/**
+	 * Initializes.
+	 *
+	 * @return void
+	 */
 	public function init(): void {
 		add_action( 'admin_menu', array( $this, 'register_menu' ) );
 		add_filter( 'aegis_admin_tabs', array( $this, 'register_admin_tab' ) );
 	}
 
 	/**
+	 * Registers admin tab.
+	 *
 	 * @param array<string, array{label: string, url: string}> $tabs Registered tabs.
 	 * @return array<string, array{label: string, url: string}>
 	 */
@@ -52,6 +68,11 @@ final class AdminPage {
 		return $tabs;
 	}
 
+	/**
+	 * Registers menu.
+	 *
+	 * @return void
+	 */
 	public function register_menu(): void {
 		$this->hook_suffix = (string) add_submenu_page(
 			'aegis-dashboard',
@@ -67,12 +88,18 @@ final class AdminPage {
 				"load-{$this->hook_suffix}",
 				static function (): void {
 					global $title;
+					// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- sets the admin page title core prints.
 					$title = __( 'Performance', 'aegis' );
 				}
 			);
 		}
 	}
 
+	/**
+	 * Renders.
+	 *
+	 * @return void
+	 */
 	public function render(): void {
 		$options  = BlocksSettings::get_settings();
 		$renderer = $this->renderer();
@@ -90,6 +117,11 @@ final class AdminPage {
 		<?php
 	}
 
+	/**
+	 * Renderers.
+	 *
+	 * @return \Aegis\Plugin\Admin\Renderer
+	 */
 	private function renderer(): \Aegis\Plugin\Admin\Renderer {
 		if ( null === $this->renderer ) {
 			$this->renderer = new \Aegis\Plugin\Admin\Renderer();

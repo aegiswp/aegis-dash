@@ -27,6 +27,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class YoastAdapter implements SeoAdapterInterface {
 
+	/**
+	 * Checks whether it is active.
+	 *
+	 * @return bool
+	 */
 	public static function is_active(): bool {
 		if ( class_exists( Yoast::class ) ) {
 			return Yoast::is_plugin_active();
@@ -41,19 +46,36 @@ final class YoastAdapter implements SeoAdapterInterface {
 			|| defined( 'WPSEO_VIDEO_FILE' );
 	}
 
+	/**
+	 * Gets slug.
+	 *
+	 * @return string
+	 */
 	public static function get_slug(): string {
 		return 'yoast_seo';
 	}
 
+	/**
+	 * Gets label.
+	 *
+	 * @return string
+	 */
 	public static function get_label(): string {
 		return 'Yoast SEO';
 	}
 
+	/**
+	 * Registers hooks.
+	 *
+	 * @return void
+	 */
 	public function register_hooks(): void {
-		add_filter( 'wpseo_schema_graph', [ $this, 'filter_schema_graph' ], 20, 2 );
+		add_filter( 'wpseo_schema_graph', array( $this, 'filter_schema_graph' ), 20, 2 );
 	}
 
 	/**
+	 * Filters schema graph.
+	 *
 	 * @param array<int, array<string, mixed>> $graph   Schema graph.
 	 * @param mixed                            $context Yoast context object.
 	 * @return array<int, array<string, mixed>>

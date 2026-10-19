@@ -28,10 +28,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class PhpExecutor {
 
-	/** @var string|null */
+	/**
+	 * ID of the PHP snippet currently running.
+	 *
+	 * @var string|null
+	 */
 	private static ?string $running_id = null;
 
 	/**
+	 * Renders.
+	 *
 	 * @param array<string, mixed> $snippet Snippet manifest entry.
 	 */
 	public function render( array $snippet ): void {

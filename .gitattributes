@@ -86,8 +86,10 @@ CODE_OF_CONDUCT.md export-ignore
 AGENTS.md export-ignore
 CLAUDE.md export-ignore
 STUDIO.md export-ignore
-assets/admin/src/ export-ignore
+assets/admin/src/index.js export-ignore
 assets/editor/src/ export-ignore
+assets/editor/*.tsx export-ignore
+assets/editor/*.scss export-ignore
 src/Blocks/*/*.js.map export-ignore
 src/Blocks/*/*.css.map export-ignore
 src/Blocks/*/index.tsx export-ignore
@@ -109,6 +111,6 @@ auth.json export-ignore
 *.code-workspace export-ignore
 docker-compose*.yml export-ignore
 docker-compose*.yaml export-ignore
-aegis/ export-ignore
+/aegis/ export-ignore
 aegis.zip export-ignore
 aegis.zip.sha256 export-ignore

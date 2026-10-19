@@ -6,18 +6,20 @@ System requirements for the Aegis companion plugin.
 
 | Requirement | Minimum Version |
 |-------------|-----------------|
-| WordPress | 6.9 or later |
-| PHP | 7.4 or later |
-| MySQL | 5.7 or later (or MariaDB 10.3+) |
+| WordPress | 7.0 or later |
+| PHP | 8.1 or later |
+| Aegis theme | 1.0.0 or later, installed and active (required) |
+
+The plugin code uses PHP 8.1 syntax (for example, `match` expressions), so it cannot run on older PHP versions. The Aegis theme it depends on also requires WordPress 7.0+ and PHP 8.1+.
 
 ### PHP Extensions
 
-- **Required:** `json`, `mbstring`
-- **Recommended:** `openssl`, `curl`, `zip`
+- **Required:** `json`
+- **Recommended:** `openssl` (used to encrypt stored integration secrets; without it, secrets are stored unencrypted)
 
 ## Theme Requirements
 
-The Aegis plugin **requires** the Aegis theme. It will not bootstrap on other themes.
+The Aegis plugin **requires** the Aegis theme. On any other theme it shows an admin notice and loads nothing except its updater, so it can still receive updates. If the theme is older than 1.0.0, the plugin loads but shows a notice recommending an update.
 
 | Product | Requirement |
 |---------|-------------|
@@ -35,7 +37,7 @@ Install and activate the Aegis theme **before** activating the plugin.
 | npm | 9 or later |
 | Composer | 2 or later (if building from source) |
 
-See [[../development/building-assets|Building Assets]] for build commands.
+See [Building Assets](../development/building-assets.md) for build commands.
 
 ## Browser Support
 
@@ -44,4 +46,4 @@ Admin UI supports modern browsers (Chrome, Firefox, Safari, Edge — last two ma
 ## Next Steps
 
 - [[installation]] — Install the plugin
-- [[../../themes/aegis/docs/getting-started/requirements|Theme Requirements]]
+- [Theme Requirements](../../../../themes/aegis/docs/getting-started/requirements.md)

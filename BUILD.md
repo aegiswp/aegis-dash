@@ -1,37 +1,25 @@
-# Aegis Build Commands
+# Aegis Plugin Build
 
-## Theme (`wp-content/themes/aegis`)
+Map, Modal, the admin dashboard, and `core/video` editor extensions. The plugin requires the Aegis theme.
 
-Templates, patterns, style variations, framework bootstrap, and theme-owned custom blocks.
+## Requirements
 
-```bash
-cd wp-content/themes/aegis
-composer install          # PHP dependencies (framework, utilities)
-composer install --no-dev # Theme Directory / production ZIP
-npm install
-npm run build             # Theme blocks → src/Blocks/
-npm run dev               # Watch mode
-```
+- Node 22.13 or later and npm 10 or later (`.nvmrc`: 22)
+- PHP 8.1 or later and Composer 2 (PHPCS only)
 
-Theme blocks: countdown, slider, slide, toggle, toggle-content, related-posts. Video uses `core/video` (framework enhancements).
-
-Cross-reference: [`wp-content/themes/aegis/BUILD.md`](../themes/aegis/BUILD.md)
-
-## Plugin (`wp-content/plugins/aegis`)
-
-Map, Modal, admin dashboard, and `core/video` editor extensions. Requires the Aegis theme.
+## Commands
 
 ```bash
 cd wp-content/plugins/aegis
 npm ci
 composer install          # PHPCS / WPCS (dev only; not shipped in release zips)
-npm run build             # Blocks + admin + video editor
-npm run build:blocks      # src/Blocks/map and src/Blocks/modal only
+npm run build             # Admin + video editor
 npm run build:admin       # assets/admin/build
 npm run build:editor      # assets/editor/build/video-editor.js
+npm run lint              # ESLint (video editor) and package.json lint
+composer lint             # PHPCS
 npm run translate         # languages/aegis.pot (requires `wp` on PATH)
 npm run translate:studio  # languages/aegis.pot (WordPress Studio)
-composer lint             # PHPCS
 ```
 
 Development watch:
@@ -41,20 +29,26 @@ npm run start:admin
 npm run start:editor
 ```
 
-Compiled assets are committed for Studio/local use when Node is unavailable. Re-run `npm run build` after changing block or admin sources.
+Map and Modal block assets (`src/Blocks/map/` and `src/Blocks/modal/`: `index.js`, `view.js`, `style.css`) are hand-maintained and not part of the build. Edit them directly.
 
-Release packaging uses `.distignore` (and matching `.gitattributes` `export-ignore`). See `.github/WORKFLOWS.md`.
+Compiled assets are committed so the plugin works on sites where Node isn't available. Run `npm run build` after changing admin or video editor sources.
+
+Release packaging uses `.distignore` (and matching `.gitattributes` `export-ignore`). The runtime loads classes through `src/autoload.php`, so the release zip has no Composer `vendor/`. See `.github/WORKFLOWS.md`.
+
+## Theme Build
+
+The theme builds its own blocks (countdown, slider, slide, toggle, toggle-content, related-posts). See [`themes/aegis/BUILD.md`](../../themes/aegis/BUILD.md).
 
 ## Verification
 
-With the Aegis theme and plugin active, confirm Map and Modal blocks appear in the inserter and the **Aegis** admin menu loads.
+With the Aegis theme and plugin active, confirm the Map and Modal blocks appear in the inserter and the **Aegis** admin menu loads.
 
 With the theme only (plugin deactivated), theme blocks still register; Map, Modal, and the Aegis dashboard are unavailable.
 
-The plugin does not register on non-Aegis themes.
+The plugin does not load on other themes.
 
 ## Documentation
 
 - [Plugin docs](docs/home.md)
-- [Theme docs](../themes/aegis/docs/home.md)
+- [Theme docs](../../themes/aegis/docs/home.md)
 - [Pro docs](../aegis-pro/docs/home.md)

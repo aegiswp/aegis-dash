@@ -4,7 +4,11 @@ Technical architecture of the Aegis companion plugin.
 
 ## Bootstrap
 
-`aegis.php` defines constants, loads Composer autoload, and requires config files in order:
+`aegis.php` defines constants (`DIR`, `FILE`, `VERSION`, `MIN_THEME_VERSION`) and loads the plugin's own PSR-4 autoloader, `src/autoload.php`. It does not use Composer at runtime. It then requires `config/updater.php`, which starts `Admin\GitHubUpdater`. This happens **before** the theme check, so the GitHub updater runs even without the Aegis theme.
+
+Next, the plugin checks that the Aegis theme is active. Without it, bootstrap stops there and an admin notice is shown. If the theme is older than `MIN_THEME_VERSION` (1.0.0), the plugin still loads but shows a notice recommending an update.
+
+With the theme active, the feature configs load in this order:
 
 ```
 config/coauthors.php
@@ -12,10 +16,11 @@ config/map.php
 config/analytics.php
 config/blocks.php / blocks-registrar.php
 config/modal.php
-config/injection.php / injection-integrations.php
+config/injection.php (requires injection-integrations.php)
 config/hooks.php
 config/snippets.php
 config/visibility-presets.php
+config/license.php
 config/conditionals.php / conditionals-renderer.php
 config/integrations.php
 config/connectors.php
@@ -30,7 +35,7 @@ config/woocommerce-patterns.php
 config/activation-redirect.php
 ```
 
-On load, the plugin verifies the Aegis theme is active. Without it, bootstrap stops and an admin notice is shown.
+`config/license.php` registers the free **License** (Get Pro) page on `after_setup_theme`. The page is skipped when Aegis Pro is active, because Pro replaces it with its license screen on the same `aegis-license` slug.
 
 `aegis.php` also loads the plugin text domain (`aegis`) from `languages/` on `init`. Plugin UI strings ship in `languages/aegis.pot`. They are not merged into the theme POT. See [[building-assets#translations]].
 
@@ -43,9 +48,9 @@ On load, the plugin verifies the Aegis theme is active. Without it, bootstrap st
 
 | Module | Responsibility |
 |--------|----------------|
-| `Admin/` | Menu, Renderer, AdminTabs, PageLoader (AJAX screen fragments) |
+| `Admin/` | Menu, Renderer, AdminTabs, PageLoader (AJAX screen fragments), GitHubUpdater (native WordPress updates from the `aegis.zip` asset of the latest GitHub release; repository filterable with `aegis_plugin_update_repository`) |
 | `Analytics/` | Tracker, Connectors panel, Settings |
-| `Blocks/` | Registrar, AdminPage, Settings (Map/Modal metadata only) |
+| `Blocks/` | Registrar, AdminPage, SettingsController, VideoSchema, and Settings. `Blocks\Settings` owns the whole `aegis_blocks` option: every block feature toggle (theme blocks, plugin blocks, and core block extensions such as Query Loop) plus the **Aegis → Performance** keys (`embed_facades`, `perf_*`) |
 | `Conditionals/` | Evaluator, AdminPage, PostContentRenderer, SmartConditionsEvaluator, IntegrationsPanel (plugin extras on **Aegis → Integrations**). Posts and hook patterns share `should_render_conditions()`. User extras include status, role, capability (`current_user_can` on a normalized slug), specific users, and Pro user meta. Schedule extras parse naive datetimes with `DateTimeImmutable` in an IANA zone (or the site timezone); non-IANA saved zones fall back to the site timezone. Image Source extras are Pro (`AegisPro\Query\ImageSource`). Viewport/a11y classes go on the existing post-content root (`Visibility::apply_classes()`); hook patterns wrap (`Visibility::wrap()`). |
 | `Connectors/` | Connectors admin (BunnyCDN, Maps, Analytics panels) |
 | `General/` | General settings admin (SVG upload) |
@@ -61,10 +66,12 @@ On load, the plugin verifies the Aegis theme is active. Without it, bootstrap st
 | `Snippets/` | Manager, Storage, Loader, Executors |
 | `Patterns/` | `CommercePatternRegistrar` — gated WooCommerce and wishlist patterns |
 | `Performance/` | FrontendOptimizations, Performance admin page |
+| `License/` | `AdminPage`: free **License** / Get Pro screen (`aegis-license`), registered only when Aegis Pro is inactive |
+| `Utilities/` | `UserAgent`: device and browser matching for conditional logic rules |
 
 ## CommercePatternRegistrar
 
-See [[../features/plugin-patterns#commercepatternregistrar|Plugin Patterns — CommercePatternRegistrar]] for dependency checks, init priority, and slug registration.
+See [Plugin Patterns — CommercePatternRegistrar](../features/plugin-patterns.md#commercepatternregistrar) for dependency checks, init priority, and slug registration.
 
 ## Block Registration Model
 
@@ -96,4 +103,4 @@ The plugin reads and writes settings via `Settings\Repository`. The Aegis framew
 
 - [[building-assets]] — Build commands and translations
 - [[file-structure]] — Directory layout
-- [[../../themes/aegis/docs/development/architecture|Theme Architecture]]
+- [Theme Architecture](../../../../themes/aegis/docs/development/architecture.md)

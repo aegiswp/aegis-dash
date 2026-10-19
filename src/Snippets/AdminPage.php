@@ -85,8 +85,6 @@ use function wp_unslash;
 use function wp_strip_all_tags;
 use function check_ajax_referer;
 use function header;
-use const JSON_PRETTY_PRINT;
-use const JSON_UNESCAPED_SLASHES;
 use function sprintf;
 use function _n;
 use function json_decode;
@@ -94,6 +92,8 @@ use function array_map;
 use function array_filter;
 use function array_keys;
 use function explode;
+use const JSON_PRETTY_PRINT;
+use const JSON_UNESCAPED_SLASHES;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -104,9 +104,18 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class AdminPage {
 
-	/** @var \Aegis\Plugin\Admin\Renderer|null */
+	/**
+	 * Shared admin page renderer.
+	 *
+	 * @var \Aegis\Plugin\Admin\Renderer|null
+	 */
 	private $renderer = null;
 
+	/**
+	 * Settings controller.
+	 *
+	 * @var SettingsController
+	 */
 	private SettingsController $settings_controller;
 
 	/**
@@ -133,6 +142,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Registers admin tab.
+	 *
 	 * @param array<string, array{label: string, url: string}> $tabs Registered tabs.
 	 * @return array<string, array{label: string, url: string}>
 	 */
@@ -145,6 +156,11 @@ final class AdminPage {
 		return $tabs;
 	}
 
+	/**
+	 * Registers menu.
+	 *
+	 * @return void
+	 */
 	public function register_menu(): void {
 		add_submenu_page(
 			'aegis-dashboard',
@@ -156,6 +172,11 @@ final class AdminPage {
 		);
 	}
 
+	/**
+	 * Renderers.
+	 *
+	 * @return \Aegis\Plugin\Admin\Renderer
+	 */
 	private function renderer(): \Aegis\Plugin\Admin\Renderer {
 		if ( null === $this->renderer ) {
 			$this->renderer = new \Aegis\Plugin\Admin\Renderer();
@@ -165,6 +186,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Filters enabled locations.
+	 *
 	 * @param array<string, array<string, string>> $locations Grouped locations.
 	 * @return array<string, array<string, string>>
 	 */
@@ -188,6 +211,13 @@ final class AdminPage {
 		);
 	}
 
+	/**
+	 * Enqueues assets.
+	 *
+	 * @param string $hook_suffix Hook suffix.
+	 *
+	 * @return void
+	 */
 	public function enqueue_assets( string $hook_suffix ): void {
 		unset( $hook_suffix );
 
@@ -314,6 +344,11 @@ final class AdminPage {
 		}
 	}
 
+	/**
+	 * Renders safe mode banner.
+	 *
+	 * @return void
+	 */
 	public function render_safe_mode_banner(): void {
 		if ( ! Settings::is_safe_mode() || ! current_user_can( 'manage_options' ) ) {
 			return;
@@ -343,6 +378,11 @@ final class AdminPage {
 		<?php
 	}
 
+	/**
+	 * Handles the AJAX request to toggle snippet.
+	 *
+	 * @return void
+	 */
 	public function ajax_toggle_snippet(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis' ) ) );
@@ -360,6 +400,11 @@ final class AdminPage {
 		wp_send_json_success( array( 'enabled' => $enabled ) );
 	}
 
+	/**
+	 * Handles the AJAX request to import snippets.
+	 *
+	 * @return void
+	 */
 	public function ajax_import_snippets(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis' ) ) );
@@ -387,6 +432,11 @@ final class AdminPage {
 		);
 	}
 
+	/**
+	 * Handles download.
+	 *
+	 * @return void
+	 */
 	public function handle_download(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'Unauthorized', 'aegis' ) );
@@ -404,6 +454,11 @@ final class AdminPage {
 		$this->send_snippet_download( $payload, 'aegis-snippet-' . sanitize_file_name( $id ) . '.json' );
 	}
 
+	/**
+	 * Handles export.
+	 *
+	 * @return void
+	 */
 	public function handle_export(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'Unauthorized', 'aegis' ) );
@@ -415,7 +470,10 @@ final class AdminPage {
 	}
 
 	/**
+	 * Sends snippet download.
+	 *
 	 * @param array<string, mixed> $payload Export payload.
+	 * @param string               $filename Filename.
 	 */
 	private function send_snippet_download( array $payload, string $filename ): void {
 		nocache_headers();
@@ -425,6 +483,11 @@ final class AdminPage {
 		exit;
 	}
 
+	/**
+	 * Handles the AJAX request to lint PHP.
+	 *
+	 * @return void
+	 */
 	public function ajax_lint_php(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis' ) ) );
@@ -492,6 +555,11 @@ final class AdminPage {
 		wp_send_json_success( array( 'errors' => $errors ) );
 	}
 
+	/**
+	 * Ensures admin settings assets.
+	 *
+	 * @return void
+	 */
 	private function ensure_admin_settings_assets(): void {
 		if ( wp_style_is( 'aegis-admin-settings', 'registered' ) ) {
 			wp_enqueue_style( 'aegis-admin-settings' );
@@ -527,6 +595,11 @@ final class AdminPage {
 		wp_enqueue_script( 'aegis-admin-settings' );
 	}
 
+	/**
+	 * Handles save.
+	 *
+	 * @return void
+	 */
 	public function handle_save(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'Unauthorized', 'aegis' ) );
@@ -596,6 +669,11 @@ final class AdminPage {
 		exit;
 	}
 
+	/**
+	 * Handles delete.
+	 *
+	 * @return void
+	 */
 	public function handle_delete(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'Unauthorized', 'aegis' ) );
@@ -613,6 +691,11 @@ final class AdminPage {
 		exit;
 	}
 
+	/**
+	 * Handles settings save.
+	 *
+	 * @return void
+	 */
 	public function handle_settings_save(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'Unauthorized', 'aegis' ) );
@@ -622,10 +705,23 @@ final class AdminPage {
 
 		$this->settings_controller->persist_settings( wp_unslash( $_POST ) );
 
-		wp_safe_redirect( add_query_arg( array( 'tab' => 'settings', 'settings' => '1' ), admin_url( 'admin.php?page=aegis-snippets' ) ) );
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'tab' => 'settings',
+					'settings' => '1',
+				),
+				admin_url( 'admin.php?page=aegis-snippets' )
+			)
+		);
 		exit;
 	}
 
+	/**
+	 * Handles regenerate safe mode token.
+	 *
+	 * @return void
+	 */
 	public function handle_regenerate_safe_mode_token(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'Unauthorized', 'aegis' ) );
@@ -633,10 +729,23 @@ final class AdminPage {
 
 		check_admin_referer( 'aegis_regenerate_safe_mode_token' );
 		Settings::regenerate_safe_mode_token();
-		wp_safe_redirect( add_query_arg( array( 'tab' => 'settings', 'token' => '1' ), admin_url( 'admin.php?page=aegis-snippets' ) ) );
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'tab' => 'settings',
+					'token' => '1',
+				),
+				admin_url( 'admin.php?page=aegis-snippets' )
+			)
+		);
 		exit;
 	}
 
+	/**
+	 * Handles disable safe mode.
+	 *
+	 * @return void
+	 */
 	public function handle_disable_safe_mode(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'Unauthorized', 'aegis' ) );
@@ -648,6 +757,11 @@ final class AdminPage {
 		exit;
 	}
 
+	/**
+	 * Renders.
+	 *
+	 * @return void
+	 */
 	public function render(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
@@ -699,6 +813,11 @@ final class AdminPage {
 		<?php
 	}
 
+	/**
+	 * Renders list toolbar.
+	 *
+	 * @return void
+	 */
 	private function render_list_toolbar(): void {
 		$create_url = admin_url( 'admin.php?page=aegis-snippets&edit=new' );
 		$export_url = wp_nonce_url( admin_url( 'admin-post.php?action=aegis_export_snippets' ), 'aegis_export_snippets' );
@@ -725,6 +844,11 @@ final class AdminPage {
 		<?php
 	}
 
+	/**
+	 * Renders empty.
+	 *
+	 * @return void
+	 */
 	private function render_empty(): void {
 		$create_url = admin_url( 'admin.php?page=aegis-snippets&edit=new' );
 		?>
@@ -742,6 +866,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Renders settings screen.
+	 *
 	 * @param array<string, mixed>                 $settings  Snippet settings.
 	 * @param array<string, array<string, string>> $locations Grouped locations.
 	 */
@@ -763,6 +889,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Renders settings panel.
+	 *
 	 * @param array<string, bool> $settings Snippet settings.
 	 */
 	private function render_settings_panel( array $settings ): void {
@@ -859,6 +987,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Renders safe mode panel.
+	 *
 	 * @param array<string, mixed> $settings Snippet settings.
 	 */
 	private function render_safe_mode_panel( array $settings ): void {
@@ -911,6 +1041,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Renders list.
+	 *
 	 * @param array<int, array<string, mixed>> $snippets Snippet list.
 	 */
 	private function render_list( array $snippets ): void {
@@ -1081,6 +1213,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Renders snippet table row.
+	 *
 	 * @param array<string, mixed> $snippet Snippet row.
 	 */
 	private function render_snippet_table_row( array $snippet ): void {
@@ -1094,8 +1228,8 @@ final class AdminPage {
 		$priority     = (int) ( $snippet['priority'] ?? 10 );
 		$tag_list     = array_values( array_filter( array_map( 'strval', (array) ( $snippet['tags'] ?? array() ) ) ) );
 		$search       = strtolower( implode( ' ', array_filter( array( (string) ( $snippet['title'] ?? '' ), $note, $group, implode( ' ', $tag_list ) ) ) ) );
-		$created      = strtotime( (string) ( $snippet['created_at'] ?? '' ) ) ?: 0;
-		$updated      = strtotime( (string) ( $snippet['updated_at'] ?? $snippet['created_at'] ?? '' ) ) ?: 0;
+		$created      = (int) strtotime( (string) ( $snippet['created_at'] ?? '' ) );
+		$updated      = (int) strtotime( (string) ( $snippet['updated_at'] ?? $snippet['created_at'] ?? '' ) );
 		$paused       = ! $enabled && $error !== '';
 		$runs_at      = $location_key === 'shortcode'
 			? Locations::shortcode_markup( $id )
@@ -1171,6 +1305,14 @@ final class AdminPage {
 		<?php
 	}
 
+	/**
+	 * Gets location label.
+	 *
+	 * @param string $hook Hook.
+	 * @param string $type Type.
+	 *
+	 * @return string
+	 */
 	private function get_location_label( string $hook, string $type = '' ): string {
 		if ( $hook === '' ) {
 			return '—';
@@ -1191,6 +1333,13 @@ final class AdminPage {
 		return $hook;
 	}
 
+	/**
+	 * Formats list date.
+	 *
+	 * @param string $iso Iso.
+	 *
+	 * @return string
+	 */
 	private function format_list_date( string $iso ): string {
 		if ( $iso === '' ) {
 			return '—';
@@ -1211,6 +1360,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Renders location reference.
+	 *
 	 * @param array<string, array<string, string>> $locations Grouped locations.
 	 */
 	private function render_location_reference( array $locations ): void {
@@ -1229,7 +1380,11 @@ final class AdminPage {
 			<?php $this->renderer()->render_section_header( __( 'Available Locations', 'aegis' ), __( 'These hooks appear as custom run locations for Content and PHP snippets. Header, shortcode, CSS, and JavaScript locations are always available.', 'aegis' ), true, 'location' ); ?>
 			<input type="hidden" name="enabled_locations[]" value="" />
 			<?php foreach ( $locations as $group => $hooks ) : ?>
-				<?php if ( empty( $hooks ) ) : continue; endif; ?>
+				<?php
+				if ( empty( $hooks ) ) :
+					continue;
+endif;
+				?>
 				<div class="aegis-hooks-group is-collapsed" data-location-group="<?php echo esc_attr( $group ); ?>">
 					<div class="aegis-hooks-group-header">
 						<span class="dashicons <?php echo esc_attr( $icons[ $group ] ?? 'dashicons-admin-generic' ); ?>"></span>
@@ -1255,7 +1410,9 @@ final class AdminPage {
 	}
 
 	/**
-	 * @param array<string, mixed>|null               $snippet   Snippet being edited.
+	 * Renders editor.
+	 *
+	 * @param array<string, mixed>|null            $snippet   Snippet being edited.
 	 * @param array<string, array<string, string>> $locations Grouped locations.
 	 */
 	private function render_editor( ?array $snippet, array $locations ): void {
@@ -1418,7 +1575,10 @@ final class AdminPage {
 	}
 
 	/**
+	 * Renders location options.
+	 *
 	 * @param array<int, array{label: string, options: array<string, string>}> $groups Location groups.
+	 * @param string                                                           $selected Selected.
 	 */
 	private function render_location_options( array $groups, string $selected ): void {
 		foreach ( $groups as $group ) {
@@ -1448,6 +1608,14 @@ final class AdminPage {
 		}
 	}
 
+	/**
+	 * Renders location cards.
+	 *
+	 * @param string $type Type.
+	 * @param string $selected Selected.
+	 *
+	 * @return void
+	 */
 	private function render_location_cards( string $type, string $selected ): void {
 		foreach ( Locations::cards_for_type( $type ) as $card ) {
 			$classes = 'aegis-snippet-location-card';

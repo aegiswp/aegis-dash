@@ -40,6 +40,8 @@ final class AdminPage {
 
 	/**
 	 * Settings AJAX controller.
+	 *
+	 * @var SettingsController
 	 */
 	private SettingsController $controller;
 
@@ -67,12 +69,12 @@ final class AdminPage {
 	 * Register hooks.
 	 */
 	public function init(): void {
-		add_action( 'admin_menu', [ $this, 'register_menu' ] );
-		add_action( 'admin_init', [ $this, 'register_settings' ] );
-		add_action( 'update_option_' . Settings::OPTION, [ $this, 'flush_dependent_caches' ] );
-		add_action( 'add_option_' . Settings::OPTION, [ $this, 'flush_dependent_caches' ] );
-		add_action( 'wp_ajax_aegis_save_settings', [ $this->controller, 'ajax_save_settings' ] );
-		add_filter( 'aegis_admin_tabs', [ $this, 'register_admin_tab' ] );
+		add_action( 'admin_menu', array( $this, 'register_menu' ) );
+		add_action( 'admin_init', array( $this, 'register_settings' ) );
+		add_action( 'update_option_' . Settings::OPTION, array( $this, 'flush_dependent_caches' ) );
+		add_action( 'add_option_' . Settings::OPTION, array( $this, 'flush_dependent_caches' ) );
+		add_action( 'wp_ajax_aegis_save_settings', array( $this->controller, 'ajax_save_settings' ) );
+		add_filter( 'aegis_admin_tabs', array( $this, 'register_admin_tab' ) );
 	}
 
 	/**
@@ -100,7 +102,7 @@ final class AdminPage {
 			__( 'Conditionals', 'aegis' ),
 			'manage_options',
 			'aegis-settings',
-			[ $this, 'render' ]
+			array( $this, 'render' )
 		);
 	}
 
@@ -111,11 +113,11 @@ final class AdminPage {
 		register_setting(
 			'aegis_conditional_logic_group',
 			Settings::OPTION,
-			[
+			array(
 				'type'              => 'array',
-				'sanitize_callback' => [ Settings::class, 'sanitize' ],
+				'sanitize_callback' => array( Settings::class, 'sanitize' ),
 				'default'           => Settings::DEFAULTS,
-			]
+			)
 		);
 	}
 

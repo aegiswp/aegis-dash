@@ -38,9 +38,18 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class AdminPage {
 
-	/** @var \Aegis\Plugin\Admin\Renderer|null */
+	/**
+	 * Shared admin page renderer.
+	 *
+	 * @var \Aegis\Plugin\Admin\Renderer|null
+	 */
 	private $renderer = null;
 
+	/**
+	 * Renderers.
+	 *
+	 * @return \Aegis\Plugin\Admin\Renderer
+	 */
 	private function renderer(): \Aegis\Plugin\Admin\Renderer {
 		if ( null === $this->renderer ) {
 			$this->renderer = new \Aegis\Plugin\Admin\Renderer();
@@ -49,6 +58,11 @@ final class AdminPage {
 		return $this->renderer;
 	}
 
+	/**
+	 * Initializes.
+	 *
+	 * @return void
+	 */
 	public function init(): void {
 		add_action( 'admin_menu', array( $this, 'register_menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
@@ -86,6 +100,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Registers admin tab.
+	 *
 	 * @param array<string, array{label: string, url: string}> $tabs Registered tabs.
 	 * @return array<string, array{label: string, url: string}>
 	 */
@@ -98,6 +114,11 @@ final class AdminPage {
 		return $tabs;
 	}
 
+	/**
+	 * Registers menu.
+	 *
+	 * @return void
+	 */
 	public function register_menu(): void {
 		$hook = add_submenu_page(
 			'aegis-dashboard',
@@ -113,12 +134,18 @@ final class AdminPage {
 				"load-{$hook}",
 				static function (): void {
 					global $title;
+					// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- sets the admin page title core prints.
 					$title = __( 'Connectors', 'aegis' );
 				}
 			);
 		}
 	}
 
+	/**
+	 * Renders.
+	 *
+	 * @return void
+	 */
 	public function render(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You do not have permission to access this page.', 'aegis' ) );

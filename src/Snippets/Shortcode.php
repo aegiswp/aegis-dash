@@ -29,13 +29,23 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Shortcode {
 
+	/**
+	 * Visibility condition evaluator.
+	 *
+	 * @var Evaluator
+	 */
 	private Evaluator $evaluator;
 
+	/**
+	 * Constructor.
+	 */
 	public function __construct() {
 		$this->evaluator = new Evaluator();
 	}
 
 	/**
+	 * Renders.
+	 *
 	 * @param array<string, string>|string $atts    Shortcode attributes.
 	 * @param string|null                  $content Enclosed content.
 	 */
@@ -90,6 +100,13 @@ final class Shortcode {
 		return $output;
 	}
 
+	/**
+	 * Notices.
+	 *
+	 * @param string $message Message.
+	 *
+	 * @return string
+	 */
 	private function notice( string $message ): string {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return '';

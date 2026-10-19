@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 use Aegis\Framework\ServiceProvider;
 
-defined('ABSPATH') || exit;
+defined( 'ABSPATH' ) || exit;
 
 if ( isset( $attributes['isEnabled'] ) && ! $attributes['isEnabled'] ) {
 	return;
@@ -196,19 +196,19 @@ $wrapper_class = implode( ' ', $wrapper_classes );
 $close_button_svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
 $default_trigger_icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M18 4H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H6V6h12v12z"/></svg>';
 
-$allowed_svg = [
-	'svg'  => [
+$allowed_svg = array(
+	'svg'  => array(
 		'xmlns'       => true,
 		'viewbox'     => true,
 		'width'       => true,
 		'height'      => true,
 		'aria-hidden' => true,
 		'focusable'   => true,
-	],
-	'path' => [
+	),
+	'path' => array(
 		'd' => true,
-	],
-];
+	),
+);
 
 $show_click_trigger = in_array( $trigger_type, $click_triggers, true )
 	&& isset( $trigger_features[ $trigger_type ] )
@@ -260,7 +260,7 @@ $show_click_trigger = in_array( $trigger_type, $click_triggers, true )
 			>
 				<img
 					src="<?php echo esc_url( $trigger_image_url ); ?>"
-					alt="<?php echo esc_attr( $trigger_image_alt ?: $trigger_text ); ?>"
+					alt="<?php echo esc_attr( $trigger_image_alt ? $trigger_image_alt : $trigger_text ); ?>"
 					class="aegis-modal-trigger__image"
 				/>
 			</button>

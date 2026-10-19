@@ -61,7 +61,7 @@ final class InstanceRepository {
 	public const COUNT_CACHE_KEY = 'aegis_modal_block_count_v4';
 
 	/**
-	 * triggerType attribute => Blocks settings key.
+	 * Maps each triggerType attribute value to its Blocks settings key.
 	 *
 	 * @var array<string, string>
 	 */
@@ -96,6 +96,11 @@ final class InstanceRepository {
 		'modal_device_visibility',
 	);
 
+	/**
+	 * Initializes.
+	 *
+	 * @return void
+	 */
 	public static function init(): void {
 		add_action( 'save_post', array( self::class, 'flush_on_save' ), 20, 1 );
 		add_action( 'deleted_post', array( self::class, 'flush' ) );
@@ -104,6 +109,8 @@ final class InstanceRepository {
 	}
 
 	/**
+	 * Flushes on save.
+	 *
 	 * @param int $post_id Post ID.
 	 */
 	public static function flush_on_save( $post_id ): void {
@@ -114,12 +121,19 @@ final class InstanceRepository {
 		self::flush();
 	}
 
+	/**
+	 * Flushes.
+	 *
+	 * @return void
+	 */
 	public static function flush(): void {
 		delete_transient( self::CACHE_KEY );
 		delete_transient( self::COUNT_CACHE_KEY );
 	}
 
 	/**
+	 * Gets instances.
+	 *
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function get_instances(): array {
@@ -136,10 +150,20 @@ final class InstanceRepository {
 		return $instances;
 	}
 
+	/**
+	 * Counts.
+	 *
+	 * @return int
+	 */
 	public static function count(): int {
 		return count( self::get_instances() );
 	}
 
+	/**
+	 * Actives feature count.
+	 *
+	 * @return int
+	 */
 	public static function active_feature_count(): int {
 		$settings = BlocksSettings::get_settings();
 
@@ -155,6 +179,11 @@ final class InstanceRepository {
 
 	/**
 	 * Enable or disable a modal instance without changing the host post status.
+	 *
+	 * @param int    $post_id Post ID.
+	 * @param string $modal_id Modal ID.
+	 * @param int    $index Index.
+	 * @param bool   $enabled Enabled.
 	 */
 	public static function set_enabled( int $post_id, string $modal_id, int $index, bool $enabled ): bool {
 		return self::mutate_modal(
@@ -173,6 +202,10 @@ final class InstanceRepository {
 
 	/**
 	 * Remove a modal block from its host. Trashes an otherwise empty draft page.
+	 *
+	 * @param int    $post_id Post ID.
+	 * @param string $modal_id Modal ID.
+	 * @param int    $index Index.
 	 */
 	public static function delete_instance( int $post_id, string $modal_id, int $index ): bool {
 		return self::mutate_modal(
@@ -186,6 +219,13 @@ final class InstanceRepository {
 		);
 	}
 
+	/**
+	 * Triggers label.
+	 *
+	 * @param string $trigger Trigger.
+	 *
+	 * @return string
+	 */
 	public static function trigger_label( string $trigger ): string {
 		$labels = array(
 			'button'      => __( 'Button', 'aegis' ),
@@ -203,6 +243,7 @@ final class InstanceRepository {
 	/**
 	 * Locate a Modal block by its modalId attribute (any non-trash host).
 	 *
+	 * @param string $modal_id Modal ID.
 	 * @return array{post_id: int, block: array<string, mixed>, enabled: bool}|null
 	 */
 	public static function find_block_by_modal_id( string $modal_id ): ?array {
@@ -246,6 +287,8 @@ final class InstanceRepository {
 	}
 
 	/**
+	 * Scans.
+	 *
 	 * @return array<int, array<string, mixed>>
 	 */
 	private static function scan(): array {
@@ -261,9 +304,10 @@ final class InstanceRepository {
 		$like         = '%' . $wpdb->esc_like( '<!-- wp:aegis/modal' ) . '%';
 
 		$sql = $wpdb->prepare(
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $placeholders is a list of %s placeholders built from count().
 			"SELECT ID FROM {$wpdb->posts} WHERE post_status NOT IN ('trash', 'auto-draft', 'inherit') AND post_type IN ({$placeholders}) AND post_content LIKE %s LIMIT 500",
 			...array_merge( $types, array( $like ) )
-		); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholders built from count().
+		);
 
 		if ( ! is_string( $sql ) || $sql === '' ) {
 			return array();
@@ -299,6 +343,8 @@ final class InstanceRepository {
 	}
 
 	/**
+	 * Contents post types.
+	 *
 	 * @return array<int, string>
 	 */
 	private static function content_post_types(): array {
@@ -322,6 +368,8 @@ final class InstanceRepository {
 	}
 
 	/**
+	 * Collects.
+	 *
 	 * @param array<int, array<string, mixed>> $blocks    Parsed blocks.
 	 * @param \WP_Post                         $post      Host post.
 	 * @param array<string, bool>              $settings  Block feature flags.
@@ -348,7 +396,7 @@ final class InstanceRepository {
 				$modified     = get_post_timestamp( $post, 'modified' );
 				$published    = get_post_timestamp( $post );
 				$author_id    = (int) $post->post_author;
-				$author       = (string) ( get_the_author_meta( 'display_name', $author_id ) ?: '—' );
+				$author       = (string) ( get_the_author_meta( 'display_name', $author_id ) ? get_the_author_meta( 'display_name', $author_id ) : '—' );
 				$post_status  = (string) $post->post_status;
 				$view_url     = $post_status === 'publish' ? (string) get_permalink( $post ) : (string) get_preview_post_link( $post );
 
@@ -411,7 +459,13 @@ final class InstanceRepository {
 	}
 
 	/**
-	 * @param callable(array<string, mixed>): ?array<string, mixed> $transform Return null to delete the block.
+	 * Mutates modal.
+	 *
+	 * @param int      $post_id Post ID.
+	 * @param string   $modal_id Modal ID.
+	 * @param int      $index Index.
+	 * @param callable $transform Receives the block attributes; returns new attributes, or null to delete the block.
+	 * @param bool     $trash_empty_draft Trash empty draft.
 	 */
 	private static function mutate_modal( int $post_id, string $modal_id, int $index, callable $transform, bool $trash_empty_draft = false ): bool {
 		$post = get_post( $post_id );
@@ -463,7 +517,11 @@ final class InstanceRepository {
 	}
 
 	/**
+	 * Extracts modal block.
+	 *
 	 * @param array<int, array<string, mixed>> $blocks Parsed blocks.
+	 * @param string                           $modal_id Modal ID.
+	 * @param int                              $index Index.
 	 * @return array<string, mixed>|null
 	 */
 	private static function extract_modal_block( array $blocks, string $modal_id, int $index ): ?array {
@@ -473,7 +531,12 @@ final class InstanceRepository {
 	}
 
 	/**
+	 * Extracts modal block walk.
+	 *
 	 * @param array<int, array<string, mixed>> $blocks Parsed blocks.
+	 * @param string                           $modal_id Modal ID.
+	 * @param int                              $index Index.
+	 * @param int                              $seen Seen.
 	 * @return array<string, mixed>|null
 	 */
 	private static function extract_modal_block_walk( array $blocks, string $modal_id, int $index, int &$seen ): ?array {
@@ -506,8 +569,14 @@ final class InstanceRepository {
 	}
 
 	/**
-	 * @param array<int, array<string, mixed>>                      $blocks    Parsed blocks.
-	 * @param callable(array<string, mixed>): ?array<string, mixed> $transform Return null to delete.
+	 * Walks modals.
+	 *
+	 * @param array<int, array<string, mixed>> $blocks    Parsed blocks.
+	 * @param string                           $modal_id Modal ID.
+	 * @param int                              $index Index.
+	 * @param callable                         $transform Receives the block attributes; returns new attributes, or null to delete the block.
+	 * @param bool                             $found Found.
+	 * @param int                              $seen Seen.
 	 * @return array<int, array<string, mixed>>
 	 */
 	private static function walk_modals( array $blocks, string $modal_id, int $index, callable $transform, bool &$found, int &$seen ): array {
@@ -545,6 +614,8 @@ final class InstanceRepository {
 	}
 
 	/**
+	 * Blockses are empty.
+	 *
 	 * @param array<int, array<string, mixed>> $blocks Parsed blocks.
 	 */
 	private static function blocks_are_empty( array $blocks ): bool {

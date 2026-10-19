@@ -138,6 +138,8 @@ class Evaluator {
 	}
 
 	/**
+	 * Evaluates conditions.
+	 *
 	 * @param array<string, mixed> $c Conditions data.
 	 */
 	private function evaluate_conditions( array $c ): bool {
@@ -424,6 +426,8 @@ class Evaluator {
 	}
 
 	/**
+	 * Normalizes field value.
+	 *
 	 * @param mixed $actual ACF get_field() or Meta Box rwmb_meta() return value.
 	 */
 	private function normalize_field_value( $actual ): string {
@@ -455,6 +459,9 @@ class Evaluator {
 	 *
 	 * When Settings is unavailable (theme without plugin), extras are treated as on
 	 * so saved rules still evaluate.
+	 *
+	 * @param string $group Group.
+	 * @param string $key Key.
 	 */
 	private function extra_enabled( string $group, string $key ): bool {
 		if ( ! class_exists( Settings::class ) ) {
@@ -524,6 +531,8 @@ class Evaluator {
 
 	/**
 	 * Site timezone, or the custom schedule timezone when that extra is on.
+	 *
+	 * @param array $c C.
 	 */
 	private function resolve_schedule_timezone( array $c ): \DateTimeZone {
 		$timezone = wp_timezone();
@@ -546,6 +555,9 @@ class Evaluator {
 
 	/**
 	 * Parse a datetime-local value in the schedule timezone.
+	 *
+	 * @param string        $value Value.
+	 * @param \DateTimeZone $timezone Timezone.
 	 */
 	private function parse_schedule_datetime( string $value, \DateTimeZone $timezone ): ?int {
 		$value = trim( str_replace( 'T', ' ', $value ) );
@@ -563,6 +575,9 @@ class Evaluator {
 
 	/**
 	 * Normalize an HTML time value to H:i.
+	 *
+	 * @param string $value Value.
+	 * @param string $fallback Fallback.
 	 */
 	private function normalize_schedule_time( string $value, string $fallback ): string {
 		$value = trim( $value );
@@ -593,6 +608,8 @@ class Evaluator {
 	 * Spaces become underscores, then sanitize_key(). Empty input stays empty
 	 * so an empty rule matches the same way an empty User Role does: `is`
 	 * fails, `is not` matches everyone.
+	 *
+	 * @param string $raw Raw.
 	 */
 	public static function normalize_capability( string $raw ): string {
 		$cap = strtolower( trim( $raw ) );

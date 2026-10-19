@@ -48,6 +48,9 @@ jobs:
       - name: Build plugin assets
         run: npm run build
 
+      - name: Lint JS and package.json
+        run: npm run lint
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:

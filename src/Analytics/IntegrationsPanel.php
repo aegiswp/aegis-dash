@@ -35,9 +35,9 @@ final class IntegrationsPanel {
 	 * Register hooks.
 	 */
 	public function init(): void {
-		add_action( 'aegis_connectors_nav_items', [ $this, 'render_nav_item' ] );
-		add_action( 'aegis_connectors_analytics_section', [ $this, 'render_section' ] );
-		add_action( 'wp_ajax_aegis_save_analytics', [ $this, 'ajax_save' ] );
+		add_action( 'aegis_connectors_nav_items', array( $this, 'render_nav_item' ) );
+		add_action( 'aegis_connectors_analytics_section', array( $this, 'render_section' ) );
+		add_action( 'wp_ajax_aegis_save_analytics', array( $this, 'ajax_save' ) );
 	}
 
 	/**
@@ -46,56 +46,56 @@ final class IntegrationsPanel {
 	 * @return array<int, array{id: string, label: string, icon: string, brand: string}>
 	 */
 	private function nav_items(): array {
-		return [
-			[
+		return array(
+			array(
 				'id'    => 'ga4',
 				'label' => __( 'Google Analytics', 'aegis' ),
 				'icon'  => 'chart-bar',
 				'brand' => 'google-analytics',
-			],
-			[
+			),
+			array(
 				'id'    => 'gtm',
 				'label' => __( 'Tag Manager', 'aegis' ),
 				'icon'  => 'tag',
 				'brand' => 'google-tag-manager',
-			],
-			[
+			),
+			array(
 				'id'    => 'clarity',
 				'label' => __( 'Clarity', 'aegis' ),
 				'icon'  => 'visibility',
 				'brand' => 'microsoft-clarity',
-			],
-			[
+			),
+			array(
 				'id'    => 'plausible',
 				'label' => __( 'Plausible', 'aegis' ),
 				'icon'  => 'chart-line',
 				'brand' => 'plausible',
-			],
-			[
+			),
+			array(
 				'id'    => 'fathom',
 				'label' => __( 'Fathom', 'aegis' ),
 				'icon'  => 'chart-area',
 				'brand' => 'fathom',
-			],
-			[
+			),
+			array(
 				'id'    => 'matomo',
 				'label' => __( 'Matomo', 'aegis' ),
 				'icon'  => 'chart-pie',
 				'brand' => 'matomo',
-			],
-			[
+			),
+			array(
 				'id'    => 'meta-pixel',
 				'label' => __( 'Meta Pixel', 'aegis' ),
 				'icon'  => 'megaphone',
 				'brand' => 'meta',
-			],
-			[
+			),
+			array(
 				'id'    => 'privacy',
 				'label' => __( 'Privacy', 'aegis' ),
 				'icon'  => 'shield',
 				'brand' => '',
-			],
-		];
+			),
+		);
 	}
 
 	/**
@@ -137,22 +137,22 @@ final class IntegrationsPanel {
 	 */
 	public function ajax_save(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( [ 'message' => __( 'Security check failed.', 'aegis' ) ] );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Permission denied.', 'aegis' ) ] );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
 		}
 
-		$settings = isset( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : []; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$settings = isset( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 
 		if ( ! is_array( $settings ) ) {
-			$settings = [];
+			$settings = array();
 		}
 
 		$warnings = Settings::save( $settings );
 
-		$response = [ 'message' => __( 'Analytics settings saved.', 'aegis' ) ];
+		$response = array( 'message' => __( 'Analytics settings saved.', 'aegis' ) );
 
 		if ( $warnings ) {
 			$response['warnings'] = $warnings;

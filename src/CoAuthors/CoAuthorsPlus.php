@@ -47,6 +47,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Shows multiple authors in author blocks and outputs Person schema when Co-Authors Plus is active.
+ */
 class CoAuthorsPlus {
 
 	/**
@@ -55,16 +58,16 @@ class CoAuthorsPlus {
 	 * @return void
 	 */
 	public function init(): void {
-		add_filter( 'render_block_core/post-author', [ $this, 'render_post_author' ], 10, 3 );
-		add_filter( 'render_block_core/post-author-name', [ $this, 'render_post_author_name' ], 10, 3 );
-		add_filter( 'render_block_core/post-author-biography', [ $this, 'render_post_author_biography' ], 10, 3 );
-		add_filter( 'body_class', [ $this, 'add_body_class' ] );
+		add_filter( 'render_block_core/post-author', array( $this, 'render_post_author' ), 10, 3 );
+		add_filter( 'render_block_core/post-author-name', array( $this, 'render_post_author_name' ), 10, 3 );
+		add_filter( 'render_block_core/post-author-biography', array( $this, 'render_post_author_biography' ), 10, 3 );
+		add_filter( 'body_class', array( $this, 'add_body_class' ) );
 
 		if ( Repository::is_integration_enabled( 'cap_author_schema' ) ) {
-			add_action( 'wp_head', [ $this, 'output_author_schema' ], 5 );
+			add_action( 'wp_head', array( $this, 'output_author_schema' ), 5 );
 		}
 
-		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_styles' ] );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_styles' ) );
 	}
 
 	/**
@@ -140,7 +143,7 @@ class CoAuthorsPlus {
 			return '';
 		}
 
-		return (string) get_avatar_url( $coauthor->ID, [ 'size' => $size ] );
+		return (string) get_avatar_url( $coauthor->ID, array( 'size' => $size ) );
 	}
 
 	/**
@@ -226,7 +229,7 @@ class CoAuthorsPlus {
 		}
 
 		$is_link = $block['attrs']['isLink'] ?? true;
-		$names   = [];
+		$names   = array();
 
 		foreach ( $coauthors as $coauthor ) {
 			$name       = esc_html( $coauthor->display_name );
@@ -311,14 +314,14 @@ class CoAuthorsPlus {
 			return;
 		}
 
-		$persons = [];
+		$persons = array();
 
 		foreach ( $coauthors as $coauthor ) {
-			$person = [
+			$person = array(
 				'@type' => 'Person',
 				'name'  => $coauthor->display_name,
 				'url'   => $this->get_coauthor_url( $coauthor ),
-			];
+			);
 
 			$avatar_url = $this->get_coauthor_avatar_url( $coauthor, 96 );
 			if ( $avatar_url ) {
@@ -328,12 +331,12 @@ class CoAuthorsPlus {
 			$persons[] = apply_filters( 'aegis_coauthor_schema_person', $person, $coauthor );
 		}
 
-		$schema = [
+		$schema = array(
 			'@context'        => 'https://schema.org',
 			'@type'           => 'ItemList',
 			'name'            => 'Authors',
 			'itemListElement' => $persons,
-		];
+		);
 
 		echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 	}
@@ -361,7 +364,7 @@ class CoAuthorsPlus {
 
 		if ( $this->is_cap_singular() ) {
 			$post_id   = get_the_ID();
-			$coauthors = $post_id ? get_coauthors( $post_id ) : [];
+			$coauthors = $post_id ? get_coauthors( $post_id ) : array();
 			$should_load = count( $coauthors ) > 1;
 		} else {
 			// Archive pages may render co-authors in query loops.
@@ -372,7 +375,7 @@ class CoAuthorsPlus {
 			wp_enqueue_style(
 				'aegis-coauthors',
 				plugins_url( 'public/css/co-authors-plus.css', \Aegis\Plugin\FILE ),
-				[],
+				array(),
 				\Aegis\Plugin\VERSION
 			);
 		}
@@ -392,9 +395,10 @@ class CoAuthorsPlus {
 			return false;
 		}
 
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Co-Authors Plus's own filter, reused so both plugins agree on post types.
 		$supported = apply_filters( 'coauthors_supported_post_types', array( 'post', 'page' ) );
 
-		if ( is_array( $supported ) && $supported !== [] ) {
+		if ( is_array( $supported ) && $supported !== array() ) {
 			return in_array( $post_type, $supported, true );
 		}
 

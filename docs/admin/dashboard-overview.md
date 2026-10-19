@@ -48,28 +48,28 @@ Lists `aegis/modal` blocks on the site and creates draft pages from starters. Fe
 
 ## Hooks Tab
 
-Lists `aegis_hook_pattern` posts (Pro) with enable/disable, edit, delete, click-to-copy hook names, and whether each pattern is **Always** or **Conditional**. Condition types are configured at **Aegis → Conditionals**. See [[../features/hook-patterns]].
+Lists `aegis_hook_pattern` posts (Pro) with enable/disable, edit, delete, click-to-copy hook names, and whether each pattern is **Always** or **Conditional**. Condition types are configured at **Aegis → Conditionals**. See [Hook Patterns](../features/hook-patterns.md).
 
 ## Presets Tab
 
-Lists saved visibility rule sets (Pro) with **Add New**, search, edit, and delete. Condition types are configured at **Aegis → Conditionals**. See [[../features/visibility-presets]].
+Lists saved visibility rule sets (Pro) with **Add New**, search, edit, and delete. Condition types are configured at **Aegis → Conditionals**. See [Visibility Presets](../features/visibility-presets.md).
 
 ## Blocks Tab Sections
 
-The Blocks tab groups feature toggles by block. Site-wide performance toggles are at **Aegis → Performance** — see [[../features/performance]].
+The Blocks tab groups feature toggles by block. Site-wide performance toggles are at **Aegis → Performance** — see [Performance](../features/performance.md).
 
 | Section | Purpose |
 |---------|---------|
 | **Query Loop** | Query shape, layout, AJAX, and WooCommerce sub-features |
 | **Slider** | Includes **Lazy Loading** (Splide, Pro) |
 
-See [[../features/performance|Performance]] and [[../../aegis-pro/docs/features/query-performance|Query Performance (Pro)]].
+See [Performance](../features/performance.md) and [Query Performance (Pro)](../../../aegis-pro/docs/features/query-performance.md).
 
 ## Next Steps
 
 - [[custom-blocks]] — Blocks tab
-- [[../features/performance|Performance]] — Site-wide and query gating
+- [Performance](../features/performance.md) — Site-wide and query gating
 - [[integrations-dashboard]] — Integrations tab
 - [[connectors]] — Connectors tab
 - [[code-snippets]] — Snippets tab
-- [[../../aegis-pro/docs/features/license|License (Pro)]]
+- [License (Pro)](../../../aegis-pro/docs/features/license.md)

@@ -36,8 +36,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Loader {
 
+	/**
+	 * Visibility condition evaluator.
+	 *
+	 * @var Evaluator
+	 */
 	private Evaluator $evaluator;
 
+	/**
+	 * Constructor.
+	 */
 	public function __construct() {
 		$this->evaluator = new Evaluator();
 	}
@@ -87,6 +95,8 @@ final class Loader {
 	}
 
 	/**
+	 * Registers CSS snippet.
+	 *
 	 * @param array<string, mixed> $snippet Snippet manifest entry.
 	 */
 	private function register_css_snippet( array $snippet ): void {
@@ -108,6 +118,8 @@ final class Loader {
 	}
 
 	/**
+	 * Registers JS snippet.
+	 *
 	 * @param array<string, mixed> $snippet Snippet manifest entry.
 	 */
 	private function register_js_snippet( array $snippet ): void {
@@ -130,6 +142,8 @@ final class Loader {
 	}
 
 	/**
+	 * Registers PHP snippet.
+	 *
 	 * @param array<string, mixed> $snippet Snippet manifest entry.
 	 */
 	private function register_php_snippet( array $snippet ): void {
@@ -178,6 +192,8 @@ final class Loader {
 	}
 
 	/**
+	 * Registers content snippet.
+	 *
 	 * @param array<string, mixed> $snippet Snippet manifest entry.
 	 */
 	private function register_content_snippet( array $snippet ): void {
@@ -242,6 +258,9 @@ final class Loader {
 	}
 
 	/**
+	 * Adds conditioned action.
+	 *
+	 * @param string               $hook Hook.
 	 * @param array<string, mixed> $snippet  Snippet row.
 	 * @param callable             $callback Receives the snippet array.
 	 */
@@ -260,6 +279,8 @@ final class Loader {
 	}
 
 	/**
+	 * Checks whether it should run.
+	 *
 	 * @param array<string, mixed> $snippet Snippet row.
 	 */
 	private function should_run( array $snippet ): bool {
@@ -269,6 +290,8 @@ final class Loader {
 	}
 
 	/**
+	 * Snippets matches scope.
+	 *
 	 * @param array<string, mixed> $snippet Snippet manifest entry.
 	 */
 	private function snippet_matches_scope( array $snippet ): bool {
@@ -285,10 +308,20 @@ final class Loader {
 		};
 	}
 
+	/**
+	 * Checks whether it is login screen.
+	 *
+	 * @return bool
+	 */
 	private function is_login_screen(): bool {
 		return isset( $GLOBALS['pagenow'] ) && $GLOBALS['pagenow'] === 'wp-login.php';
 	}
 
+	/**
+	 * Checks whether it is block editor.
+	 *
+	 * @return bool
+	 */
 	private function is_block_editor(): bool {
 		if ( ! function_exists( 'get_current_screen' ) ) {
 			return false;

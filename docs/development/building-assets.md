@@ -8,12 +8,16 @@ The Aegis plugin builds Map and Modal blocks, admin dashboard assets, and `core/
 cd wp-content/plugins/aegis
 npm ci
 composer install          # PHPCS / WPCS (dev only)
-npm run build             # Admin + video editor (does not compile Map/Modal)
+npm run build             # Admin + video editor (Map/Modal are not compiled)
 npm run build:admin       # assets/admin/build
 npm run build:editor      # assets/editor/build/video-editor.js
+npm run lint              # ESLint (video editor) and package.json lint
 composer lint             # PHPCS
 ```
-`npm run build:blocks` still exists but **overwrites** the hand-maintained Map and Modal `index.js` / `view.js` IIFEs. Do not run it unless you intend to replace those sources with a webpack bundle.
+
+Requires Node 22.13 or later (`.nvmrc`: 22) and PHP 8.1 or later. `composer.lock` pins the PHPCS toolchain; Composer packages are dev-only and never ship in the release zip.
+
+Map and Modal `index.js` / `view.js` are hand-maintained IIFEs, so there is no webpack build for them. Edit those files directly.
 
 Development watch:
 
@@ -41,7 +45,7 @@ cd wp-content/themes/aegis
 npm run build
 ```
 
-See [[../../themes/aegis/docs/development/building-assets|Theme Building Assets]].
+See [Theme Building Assets](../../../../themes/aegis/docs/development/building-assets.md).
 
 ## Compiled Assets in Git
 
@@ -55,9 +59,9 @@ GitHub Releases (tag `v*`) run `.github/workflows/release.yml`: build assets, ru
 
 | Included in zip | Excluded |
 |-----------------|----------|
-| `aegis.php`, `src/`, `config/`, `patterns/`, `templates/`, `languages/`, `public/`, compiled assets | `.github/`, `docs/`, Node/Composer manifests, `vendor/`, admin/editor **sources**, tests/tools |
+| `aegis.php`, `uninstall.php`, `src/`, `config/`, `patterns/`, `templates/`, `languages/`, `public/`, compiled assets | `.github/`, `docs/`, Node/Composer manifests, `vendor/`, admin/editor **sources**, tests/tools |
 
-`.gitattributes` `export-ignore` mirrors `.distignore` for `git archive`. Details: `.github/WORKFLOWS.md` and root [[../../CONTRIBUTING|CONTRIBUTING.md]].
+`.gitattributes` `export-ignore` mirrors `.distignore` for `git archive`. Details: `.github/WORKFLOWS.md` and root [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Translations
 
@@ -69,7 +73,7 @@ npm run translate             # Requires `wp` on PATH
 npm run translate:studio      # WordPress Studio (Windows)
 ```
 
-`wp i18n make-pot` scans PHP and JavaScript (`--skip-block-json`, same as the theme). Integration category labels, stack descriptions, and toggles live in `src/Integrations/Registry.php` — including the **Community** (bbPress) and **Content** (Co-Authors Plus) sections, per-plugin SEO stack copy (Rank Math, Yoast, All in One SEO, SEOPress), Code Block Pro / Syntax Highlighting overlays, AffiliateWP, Easy Digital Downloads, Fluent Forms / Booking, Gravity Forms, Ninja Forms, WooCommerce, and Meta Box. Multi-step checkout button copy lives in `src/Integrations/WooCommerce/MultiStepCheckout.php`. Admin Smart Logic strings live in `assets/admin/smart-conditions.js` (including WP Fusion tag/list/CRM-logged-in labels). The post/hook-pattern extras UI (`assets/admin/hook-patterns-conditions.js`) is scanned for wrapped `wp.i18n` strings. It does not scan TypeScript, so run `npm run build:editor` first if you changed `assets/editor/video-editor.tsx` — those strings come from `assets/editor/build/video-editor.tsx.js`. Docs are excluded from the scan.
+`wp i18n make-pot` scans PHP and JavaScript (`--skip-block-json`, same as the theme). Integration category labels, stack descriptions, and toggles live in `src/Integrations/Registry.php` — including the **Community** (bbPress) and **Content** (Co-Authors Plus) sections, per-plugin SEO stack copy (Rank Math, Yoast, All in One SEO, SEOPress), Code Block Pro / Syntax Highlighting overlays, AffiliateWP, Easy Digital Downloads, Fluent Forms / Booking, Gravity Forms, Ninja Forms, WooCommerce, and Meta Box. Multi-step checkout button copy lives in `src/Integrations/WooCommerce/MultiStepCheckout.php`. Admin Smart Logic strings live in `assets/admin/smart-conditions.js` (including WP Fusion tag/list/CRM-logged-in labels). The post/hook-pattern extras UI (`assets/admin/hook-patterns-conditions.js`) is scanned for wrapped `wp.i18n` strings. It does not scan TypeScript, so run `npm run build:editor` first if you changed `assets/editor/video-editor.tsx` — those strings come from `assets/editor/build/video-editor.js`. Docs are excluded from the scan.
 
 Theme strings: `wp-content/themes/aegis/languages/aegis.pot`. Pro strings: `wp-content/plugins/aegis-pro/languages/aegis-pro.pot`.
 
@@ -84,4 +88,4 @@ With the Aegis theme and plugin active:
 ## Next Steps
 
 - [[architecture]] — Plugin structure
-- [[../../themes/aegis/docs/development/building-assets|Theme Build]]
+- [Theme Build](../../../../themes/aegis/docs/development/building-assets.md)

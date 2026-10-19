@@ -50,16 +50,36 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class PageLoader {
 
+	/**
+	 * Shared admin page renderer.
+	 *
+	 * @var Renderer
+	 */
 	private Renderer $renderer;
 
+	/**
+	 * Constructor.
+	 *
+	 * @param Renderer $renderer Renderer.
+	 */
 	public function __construct( Renderer $renderer ) {
 		$this->renderer = $renderer;
 	}
 
+	/**
+	 * Initializes.
+	 *
+	 * @return void
+	 */
 	public function init(): void {
 		add_action( 'wp_ajax_aegis_load_admin_page', array( $this, 'ajax_load' ) );
 	}
 
+	/**
+	 * Handles the AJAX request to load.
+	 *
+	 * @return void
+	 */
 	public function ajax_load(): void {
 		check_ajax_referer( 'aegis_settings_nonce', 'nonce' );
 
@@ -84,6 +104,7 @@ final class PageLoader {
 	/**
 	 * Render an Aegis admin screen as fragment HTML.
 	 *
+	 * @param string $url Url.
 	 * @return array{page: string, title: string, topBar: string, content: string}|WP_Error
 	 */
 	public function load_fragment( string $url ) {
@@ -128,16 +149,22 @@ final class PageLoader {
 	}
 
 	/**
+	 * Primes request.
+	 *
+	 * @param string                $page Page.
 	 * @param array<string, string> $args Parsed query args.
 	 */
 	private function prime_request( string $page, array $args ): void {
 		global $pagenow, $plugin_page, $hook_suffix, $parent_file, $submenu_file;
 
+		// Prime the admin globals core reads when it renders a menu page outside its own request.
+		// phpcs:disable WordPress.WP.GlobalVariablesOverride.Prohibited
 		$pagenow      = 'admin.php';
 		$plugin_page  = $page;
 		$hook_suffix  = $page;
 		$parent_file  = 'aegis-dashboard';
 		$submenu_file = $page === 'aegis-dashboard' ? 'aegis-dashboard' : $page;
+		// phpcs:enable WordPress.WP.GlobalVariablesOverride.Prohibited
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Destination query copied from the requested admin URL.
 		foreach ( array_keys( $_GET ) as $key ) {
@@ -162,6 +189,11 @@ final class PageLoader {
 		}
 	}
 
+	/**
+	 * Ensures admin menu.
+	 *
+	 * @return void
+	 */
 	private function ensure_admin_menu(): void {
 		if ( ! function_exists( 'add_menu_page' ) || ! function_exists( 'get_plugin_page_hook' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/admin.php';
@@ -171,9 +203,17 @@ final class PageLoader {
 			return;
 		}
 
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core hook, fired so menu pages are registered before rendering.
 		do_action( 'admin_menu', '' );
 	}
 
+	/**
+	 * Resolves hook.
+	 *
+	 * @param string $page Page.
+	 *
+	 * @return string
+	 */
 	private function resolve_hook( string $page ): string {
 		$parents = array( '', 'aegis-dashboard', 'admin.php' );
 
@@ -201,6 +241,13 @@ final class PageLoader {
 		return '';
 	}
 
+	/**
+	 * Checks whether it is allowed URL.
+	 *
+	 * @param string $url Url.
+	 *
+	 * @return bool
+	 */
 	private function is_allowed_url( string $url ): bool {
 		$home = wp_parse_url( admin_url( 'admin.php' ) );
 		$dest = wp_parse_url( $url );
@@ -222,6 +269,9 @@ final class PageLoader {
 	}
 
 	/**
+	 * Queries args.
+	 *
+	 * @param string $url Url.
 	 * @return array<string, string>
 	 */
 	private function query_args( string $url ): array {
@@ -244,6 +294,13 @@ final class PageLoader {
 		return $out;
 	}
 
+	/**
+	 * Documents title.
+	 *
+	 * @param string $page Page.
+	 *
+	 * @return string
+	 */
 	private function document_title( string $page ): string {
 		$tabs  = apply_filters(
 			'aegis_admin_tabs',

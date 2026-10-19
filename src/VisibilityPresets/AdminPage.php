@@ -39,6 +39,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Registers admin tab.
+	 *
 	 * @param array<string, array{label: string, url: string}> $tabs Registered tabs.
 	 * @return array<string, array{label: string, url: string}>
 	 */
@@ -51,6 +53,11 @@ final class AdminPage {
 		return $tabs;
 	}
 
+	/**
+	 * Registers menu.
+	 *
+	 * @return void
+	 */
 	public function register_menu(): void {
 		add_submenu_page(
 			'aegis-dashboard',
@@ -62,6 +69,11 @@ final class AdminPage {
 		);
 	}
 
+	/**
+	 * Renders.
+	 *
+	 * @return void
+	 */
 	public function render(): void {
 		$pro_active = defined( 'AEGIS_PRO_VERSION' );
 		$presets    = array();

@@ -39,11 +39,18 @@ final class InstanceRepository {
 
 	public const POST_TYPE = PatternsManager::POST_TYPE;
 
+	/**
+	 * Posts type ready.
+	 *
+	 * @return bool
+	 */
 	public static function post_type_ready(): bool {
 		return post_type_exists( self::POST_TYPE );
 	}
 
 	/**
+	 * Gets instances.
+	 *
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function get_instances(): array {
@@ -88,7 +95,7 @@ final class InstanceRepository {
 				'rule_count'        => $conditions['rule_count'],
 				'post_status'       => (string) $post->post_status,
 				'post_status_label' => $status_obj ? (string) $status_obj->label : (string) $post->post_status,
-				'author'            => (string) ( get_the_author_meta( 'display_name', $author_id ) ?: '—' ),
+				'author'            => (string) ( get_the_author_meta( 'display_name', $author_id ) ? get_the_author_meta( 'display_name', $author_id ) : '—' ),
 				'edit_url'          => (string) get_edit_post_link( (int) $post->ID, 'raw' ),
 			);
 		}
@@ -96,6 +103,13 @@ final class InstanceRepository {
 		return $instances;
 	}
 
+	/**
+	 * Enableds count.
+	 *
+	 * @param array $instances Instances.
+	 *
+	 * @return int
+	 */
 	public static function enabled_count( array $instances ): int {
 		$count = 0;
 
@@ -108,6 +122,14 @@ final class InstanceRepository {
 		return $count;
 	}
 
+	/**
+	 * Sets enabled.
+	 *
+	 * @param int  $post_id Post ID.
+	 * @param bool $enabled Enabled.
+	 *
+	 * @return bool
+	 */
 	public static function set_enabled( int $post_id, bool $enabled ): bool {
 		if ( ! self::is_hook_pattern( $post_id ) ) {
 			return false;
@@ -119,6 +141,13 @@ final class InstanceRepository {
 		return true;
 	}
 
+	/**
+	 * Deletes instance.
+	 *
+	 * @param int $post_id Post ID.
+	 *
+	 * @return bool
+	 */
 	public static function delete_instance( int $post_id ): bool {
 		if ( ! self::is_hook_pattern( $post_id ) || ! current_user_can( 'delete_post', $post_id ) ) {
 			return false;
@@ -131,6 +160,8 @@ final class InstanceRepository {
 	}
 
 	/**
+	 * Hooks labels.
+	 *
 	 * @return array<string, string>
 	 */
 	public static function hook_labels(): array {
@@ -146,6 +177,9 @@ final class InstanceRepository {
 	}
 
 	/**
+	 * Summarizes conditions.
+	 *
+	 * @param string $raw Raw.
 	 * @return array{conditional: bool, rule_count: int}
 	 */
 	private static function summarize_conditions( string $raw ): array {
@@ -199,6 +233,8 @@ final class InstanceRepository {
 	}
 
 	/**
+	 * Checks whether it has nonempty.
+	 *
 	 * @param array<string, mixed> $data Nested conditions payload.
 	 */
 	private static function has_nonempty( array $data ): bool {
@@ -223,6 +259,13 @@ final class InstanceRepository {
 		return false;
 	}
 
+	/**
+	 * Checks whether it is hook pattern.
+	 *
+	 * @param int $post_id Post ID.
+	 *
+	 * @return bool
+	 */
 	private static function is_hook_pattern( int $post_id ): bool {
 		if ( $post_id < 1 || ! self::post_type_ready() ) {
 			return false;
@@ -233,6 +276,11 @@ final class InstanceRepository {
 		return $post && get_post_type( $post ) === self::POST_TYPE;
 	}
 
+	/**
+	 * Flushes renderer.
+	 *
+	 * @return void
+	 */
 	private static function flush_renderer(): void {
 		if ( class_exists( \Aegis\Pro\HookPatternsRenderer::class ) ) {
 			( new \Aegis\Pro\HookPatternsRenderer() )->clear_all_caches();

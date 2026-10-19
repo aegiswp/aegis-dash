@@ -24,14 +24,18 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class BunnyCDN {
 
-	/** @var array<int, string> */
-	public const EXTRAS = [
+	/**
+	 * Extra feature keys.
+	 *
+	 * @var array<int, string>
+	 */
+	public const EXTRAS = array(
 		'bunny_cdn_stream_library',
 		'bunny_cdn_direct_upload',
 		'bunny_cdn_hls_streaming',
 		'bunny_cdn_ai_transcription',
 		'bunny_cdn_video_thumbnails',
-	];
+	);
 
 	/**
 	 * Connector is always available (credentials are configured in Connectors).
@@ -50,6 +54,8 @@ final class BunnyCDN {
 
 	/**
 	 * Whether a BunnyCDN Pro extra is on (implies parent is on after sanitize).
+	 *
+	 * @param string $extra Extra.
 	 */
 	public static function is_extra_enabled( string $extra ): bool {
 		if ( ! self::is_enabled() || ! in_array( $extra, self::EXTRAS, true ) ) {

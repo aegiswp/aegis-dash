@@ -47,6 +47,11 @@ final class IntegrationInjector {
 		$this->register_video_block();
 	}
 
+	/**
+	 * Registers woocommerce.
+	 *
+	 * @return void
+	 */
 	private function register_woocommerce(): void {
 		Repository::boot_if_enabled(
 			'woocommerce',
@@ -118,6 +123,11 @@ final class IntegrationInjector {
 		);
 	}
 
+	/**
+	 * Registers edd.
+	 *
+	 * @return void
+	 */
 	private function register_edd(): void {
 		Repository::boot_if_enabled(
 			'easy_digital_downloads',
@@ -141,6 +151,11 @@ final class IntegrationInjector {
 		);
 	}
 
+	/**
+	 * Registers affiliate wp.
+	 *
+	 * @return void
+	 */
 	private function register_affiliate_wp(): void {
 		Repository::boot_if_enabled(
 			'affiliate_wp',
@@ -164,6 +179,11 @@ final class IntegrationInjector {
 		);
 	}
 
+	/**
+	 * Registers learndash.
+	 *
+	 * @return void
+	 */
 	private function register_learndash(): void {
 		Repository::boot_if_enabled(
 			'learndash',
@@ -265,6 +285,11 @@ final class IntegrationInjector {
 		);
 	}
 
+	/**
+	 * Registers lifter lms.
+	 *
+	 * @return void
+	 */
 	private function register_lifter_lms(): void {
 		Repository::boot_if_enabled(
 			'lifter_lms',
@@ -272,7 +297,7 @@ final class IntegrationInjector {
 				add_action(
 					'lifterlms_before_main_content',
 					static function (): void {
-						$post_id = (int) ( get_the_ID() ?: 0 );
+						$post_id = (int) get_the_ID();
 						if ( is_singular( 'course' ) ) {
 							do_action( 'aegis_before_llms_course', $post_id );
 						} elseif ( is_singular( 'lesson' ) ) {
@@ -285,7 +310,7 @@ final class IntegrationInjector {
 				add_action(
 					'lifterlms_after_main_content',
 					static function (): void {
-						$post_id = (int) ( get_the_ID() ?: 0 );
+						$post_id = (int) get_the_ID();
 						if ( is_singular( 'course' ) ) {
 							do_action( 'aegis_after_llms_course', $post_id );
 						} elseif ( is_singular( 'lesson' ) ) {
@@ -298,6 +323,11 @@ final class IntegrationInjector {
 		);
 	}
 
+	/**
+	 * Registers sensei lms.
+	 *
+	 * @return void
+	 */
 	private function register_sensei_lms(): void {
 		Repository::boot_if_enabled(
 			'sensei_lms',
@@ -305,7 +335,7 @@ final class IntegrationInjector {
 				add_action(
 					'sensei_before_main_content',
 					static function (): void {
-						$post_id = (int) ( get_the_ID() ?: 0 );
+						$post_id = (int) get_the_ID();
 						if ( is_singular( 'course' ) ) {
 							do_action( 'aegis_before_sensei_course', $post_id );
 						} elseif ( is_singular( 'lesson' ) ) {
@@ -320,7 +350,7 @@ final class IntegrationInjector {
 				add_action(
 					'sensei_after_main_content',
 					static function (): void {
-						$post_id = (int) ( get_the_ID() ?: 0 );
+						$post_id = (int) get_the_ID();
 						if ( is_singular( 'course' ) ) {
 							do_action( 'aegis_after_sensei_course', $post_id );
 						} elseif ( is_singular( 'lesson' ) ) {
@@ -335,6 +365,11 @@ final class IntegrationInjector {
 		);
 	}
 
+	/**
+	 * Registers fluent forms.
+	 *
+	 * @return void
+	 */
 	private function register_fluent_forms(): void {
 		Repository::boot_if_enabled(
 			'fluent_forms',
@@ -358,6 +393,11 @@ final class IntegrationInjector {
 		);
 	}
 
+	/**
+	 * Registers gravity forms.
+	 *
+	 * @return void
+	 */
 	private function register_gravity_forms(): void {
 		Repository::boot_if_enabled(
 			'gravity_forms',
@@ -386,6 +426,11 @@ final class IntegrationInjector {
 		);
 	}
 
+	/**
+	 * Registers ninja forms.
+	 *
+	 * @return void
+	 */
 	private function register_ninja_forms(): void {
 		Repository::boot_if_enabled(
 			'ninja_forms',
@@ -411,6 +456,11 @@ final class IntegrationInjector {
 		);
 	}
 
+	/**
+	 * Registers bbpress.
+	 *
+	 * @return void
+	 */
 	private function register_bbpress(): void {
 		Repository::boot_if_enabled(
 			'bbpress',
@@ -450,6 +500,11 @@ final class IntegrationInjector {
 		);
 	}
 
+	/**
+	 * Registers coauthors.
+	 *
+	 * @return void
+	 */
 	private function register_coauthors(): void {
 		Repository::boot_if_enabled(
 			'co_authors_plus',
@@ -472,6 +527,11 @@ final class IntegrationInjector {
 		);
 	}
 
+	/**
+	 * Registers map block.
+	 *
+	 * @return void
+	 */
 	private function register_map_block(): void {
 		Repository::boot_if_enabled(
 			'google_maps',

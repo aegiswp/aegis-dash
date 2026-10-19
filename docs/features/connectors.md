@@ -148,6 +148,6 @@ See [[analytics]].
 ## Next Steps
 
 - [[integrations-dashboard]] — Third-party plugin toggles
-- [[../aegis-pro/docs/features/video-stack|Video Stack (Pro)]] — BunnyCDN player and editor panels
+- [Video Stack (Pro)](../../../aegis-pro/docs/features/video-stack.md) — BunnyCDN player and editor panels
 - [[analytics]] — Provider settings
-- [[../blocks/map]] — Map block
+- [Map Block](../blocks/map.md) — Map block

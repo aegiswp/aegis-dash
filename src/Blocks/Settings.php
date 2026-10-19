@@ -30,7 +30,7 @@ final class Settings {
 
 	public const OPTION = 'aegis_blocks';
 
-	public const DEFAULTS = [
+	public const DEFAULTS = array(
 		'modal' => false,
 		'modal_click' => false,
 		'modal_icon' => false,
@@ -221,14 +221,14 @@ final class Settings {
 		'image_compare_handle' => false,
 		'image_compare_smoothing' => false,
 		'image_compare_fluid' => false,
-	];
+	);
 
 	/**
 	 * Site-wide and Query Loop performance keys. Saved from Aegis → Performance.
 	 *
 	 * @var array<int, string>
 	 */
-	public const PERFORMANCE_KEYS = [
+	public const PERFORMANCE_KEYS = array(
 		'embed_facades',
 		'perf_disable_wp_embed',
 		'perf_disable_dashicons',
@@ -244,9 +244,9 @@ final class Settings {
 		'perf_woo_disable_assets_elsewhere',
 		'perf_woo_disable_password_strength',
 		'query_loop_performance',
-	];
+	);
 
-	public const PARENT_BLOCK_KEYS = [
+	public const PARENT_BLOCK_KEYS = array(
 		'countdown',
 		'modal',
 		'related_posts',
@@ -262,12 +262,18 @@ final class Settings {
 		'svg',
 		'map',
 		'image_compare',
-	];
+	);
 
-	/** @var array<string, bool>|null */
+	/**
+	 * Settings cached for the current request.
+	 *
+	 * @var array<string, bool>|null
+	 */
 	private static ?array $cache = null;
 
 	/**
+	 * Gets settings.
+	 *
 	 * @return array<string, bool>
 	 */
 	public static function get_settings(): array {
@@ -275,8 +281,8 @@ final class Settings {
 			return self::$cache;
 		}
 
-		$options = get_option( self::OPTION, [] );
-		$merged  = [];
+		$options = get_option( self::OPTION, array() );
+		$merged  = array();
 
 		foreach ( self::DEFAULTS as $key => $default ) {
 			$merged[ $key ] = isset( $options[ $key ] ) ? (bool) $options[ $key ] : $default;
@@ -287,6 +293,13 @@ final class Settings {
 		return self::$cache;
 	}
 
+	/**
+	 * Checks whether it is enabled.
+	 *
+	 * @param string $key Key.
+	 *
+	 * @return bool
+	 */
 	public static function is_enabled( string $key ): bool {
 		$settings = self::get_settings();
 
@@ -314,24 +327,31 @@ final class Settings {
 		return false;
 	}
 
+	/**
+	 * Flushes cache.
+	 *
+	 * @return void
+	 */
 	public static function flush_cache(): void {
 		self::$cache = null;
 	}
 
 	/**
+	 * Sanitizes.
+	 *
 	 * @param array<string, mixed> $input Raw input.
 	 * @param bool                 $preserve_performance Keep Performance-page keys when omitted from input.
 	 * @return array<string, bool>
 	 */
 	public static function sanitize( array $input, bool $preserve_performance = true ): array {
-		$saved = [];
+		$saved = array();
 
 		if ( $preserve_performance ) {
-			$stored = get_option( self::OPTION, [] );
-			$saved  = is_array( $stored ) ? $stored : [];
+			$stored = get_option( self::OPTION, array() );
+			$saved  = is_array( $stored ) ? $stored : array();
 		}
 
-		$sanitized = [];
+		$sanitized = array();
 
 		foreach ( self::DEFAULTS as $key => $_default ) {
 			if ( $preserve_performance && in_array( $key, self::PERFORMANCE_KEYS, true ) && ! array_key_exists( $key, $input ) ) {
@@ -351,8 +371,8 @@ final class Settings {
 	 * @param array<string, mixed> $input Raw input.
 	 */
 	public static function save_performance( array $input ): void {
-		$stored = get_option( self::OPTION, [] );
-		$stored = is_array( $stored ) ? $stored : [];
+		$stored = get_option( self::OPTION, array() );
+		$stored = is_array( $stored ) ? $stored : array();
 
 		foreach ( self::PERFORMANCE_KEYS as $key ) {
 			$stored[ $key ] = self::to_bool( $input[ $key ] ?? false );
@@ -368,8 +388,8 @@ final class Settings {
 	 * Reset only Performance-page keys to off.
 	 */
 	public static function reset_performance(): void {
-		$stored = get_option( self::OPTION, [] );
-		$stored = is_array( $stored ) ? $stored : [];
+		$stored = get_option( self::OPTION, array() );
+		$stored = is_array( $stored ) ? $stored : array();
 
 		foreach ( self::PERFORMANCE_KEYS as $key ) {
 			$stored[ $key ] = false;
@@ -383,9 +403,9 @@ final class Settings {
 	 * Reset block feature toggles without clearing Performance-page keys.
 	 */
 	public static function reset_block_features(): void {
-		$stored = get_option( self::OPTION, [] );
-		$stored = is_array( $stored ) ? $stored : [];
-		$kept   = [];
+		$stored = get_option( self::OPTION, array() );
+		$stored = is_array( $stored ) ? $stored : array();
+		$kept   = array();
 
 		foreach ( self::PERFORMANCE_KEYS as $key ) {
 			$kept[ $key ] = isset( $stored[ $key ] ) ? self::to_bool( $stored[ $key ] ) : false;
@@ -421,6 +441,13 @@ final class Settings {
 			|| class_exists( 'AegisPro\\Plugin', false );
 	}
 
+	/**
+	 * Applies pro performance gates.
+	 *
+	 * @param array $settings Settings.
+	 *
+	 * @return array
+	 */
 	private static function apply_pro_performance_gates( array $settings ): array {
 		if ( ! self::is_pro_active() ) {
 			$settings['perf_remove_emoji']      = false;
@@ -430,4 +457,3 @@ final class Settings {
 		return $settings;
 	}
 }
-

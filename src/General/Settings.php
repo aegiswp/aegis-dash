@@ -26,6 +26,8 @@ final class Settings {
 	public const OPTION = 'aegis_settings';
 
 	/**
+	 * Default values.
+	 *
 	 * @var array<string, bool>
 	 */
 	public const DEFAULTS = array(
@@ -35,10 +37,16 @@ final class Settings {
 		'svg_strip_styles'     => false,
 	);
 
-	/** @var array<string, bool>|null */
+	/**
+	 * Settings cached for the current request.
+	 *
+	 * @var array<string, bool>|null
+	 */
 	private static ?array $cache = null;
 
 	/**
+	 * Gets settings.
+	 *
 	 * @return array<string, bool>
 	 */
 	public static function get_settings(): array {
@@ -59,6 +67,8 @@ final class Settings {
 	}
 
 	/**
+	 * Sanitizes.
+	 *
 	 * @param array<string, mixed> $input Raw input.
 	 * @return array<string, bool>
 	 */
@@ -72,6 +82,11 @@ final class Settings {
 		return $sanitized;
 	}
 
+	/**
+	 * Checks whether it is SVG upload enabled.
+	 *
+	 * @return bool
+	 */
 	public static function is_svg_upload_enabled(): bool {
 		$settings = self::get_settings();
 
@@ -79,6 +94,8 @@ final class Settings {
 	}
 
 	/**
+	 * Saves.
+	 *
 	 * @param array<string, bool> $settings Sanitized settings.
 	 */
 	public static function save( array $settings ): void {
@@ -86,6 +103,11 @@ final class Settings {
 		self::flush_cache();
 	}
 
+	/**
+	 * Flushes cache.
+	 *
+	 * @return void
+	 */
 	public static function flush_cache(): void {
 		self::$cache = null;
 	}

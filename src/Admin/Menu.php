@@ -49,6 +49,8 @@ class Menu {
 
 	/**
 	 * Renderer instance for page callbacks.
+	 *
+	 * @var Renderer
 	 */
 	private Renderer $renderer;
 

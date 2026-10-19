@@ -10,13 +10,6 @@
 declare( strict_types=1 );
 
 use Aegis\Plugin\General\Settings;
-use function __;
-use function checked;
-use function esc_attr;
-use function esc_html_e;
-use function settings_fields;
-use function submit_button;
-use function wp_parse_args;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

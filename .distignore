@@ -72,10 +72,14 @@ coverage.xml
 .phpcs.cache
 *.log
 
-# Source maps and admin/editor sources (compiled output ships)
+# Source maps and admin/editor sources (compiled output ships).
+# assets/admin/src/css/ and assets/admin/src/js/ are loaded at runtime by
+# src/Admin/Menu.php, so only the webpack entry is excluded.
 *.map
-assets/admin/src/
+assets/admin/src/index.js
 assets/editor/src/
+assets/editor/*.tsx
+assets/editor/*.scss
 src/Blocks/*/*.js.map
 src/Blocks/*/*.css.map
 src/Blocks/*/index.tsx
@@ -85,9 +89,9 @@ src/Blocks/*/view.ts
 src/Blocks/*/style.scss
 
 # Local packaging scratch
-aegis/
-aegis.zip
-aegis.zip.sha256
+/aegis/
+/aegis.zip
+/aegis.zip.sha256
 
 # Stray temp files
 *.tmp

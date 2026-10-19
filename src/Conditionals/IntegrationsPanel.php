@@ -57,6 +57,7 @@ final class IntegrationsPanel {
 	/**
 	 * Condition toggles that belong with a given Integrations plugin.
 	 *
+	 * @param string $integration_key Integration key.
 	 * @return array<int, array{group: string, key: string, label: string, desc: string, icon: string}>
 	 */
 	private static function toggles_for( string $integration_key ): array {
@@ -66,6 +67,8 @@ final class IntegrationsPanel {
 	}
 
 	/**
+	 * Toggleses by plugin.
+	 *
 	 * @return array<string, array<int, array{group: string, key: string, label: string, desc: string, icon: string}>>
 	 */
 	private static function toggles_by_plugin(): array {

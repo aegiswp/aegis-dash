@@ -42,6 +42,6 @@ coverage.xml
 *.backup
 
 # Local packaging output
-aegis/
-aegis.zip
-aegis.zip.sha256
+/aegis/
+/aegis.zip
+/aegis.zip.sha256

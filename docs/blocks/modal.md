@@ -90,4 +90,4 @@ Creating a starter from **Aegis → Modals** turns on the extras that pattern ne
 
 - [[modals]] — Modals admin tab
 - [[custom-blocks]] — Plugin custom blocks
-- [[../../aegis-pro/docs/features/block-extensions|Pro Block Extensions]]
+- [Pro Block Extensions](../../../aegis-pro/docs/features/block-extensions.md)

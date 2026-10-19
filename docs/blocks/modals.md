@@ -47,4 +47,4 @@ Instances are cached for one hour and flushed when posts are saved, trashed, or 
 ## Next Steps
 
 - [[modal]] — Modal block details
-- [[../../aegis-pro/docs/features/block-extensions|Pro Modal Extensions]]
+- [Pro Modal Extensions](../../../aegis-pro/docs/features/block-extensions.md)

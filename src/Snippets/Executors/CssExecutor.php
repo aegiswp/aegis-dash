@@ -27,6 +27,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class CssExecutor {
 
 	/**
+	 * Renders.
+	 *
 	 * @param array<string, mixed> $snippet Snippet manifest entry.
 	 */
 	public function render( array $snippet ): void {

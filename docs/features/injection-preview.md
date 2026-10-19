@@ -36,9 +36,9 @@ The item follows core toolbar metrics (`ab-icon`, `ab-label`, 13px / 400, hover 
 
 - [[code-snippets]] — Attach snippets to locations
 - [[hook-patterns]] — Hook reference catalog
-- [[../../themes/aegis/docs/features/hook-patterns|Theme Injection Hooks]] — Framework-fired hooks
+- [Theme Injection Hooks](../../../../themes/aegis/docs/features/hook-patterns.md) — Framework-fired hooks
 
 ## Next Steps
 
 - [[code-snippets]] — Create snippets at hook locations
-- [[../../aegis-pro/docs/features/hook-patterns-pro|Pro Hook Patterns]] — CPT-based pattern injection
+- [Pro Hook Patterns](../../../aegis-pro/docs/features/hook-patterns-pro.md) — CPT-based pattern injection

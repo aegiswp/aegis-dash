@@ -8,6 +8,7 @@
  * @var bool                             $has_complianz
  * @var \Aegis\Plugin\Admin\Renderer     $renderer
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

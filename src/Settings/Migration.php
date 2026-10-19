@@ -33,7 +33,7 @@ final class Migration {
 	 *
 	 * @var array<int, string>
 	 */
-	private const LEGACY_ENABLED_BLOCKS = [
+	private const LEGACY_ENABLED_BLOCKS = array(
 		'modal',
 		'modal_click',
 		'modal_icon',
@@ -144,18 +144,23 @@ final class Migration {
 		'map_controls',
 		'map_osm_fallback',
 		'map_schema',
-	];
+	);
 
 	/**
 	 * Integration keys that defaulted to on before opt-in defaults.
 	 *
 	 * @var array<int, string>
 	 */
-	private const LEGACY_ENABLED_INTEGRATIONS = [
+	private const LEGACY_ENABLED_INTEGRATIONS = array(
 		'rank_math',
 		'woocommerce',
-	];
+	);
 
+	/**
+	 * Runs.
+	 *
+	 * @return void
+	 */
 	public function run(): void {
 		$this->migrate_opt_in_defaults_v3();
 		$this->migrate_map_pro_toggles_v1();
@@ -290,6 +295,11 @@ final class Migration {
 		update_option( 'aegis_image_compare_toggles_v1', true, false );
 	}
 
+	/**
+	 * Sites has existing aegis data.
+	 *
+	 * @return bool
+	 */
 	private function site_has_existing_aegis_data(): bool {
 		$markers = array(
 			'aegis_blocks_defaults_v2',
@@ -313,7 +323,10 @@ final class Migration {
 	}
 
 	/**
-	 * @param array<int, string> $legacy_on_keys
+	 * Snapshots legacy enabled.
+	 *
+	 * @param string             $option Option.
+	 * @param array<int, string> $legacy_on_keys Keys that were on in the legacy settings.
 	 */
 	private function snapshot_legacy_enabled( string $option, array $legacy_on_keys ): void {
 		$saved = get_option( $option );

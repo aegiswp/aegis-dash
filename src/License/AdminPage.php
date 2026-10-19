@@ -32,8 +32,18 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class AdminPage {
 
+	/**
+	 * Admin page hook suffix.
+	 *
+	 * @var string
+	 */
 	private string $hook_suffix = '';
 
+	/**
+	 * Initializes.
+	 *
+	 * @return void
+	 */
 	public function init(): void {
 		if ( defined( 'AEGIS_PRO_VERSION' ) ) {
 			return;
@@ -44,6 +54,8 @@ final class AdminPage {
 	}
 
 	/**
+	 * Registers admin tab.
+	 *
 	 * @param array<string, array{label: string, url: string}> $tabs Registered tabs.
 	 * @return array<string, array{label: string, url: string}>
 	 */
@@ -56,6 +68,11 @@ final class AdminPage {
 		return $tabs;
 	}
 
+	/**
+	 * Registers menu.
+	 *
+	 * @return void
+	 */
 	public function register_menu(): void {
 		$this->hook_suffix = (string) add_submenu_page(
 			'aegis-dashboard',
@@ -71,12 +88,18 @@ final class AdminPage {
 				"load-{$this->hook_suffix}",
 				static function (): void {
 					global $title;
+					// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- sets the admin page title core prints.
 					$title = __( 'License', 'aegis' );
 				}
 			);
 		}
 	}
 
+	/**
+	 * Renders.
+	 *
+	 * @return void
+	 */
 	public function render(): void {
 		$template = dirname( __DIR__, 2 ) . '/templates/license-admin-page.php';
 

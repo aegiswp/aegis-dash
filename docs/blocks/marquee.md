@@ -12,7 +12,7 @@ Marquee is a **framework** variation of `core/group`, not a custom block. It is 
 | Registered by | Aegis framework (theme vendor) |
 | Toggles | Aegis plugin **Blocks → Marquee** |
 
-The theme does not register a separate `aegis/marquee` block. Do not confuse this with the **Slider** block’s `type: marquee` option (Splide AutoScroll) — that is `aegis/slider`. See [[../../themes/aegis/docs/blocks/slider]].
+The theme does not register a separate `aegis/marquee` block. Do not confuse this with the **Slider** block’s `type: marquee` option (Splide AutoScroll) — that is `aegis/slider`. See [Slider and Slide Blocks](../../../../themes/aegis/docs/blocks/slider.md).
 
 When the plugin is inactive, the framework treats Marquee as enabled.
 
@@ -70,5 +70,5 @@ The editor canvas applies CSS custom properties on the block wrapper. The fronte
 ## Next Steps
 
 - [[block-variations]] — All variation toggles
-- [[../../themes/aegis/docs/blocks/block-variations|Theme Block Variations]] — Editor usage
-- [[../../aegis-pro/docs/features/block-extensions|Pro Block Extensions]] — Responsive Speed
+- [Theme Block Variations](../../../../themes/aegis/docs/blocks/block-variations.md) — Editor usage
+- [Pro Block Extensions](../../../aegis-pro/docs/features/block-extensions.md) — Responsive Speed

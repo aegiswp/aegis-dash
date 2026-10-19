@@ -9,23 +9,23 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-14T23:46:15+00:00\n"
+"POT-Creation-Date: 2026-10-19T12:53:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: aegis\n"
 
 #. Plugin Name of the plugin
 #: aegis.php
-#: src/Admin/Menu.php:247
-#: src/Admin/Menu.php:248
-#: src/Admin/PageLoader.php:278
-#: src/Admin/Renderer.php:130
+#: src/Admin/Menu.php:249
+#: src/Admin/Menu.php:250
+#: src/Admin/PageLoader.php:335
+#: src/Admin/Renderer.php:132
 msgid "Aegis"
 msgstr ""
 
 #. Plugin URI of the plugin
 #: aegis.php
-msgid "https://www.atmostfear-entertaiment.com/aegis/plugin/"
+msgid "https://www.atmostfear-entertainment.com/aegis/plugin/"
 msgstr ""
 
 #. Description of the plugin
@@ -43,15 +43,15 @@ msgstr ""
 msgid "https://www.atmostfear-entertainment.com/"
 msgstr ""
 
-#: aegis.php:61
+#: aegis.php:68
 msgid "The Aegis plugin requires the Aegis theme. Install and activate the Aegis theme to use this plugin."
 msgstr ""
 
-#: aegis.php:75
+#: aegis.php:82
 msgid "Aegis plugin recommends Aegis theme version"
 msgstr ""
 
-#: aegis.php:77
+#: aegis.php:84
 msgid "or higher for the best experience."
 msgstr ""
 
@@ -60,19 +60,20 @@ msgid "Author"
 msgstr ""
 
 #: config/patterns.php:28
-#: src/Blocks/AdminPage.php:146
-#: src/Modal/AdminPage.php:354
+#: src/Blocks/AdminPage.php:185
+#: src/Modal/AdminPage.php:385
 #: templates/modals-admin-page.php:100
 msgid "Modal"
 msgstr ""
 
 #: config/patterns.php:29
-#: src/Modal/AdminPage.php:357
+#: patterns/woocommerce/header/default.php:62
+#: src/Modal/AdminPage.php:388
 msgid "Contact"
 msgstr ""
 
 #: config/patterns.php:33
-#: src/Blocks/AdminPage.php:162
+#: src/Blocks/AdminPage.php:201
 msgid "Slider"
 msgstr ""
 
@@ -90,7 +91,7 @@ msgstr ""
 
 #: patterns/contact/form-map-overlay.php:27
 #: patterns/contact/form-map.php:21
-#: src/Snippets/AdminPage.php:994
+#: src/Snippets/AdminPage.php:1126
 #: templates/visibility-presets-admin-page.php:87
 #: templates/visibility-presets-admin-page.php:126
 msgid "Name"
@@ -147,12 +148,12 @@ msgid "Accept"
 msgstr ""
 
 #: patterns/modal/modal-cookie-consent.php:36
-#: src/Admin/Renderer.php:153
-#: src/General/AdminPage.php:55
-#: src/General/AdminPage.php:65
-#: src/General/AdminPage.php:66
-#: src/General/AdminPage.php:77
-#: templates/general-settings-admin-page.php:29
+#: src/Admin/Renderer.php:155
+#: src/General/AdminPage.php:81
+#: src/General/AdminPage.php:96
+#: src/General/AdminPage.php:97
+#: src/General/AdminPage.php:109
+#: templates/general-settings-admin-page.php:22
 msgid "Settings"
 msgstr ""
 
@@ -183,68 +184,6 @@ msgstr ""
 
 #: patterns/modal/modal-video.php:17
 msgid "Watch Video"
-msgstr ""
-
-#: patterns/slider/books.php:19
-msgid "Featured Books"
-msgstr ""
-
-#: patterns/slider/books.php:23
-msgid "Hand-picked titles worth your next read."
-msgstr ""
-
-#: patterns/slider/books.php:45
-msgid "Design"
-msgstr ""
-
-#: patterns/slider/books.php:49
-msgid "Building With Blocks"
-msgstr ""
-
-#: patterns/slider/books.php:53
-msgid "A practical guide to crafting fast, accessible WordPress sites with the block editor—patterns, theme.json, and modern design systems included."
-msgstr ""
-
-#: patterns/slider/books.php:59
-#: patterns/slider/books.php:101
-#: patterns/slider/books.php:143
-msgid "Read More"
-msgstr ""
-
-#: patterns/slider/books.php:63
-#: patterns/slider/books.php:105
-#: patterns/slider/books.php:147
-msgid "Buy Now"
-msgstr ""
-
-#: patterns/slider/books.php:87
-msgid "Strategy"
-msgstr ""
-
-#: patterns/slider/books.php:91
-msgid "Content That Converts"
-msgstr ""
-
-#: patterns/slider/books.php:95
-msgid "Learn how to structure landing pages, CTAs, and storytelling so every visit moves readers closer to action—without sacrificing brand clarity."
-msgstr ""
-
-#: patterns/slider/books.php:129
-#: src/Admin/Renderer.php:1393
-#: src/Performance/AdminPage.php:48
-#: src/Performance/AdminPage.php:58
-#: src/Performance/AdminPage.php:59
-#: src/Performance/AdminPage.php:70
-#: templates/performance-admin-page.php:32
-msgid "Performance"
-msgstr ""
-
-#: patterns/slider/books.php:133
-msgid "Speed Without Compromise"
-msgstr ""
-
-#: patterns/slider/books.php:137
-msgid "Techniques for lean assets, smart loading, and Core Web Vitals—so your site feels instant on every device."
 msgstr ""
 
 #: patterns/slider/features.php:19
@@ -333,18 +272,6 @@ msgstr ""
 
 #: patterns/slider/hero.php:79
 msgid "View Demo"
-msgstr ""
-
-#: patterns/slider/latest-posts.php:19
-msgid "Latest Posts"
-msgstr ""
-
-#: patterns/slider/latest-posts.php:23
-msgid "Fresh ideas, updates, and stories from our blog."
-msgstr ""
-
-#: patterns/slider/latest-posts.php:62
-msgid "No posts found."
 msgstr ""
 
 #: patterns/slider/portfolio.php:19
@@ -558,7 +485,7 @@ msgid "Our Store"
 msgstr ""
 
 #: patterns/woocommerce/pages/shop-full-width.php:22
-#: patterns/woocommerce/template/search-product.php:157
+#: patterns/woocommerce/template/search-product.php:149
 msgid "Browse All Products"
 msgstr ""
 
@@ -582,76 +509,74 @@ msgstr ""
 
 #: patterns/woocommerce/pages/shop-full-width.php:45
 #: patterns/woocommerce/pages/shop-full-width.php:47
-#: patterns/woocommerce/pages/shop-full-width.php:48
-#: patterns/woocommerce/template/archive-product.php:70
-#: patterns/woocommerce/template/archive-product.php:73
-#: patterns/woocommerce/template/search-product.php:69
-#: patterns/woocommerce/template/search-product.php:72
-#: patterns/woocommerce/template/taxonomy-product_cat.php:71
-#: patterns/woocommerce/template/taxonomy-product_cat.php:74
-#: patterns/woocommerce/template/taxonomy-product_tag.php:71
-#: patterns/woocommerce/template/taxonomy-product_tag.php:74
+#: patterns/woocommerce/template/archive-product.php:68
+#: patterns/woocommerce/template/archive-product.php:71
+#: patterns/woocommerce/template/search-product.php:67
+#: patterns/woocommerce/template/search-product.php:70
+#: patterns/woocommerce/template/taxonomy-product_cat.php:69
+#: patterns/woocommerce/template/taxonomy-product_cat.php:72
+#: patterns/woocommerce/template/taxonomy-product_tag.php:69
+#: patterns/woocommerce/template/taxonomy-product_tag.php:72
 msgid "Availability"
 msgstr ""
 
+#: patterns/woocommerce/pages/shop-full-width.php:53
 #: patterns/woocommerce/pages/shop-full-width.php:55
-#: patterns/woocommerce/pages/shop-full-width.php:57
-#: patterns/woocommerce/pages/shop-full-width.php:58
-#: patterns/woocommerce/template/archive-product.php:84
-#: patterns/woocommerce/template/archive-product.php:87
-#: patterns/woocommerce/template/search-product.php:83
-#: patterns/woocommerce/template/search-product.php:86
-#: patterns/woocommerce/template/taxonomy-product_cat.php:85
-#: patterns/woocommerce/template/taxonomy-product_cat.php:88
-#: patterns/woocommerce/template/taxonomy-product_tag.php:85
-#: patterns/woocommerce/template/taxonomy-product_tag.php:88
+#: patterns/woocommerce/template/archive-product.php:80
+#: patterns/woocommerce/template/archive-product.php:83
+#: patterns/woocommerce/template/search-product.php:79
+#: patterns/woocommerce/template/search-product.php:82
+#: patterns/woocommerce/template/taxonomy-product_cat.php:81
+#: patterns/woocommerce/template/taxonomy-product_cat.php:84
+#: patterns/woocommerce/template/taxonomy-product_tag.php:81
+#: patterns/woocommerce/template/taxonomy-product_tag.php:84
 msgid "Rating"
 msgstr ""
 
-#: patterns/woocommerce/pages/shop-full-width.php:65
-#: patterns/woocommerce/template/archive-product.php:98
-#: patterns/woocommerce/template/archive-product.php:101
-#: patterns/woocommerce/template/search-product.php:97
-#: patterns/woocommerce/template/search-product.php:100
-#: patterns/woocommerce/template/taxonomy-product_cat.php:99
-#: patterns/woocommerce/template/taxonomy-product_cat.php:102
-#: patterns/woocommerce/template/taxonomy-product_tag.php:99
-#: patterns/woocommerce/template/taxonomy-product_tag.php:102
+#: patterns/woocommerce/pages/shop-full-width.php:61
+#: patterns/woocommerce/template/archive-product.php:92
+#: patterns/woocommerce/template/archive-product.php:95
+#: patterns/woocommerce/template/search-product.php:91
+#: patterns/woocommerce/template/search-product.php:94
+#: patterns/woocommerce/template/taxonomy-product_cat.php:93
+#: patterns/woocommerce/template/taxonomy-product_cat.php:96
+#: patterns/woocommerce/template/taxonomy-product_tag.php:93
+#: patterns/woocommerce/template/taxonomy-product_tag.php:96
 msgid "Active Filters"
 msgstr ""
 
-#: patterns/woocommerce/pages/shop-full-width.php:116
-#: patterns/woocommerce/template/search-product.php:147
-#: patterns/woocommerce/template/taxonomy-product_cat.php:149
-#: patterns/woocommerce/template/taxonomy-product_tag.php:149
+#: patterns/woocommerce/pages/shop-full-width.php:110
+#: patterns/woocommerce/template/search-product.php:139
+#: patterns/woocommerce/template/taxonomy-product_cat.php:141
+#: patterns/woocommerce/template/taxonomy-product_tag.php:141
 msgid "No products found"
 msgstr ""
 
-#: patterns/woocommerce/pages/shop-full-width.php:120
-#: patterns/woocommerce/template/archive-product.php:152
-#: patterns/woocommerce/template/taxonomy-product_cat.php:153
-#: patterns/woocommerce/template/taxonomy-product_tag.php:153
+#: patterns/woocommerce/pages/shop-full-width.php:114
+#: patterns/woocommerce/template/archive-product.php:144
+#: patterns/woocommerce/template/taxonomy-product_cat.php:145
+#: patterns/woocommerce/template/taxonomy-product_tag.php:145
 msgid "You can try"
 msgstr ""
 
-#: patterns/woocommerce/pages/shop-full-width.php:120
-#: patterns/woocommerce/template/archive-product.php:152
-#: patterns/woocommerce/template/taxonomy-product_cat.php:153
-#: patterns/woocommerce/template/taxonomy-product_tag.php:153
+#: patterns/woocommerce/pages/shop-full-width.php:114
+#: patterns/woocommerce/template/archive-product.php:144
+#: patterns/woocommerce/template/taxonomy-product_cat.php:145
+#: patterns/woocommerce/template/taxonomy-product_tag.php:145
 msgid "clearing any filters"
 msgstr ""
 
-#: patterns/woocommerce/pages/shop-full-width.php:120
-#: patterns/woocommerce/template/archive-product.php:152
-#: patterns/woocommerce/template/taxonomy-product_cat.php:153
-#: patterns/woocommerce/template/taxonomy-product_tag.php:153
+#: patterns/woocommerce/pages/shop-full-width.php:114
+#: patterns/woocommerce/template/archive-product.php:144
+#: patterns/woocommerce/template/taxonomy-product_cat.php:145
+#: patterns/woocommerce/template/taxonomy-product_tag.php:145
 msgid "or head to our"
 msgstr ""
 
-#: patterns/woocommerce/pages/shop-full-width.php:120
-#: patterns/woocommerce/template/archive-product.php:152
-#: patterns/woocommerce/template/taxonomy-product_cat.php:153
-#: patterns/woocommerce/template/taxonomy-product_tag.php:153
+#: patterns/woocommerce/pages/shop-full-width.php:114
+#: patterns/woocommerce/template/archive-product.php:144
+#: patterns/woocommerce/template/taxonomy-product_cat.php:145
+#: patterns/woocommerce/template/taxonomy-product_tag.php:145
 msgid "store's home"
 msgstr ""
 
@@ -700,7 +625,7 @@ msgstr ""
 msgid "Color"
 msgstr ""
 
-#: patterns/woocommerce/template/archive-product.php:148
+#: patterns/woocommerce/template/archive-product.php:140
 msgid "No results found"
 msgstr ""
 
@@ -740,15 +665,15 @@ msgstr ""
 msgid "You may also like"
 msgstr ""
 
-#: patterns/woocommerce/template/page-cart.php:77
+#: patterns/woocommerce/template/page-cart.php:83
 msgid "Your cart is currently empty"
 msgstr ""
 
-#: patterns/woocommerce/template/page-cart.php:81
+#: patterns/woocommerce/template/page-cart.php:87
 msgid "Looks like you haven't added anything to your cart yet."
 msgstr ""
 
-#: patterns/woocommerce/template/page-cart.php:87
+#: patterns/woocommerce/template/page-cart.php:93
 msgid "Browse Products"
 msgstr ""
 
@@ -791,7 +716,7 @@ msgstr ""
 msgid "Refine Results"
 msgstr ""
 
-#: patterns/woocommerce/template/search-product.php:151
+#: patterns/woocommerce/template/search-product.php:143
 msgid "Sorry, we couldn't find any products matching your search. Try a different keyword or browse our store."
 msgstr ""
 
@@ -826,603 +751,616 @@ msgstr ""
 msgid "No products found."
 msgstr ""
 
-#: src/Admin/Menu.php:86
+#: src/Admin/GitHubUpdater.php:166
+msgid "Release notes are not available right now."
+msgstr ""
+
+#: src/Admin/Menu.php:88
 #: src/Analytics/IntegrationsPanel.php:140
 #: src/Blocks/SettingsController.php:35
 #: src/Conditionals/SettingsController.php:35
-#: src/Integrations/Notices.php:149
+#: src/Integrations/Notices.php:154
 #: src/Integrations/SettingsController.php:40
 #: src/Integrations/SettingsController.php:83
 #: src/Integrations/SettingsController.php:113
 #: src/Map/IntegrationsPanel.php:222
 #: src/Map/IntegrationsPanel.php:249
-#: src/Settings/Controller.php:46
-#: src/Settings/Controller.php:66
-#: src/Settings/Controller.php:88
-#: src/Settings/Controller.php:138
-#: src/Settings/Controller.php:181
-#: src/Settings/Controller.php:201
+#: src/Settings/Controller.php:51
+#: src/Settings/Controller.php:76
+#: src/Settings/Controller.php:103
+#: src/Settings/Controller.php:158
+#: src/Settings/Controller.php:206
+#: src/Settings/Controller.php:231
 #: src/Snippets/SettingsController.php:39
 msgid "Security check failed."
 msgstr ""
 
-#: src/Admin/Menu.php:90
+#: src/Admin/Menu.php:92
 #: src/Analytics/IntegrationsPanel.php:144
 #: src/Blocks/SettingsController.php:39
 #: src/Conditionals/SettingsController.php:39
-#: src/Integrations/Notices.php:153
+#: src/Integrations/Notices.php:158
 #: src/Integrations/SettingsController.php:44
 #: src/Integrations/SettingsController.php:87
 #: src/Integrations/SettingsController.php:117
 #: src/Map/IntegrationsPanel.php:226
 #: src/Map/IntegrationsPanel.php:253
-#: src/Settings/Controller.php:50
-#: src/Settings/Controller.php:70
-#: src/Settings/Controller.php:92
-#: src/Settings/Controller.php:142
-#: src/Settings/Controller.php:185
-#: src/Settings/Controller.php:205
+#: src/Settings/Controller.php:55
+#: src/Settings/Controller.php:80
+#: src/Settings/Controller.php:107
+#: src/Settings/Controller.php:162
+#: src/Settings/Controller.php:210
+#: src/Settings/Controller.php:235
 #: src/Snippets/SettingsController.php:43
 msgid "Permission denied."
 msgstr ""
 
-#: src/Admin/Menu.php:146
-#: src/Admin/Menu.php:180
-#: src/Admin/Menu.php:259
-#: src/Admin/Menu.php:260
-#: src/Admin/PageLoader.php:252
-#: src/Admin/Renderer.php:207
-#: src/Admin/Renderer.php:396
-#: src/Admin/Renderer.php:1288
+#: src/Admin/Menu.php:148
+#: src/Admin/Menu.php:182
+#: src/Admin/Menu.php:261
+#: src/Admin/Menu.php:262
+#: src/Admin/PageLoader.php:309
+#: src/Admin/Renderer.php:210
+#: src/Admin/Renderer.php:412
+#: src/Admin/Renderer.php:1310
 msgid "Dashboard"
 msgstr ""
 
-#: src/Admin/Menu.php:393
+#: src/Admin/Menu.php:395
 msgid "Saving..."
 msgstr ""
 
-#: src/Admin/Menu.php:394
+#: src/Admin/Menu.php:396
 #: src/Blocks/SettingsController.php:53
 #: src/Conditionals/SettingsController.php:53
 #: src/Integrations/SettingsController.php:66
 #: src/Integrations/SettingsController.php:105
 #: src/Map/IntegrationsPanel.php:241
-#: src/Settings/Controller.php:61
-#: src/Settings/Controller.php:212
+#: src/Settings/Controller.php:66
+#: src/Settings/Controller.php:242
 #: src/Snippets/SettingsController.php:55
 msgid "Settings saved."
 msgstr ""
 
-#: src/Admin/Menu.php:395
+#: src/Admin/Menu.php:397
 msgid "Error saving settings."
 msgstr ""
 
-#: src/Admin/Menu.php:396
+#: src/Admin/Menu.php:398
 msgid "This permanently deletes all Aegis data. Type DELETE to confirm."
 msgstr ""
 
-#: src/Admin/Menu.php:397
+#: src/Admin/Menu.php:399
 msgid "Could not load that screen. Reloading…"
 msgstr ""
 
-#: src/Admin/PageLoader.php:67
+#: src/Admin/PageLoader.php:87
 msgid "Forbidden."
 msgstr ""
 
-#: src/Admin/PageLoader.php:91
-#: src/Admin/PageLoader.php:98
+#: src/Admin/PageLoader.php:112
+#: src/Admin/PageLoader.php:119
 msgid "Invalid page."
 msgstr ""
 
-#: src/Admin/PageLoader.php:107
+#: src/Admin/PageLoader.php:128
 msgid "Unknown page."
 msgstr ""
 
-#: src/Admin/PageLoader.php:119
+#: src/Admin/PageLoader.php:140
 msgid "Empty page."
 msgstr ""
 
-#: src/Admin/Renderer.php:138
-#: src/Admin/Renderer.php:600
-#: src/Admin/Renderer.php:692
-#: src/Admin/Renderer.php:868
-#: src/Admin/Renderer.php:900
-#: src/Admin/Renderer.php:929
-#: src/Admin/Renderer.php:1056
-#: templates/connectors-bunnycdn-section.php:78
-#: templates/connectors-bunnycdn-section.php:106
-#: templates/integrations-analytics-section.php:135
-#: templates/integrations-analytics-section.php:457
-#: templates/integrations-analytics-section.php:533
-#: templates/integrations-analytics-section.php:625
+#: src/Admin/Renderer.php:140
+#: src/Admin/Renderer.php:619
+#: src/Admin/Renderer.php:711
+#: src/Admin/Renderer.php:887
+#: src/Admin/Renderer.php:919
+#: src/Admin/Renderer.php:948
+#: src/Admin/Renderer.php:1075
+#: templates/connectors-bunnycdn-section.php:79
+#: templates/connectors-bunnycdn-section.php:107
+#: templates/integrations-analytics-section.php:136
+#: templates/integrations-analytics-section.php:458
+#: templates/integrations-analytics-section.php:534
+#: templates/integrations-analytics-section.php:626
 #: templates/modals-admin-page.php:243
 msgid "Pro"
 msgstr ""
 
-#: src/Admin/Renderer.php:144
+#: src/Admin/Renderer.php:146
 msgid "Get Pro"
 msgstr ""
 
-#: src/Admin/Renderer.php:159
+#: src/Admin/Renderer.php:161
 msgid "Resources"
 msgstr ""
 
-#: src/Admin/Renderer.php:164
+#: src/Admin/Renderer.php:166
 msgid "Documentation"
 msgstr ""
 
-#: src/Admin/Renderer.php:168
+#: src/Admin/Renderer.php:170
 msgid "Support Group"
 msgstr ""
 
-#: src/Admin/Renderer.php:172
+#: src/Admin/Renderer.php:174
 msgid "Changelog"
 msgstr ""
 
-#: src/Admin/Renderer.php:176
+#: src/Admin/Renderer.php:178
 msgid "GitHub"
 msgstr ""
 
-#: src/Admin/Renderer.php:181
+#: src/Admin/Renderer.php:183
 msgid "Donate"
 msgstr ""
 
-#: src/Admin/Renderer.php:244
-#: src/Snippets/AdminPage.php:671
+#: src/Admin/Renderer.php:247
+#: src/Snippets/AdminPage.php:785
 msgid "Edit Snippet"
 msgstr ""
 
-#: src/Admin/Renderer.php:245
+#: src/Admin/Renderer.php:248
 msgid "Write the code, choose a type, and pick where it should run."
 msgstr ""
 
-#: src/Admin/Renderer.php:247
+#: src/Admin/Renderer.php:250
 msgid "Control PHP snippets, Safe Mode, frontend previews, and custom injection locations."
 msgstr ""
 
-#: src/Admin/Renderer.php:251
-#: src/Admin/Renderer.php:372
+#: src/Admin/Renderer.php:254
+#: src/Admin/Renderer.php:388
 #: templates/license-admin-page.php:27
 msgid "Inject block layouts at theme and WordPress hooks."
 msgstr ""
 
-#: src/Admin/Renderer.php:253
+#: src/Admin/Renderer.php:256
 msgid "Use a code snippet instead"
 msgstr ""
 
-#: src/Admin/Renderer.php:258
-#: src/Admin/Renderer.php:374
+#: src/Admin/Renderer.php:261
+#: src/Admin/Renderer.php:390
 msgid "Save reusable visibility rule sets for the block editor."
 msgstr ""
 
-#: src/Admin/Renderer.php:260
+#: src/Admin/Renderer.php:263
 msgid "Manage condition types"
 msgstr ""
 
-#: src/Admin/Renderer.php:369
+#: src/Admin/Renderer.php:385
 msgid "Overview of your Aegis setup, quick actions, and system status."
 msgstr ""
 
-#: src/Admin/Renderer.php:370
+#: src/Admin/Renderer.php:386
 msgid "Enable or disable blocks enhancements provided by the framework."
 msgstr ""
 
-#: src/Admin/Renderer.php:371
+#: src/Admin/Renderer.php:387
 msgid "Modals on this site. Feature flags stay on Blocks → Modal."
 msgstr ""
 
-#: src/Admin/Renderer.php:373
+#: src/Admin/Renderer.php:389
 msgid "Add CSS, JavaScript, HTML, or PHP at injection locations across your site."
 msgstr ""
 
-#: src/Admin/Renderer.php:375
+#: src/Admin/Renderer.php:391
 msgid "Enable or disable conditional logic features for the block editor."
 msgstr ""
 
-#: src/Admin/Renderer.php:376
+#: src/Admin/Renderer.php:392
 msgid "Enable or disable third-party plugin integrations."
 msgstr ""
 
-#: src/Admin/Renderer.php:377
+#: src/Admin/Renderer.php:393
 msgid "Connect BunnyCDN, Google Maps, and analytics providers."
 msgstr ""
 
-#: src/Admin/Renderer.php:378
+#: src/Admin/Renderer.php:394
 msgid "Site-wide frontend optimizations. WordPress already lazy-loads images and may prefetch in-viewport links."
 msgstr ""
 
-#: src/Admin/Renderer.php:379
+#: src/Admin/Renderer.php:395
 msgid "Configure general theme settings and features."
 msgstr ""
 
-#: src/Admin/Renderer.php:380
+#: src/Admin/Renderer.php:396
 msgid "Activate your license key to unlock Pro features and receive automatic updates."
 msgstr ""
 
-#: src/Admin/Renderer.php:381
+#: src/Admin/Renderer.php:397
 msgid "View video performance metrics, audience retention, and engagement data."
 msgstr ""
 
-#: src/Admin/Renderer.php:478
-#: src/Admin/Renderer.php:600
+#: src/Admin/Renderer.php:497
+#: src/Admin/Renderer.php:619
 msgid "Pro Feature"
 msgstr ""
 
-#: src/Admin/Renderer.php:688
-#: src/Blocks/AdminPage.php:551
+#: src/Admin/Renderer.php:707
+#: src/Blocks/AdminPage.php:596
 msgid "Video Sitemap"
 msgstr ""
 
 #. translators: %s: SEO plugin name
-#: src/Admin/Renderer.php:700
+#: src/Admin/Renderer.php:719
 #, php-format
 msgid "Let %s handle Video Sitemap instead of the Blocks → Video extra. When enabled, that extra is disabled; Aegis still adds videos to this plugin's sitemap."
 msgstr ""
 
-#: src/Admin/Renderer.php:719
-#: src/Blocks/AdminPage.php:199
+#: src/Admin/Renderer.php:738
+#: src/Blocks/AdminPage.php:241
 msgid "FAQ Schema"
 msgstr ""
 
 #. translators: %s: SEO plugin name
-#: src/Admin/Renderer.php:724
+#: src/Admin/Renderer.php:743
 #, php-format
 msgid "Let %s handle FAQ Schema for Accordion List. When enabled, built-in FAQPage markup is suppressed."
 msgstr ""
 
-#: src/Admin/Renderer.php:743
+#: src/Admin/Renderer.php:762
 msgid "Event Schema"
 msgstr ""
 
 #. translators: %s: SEO plugin name
-#: src/Admin/Renderer.php:748
+#: src/Admin/Renderer.php:767
 #, php-format
 msgid "Let %s handle Event Schema for the Countdown block. When enabled, built-in Event markup is suppressed."
 msgstr ""
 
-#: src/Admin/Renderer.php:767
+#: src/Admin/Renderer.php:786
 msgid "Local Business Schema"
 msgstr ""
 
 #. translators: %s: SEO plugin name
-#: src/Admin/Renderer.php:772
+#: src/Admin/Renderer.php:791
 #, php-format
 msgid "Let %s handle Local Business Schema for the Map block. When enabled, built-in LocalBusiness markup is suppressed."
 msgstr ""
 
-#: src/Admin/Renderer.php:791
+#: src/Admin/Renderer.php:810
 msgid "Video Schema"
 msgstr ""
 
 #. translators: %s: SEO plugin name
-#: src/Admin/Renderer.php:796
+#: src/Admin/Renderer.php:815
 #, php-format
 msgid "Let %s handle Video Schema for the Video block. When enabled, built-in VideoObject markup is suppressed."
 msgstr ""
 
-#: src/Admin/Renderer.php:833
+#: src/Admin/Renderer.php:852
 msgid "Author Schema"
 msgstr ""
 
-#: src/Admin/Renderer.php:840
+#: src/Admin/Renderer.php:859
 msgid "Output JSON-LD Person schema for each co-author on singular Co-Authors Plus content. Leave this off if Yoast, Rank Math, or another SEO plugin already outputs author schema. Enable All does not turn this extra on."
 msgstr ""
 
-#: src/Admin/Renderer.php:859
+#: src/Admin/Renderer.php:878
 msgid "Social Links"
 msgstr ""
 
-#: src/Admin/Renderer.php:872
+#: src/Admin/Renderer.php:891
 msgid "Display social media links for each co-author (Facebook, LinkedIn, GitHub, Instagram, Bluesky, Website). Guest authors and WordPress users both have profile fields."
 msgstr ""
 
-#: src/Admin/Renderer.php:891
+#: src/Admin/Renderer.php:910
 msgid "Role Badges"
 msgstr ""
 
-#: src/Admin/Renderer.php:904
+#: src/Admin/Renderer.php:923
 msgid "Show contribution role badges below author names (e.g., Researcher, Editor, Photographer). Guest authors and WordPress users both have a role field."
 msgstr ""
 
-#: src/Admin/Renderer.php:920
+#: src/Admin/Renderer.php:939
 msgid "Co-Authors Plus Patterns"
 msgstr ""
 
-#: src/Admin/Renderer.php:933
+#: src/Admin/Renderer.php:952
 msgid "Remove default Co-Authors Plus block patterns from the editor."
 msgstr ""
 
-#: src/Admin/Renderer.php:961
+#: src/Admin/Renderer.php:980
 msgid "WooCommerce Patterns"
 msgstr ""
 
-#: src/Admin/Renderer.php:962
+#: src/Admin/Renderer.php:981
 msgid "Keep WooCommerce's own block patterns in the inserter alongside Aegis patterns."
 msgstr ""
 
-#: src/Admin/Renderer.php:967
+#: src/Admin/Renderer.php:986
 msgid "WooCommerce Templates"
 msgstr ""
 
-#: src/Admin/Renderer.php:968
+#: src/Admin/Renderer.php:987
 msgid "Remove default WooCommerce block templates from the editor."
 msgstr ""
 
-#: src/Admin/Renderer.php:976
+#: src/Admin/Renderer.php:995
 msgid "LearnDash Patterns"
 msgstr ""
 
-#: src/Admin/Renderer.php:977
+#: src/Admin/Renderer.php:996
 msgid "Remove default LearnDash block patterns from the editor."
 msgstr ""
 
-#: src/Admin/Renderer.php:985
+#: src/Admin/Renderer.php:1004
 msgid "LifterLMS Patterns"
 msgstr ""
 
-#: src/Admin/Renderer.php:986
+#: src/Admin/Renderer.php:1005
 msgid "Remove default LifterLMS block patterns from the editor."
 msgstr ""
 
-#: src/Admin/Renderer.php:994
+#: src/Admin/Renderer.php:1013
 msgid "Sensei LMS Patterns"
 msgstr ""
 
-#: src/Admin/Renderer.php:995
+#: src/Admin/Renderer.php:1014
 msgid "Remove default Sensei LMS block patterns from the editor."
 msgstr ""
 
-#: src/Admin/Renderer.php:1003
+#: src/Admin/Renderer.php:1022
 msgid "Fluent Forms Patterns"
 msgstr ""
 
-#: src/Admin/Renderer.php:1004
+#: src/Admin/Renderer.php:1023
 msgid "Remove default Fluent Forms block patterns from the editor."
 msgstr ""
 
-#: src/Admin/Renderer.php:1012
+#: src/Admin/Renderer.php:1031
 msgid "Fluent Booking Patterns"
 msgstr ""
 
-#: src/Admin/Renderer.php:1013
+#: src/Admin/Renderer.php:1032
 msgid "Remove default Fluent Booking block patterns from the editor."
 msgstr ""
 
-#: src/Admin/Renderer.php:1092
-#: src/Integrations/Registry.php:583
-#: src/Integrations/Registry.php:603
-#: templates/integrations-analytics-section.php:586
+#: src/Admin/Renderer.php:1111
+#: src/Integrations/Registry.php:596
+#: src/Integrations/Registry.php:616
+#: templates/integrations-analytics-section.php:587
 msgid "Not Installed"
 msgstr ""
 
-#: src/Admin/Renderer.php:1140
+#: src/Admin/Renderer.php:1159
 msgid "Reset Defaults"
 msgstr ""
 
-#: src/Admin/Renderer.php:1144
-#: src/Snippets/AdminPage.php:712
+#: src/Admin/Renderer.php:1163
+#: src/Snippets/AdminPage.php:831
 #: templates/hooks-admin-page.php:48
 #: templates/modals-admin-page.php:64
 msgid "Export"
 msgstr ""
 
-#: src/Admin/Renderer.php:1147
-#: src/Snippets/AdminPage.php:714
+#: src/Admin/Renderer.php:1166
+#: src/Snippets/AdminPage.php:833
 #: templates/hooks-admin-page.php:51
 #: templates/modals-admin-page.php:67
 msgid "Import"
 msgstr ""
 
-#: src/Admin/Renderer.php:1153
+#: src/Admin/Renderer.php:1172
 msgid "Search settings"
 msgstr ""
 
 #. translators: %s: plugin name
-#: src/Admin/Renderer.php:1189
+#: src/Admin/Renderer.php:1211
 #, php-format
 msgid "%s must be installed and active to enable these options."
 msgstr ""
 
-#: src/Admin/Renderer.php:1210
+#: src/Admin/Renderer.php:1232
 msgid "Enable All"
 msgstr ""
 
-#: src/Admin/Renderer.php:1211
+#: src/Admin/Renderer.php:1233
 msgid "Disable All"
 msgstr ""
 
-#: src/Admin/Renderer.php:1298
+#: src/Admin/Renderer.php:1320
 msgid "Active Block"
 msgid_plural "Active Blocks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Renderer.php:1307
+#: src/Admin/Renderer.php:1329
 #: templates/hooks-admin-page.php:145
 msgid "Conditional"
 msgid_plural "Conditionals"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Renderer.php:1316
+#: src/Admin/Renderer.php:1338
 msgid "Integration"
 msgid_plural "Integrations"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Renderer.php:1326
+#: src/Admin/Renderer.php:1348
 msgid "Hook Pattern"
 msgid_plural "Hook Patterns"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Renderer.php:1336
+#: src/Admin/Renderer.php:1358
 msgid "Code Snippet"
 msgid_plural "Code Snippets"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Renderer.php:1343
+#: src/Admin/Renderer.php:1365
 msgid "Shortcuts"
 msgstr ""
 
-#: src/Admin/Renderer.php:1349
+#: src/Admin/Renderer.php:1371
 msgid "Site Editor"
 msgstr ""
 
-#: src/Admin/Renderer.php:1350
+#: src/Admin/Renderer.php:1372
 msgid "Edit your site visually"
 msgstr ""
 
-#: src/Admin/Renderer.php:1356
+#: src/Admin/Renderer.php:1378
 msgid "Templates"
 msgstr ""
 
-#: src/Admin/Renderer.php:1357
+#: src/Admin/Renderer.php:1379
 msgid "Manage page templates"
 msgstr ""
 
-#: src/Admin/Renderer.php:1363
+#: src/Admin/Renderer.php:1385
 msgid "Patterns"
 msgstr ""
 
-#: src/Admin/Renderer.php:1364
+#: src/Admin/Renderer.php:1386
 msgid "Browse block patterns"
 msgstr ""
 
-#: src/Admin/Renderer.php:1370
+#: src/Admin/Renderer.php:1392
 msgid "Global Styles"
 msgstr ""
 
-#: src/Admin/Renderer.php:1371
+#: src/Admin/Renderer.php:1393
 msgid "Customize colors & fonts"
 msgstr ""
 
-#: src/Admin/Renderer.php:1377
-#: src/Snippets/AdminPage.php:141
-#: src/Snippets/AdminPage.php:151
+#: src/Admin/Renderer.php:1399
 #: src/Snippets/AdminPage.php:152
-#: src/Snippets/AdminPage.php:671
+#: src/Snippets/AdminPage.php:167
+#: src/Snippets/AdminPage.php:168
+#: src/Snippets/AdminPage.php:785
 #: templates/hooks-admin-page.php:33
 msgid "Code Snippets"
 msgstr ""
 
-#: src/Admin/Renderer.php:1378
+#: src/Admin/Renderer.php:1400
 msgid "Custom CSS, JS, HTML, and PHP"
 msgstr ""
 
-#: src/Admin/Renderer.php:1385
+#: src/Admin/Renderer.php:1407
 #: templates/license-admin-page.php:26
 msgid "Hook Patterns"
 msgstr ""
 
-#: src/Admin/Renderer.php:1386
+#: src/Admin/Renderer.php:1408
 msgid "Inject layouts at theme hooks"
 msgstr ""
 
-#: src/Admin/Renderer.php:1394
+#: src/Admin/Renderer.php:1415
+#: src/Performance/AdminPage.php:64
+#: src/Performance/AdminPage.php:79
+#: src/Performance/AdminPage.php:80
+#: src/Performance/AdminPage.php:92
+#: templates/performance-admin-page.php:24
+msgid "Performance"
+msgstr ""
+
+#: src/Admin/Renderer.php:1416
 msgid "Frontend scripts, embeds, and Query Loop gates"
 msgstr ""
 
-#: src/Admin/Renderer.php:1400
+#: src/Admin/Renderer.php:1422
 msgid "New Page"
 msgstr ""
 
-#: src/Admin/Renderer.php:1401
+#: src/Admin/Renderer.php:1423
 msgid "Create a new page"
 msgstr ""
 
-#: src/Admin/Renderer.php:1409
+#: src/Admin/Renderer.php:1431
 msgid "Getting Started"
 msgstr ""
 
-#: src/Admin/Renderer.php:1411
-#: src/Snippets/AdminPage.php:301
+#: src/Admin/Renderer.php:1433
+#: src/Snippets/AdminPage.php:331
 msgid "Dismiss"
 msgstr ""
 
-#: src/Admin/Renderer.php:1419
+#: src/Admin/Renderer.php:1441
 msgid "Customize Your Theme"
 msgstr ""
 
-#: src/Admin/Renderer.php:1420
+#: src/Admin/Renderer.php:1442
 msgid "Use the Site Editor to customize templates, headers, footers, and global styles with full block control."
 msgstr ""
 
-#: src/Admin/Renderer.php:1426
+#: src/Admin/Renderer.php:1448
 msgid "Manage Block Visibility"
 msgstr ""
 
-#: src/Admin/Renderer.php:1427
+#: src/Admin/Renderer.php:1449
 msgid "Show or hide any block based on user roles, capabilities, devices, schedules, and custom conditions."
 msgstr ""
 
-#: src/Admin/Renderer.php:1433
+#: src/Admin/Renderer.php:1455
 msgid "Extend with Integrations"
 msgstr ""
 
-#: src/Admin/Renderer.php:1434
+#: src/Admin/Renderer.php:1456
 msgid "Connect WooCommerce, LMS plugins, and other tools to enhance your block-powered site."
 msgstr ""
 
-#: src/Admin/Renderer.php:1440
+#: src/Admin/Renderer.php:1462
 msgid "Add Code Snippets"
 msgstr ""
 
-#: src/Admin/Renderer.php:1441
+#: src/Admin/Renderer.php:1463
 msgid "Inject custom CSS, JavaScript, HTML, or PHP at theme and integration hook locations."
 msgstr ""
 
-#: src/Admin/Renderer.php:1453
+#: src/Admin/Renderer.php:1475
 msgid "System Info"
 msgstr ""
 
-#: src/Admin/Renderer.php:1457
+#: src/Admin/Renderer.php:1479
 msgid "Theme Version"
 msgstr ""
 
-#: src/Admin/Renderer.php:1461
+#: src/Admin/Renderer.php:1483
 msgid "Aegis Plugin"
 msgstr ""
 
-#: src/Admin/Renderer.php:1465
-#: templates/performance-admin-page.php:41
-#: templates/performance-admin-page.php:55
+#: src/Admin/Renderer.php:1487
+#: templates/performance-admin-page.php:33
+#: templates/performance-admin-page.php:47
 msgid "WordPress"
 msgstr ""
 
-#: src/Admin/Renderer.php:1469
+#: src/Admin/Renderer.php:1491
 msgid "PHP"
 msgstr ""
 
-#: src/Admin/Renderer.php:1474
-#: src/Admin/Renderer.php:1487
+#: src/Admin/Renderer.php:1496
+#: src/Admin/Renderer.php:1509
 msgid "Aegis Pro"
 msgstr ""
 
-#: src/Admin/Renderer.php:1505
+#: src/Admin/Renderer.php:1527
 msgid "License Active"
 msgstr ""
 
-#: src/Admin/Renderer.php:1505
+#: src/Admin/Renderer.php:1527
 msgid "License Inactive"
 msgstr ""
 
-#: src/Admin/Renderer.php:1509
+#: src/Admin/Renderer.php:1531
 msgid "Enter your license key to activate Pro features."
 msgstr ""
 
-#: src/Admin/Renderer.php:1514
+#: src/Admin/Renderer.php:1536
 msgid "Unlock advanced features, integrations, and professional tools."
 msgstr ""
 
-#: src/Admin/Renderer.php:1518
+#: src/Admin/Renderer.php:1540
 #: templates/license-admin-page.php:95
 msgid "Get Aegis Pro"
 msgstr ""
 
 #: src/Analytics/IntegrationsPanel.php:52
-#: templates/integrations-analytics-section.php:19
+#: templates/integrations-analytics-section.php:20
 msgid "Google Analytics"
 msgstr ""
 
@@ -1435,27 +1373,27 @@ msgid "Clarity"
 msgstr ""
 
 #: src/Analytics/IntegrationsPanel.php:70
-#: templates/integrations-analytics-section.php:207
+#: templates/integrations-analytics-section.php:208
 msgid "Plausible"
 msgstr ""
 
 #: src/Analytics/IntegrationsPanel.php:76
-#: templates/integrations-analytics-section.php:279
+#: templates/integrations-analytics-section.php:280
 msgid "Fathom"
 msgstr ""
 
 #: src/Analytics/IntegrationsPanel.php:82
-#: templates/integrations-analytics-section.php:353
+#: templates/integrations-analytics-section.php:354
 msgid "Matomo"
 msgstr ""
 
 #: src/Analytics/IntegrationsPanel.php:88
-#: templates/integrations-analytics-section.php:442
+#: templates/integrations-analytics-section.php:443
 msgid "Meta Pixel"
 msgstr ""
 
 #: src/Analytics/IntegrationsPanel.php:94
-#: templates/integrations-analytics-section.php:518
+#: templates/integrations-analytics-section.php:519
 msgid "Privacy"
 msgstr ""
 
@@ -1567,452 +1505,452 @@ msgstr ""
 msgid "Both GA4 and GTM are enabled. Avoid firing the same Google Analytics tags from both, or traffic may be double-counted."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:66
-#: src/Blocks/AdminPage.php:76
-#: src/Blocks/AdminPage.php:77
-#: src/Blocks/AdminPage.php:103
+#: src/Blocks/AdminPage.php:90
+#: src/Blocks/AdminPage.php:105
+#: src/Blocks/AdminPage.php:106
+#: src/Blocks/AdminPage.php:142
 msgid "Blocks"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:114
+#: src/Blocks/AdminPage.php:153
 msgid "Accordion"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:118
+#: src/Blocks/AdminPage.php:157
 msgid "Countdown"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:122
+#: src/Blocks/AdminPage.php:161
 msgid "Counter"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:126
-#: src/Modal/InstanceRepository.php:192
+#: src/Blocks/AdminPage.php:165
+#: src/Modal/InstanceRepository.php:232
 #: src/Blocks/modal/index.js:67
 msgid "Icon"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:130
+#: src/Blocks/AdminPage.php:169
 msgid "Compare"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:134
-#: src/Blocks/AdminPage.php:280
+#: src/Blocks/AdminPage.php:173
+#: src/Blocks/AdminPage.php:322
 msgid "Lightbox"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:138
+#: src/Blocks/AdminPage.php:177
 msgid "Map"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:142
+#: src/Blocks/AdminPage.php:181
 msgid "Marquee"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:150
-#: src/Modal/AdminPage.php:367
+#: src/Blocks/AdminPage.php:189
+#: src/Modal/AdminPage.php:398
 msgid "Newsletter"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:154
-#: src/Blocks/AdminPage.php:403
+#: src/Blocks/AdminPage.php:193
+#: src/Blocks/AdminPage.php:445
 msgid "Query Loop"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:158
+#: src/Blocks/AdminPage.php:197
 msgid "Related Posts"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:166
-#: src/Blocks/AdminPage.php:472
+#: src/Blocks/AdminPage.php:205
+#: src/Blocks/AdminPage.php:514
 msgid "SVG"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:170
+#: src/Blocks/AdminPage.php:209
 msgid "Toggle"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:180
-#: src/Modal/AdminPage.php:378
-#: assets/editor/build/video-editor.tsx.js:1
+#: src/Blocks/AdminPage.php:222
+#: src/Modal/AdminPage.php:409
+#: assets/editor/build/video-editor.js:1
 msgid "Video"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:187
+#: src/Blocks/AdminPage.php:229
 msgid "Accordion Block"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:187
+#: src/Blocks/AdminPage.php:229
 msgid "List block variation that transforms lists into semantic accordions."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:190
+#: src/Blocks/AdminPage.php:232
 msgid "Open First Item"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:190
+#: src/Blocks/AdminPage.php:232
 msgid "Automatically expand the first accordion item on load."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:191
+#: src/Blocks/AdminPage.php:233
 msgid "Open All Items"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:191
+#: src/Blocks/AdminPage.php:233
 msgid "Expand all accordion items by default."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:192
+#: src/Blocks/AdminPage.php:234
 msgid "Toggle Icon"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:192
+#: src/Blocks/AdminPage.php:234
 msgid "Show expand/collapse icon indicator."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:193
+#: src/Blocks/AdminPage.php:235
 msgid "Border Separator"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:193
+#: src/Blocks/AdminPage.php:235
 msgid "Show border separator between title and content."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:198
+#: src/Blocks/AdminPage.php:240
 msgid "Add FAQPage structured data markup for SEO."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:201
+#: src/Blocks/AdminPage.php:243
 msgid "Single Open Mode"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:201
+#: src/Blocks/AdminPage.php:243
 msgid "Close other items when one is opened."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:208
+#: src/Blocks/AdminPage.php:250
 msgid "Countdown Block"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:208
+#: src/Blocks/AdminPage.php:250
 msgid "Countdown timer block that counts down to a specific date and time."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:211
+#: src/Blocks/AdminPage.php:253
 msgid "Segment Toggles"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:211
+#: src/Blocks/AdminPage.php:253
 msgid "Show or hide individual segments (days, hours, minutes, seconds)."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:212
-#: src/Blocks/AdminPage.php:493
+#: src/Blocks/AdminPage.php:254
+#: src/Blocks/AdminPage.php:535
 msgid "Custom Labels"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:212
+#: src/Blocks/AdminPage.php:254
 msgid "Customize the text labels below each countdown segment."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:213
+#: src/Blocks/AdminPage.php:255
 msgid "Separator Style"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:213
+#: src/Blocks/AdminPage.php:255
 msgid "Choose separator between segments: colon, dot, dash, or none."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:214
+#: src/Blocks/AdminPage.php:256
 msgid "Layout Options"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:214
+#: src/Blocks/AdminPage.php:256
 msgid "Switch between inline and stacked layout modes."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:215
+#: src/Blocks/AdminPage.php:257
 msgid "Expiry Message"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:215
+#: src/Blocks/AdminPage.php:257
 msgid "Display a custom message when the countdown reaches zero."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:216
+#: src/Blocks/AdminPage.php:258
 msgid "Timezone Control"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:216
+#: src/Blocks/AdminPage.php:258
 msgid "Choose between UTC and visitor local timezone."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:221
+#: src/Blocks/AdminPage.php:263
 msgid "Add Schema.org Event structured data for search engines."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:222
+#: src/Blocks/AdminPage.php:264
 msgid "Schema.org Event"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:224
+#: src/Blocks/AdminPage.php:266
 msgid "Evergreen Countdown"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:224
+#: src/Blocks/AdminPage.php:266
 msgid "Each visitor gets their own countdown starting from their first visit."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:225
+#: src/Blocks/AdminPage.php:267
 msgid "Animation Styles"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:225
+#: src/Blocks/AdminPage.php:267
 msgid "Animate digit transitions when values change."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:226
+#: src/Blocks/AdminPage.php:268
 msgid "Auto-Restart"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:226
+#: src/Blocks/AdminPage.php:268
 msgid "Automatically restart the countdown after it expires."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:227
+#: src/Blocks/AdminPage.php:269
 msgid "Expiry Actions"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:227
+#: src/Blocks/AdminPage.php:269
 msgid "Perform actions when the countdown reaches zero (redirect, hide)."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:228
+#: src/Blocks/AdminPage.php:270
 msgid "Urgency Styling"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:228
+#: src/Blocks/AdminPage.php:270
 msgid "Change appearance when time is running low."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:235
+#: src/Blocks/AdminPage.php:277
 msgid "Counter Block"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:235
+#: src/Blocks/AdminPage.php:277
 msgid "Paragraph block variation that animates numbers with counting effects."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:238
+#: src/Blocks/AdminPage.php:280
 msgid "Prefix Text"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:238
+#: src/Blocks/AdminPage.php:280
 msgid "Display text before the counter number (e.g. currency symbol)."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:239
+#: src/Blocks/AdminPage.php:281
 msgid "Suffix Text"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:239
+#: src/Blocks/AdminPage.php:281
 msgid "Display text after the counter number (e.g. percentage sign)."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:240
+#: src/Blocks/AdminPage.php:282
 msgid "Start Delay"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:240
+#: src/Blocks/AdminPage.php:282
 msgid "Delay before the counting animation begins."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:241
+#: src/Blocks/AdminPage.php:283
 msgid "Custom Duration"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:241
+#: src/Blocks/AdminPage.php:283
 msgid "Control the speed of the counting animation."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:242
+#: src/Blocks/AdminPage.php:284
 msgid "Scroll Trigger"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:242
+#: src/Blocks/AdminPage.php:284
 msgid "Start animation when the counter scrolls into view."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:249
+#: src/Blocks/AdminPage.php:291
 msgid "Icon Block"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:249
+#: src/Blocks/AdminPage.php:291
 msgid "Enhancements for the WordPress Icon block: Core Icon library collections, gradients, animation, custom SVG, gallery, and responsive sizing."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:252
+#: src/Blocks/AdminPage.php:294
 msgid "Gradient Colors"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:252
+#: src/Blocks/AdminPage.php:294
 msgid "Apply gradient colors to icons using CSS mask technique."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:253
-#: src/Blocks/AdminPage.php:378
-#: src/Blocks/AdminPage.php:496
+#: src/Blocks/AdminPage.php:295
+#: src/Blocks/AdminPage.php:420
+#: src/Blocks/AdminPage.php:538
 msgid "Animations"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:253
+#: src/Blocks/AdminPage.php:295
 msgid "Add animation effects to icon elements."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:254
+#: src/Blocks/AdminPage.php:296
 msgid "Custom SVG"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:254
+#: src/Blocks/AdminPage.php:296
 msgid "Paste custom SVG markup on the Icon block."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:255
+#: src/Blocks/AdminPage.php:297
 msgid "Icon Gallery"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:255
+#: src/Blocks/AdminPage.php:297
 msgid "Display every icon from the selected library set in a grid."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:256
+#: src/Blocks/AdminPage.php:298
 msgid "Responsive Sizing"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:256
+#: src/Blocks/AdminPage.php:298
 msgid "Different icon sizes per breakpoint."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:257
+#: src/Blocks/AdminPage.php:299
 msgid "REST API Endpoint"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:257
+#: src/Blocks/AdminPage.php:299
 msgid "Expose Aegis icon sets via REST for the button/tab picker. On WordPress 7.0 this also merges sets into the editor; WordPress 7.1+ registers collections on the Core Icon library."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:264
+#: src/Blocks/AdminPage.php:306
 msgid "Compare Block"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:264
+#: src/Blocks/AdminPage.php:306
 msgid "Pro before/after image slider. Enabling any extra implies the block in the inserter. Saved blocks still render when extras are off."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:267
+#: src/Blocks/AdminPage.php:309
 msgid "Orientation"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:267
+#: src/Blocks/AdminPage.php:309
 msgid "Horizontal or vertical slider direction in the inspector."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:268
+#: src/Blocks/AdminPage.php:310
 msgid "Before/After Labels"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:268
+#: src/Blocks/AdminPage.php:310
 msgid "Show and customize labels on the comparison slider, including show-on-hover."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:269
+#: src/Blocks/AdminPage.php:311
 msgid "Starting Position"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:269
+#: src/Blocks/AdminPage.php:311
 msgid "Set where the comparison handle starts (0–100%)."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:270
+#: src/Blocks/AdminPage.php:312
 msgid "Slide on Hover"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:270
+#: src/Blocks/AdminPage.php:312
 msgid "Move the handle when the pointer enters the image."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:271
+#: src/Blocks/AdminPage.php:313
 msgid "Circle Handle"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:271
+#: src/Blocks/AdminPage.php:313
 msgid "Use a circular handle instead of the default line."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:272
+#: src/Blocks/AdminPage.php:314
 msgid "Smooth Motion"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:272
+#: src/Blocks/AdminPage.php:314
 msgid "Ease the handle as it moves. Off: library default (smooth, 100ms)."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:273
+#: src/Blocks/AdminPage.php:315
 msgid "Fluid Clip"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:273
+#: src/Blocks/AdminPage.php:315
 msgid "Clip the after image with CSS clip-path instead of a width crop."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:280
+#: src/Blocks/AdminPage.php:322
 msgid "Enhances the native WordPress Image lightbox (Expand on click). Enable extras for grouped navigation, pinch/wheel zoom, thumbnail strips, and swipe."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:283
+#: src/Blocks/AdminPage.php:325
 msgid "Gallery Navigation"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:283
+#: src/Blocks/AdminPage.php:325
 msgid "Navigate between images in the same group with prev/next arrows and keyboard."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:284
+#: src/Blocks/AdminPage.php:326
 #: src/Blocks/map/index.js:398
 #: src/Blocks/modal/index.js:89
 msgid "Zoom"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:284
+#: src/Blocks/AdminPage.php:326
 msgid "Double-click, scroll wheel, and pinch-to-zoom with pan support."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:285
+#: src/Blocks/AdminPage.php:327
 msgid "Thumbnail Strip"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:285
+#: src/Blocks/AdminPage.php:327
 msgid "Show a thumbnail navigation strip for galleries with 4+ images."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:286
+#: src/Blocks/AdminPage.php:328
 msgid "Swipe Gestures"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:286
+#: src/Blocks/AdminPage.php:328
 msgid "Navigate between images with touch swipe on mobile devices."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:293
+#: src/Blocks/AdminPage.php:335
 msgid "Map Block"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:293
+#: src/Blocks/AdminPage.php:335
 msgid "Google Maps and OpenStreetMap block with markers, styles, and interactive controls."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:296
-#: src/Integrations/Registry.php:270
+#: src/Blocks/AdminPage.php:338
+#: src/Integrations/Registry.php:274
 #: src/Map/IntegrationsPanel.php:95
 #: src/Map/IntegrationsPanel.php:112
 #: src/Map/IntegrationsPanel.php:124
@@ -2020,1031 +1958,1031 @@ msgstr ""
 msgid "Google Maps"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:296
+#: src/Blocks/AdminPage.php:338
 msgid "Styles, controls, and Pro map features for the Google Maps provider."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:299
+#: src/Blocks/AdminPage.php:341
 msgid "Map Style Presets"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:299
+#: src/Blocks/AdminPage.php:341
 msgid "Silver, Dark, Retro, Night, and Aubergine styles, including the click-to-load preview."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:300
+#: src/Blocks/AdminPage.php:342
 msgid "Map Controls"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:300
+#: src/Blocks/AdminPage.php:342
 msgid "Zoom, map type, street view, fullscreen, scroll-wheel, and drag controls."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:301
+#: src/Blocks/AdminPage.php:343
 msgid "Directions"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:301
+#: src/Blocks/AdminPage.php:343
 msgid "Route directions with travel mode selector."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:302
+#: src/Blocks/AdminPage.php:344
 msgid "Store Locator"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:302
+#: src/Blocks/AdminPage.php:344
 msgid "Search box and radius circle for nearby locations."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:303
+#: src/Blocks/AdminPage.php:345
 msgid "Geolocation"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:303
+#: src/Blocks/AdminPage.php:345
 msgid "Show user current position on the map."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:304
+#: src/Blocks/AdminPage.php:346
 msgid "Heatmap Layer"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:304
+#: src/Blocks/AdminPage.php:346
 msgid "Visualize density data on the map."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:305
+#: src/Blocks/AdminPage.php:347
 msgid "Drawing Tools"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:305
+#: src/Blocks/AdminPage.php:347
 msgid "Polygon, circle, rectangle, and polyline overlays."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:306
+#: src/Blocks/AdminPage.php:348
 msgid "KML/GeoJSON Import"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:306
+#: src/Blocks/AdminPage.php:348
 msgid "Load external geographic data layers."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:307
+#: src/Blocks/AdminPage.php:349
 msgid "Dynamic CPT Markers"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:307
+#: src/Blocks/AdminPage.php:349
 msgid "Pull markers from custom post types with lat/lng fields."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:308
+#: src/Blocks/AdminPage.php:350
 msgid "Custom Style JSON"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:308
+#: src/Blocks/AdminPage.php:350
 msgid "Paste a Google Maps style JSON array. Overrides presets, including the click-to-load preview."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:309
+#: src/Blocks/AdminPage.php:351
 msgid "Custom Marker Icons"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:309
+#: src/Blocks/AdminPage.php:351
 msgid "Upload custom marker icons from the media library."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:310
+#: src/Blocks/AdminPage.php:352
 msgid "Marker Clustering"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:310
+#: src/Blocks/AdminPage.php:352
 msgid "Group nearby markers at lower zoom levels."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:314
+#: src/Blocks/AdminPage.php:356
 #: src/Map/IntegrationsPanel.php:140
 msgid "Google Maps API"
 msgstr ""
 
 #. translators: %s: link to Connectors page
-#: src/Blocks/AdminPage.php:318
+#: src/Blocks/AdminPage.php:360
 #, php-format
 msgid "Configure your Google Maps API key in %s."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:319
+#: src/Blocks/AdminPage.php:361
 msgid "Connectors → Google Maps"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:328
-#: src/Blocks/map/render.php:215
+#: src/Blocks/AdminPage.php:370
+#: src/Blocks/map/render.php:219
 #: src/Blocks/map/index.js:355
 #: src/Blocks/map/index.js:577
 msgid "OpenStreetMap"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:328
+#: src/Blocks/AdminPage.php:370
 msgid "Fallback when a Google Maps block has no API key. You can also set the block provider to OpenStreetMap directly."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:331
+#: src/Blocks/AdminPage.php:373
 msgid "OpenStreetMap Fallback"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:331
+#: src/Blocks/AdminPage.php:373
 msgid "Use OpenStreetMap when no Google Maps API key is configured."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:337
+#: src/Blocks/AdminPage.php:379
 msgid "Shared"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:337
+#: src/Blocks/AdminPage.php:379
 msgid "Extras that apply regardless of map provider."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:340
+#: src/Blocks/AdminPage.php:382
 msgid "Multiple Markers"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:340
+#: src/Blocks/AdminPage.php:382
 msgid "Add multiple markers with title and description info windows."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:345
+#: src/Blocks/AdminPage.php:387
 msgid "Auto-generate LocalBusiness structured data."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:346
+#: src/Blocks/AdminPage.php:388
 msgid "Schema.org Markup"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:355
+#: src/Blocks/AdminPage.php:397
 msgid "Marquee Block"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:355
+#: src/Blocks/AdminPage.php:397
 msgid "Group block variation that creates CSS-powered infinite scrolling banners."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:358
+#: src/Blocks/AdminPage.php:400
 msgid "Pause on Hover"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:358
+#: src/Blocks/AdminPage.php:400
 msgid "Pause the scrolling animation on hover and focus. Off: animation keeps running."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:359
+#: src/Blocks/AdminPage.php:401
 msgid "Direction Control"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:359
+#: src/Blocks/AdminPage.php:401
 msgid "Set scroll direction (left-to-right or right-to-left). Off: always forwards."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:360
+#: src/Blocks/AdminPage.php:402
 msgid "Speed Control"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:360
+#: src/Blocks/AdminPage.php:402
 msgid "Set loop duration in seconds (lower is faster). Off: 60s mobile / 90s desktop."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:361
+#: src/Blocks/AdminPage.php:403
 msgid "Repeat Items"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:361
+#: src/Blocks/AdminPage.php:403
 msgid "Control how many times items are cloned for seamless looping. Off: clones twice."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:362
+#: src/Blocks/AdminPage.php:404
 msgid "Responsive Speed"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:362
+#: src/Blocks/AdminPage.php:404
 msgid "Separate desktop duration from the mobile speed control. Desktop is used from 782px wide."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:369
+#: src/Blocks/AdminPage.php:411
 msgid "Modal Block"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:369
+#: src/Blocks/AdminPage.php:411
 msgid "Popup/modal block with various trigger types."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:372
+#: src/Blocks/AdminPage.php:414
 msgid "Button Trigger"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:372
+#: src/Blocks/AdminPage.php:414
 msgid "Open modal on button click."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:373
+#: src/Blocks/AdminPage.php:415
 msgid "Icon Trigger"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:373
+#: src/Blocks/AdminPage.php:415
 msgid "Open modal on icon click."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:374
+#: src/Blocks/AdminPage.php:416
 msgid "Text Trigger"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:374
+#: src/Blocks/AdminPage.php:416
 msgid "Open modal on text link click."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:375
+#: src/Blocks/AdminPage.php:417
 msgid "Image Trigger"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:375
+#: src/Blocks/AdminPage.php:417
 msgid "Open modal on image click."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:376
+#: src/Blocks/AdminPage.php:418
 msgid "Off-Canvas Modes"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:376
+#: src/Blocks/AdminPage.php:418
 msgid "Left, right off-canvas and bottom sheet styles."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:377
+#: src/Blocks/AdminPage.php:419
 msgid "Fullscreen Mode"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:377
+#: src/Blocks/AdminPage.php:419
 msgid "Full viewport modal style."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:378
+#: src/Blocks/AdminPage.php:420
 msgid "Fade, slide, and zoom. Off: no enter animation."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:379
+#: src/Blocks/AdminPage.php:421
 #: src/Blocks/modal/index.js:76
 msgid "Exit Intent"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:379
+#: src/Blocks/AdminPage.php:421
 msgid "Open modal when user moves to leave the page."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:380
+#: src/Blocks/AdminPage.php:422
 msgid "Scroll Depth"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:380
+#: src/Blocks/AdminPage.php:422
 msgid "Open modal after scrolling a percentage of the page."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:381
+#: src/Blocks/AdminPage.php:423
 msgid "Time Delay"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:381
+#: src/Blocks/AdminPage.php:423
 msgid "Open modal after a specified time delay."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:382
+#: src/Blocks/AdminPage.php:424
 msgid "Auto Close"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:382
+#: src/Blocks/AdminPage.php:424
 msgid "Automatically close modal after delay."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:383
+#: src/Blocks/AdminPage.php:425
 msgid "Show Once"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:383
+#: src/Blocks/AdminPage.php:425
 msgid "Remember if user has seen this modal."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:384
+#: src/Blocks/AdminPage.php:426
 msgid "Device Visibility"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:384
+#: src/Blocks/AdminPage.php:426
 msgid "Show/hide on specific devices."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:391
+#: src/Blocks/AdminPage.php:433
 msgid "Newsletter Block"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:391
+#: src/Blocks/AdminPage.php:433
 msgid "Search block variation that transforms the search form into a newsletter signup."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:394
+#: src/Blocks/AdminPage.php:436
 msgid "Email Validation"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:394
+#: src/Blocks/AdminPage.php:436
 msgid "Validate email format on the input field before submission."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:395
+#: src/Blocks/AdminPage.php:437
 msgid "Success Message"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:395
+#: src/Blocks/AdminPage.php:437
 msgid "Display a confirmation message after successful signup."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:396
+#: src/Blocks/AdminPage.php:438
 msgid "Custom Placeholder"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:396
+#: src/Blocks/AdminPage.php:438
 msgid "Set custom placeholder text for the email input field."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:403
+#: src/Blocks/AdminPage.php:445
 msgid "Advanced query parameters and layout controls for the Query Loop block."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:406
+#: src/Blocks/AdminPage.php:448
 msgid "Multiple Post Types"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:406
+#: src/Blocks/AdminPage.php:448
 msgid "Query multiple post types in a single loop."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:407
+#: src/Blocks/AdminPage.php:449
 msgid "Taxonomy Filtering"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:407
+#: src/Blocks/AdminPage.php:449
 msgid "Filter by categories, tags, and custom taxonomies."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:408
+#: src/Blocks/AdminPage.php:450
 msgid "Include/Exclude Posts"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:408
+#: src/Blocks/AdminPage.php:450
 msgid "Manually select posts to include or exclude."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:409
+#: src/Blocks/AdminPage.php:451
 msgid "Custom Field Query"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:409
+#: src/Blocks/AdminPage.php:451
 msgid "Filter posts by custom field values."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:410
+#: src/Blocks/AdminPage.php:452
 msgid "Order by Custom Field"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:410
+#: src/Blocks/AdminPage.php:452
 msgid "Sort posts by custom field values."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:411
+#: src/Blocks/AdminPage.php:453
 msgid "Responsive Columns"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:411
+#: src/Blocks/AdminPage.php:453
 msgid "Different column counts per breakpoint."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:412
+#: src/Blocks/AdminPage.php:454
 msgid "Gap Controls"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:412
+#: src/Blocks/AdminPage.php:454
 msgid "Custom row and column gap settings."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:413
+#: src/Blocks/AdminPage.php:455
 msgid "Featured First Post"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:413
+#: src/Blocks/AdminPage.php:455
 msgid "Make the first post span multiple columns."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:414
+#: src/Blocks/AdminPage.php:456
 msgid "Equal Height Cards"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:414
+#: src/Blocks/AdminPage.php:456
 msgid "Force all cards to have equal height."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:415
+#: src/Blocks/AdminPage.php:457
 msgid "No Results Template"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:415
+#: src/Blocks/AdminPage.php:457
 msgid "Custom message when no posts match query."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:416
+#: src/Blocks/AdminPage.php:458
 msgid "Extended Ordering"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:416
+#: src/Blocks/AdminPage.php:458
 msgid "Random, comment count, modified date, etc."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:417
+#: src/Blocks/AdminPage.php:459
 msgid "Advanced Meta Query"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:417
+#: src/Blocks/AdminPage.php:459
 msgid "Multiple meta queries with AND/OR relation."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:418
+#: src/Blocks/AdminPage.php:460
 msgid "Date Query"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:418
+#: src/Blocks/AdminPage.php:460
 msgid "Filter by date ranges and relative dates."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:419
+#: src/Blocks/AdminPage.php:461
 msgid "Parent/Child Posts"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:419
+#: src/Blocks/AdminPage.php:461
 msgid "Query child pages of current or specific post."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:420
+#: src/Blocks/AdminPage.php:462
 msgid "Field Picker"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:420
+#: src/Blocks/AdminPage.php:462
 msgid "Field picker for ACF and Meta Box plugins. Requires the matching Aegis → Integrations toggle."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:421
+#: src/Blocks/AdminPage.php:463
 msgid "AJAX Pagination"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:421
+#: src/Blocks/AdminPage.php:463
 msgid "Load more, infinite scroll, AJAX page nav."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:422
+#: src/Blocks/AdminPage.php:464
 msgid "Frontend Filters"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:422
+#: src/Blocks/AdminPage.php:464
 msgid "Taxonomy, search, and sort filters."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:423
+#: src/Blocks/AdminPage.php:465
 msgid "Masonry Layout"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:423
+#: src/Blocks/AdminPage.php:465
 msgid "CSS and JS masonry grid with animations."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:424
+#: src/Blocks/AdminPage.php:466
 msgid "Carousel Layout"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:424
+#: src/Blocks/AdminPage.php:466
 msgid "Slider with navigation, pagination, autoplay."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:425
+#: src/Blocks/AdminPage.php:467
 msgid "Product Query"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:425
+#: src/Blocks/AdminPage.php:467
 msgid "Product filtering, sorting, and display options. Requires Aegis → Integrations → WooCommerce."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:432
+#: src/Blocks/AdminPage.php:474
 msgid "Related Posts Block"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:432
+#: src/Blocks/AdminPage.php:474
 msgid "Display posts related to the current content by shared taxonomy terms."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:435
+#: src/Blocks/AdminPage.php:477
 msgid "Related By"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:435
+#: src/Blocks/AdminPage.php:477
 msgid "Choose category, tag, author, or auto-detect from the current post."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:436
+#: src/Blocks/AdminPage.php:478
 msgid "Order By"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:436
+#: src/Blocks/AdminPage.php:478
 msgid "Order related posts by date, title, or randomly."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:437
+#: src/Blocks/AdminPage.php:479
 msgid "Fallback Behavior"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:437
+#: src/Blocks/AdminPage.php:479
 msgid "Show latest posts or hide block when no related matches found."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:438
+#: src/Blocks/AdminPage.php:480
 msgid "Style Variants"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:438
+#: src/Blocks/AdminPage.php:480
 msgid "Grid, list, cards, and minimal layout options."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:439
+#: src/Blocks/AdminPage.php:481
 msgid "Excerpt Length"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:439
+#: src/Blocks/AdminPage.php:481
 msgid "Custom excerpt word count for related post summaries."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:440
+#: src/Blocks/AdminPage.php:482
 msgid "Image Aspect Ratio"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:440
+#: src/Blocks/AdminPage.php:482
 msgid "Custom featured image aspect ratio for related posts."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:447
+#: src/Blocks/AdminPage.php:489
 msgid "Slider Block"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:447
+#: src/Blocks/AdminPage.php:489
 msgid "Slider/carousel block with multiple navigation options."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:450
+#: src/Blocks/AdminPage.php:492
 msgid "Slide Effect"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:450
+#: src/Blocks/AdminPage.php:492
 msgid "Basic slide transition between slides."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:451
+#: src/Blocks/AdminPage.php:493
 msgid "Fade Effect"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:451
+#: src/Blocks/AdminPage.php:493
 msgid "Fade transition between slides."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:452
+#: src/Blocks/AdminPage.php:494
 msgid "Navigation Arrows"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:452
+#: src/Blocks/AdminPage.php:494
 msgid "Show previous/next navigation arrows."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:453
+#: src/Blocks/AdminPage.php:495
 msgid "Pagination Dots"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:453
+#: src/Blocks/AdminPage.php:495
 msgid "Show pagination dots below the slider."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:454
+#: src/Blocks/AdminPage.php:496
 msgid "Infinite Loop"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:454
+#: src/Blocks/AdminPage.php:496
 msgid "Loop slides infinitely."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:455
+#: src/Blocks/AdminPage.php:497
 msgid "Keyboard Navigation"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:455
+#: src/Blocks/AdminPage.php:497
 msgid "Navigate slides with arrow keys."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:456
+#: src/Blocks/AdminPage.php:498
 msgid "Responsive Slides"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:456
+#: src/Blocks/AdminPage.php:498
 msgid "Different slides per view on devices."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:457
+#: src/Blocks/AdminPage.php:499
 msgid "Autoplay"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:457
+#: src/Blocks/AdminPage.php:499
 msgid "Auto-advance slides with configurable delay."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:458
+#: src/Blocks/AdminPage.php:500
 msgid "Advanced Effects"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:458
+#: src/Blocks/AdminPage.php:500
 msgid "Cube, coverflow, flip, cards, creative effects."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:459
+#: src/Blocks/AdminPage.php:501
 msgid "Thumbnail Navigation"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:459
+#: src/Blocks/AdminPage.php:501
 msgid "Thumbnail strip for slide navigation."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:460
+#: src/Blocks/AdminPage.php:502
 msgid "Lightbox Mode"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:460
+#: src/Blocks/AdminPage.php:502
 msgid "Open slides in fullscreen lightbox."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:461
+#: src/Blocks/AdminPage.php:503
 msgid "Mousewheel Control"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:461
+#: src/Blocks/AdminPage.php:503
 msgid "Navigate slides with mouse scroll."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:462
+#: src/Blocks/AdminPage.php:504
 msgid "Aspect Ratio Lock"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:462
+#: src/Blocks/AdminPage.php:504
 msgid "Lock to specific aspect ratios."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:463
+#: src/Blocks/AdminPage.php:505
 msgid "Lazy Loading"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:463
+#: src/Blocks/AdminPage.php:505
 msgid "Performance optimization for images."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:464
+#: src/Blocks/AdminPage.php:506
 msgid "Custom Arrow Styles"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:464
+#: src/Blocks/AdminPage.php:506
 msgid "Minimal, rounded, square arrow styles."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:465
+#: src/Blocks/AdminPage.php:507
 msgid "Custom Dot Styles"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:465
+#: src/Blocks/AdminPage.php:507
 msgid "Line, dash, fraction pagination styles."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:472
+#: src/Blocks/AdminPage.php:514
 msgid "Image block variation for inline SVG logos and illustrations. Not the Icon block. Media Library SVG uploads are at Aegis → Settings."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:475
+#: src/Blocks/AdminPage.php:517
 msgid "Paste Markup"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:475
+#: src/Blocks/AdminPage.php:517
 msgid "Insert the SVG Image variation and paste inline SVG for logos and illustrations. Not the Icon block."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:476
+#: src/Blocks/AdminPage.php:518
 msgid "Mask Mode"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:476
+#: src/Blocks/AdminPage.php:518
 msgid "Render the pasted SVG as a CSS mask so it follows the text color."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:477
+#: src/Blocks/AdminPage.php:519
 msgid "Onclick Action"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:477
+#: src/Blocks/AdminPage.php:519
 msgid "Keep the Image onclick handler on the inlined SVG after the img tag is removed."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:478
+#: src/Blocks/AdminPage.php:520
 msgid "Inline SVG in Text"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:478
+#: src/Blocks/AdminPage.php:520
 msgid "Rich-text format: insert inline SVG into paragraphs. Converts CSS-masked images to real SVG on the front end."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:479
+#: src/Blocks/AdminPage.php:521
 msgid "Inline SVG Files"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:479
+#: src/Blocks/AdminPage.php:521
 msgid "Replace Image, Button, Site Logo, and Featured Image tags that point at .svg files with inline SVG markup."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:486
+#: src/Blocks/AdminPage.php:528
 msgid "Toggle Block"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:486
+#: src/Blocks/AdminPage.php:528
 msgid "Content switcher with two labeled views (not an accordion). Use Accordion List for FAQ sections."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:489
+#: src/Blocks/AdminPage.php:531
 msgid "Pill Style"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:489
+#: src/Blocks/AdminPage.php:531
 msgid "Rounded pill switcher between the two views."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:490
+#: src/Blocks/AdminPage.php:532
 msgid "Switch Style"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:490
+#: src/Blocks/AdminPage.php:532
 msgid "On/off switch between the two views."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:491
+#: src/Blocks/AdminPage.php:533
 msgid "Button Style"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:491
+#: src/Blocks/AdminPage.php:533
 msgid "Separate buttons for each view."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:492
+#: src/Blocks/AdminPage.php:534
 msgid "Position Control"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:492
+#: src/Blocks/AdminPage.php:534
 msgid "Align the switcher left, center, or right."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:493
+#: src/Blocks/AdminPage.php:535
 msgid "Edit the primary and secondary switcher labels."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:494
+#: src/Blocks/AdminPage.php:536
 msgid "URL Sync"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:494
+#: src/Blocks/AdminPage.php:536
 msgid "Sync the active view with a URL parameter."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:495
+#: src/Blocks/AdminPage.php:537
 msgid "State Persistence"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:495
+#: src/Blocks/AdminPage.php:537
 msgid "Remember the visitor’s last view."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:496
+#: src/Blocks/AdminPage.php:538
 msgid "Fade, slide, scale, or flip when switching views."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:497
+#: src/Blocks/AdminPage.php:539
 msgid "Nested Toggles"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:497
+#: src/Blocks/AdminPage.php:539
 msgid "Allow a Toggle switcher inside Toggle Content."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:498
+#: src/Blocks/AdminPage.php:540
 msgid "Conditional Visibility"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:498
+#: src/Blocks/AdminPage.php:540
 msgid "Show or hide other elements based on the active view."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:524
+#: src/Blocks/AdminPage.php:569
 msgid "Video Block"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:524
+#: src/Blocks/AdminPage.php:569
 msgid "Enhanced video player with modern controls and features."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:527
+#: src/Blocks/AdminPage.php:572
 msgid "Custom Player"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:527
+#: src/Blocks/AdminPage.php:572
 msgid "Modern player with custom controls."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:528
+#: src/Blocks/AdminPage.php:573
 msgid "Theater Mode"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:528
+#: src/Blocks/AdminPage.php:573
 msgid "Requires Custom Player. Expand video to viewport width."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:529
+#: src/Blocks/AdminPage.php:574
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:529
+#: src/Blocks/AdminPage.php:574
 msgid "Requires Custom Player. Space, arrows, M, F keyboard controls."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:534
+#: src/Blocks/AdminPage.php:579
 msgid "VideoObject SEO schema for search engines."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:535
+#: src/Blocks/AdminPage.php:580
 msgid "Schema Markup"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:537
+#: src/Blocks/AdminPage.php:582
 msgid "Ambient Light"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:537
+#: src/Blocks/AdminPage.php:582
 msgid "Glow effect behind video based on colors."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:538
+#: src/Blocks/AdminPage.php:583
 msgid "Thumbnail Preview"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:538
+#: src/Blocks/AdminPage.php:583
 msgid "Show preview when hovering progress bar."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:539
+#: src/Blocks/AdminPage.php:584
 msgid "Touch Gestures"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:539
+#: src/Blocks/AdminPage.php:584
 msgid "Double-tap seek, swipe volume controls."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:540
+#: src/Blocks/AdminPage.php:585
 msgid "Playlists"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:540
+#: src/Blocks/AdminPage.php:585
 msgid "Multi-video playlists with autoplay."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:547
+#: src/Blocks/AdminPage.php:592
 msgid "Adds videos to Rank Math, Yoast, AIOSEO, or SEOPress sitemaps. Enable an SEO plugin at Aegis → Integrations first."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:549
+#: src/Blocks/AdminPage.php:594
 msgid "Include core/video blocks in the active SEO plugin sitemap."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:553
+#: src/Blocks/AdminPage.php:598
 msgid "Sticky Player"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:553
+#: src/Blocks/AdminPage.php:598
 msgid "Floating video when scrolling past."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:554
+#: src/Blocks/AdminPage.php:599
 msgid "Focus Mode"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:554
+#: src/Blocks/AdminPage.php:599
 msgid "Dim background when video plays."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:555
+#: src/Blocks/AdminPage.php:600
 msgid "Save Progress"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:555
+#: src/Blocks/AdminPage.php:600
 msgid "Remember playback position."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:556
+#: src/Blocks/AdminPage.php:601
 msgid "Chapters"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:556
+#: src/Blocks/AdminPage.php:601
 msgid "Video chapters with navigation."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:557
+#: src/Blocks/AdminPage.php:602
 msgid "Email Capture"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:557
+#: src/Blocks/AdminPage.php:602
 msgid "Collect emails during playback."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:558
+#: src/Blocks/AdminPage.php:603
 msgid "Analytics"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:558
+#: src/Blocks/AdminPage.php:603
 msgid "Track video engagement metrics."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:559
+#: src/Blocks/AdminPage.php:604
 msgid "Multi-Audio"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:559
+#: src/Blocks/AdminPage.php:604
 msgid "Multiple audio track support."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:560
+#: src/Blocks/AdminPage.php:605
 msgid "Privacy Controls"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:560
+#: src/Blocks/AdminPage.php:605
 msgid "Private videos, watermarks, expiring URLs."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:564
+#: src/Blocks/AdminPage.php:609
 msgid "BunnyCDN Integration"
 msgstr ""
 
 #. translators: %s: link to Connectors page
-#: src/Blocks/AdminPage.php:568
+#: src/Blocks/AdminPage.php:613
 #, php-format
 msgid "Configure BunnyCDN features for cloud video hosting in %s."
 msgstr ""
 
-#: src/Blocks/AdminPage.php:569
+#: src/Blocks/AdminPage.php:614
 msgid "Connectors → BunnyCDN"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:578
-#: src/Conditionals/AdminPage.php:235
-#: src/Snippets/AdminPage.php:758
+#: src/Blocks/AdminPage.php:623
+#: src/Conditionals/AdminPage.php:237
+#: src/Snippets/AdminPage.php:884
 #: templates/connectors-admin-page.php:48
-#: templates/general-settings-admin-page.php:145
+#: templates/general-settings-admin-page.php:138
 #: templates/integrations-admin-page.php:77
-#: templates/performance-admin-page.php:113
+#: templates/performance-admin-page.php:105
 msgid "Save Settings"
 msgstr ""
 
-#: src/Blocks/AdminPage.php:596
+#: src/Blocks/AdminPage.php:641
 msgid "your SEO plugin"
 msgstr ""
 
 #. translators: %s: SEO plugin name
-#: src/Blocks/AdminPage.php:600
+#: src/Blocks/AdminPage.php:645
 #, php-format
 msgid "%s handles FAQ Schema. Disable in Integrations to use built-in schema."
 msgstr ""
 
 #. translators: %s: SEO plugin name
-#: src/Blocks/AdminPage.php:602
+#: src/Blocks/AdminPage.php:647
 #, php-format
 msgid "%s handles Event Schema. Disable in Integrations to use built-in schema."
 msgstr ""
 
 #. translators: %s: SEO plugin name
-#: src/Blocks/AdminPage.php:604
+#: src/Blocks/AdminPage.php:649
 #, php-format
 msgid "%s handles Local Business Schema. Disable in Integrations to use built-in schema."
 msgstr ""
 
 #. translators: %s: SEO plugin name
-#: src/Blocks/AdminPage.php:606
+#: src/Blocks/AdminPage.php:651
 #, php-format
 msgid "%s handles Video Schema. Disable in Integrations to use built-in schema."
 msgstr ""
 
 #. translators: %s: SEO plugin name
-#: src/Blocks/AdminPage.php:608
+#: src/Blocks/AdminPage.php:653
 #, php-format
 msgid "Video sitemap is handled by %s. Disable Video Sitemap in Integrations to control it from this extra."
 msgstr ""
@@ -3066,16 +3004,16 @@ msgid "Click to load map"
 msgstr ""
 
 #. translators: %s: link to Connectors → Google Maps
-#: src/Blocks/map/render.php:235
+#: src/Blocks/map/render.php:240
 #, php-format
 msgid "This map needs a Google Maps API key. Configure it in %s."
 msgstr ""
 
-#: src/Blocks/map/render.php:236
+#: src/Blocks/map/render.php:241
 msgid "Aegis → Connectors → Google Maps"
 msgstr ""
 
-#: src/Blocks/map/render.php:246
+#: src/Blocks/map/render.php:251
 msgid "This map is unavailable because Google Maps is not configured."
 msgstr ""
 
@@ -3093,613 +3031,613 @@ msgstr ""
 msgid "Modal dialog"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:86
-#: src/Conditionals/AdminPage.php:99
-#: src/Conditionals/AdminPage.php:100
-#: src/Conditionals/AdminPage.php:143
-#: src/Hooks/PatternsManager.php:218
+#: src/Conditionals/AdminPage.php:88
+#: src/Conditionals/AdminPage.php:101
+#: src/Conditionals/AdminPage.php:102
+#: src/Conditionals/AdminPage.php:145
+#: src/Hooks/PatternsManager.php:220
 #: templates/visibility-presets-admin-page.php:33
 msgid "Conditionals"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:154
+#: src/Conditionals/AdminPage.php:156
 msgid "Visibility"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:158
+#: src/Conditionals/AdminPage.php:160
 #: src/Blocks/modal/index.js:311
 msgid "Accessibility"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:162
+#: src/Conditionals/AdminPage.php:164
 msgid "User"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:166
+#: src/Conditionals/AdminPage.php:168
 msgid "Schedule"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:170
+#: src/Conditionals/AdminPage.php:172
 msgid "Image Source"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:176
+#: src/Conditionals/AdminPage.php:178
 msgid "Visibility Controls"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:176
+#: src/Conditionals/AdminPage.php:178
 msgid "Control block visibility based on screen size, request context, location, and post meta."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:178
+#: src/Conditionals/AdminPage.php:180
 msgid "Screen Size"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:178
+#: src/Conditionals/AdminPage.php:180
 msgid "Hide blocks on mobile, tablet, or desktop."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:179
+#: src/Conditionals/AdminPage.php:181
 msgid "Custom Breakpoints"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:179
+#: src/Conditionals/AdminPage.php:181
 msgid "Hide blocks below or above a custom pixel width."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:180
+#: src/Conditionals/AdminPage.php:182
 msgid "Page Type"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:180
+#: src/Conditionals/AdminPage.php:182
 msgid "Show or hide blocks on the front page, blog, singular, archive, search, or 404."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:181
+#: src/Conditionals/AdminPage.php:183
 msgid "Browser & Device"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:181
+#: src/Conditionals/AdminPage.php:183
 msgid "Target specific browsers and devices."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:182
+#: src/Conditionals/AdminPage.php:184
 msgid "Lockdown"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:182
+#: src/Conditionals/AdminPage.php:184
 msgid "Hide blocks from all users on the frontend (draft mode)."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:183
+#: src/Conditionals/AdminPage.php:185
 msgid "URL Query String"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:183
+#: src/Conditionals/AdminPage.php:185
 msgid "Show or hide blocks based on URL query parameters."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:184
+#: src/Conditionals/AdminPage.php:186
 msgid "Cookie"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:184
+#: src/Conditionals/AdminPage.php:186
 msgid "Show or hide blocks based on browser cookie values."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:185
+#: src/Conditionals/AdminPage.php:187
 msgid "Referral Source"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:185
+#: src/Conditionals/AdminPage.php:187
 msgid "Show or hide blocks based on the referring domain."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:186
+#: src/Conditionals/AdminPage.php:188
 msgid "Advanced Location"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:186
+#: src/Conditionals/AdminPage.php:188
 msgid "Show or hide blocks by post type, post IDs, taxonomy terms, URL path, or archive type."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:187
+#: src/Conditionals/AdminPage.php:189
 msgid "Post Meta"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:187
+#: src/Conditionals/AdminPage.php:189
 msgid "Show or hide blocks based on raw post meta key/value."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:192
+#: src/Conditionals/AdminPage.php:194
 msgid "Accessibility Controls"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:192
+#: src/Conditionals/AdminPage.php:194
 msgid "Respect user accessibility preferences."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:194
+#: src/Conditionals/AdminPage.php:196
 msgid "Reduced Motion"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:194
+#: src/Conditionals/AdminPage.php:196
 msgid "Hide content for users who prefer reduced motion."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:195
+#: src/Conditionals/AdminPage.php:197
 msgid "Screen Reader Only"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:195
+#: src/Conditionals/AdminPage.php:197
 msgid "Make content visible only to screen readers."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:196
+#: src/Conditionals/AdminPage.php:198
 msgid "Color Scheme"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:196
+#: src/Conditionals/AdminPage.php:198
 msgid "Hide blocks when the site toggle, theme default, or operating system is in light or dark mode."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:197
+#: src/Conditionals/AdminPage.php:199
 msgid "High Contrast"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:197
+#: src/Conditionals/AdminPage.php:199
 msgid "Hide content when the user prefers more contrast."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:198
+#: src/Conditionals/AdminPage.php:200
 msgid "Forced Colors"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:198
+#: src/Conditionals/AdminPage.php:200
 msgid "Hide content when forced colors are active, including Windows High Contrast."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:203
+#: src/Conditionals/AdminPage.php:205
 msgid "User Controls"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:203
+#: src/Conditionals/AdminPage.php:205
 msgid "Control visibility based on login state, role, capability, specific users, and user meta."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:205
+#: src/Conditionals/AdminPage.php:207
 #: assets/admin/hook-patterns-conditions.js:561
 msgid "User Status"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:205
+#: src/Conditionals/AdminPage.php:207
 msgid "Show content to logged-in or logged-out users."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:206
+#: src/Conditionals/AdminPage.php:208
 #: assets/admin/hook-patterns-conditions.js:572
 #: assets/admin/smart-conditions.js:70
 msgid "User Role"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:206
+#: src/Conditionals/AdminPage.php:208
 msgid "Show content to specific user roles."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:207
+#: src/Conditionals/AdminPage.php:209
 #: assets/admin/hook-patterns-conditions.js:583
 #: assets/admin/smart-conditions.js:73
 msgid "User Capability"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:207
+#: src/Conditionals/AdminPage.php:209
 msgid "Match a primitive capability slug such as edit_posts (is / is not). Object caps like edit_post need a post ID and will not match."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:208
+#: src/Conditionals/AdminPage.php:210
 msgid "Specific Users"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:208
+#: src/Conditionals/AdminPage.php:210
 msgid "Show or hide blocks for specific user IDs."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:209
+#: src/Conditionals/AdminPage.php:211
 msgid "User Meta"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:209
+#: src/Conditionals/AdminPage.php:211
 msgid "Show or hide blocks based on current user meta key/value."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:214
+#: src/Conditionals/AdminPage.php:216
 msgid "Schedule Controls"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:214
+#: src/Conditionals/AdminPage.php:216
 msgid "Control visibility based on date, time, weekdays, and timezone."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:216
+#: src/Conditionals/AdminPage.php:218
 #: assets/admin/hook-patterns-conditions.js:594
 msgid "Date & Time"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:216
+#: src/Conditionals/AdminPage.php:218
 msgid "Show content between a start and end date/time."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:217
+#: src/Conditionals/AdminPage.php:219
 #: assets/admin/hook-patterns-conditions.js:615
 msgid "Days of Week"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:217
+#: src/Conditionals/AdminPage.php:219
 msgid "Limit visibility to selected weekdays."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:218
+#: src/Conditionals/AdminPage.php:220
 msgid "Daily Time Range"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:218
+#: src/Conditionals/AdminPage.php:220
 msgid "Limit visibility to a daily start/end time. Overnight ranges (end before start) are supported."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:219
+#: src/Conditionals/AdminPage.php:221
 #: assets/admin/hook-patterns-conditions.js:608
 msgid "Timezone"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:219
+#: src/Conditionals/AdminPage.php:221
 msgid "Evaluate Date & Time, daily range, and weekdays in a chosen timezone. The site timezone is used when the field is empty."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:224
+#: src/Conditionals/AdminPage.php:226
 msgid "Image Source Order"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:224
+#: src/Conditionals/AdminPage.php:226
 msgid "Choose which image to display in Post Featured Image blocks instead of the default featured image."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:226
+#: src/Conditionals/AdminPage.php:228
 msgid "Content Image"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:226
+#: src/Conditionals/AdminPage.php:228
 msgid "Use an image from post content by position, with fallback chain support."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:227
+#: src/Conditionals/AdminPage.php:229
 msgid "ACF Image Field"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:227
+#: src/Conditionals/AdminPage.php:229
 msgid "Use an Advanced Custom Fields image field as the featured image source."
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:228
+#: src/Conditionals/AdminPage.php:230
 msgid "Meta Box Image Field"
 msgstr ""
 
-#: src/Conditionals/AdminPage.php:228
+#: src/Conditionals/AdminPage.php:230
 msgid "Use a Meta Box image field as the featured image source."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:77
-#: src/Conditionals/IntegrationsPanel.php:100
+#: src/Conditionals/IntegrationsPanel.php:80
+#: src/Conditionals/IntegrationsPanel.php:103
 msgid "Cart Conditions"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:78
+#: src/Conditionals/IntegrationsPanel.php:81
 msgid "Show or hide blocks based on cart contents, total value, item count, and product quantities."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:84
-#: src/Conditionals/IntegrationsPanel.php:107
+#: src/Conditionals/IntegrationsPanel.php:87
+#: src/Conditionals/IntegrationsPanel.php:110
 msgid "Customer History"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:85
+#: src/Conditionals/IntegrationsPanel.php:88
 msgid "Show or hide blocks based on lifetime spend, order count, purchase history, and recency."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:91
+#: src/Conditionals/IntegrationsPanel.php:94
 msgid "Product Context"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:92
+#: src/Conditionals/IntegrationsPanel.php:95
 msgid "Show or hide blocks based on current product stock status, quantity, sale, or featured state."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:101
+#: src/Conditionals/IntegrationsPanel.php:104
 msgid "Show or hide blocks based on cart contents and totals."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:108
+#: src/Conditionals/IntegrationsPanel.php:111
 msgid "Show or hide blocks based on purchase history and lifetime value."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:114
+#: src/Conditionals/IntegrationsPanel.php:117
 msgid "Download Context"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:115
+#: src/Conditionals/IntegrationsPanel.php:118
 msgid "Show or hide blocks on single download pages."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:123
+#: src/Conditionals/IntegrationsPanel.php:126
 msgid "Referral Visit"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:124
+#: src/Conditionals/IntegrationsPanel.php:127
 msgid "Show or hide blocks based on whether the visitor was referred by an affiliate."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:130
+#: src/Conditionals/IntegrationsPanel.php:133
 msgid "Affiliate Account"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:131
+#: src/Conditionals/IntegrationsPanel.php:134
 msgid "Show or hide blocks based on whether the logged-in user is an affiliate and their status."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:137
+#: src/Conditionals/IntegrationsPanel.php:140
 msgid "Earnings"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:138
+#: src/Conditionals/IntegrationsPanel.php:141
 msgid "Show or hide blocks based on affiliate lifetime earnings, unpaid earnings, or referral count."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:146
-#: src/Conditionals/IntegrationsPanel.php:183
-#: src/Conditionals/IntegrationsPanel.php:213
+#: src/Conditionals/IntegrationsPanel.php:149
+#: src/Conditionals/IntegrationsPanel.php:186
+#: src/Conditionals/IntegrationsPanel.php:216
 msgid "Enrollment"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:147
+#: src/Conditionals/IntegrationsPanel.php:150
 msgid "Show or hide blocks based on course or lesson enrollment status."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:153
-#: src/Conditionals/IntegrationsPanel.php:190
-#: src/Conditionals/IntegrationsPanel.php:220
+#: src/Conditionals/IntegrationsPanel.php:156
+#: src/Conditionals/IntegrationsPanel.php:193
+#: src/Conditionals/IntegrationsPanel.php:223
 msgid "Completion"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:154
+#: src/Conditionals/IntegrationsPanel.php:157
 msgid "Show or hide blocks based on course or lesson completion status."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:160
-#: src/Conditionals/IntegrationsPanel.php:197
-#: src/Conditionals/IntegrationsPanel.php:227
+#: src/Conditionals/IntegrationsPanel.php:163
+#: src/Conditionals/IntegrationsPanel.php:200
+#: src/Conditionals/IntegrationsPanel.php:230
 msgid "Course Progress"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:161
-#: src/Conditionals/IntegrationsPanel.php:198
-#: src/Conditionals/IntegrationsPanel.php:228
+#: src/Conditionals/IntegrationsPanel.php:164
+#: src/Conditionals/IntegrationsPanel.php:201
+#: src/Conditionals/IntegrationsPanel.php:231
 msgid "Show or hide blocks based on course progress percentage."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:167
+#: src/Conditionals/IntegrationsPanel.php:170
 msgid "Quiz Results"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:168
+#: src/Conditionals/IntegrationsPanel.php:171
 msgid "Show or hide blocks based on quiz pass/fail status or score."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:174
+#: src/Conditionals/IntegrationsPanel.php:177
 msgid "Group Membership"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:175
+#: src/Conditionals/IntegrationsPanel.php:178
 msgid "Show or hide blocks based on LearnDash group membership."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:184
-#: src/Conditionals/IntegrationsPanel.php:214
+#: src/Conditionals/IntegrationsPanel.php:187
+#: src/Conditionals/IntegrationsPanel.php:217
 msgid "Show or hide blocks based on course enrollment status."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:191
-#: src/Conditionals/IntegrationsPanel.php:221
+#: src/Conditionals/IntegrationsPanel.php:194
+#: src/Conditionals/IntegrationsPanel.php:224
 msgid "Show or hide blocks based on course or lesson completion."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:204
+#: src/Conditionals/IntegrationsPanel.php:207
 msgid "Membership"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:205
+#: src/Conditionals/IntegrationsPanel.php:208
 msgid "Show or hide blocks based on membership plan enrollment."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:234
+#: src/Conditionals/IntegrationsPanel.php:237
 msgid "Quiz Grade"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:235
+#: src/Conditionals/IntegrationsPanel.php:238
 msgid "Show or hide blocks based on quiz grade for a specific lesson."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:243
+#: src/Conditionals/IntegrationsPanel.php:246
 msgid "Has Submitted"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:244
+#: src/Conditionals/IntegrationsPanel.php:247
 msgid "Show or hide blocks based on whether the user has submitted a specific form."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:250
+#: src/Conditionals/IntegrationsPanel.php:253
 msgid "Submission Count"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:251
+#: src/Conditionals/IntegrationsPanel.php:254
 msgid "Show or hide blocks based on the number of submissions for a form."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:257
+#: src/Conditionals/IntegrationsPanel.php:260
 msgid "Field Value"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:258
+#: src/Conditionals/IntegrationsPanel.php:261
 msgid "Show or hide blocks based on a specific field value in a submission."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:266
+#: src/Conditionals/IntegrationsPanel.php:269
 msgid "Has Booking"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:267
+#: src/Conditionals/IntegrationsPanel.php:270
 msgid "Show or hide blocks based on whether the user has any booking."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:273
+#: src/Conditionals/IntegrationsPanel.php:276
 msgid "Upcoming Count"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:274
+#: src/Conditionals/IntegrationsPanel.php:277
 msgid "Show or hide blocks based on the number of upcoming bookings."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:280
+#: src/Conditionals/IntegrationsPanel.php:283
 msgid "Past Count"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:281
+#: src/Conditionals/IntegrationsPanel.php:284
 msgid "Show or hide blocks based on the number of past bookings."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:287
+#: src/Conditionals/IntegrationsPanel.php:290
 msgid "Booking Status"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:288
+#: src/Conditionals/IntegrationsPanel.php:291
 msgid "Show or hide blocks based on a specific booking status."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:296
+#: src/Conditionals/IntegrationsPanel.php:299
 msgid "CRM Tags"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:297
+#: src/Conditionals/IntegrationsPanel.php:300
 msgid "Show or hide content based on WP Fusion tags."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:303
+#: src/Conditionals/IntegrationsPanel.php:306
 msgid "CRM Lists"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:304
+#: src/Conditionals/IntegrationsPanel.php:307
 msgid "Show or hide content based on WP Fusion lists."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:312
+#: src/Conditionals/IntegrationsPanel.php:315
 #: assets/admin/hook-patterns-conditions.js:760
 msgid "ACF Field"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:313
+#: src/Conditionals/IntegrationsPanel.php:316
 msgid "Show or hide blocks based on Advanced Custom Fields values."
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:321
+#: src/Conditionals/IntegrationsPanel.php:324
 #: assets/admin/hook-patterns-conditions.js:771
 msgid "Meta Box Field"
 msgstr ""
 
-#: src/Conditionals/IntegrationsPanel.php:322
+#: src/Conditionals/IntegrationsPanel.php:325
 msgid "Show or hide blocks based on Meta Box field values."
 msgstr ""
 
-#: src/Connectors/AdminPage.php:94
-#: src/Connectors/AdminPage.php:104
-#: src/Connectors/AdminPage.php:105
-#: src/Connectors/AdminPage.php:116
+#: src/Connectors/AdminPage.php:110
+#: src/Connectors/AdminPage.php:125
+#: src/Connectors/AdminPage.php:126
+#: src/Connectors/AdminPage.php:138
 #: templates/connectors-admin-page.php:21
 msgid "Connectors"
 msgstr ""
 
-#: src/Connectors/AdminPage.php:124
-#: src/Integrations/AdminPage.php:131
+#: src/Connectors/AdminPage.php:151
+#: src/Integrations/AdminPage.php:171
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: src/Hooks/AdminPage.php:63
-#: src/Hooks/AdminPage.php:73
-#: src/Hooks/AdminPage.php:74
+#: src/Hooks/AdminPage.php:65
+#: src/Hooks/AdminPage.php:80
+#: src/Hooks/AdminPage.php:81
 #: templates/hooks-admin-page.php:22
 msgid "Hooks"
 msgstr ""
 
-#: src/Hooks/AdminPage.php:118
+#: src/Hooks/AdminPage.php:127
 msgid "Move this hook pattern to Trash?"
 msgstr ""
 
-#: src/Hooks/AdminPage.php:119
-#: src/Modal/AdminPage.php:158
-#: src/Snippets/AdminPage.php:231
+#: src/Hooks/AdminPage.php:128
+#: src/Modal/AdminPage.php:167
+#: src/Snippets/AdminPage.php:261
 msgid "Copied"
 msgstr ""
 
-#: src/Hooks/AdminPage.php:120
+#: src/Hooks/AdminPage.php:129
 #: templates/hooks-admin-page.php:127
 #: templates/hooks-admin-page.php:131
 msgid "Copy hook name"
 msgstr ""
 
-#: src/Hooks/AdminPage.php:121
-#: src/Modal/AdminPage.php:161
-#: src/Snippets/AdminPage.php:239
-#: src/Snippets/AdminPage.php:1156
+#: src/Hooks/AdminPage.php:130
+#: src/Modal/AdminPage.php:170
+#: src/Snippets/AdminPage.php:269
+#: src/Snippets/AdminPage.php:1290
 #: templates/hooks-admin-page.php:160
 #: templates/modals-admin-page.php:189
 msgid "Disabled"
 msgstr ""
 
-#: src/Hooks/AdminPage.php:150
-#: src/Hooks/AdminPage.php:171
-#: src/Modal/AdminPage.php:299
-#: src/Modal/AdminPage.php:322
-#: src/Snippets/AdminPage.php:348
-#: src/Snippets/AdminPage.php:365
-#: src/Snippets/AdminPage.php:392
-#: src/Snippets/AdminPage.php:409
-#: src/Snippets/AdminPage.php:430
-#: src/Snippets/AdminPage.php:532
-#: src/Snippets/AdminPage.php:601
-#: src/Snippets/AdminPage.php:618
-#: src/Snippets/AdminPage.php:631
-#: src/Snippets/AdminPage.php:642
+#: src/Hooks/AdminPage.php:169
+#: src/Hooks/AdminPage.php:195
+#: src/Modal/AdminPage.php:323
+#: src/Modal/AdminPage.php:351
+#: src/Snippets/AdminPage.php:388
+#: src/Snippets/AdminPage.php:410
+#: src/Snippets/AdminPage.php:442
+#: src/Snippets/AdminPage.php:464
+#: src/Snippets/AdminPage.php:493
+#: src/Snippets/AdminPage.php:605
+#: src/Snippets/AdminPage.php:679
+#: src/Snippets/AdminPage.php:701
+#: src/Snippets/AdminPage.php:727
+#: src/Snippets/AdminPage.php:751
 msgid "Unauthorized"
 msgstr ""
 
-#: src/Hooks/AdminPage.php:159
+#: src/Hooks/AdminPage.php:178
 msgid "You do not have permission to edit this hook pattern."
 msgstr ""
 
-#: src/Hooks/AdminPage.php:163
+#: src/Hooks/AdminPage.php:182
 msgid "Could not update the hook pattern."
 msgstr ""
 
-#: src/Hooks/AdminPage.php:179
+#: src/Hooks/AdminPage.php:203
 msgid "You do not have permission to delete this hook pattern."
 msgstr ""
 
-#: src/Hooks/AdminPage.php:183
+#: src/Hooks/AdminPage.php:207
 msgid "Could not delete the hook pattern."
 msgstr ""
 
-#: src/Hooks/InstanceRepository.php:84
+#: src/Hooks/InstanceRepository.php:91
 msgid "Not set"
 msgstr ""
 
-#: src/Hooks/PatternsManager.php:98
+#: src/Hooks/PatternsManager.php:100
 msgid "JSON-encoded conditional logic rules."
 msgstr ""
 
@@ -3879,132 +3817,132 @@ msgstr ""
 msgid "After video block"
 msgstr ""
 
-#: src/Injection/LocationRegistry.php:180
-#: src/Injection/Preview.php:294
+#: src/Injection/LocationRegistry.php:186
+#: src/Injection/Preview.php:304
 msgid "Document head"
 msgstr ""
 
-#: src/Injection/LocationRegistry.php:185
+#: src/Injection/LocationRegistry.php:191
 msgid "After body open"
 msgstr ""
 
-#: src/Injection/LocationRegistry.php:190
+#: src/Injection/LocationRegistry.php:196
 msgid "Document footer"
 msgstr ""
 
-#: src/Injection/LocationRegistry.php:195
+#: src/Injection/LocationRegistry.php:201
 msgid "Enqueue scripts (frontend)"
 msgstr ""
 
-#: src/Injection/LocationRegistry.php:208
+#: src/Injection/LocationRegistry.php:216
 msgid "Admin head"
 msgstr ""
 
-#: src/Injection/LocationRegistry.php:213
-#: src/Snippets/Locations.php:117
+#: src/Injection/LocationRegistry.php:221
+#: src/Snippets/Locations.php:141
 msgid "Admin footer"
 msgstr ""
 
-#: src/Injection/LocationRegistry.php:218
+#: src/Injection/LocationRegistry.php:226
 msgid "Enqueue scripts (admin)"
 msgstr ""
 
-#: src/Injection/LocationRegistry.php:231
+#: src/Injection/LocationRegistry.php:241
 msgid "Login head"
 msgstr ""
 
-#: src/Injection/LocationRegistry.php:236
+#: src/Injection/LocationRegistry.php:246
 msgid "Login footer"
 msgstr ""
 
-#: src/Injection/LocationRegistry.php:249
+#: src/Injection/LocationRegistry.php:261
 msgid "Block editor assets"
 msgstr ""
 
 #. translators: %s: template part slug
-#: src/Injection/LocationRegistry.php:269
+#: src/Injection/LocationRegistry.php:283
 #, php-format
 msgid "Before %s template part"
 msgstr ""
 
 #. translators: %s: template part slug
-#: src/Injection/LocationRegistry.php:279
+#: src/Injection/LocationRegistry.php:293
 #, php-format
 msgid "After %s template part"
 msgstr ""
 
-#: src/Injection/LocationRegistry.php:288
+#: src/Injection/LocationRegistry.php:302
 msgid "Before post content"
 msgstr ""
 
-#: src/Injection/LocationRegistry.php:294
+#: src/Injection/LocationRegistry.php:308
 msgid "After post content"
 msgstr ""
 
 #. translators: %s: number of active hook patterns and snippets
-#: src/Injection/Preview.php:132
+#: src/Injection/Preview.php:142
 #, php-format
 msgid "%s Position"
 msgid_plural "%s Positions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Injection/Preview.php:143
+#: src/Injection/Preview.php:153
 msgid "Aegis Position"
 msgid_plural "Aegis Positions"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of active hook patterns
-#: src/Injection/Preview.php:151
+#: src/Injection/Preview.php:161
 #, php-format
 msgid "%s Hook"
 msgid_plural "%s Hooks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Injection/Preview.php:154
-#: src/Injection/Preview.php:162
+#: src/Injection/Preview.php:164
+#: src/Injection/Preview.php:172
 msgid "On"
 msgstr ""
 
-#: src/Injection/Preview.php:154
-#: src/Injection/Preview.php:162
+#: src/Injection/Preview.php:164
+#: src/Injection/Preview.php:172
 msgid "Off"
 msgstr ""
 
 #. translators: %s: number of active snippets
-#: src/Injection/Preview.php:159
+#: src/Injection/Preview.php:169
 #, php-format
 msgid "%s Snippet"
 msgid_plural "%s Snippets"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Injection/Preview.php:172
+#: src/Injection/Preview.php:182
 msgid "Hide hook positions"
 msgstr ""
 
-#: src/Injection/Preview.php:173
-#: src/Snippets/AdminPage.php:815
+#: src/Injection/Preview.php:183
+#: src/Snippets/AdminPage.php:943
 msgid "Show hook positions"
 msgstr ""
 
-#: src/Injection/Preview.php:186
+#: src/Injection/Preview.php:196
 msgid "Hide snippet positions"
 msgstr ""
 
-#: src/Injection/Preview.php:187
-#: src/Snippets/AdminPage.php:831
+#: src/Injection/Preview.php:197
+#: src/Snippets/AdminPage.php:959
 msgid "Show snippet positions"
 msgstr ""
 
-#: src/Injection/Preview.php:304
+#: src/Injection/Preview.php:314
 msgid "Enqueue scripts (CSS/JS snippets)"
 msgstr ""
 
 #. translators: %d: number of hook patterns
-#: src/Injection/Preview.php:370
+#: src/Injection/Preview.php:384
 #, php-format
 msgid "%d hook"
 msgid_plural "%d hooks"
@@ -4012,307 +3950,307 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of snippets
-#: src/Injection/Preview.php:380
+#: src/Injection/Preview.php:394
 #, php-format
 msgid "%d snippet"
 msgid_plural "%d snippets"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Integrations/AdminPage.php:66
-#: src/Integrations/AdminPage.php:76
-#: src/Integrations/AdminPage.php:77
-#: src/Integrations/AdminPage.php:88
+#: src/Integrations/AdminPage.php:90
+#: src/Integrations/AdminPage.php:105
+#: src/Integrations/AdminPage.php:106
+#: src/Integrations/AdminPage.php:118
 #: templates/integrations-admin-page.php:28
 msgid "Integrations"
 msgstr ""
 
-#: src/Integrations/Notices.php:80
+#: src/Integrations/Notices.php:85
 msgid "Aegis Integrations"
 msgstr ""
 
 #. translators: %d: number of active plugins without integration enabled
-#: src/Integrations/Notices.php:85
+#: src/Integrations/Notices.php:90
 #, php-format
 msgid "%d active plugin is not connected to Aegis:"
 msgid_plural "%d active plugins are not connected to Aegis:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Integrations/Notices.php:107
+#: src/Integrations/Notices.php:112
 msgid "Manage integrations"
 msgstr ""
 
-#: src/Integrations/Notices.php:161
+#: src/Integrations/Notices.php:166
 msgid "No integrations specified."
 msgstr ""
 
-#: src/Integrations/Notices.php:174
+#: src/Integrations/Notices.php:179
 msgid "Notice dismissed."
 msgstr ""
 
-#: src/Integrations/Registry.php:48
-#: templates/performance-admin-page.php:49
-#: templates/performance-admin-page.php:95
+#: src/Integrations/Registry.php:52
+#: templates/performance-admin-page.php:41
+#: templates/performance-admin-page.php:87
 msgid "WooCommerce"
 msgstr ""
 
-#: src/Integrations/Registry.php:56
+#: src/Integrations/Registry.php:60
 msgid "Easy Digital Downloads"
 msgstr ""
 
-#: src/Integrations/Registry.php:67
+#: src/Integrations/Registry.php:71
 msgid "WP Fusion"
 msgstr ""
 
-#: src/Integrations/Registry.php:78
+#: src/Integrations/Registry.php:82
 msgid "AffiliateWP"
 msgstr ""
 
-#: src/Integrations/Registry.php:86
+#: src/Integrations/Registry.php:90
 msgid "LearnDash"
 msgstr ""
 
-#: src/Integrations/Registry.php:97
+#: src/Integrations/Registry.php:101
 msgid "LifterLMS"
 msgstr ""
 
-#: src/Integrations/Registry.php:105
+#: src/Integrations/Registry.php:109
 msgid "Sensei LMS"
 msgstr ""
 
-#: src/Integrations/Registry.php:117
+#: src/Integrations/Registry.php:121
 msgid "Fluent Forms"
 msgstr ""
 
-#: src/Integrations/Registry.php:128
+#: src/Integrations/Registry.php:132
 msgid "Fluent Booking"
 msgstr ""
 
-#: src/Integrations/Registry.php:139
+#: src/Integrations/Registry.php:143
 msgid "FluentCRM"
 msgstr ""
 
-#: src/Integrations/Registry.php:147
+#: src/Integrations/Registry.php:151
 msgid "Gravity Forms"
 msgstr ""
 
-#: src/Integrations/Registry.php:155
+#: src/Integrations/Registry.php:159
 msgid "Ninja Forms"
 msgstr ""
 
-#: src/Integrations/Registry.php:163
+#: src/Integrations/Registry.php:167
 msgid "Co-Authors Plus"
 msgstr ""
 
-#: src/Integrations/Registry.php:171
+#: src/Integrations/Registry.php:175
 msgid "bbPress"
 msgstr ""
 
-#: src/Integrations/Registry.php:179
+#: src/Integrations/Registry.php:183
 msgid "Rank Math"
 msgstr ""
 
-#: src/Integrations/Registry.php:190
+#: src/Integrations/Registry.php:194
 msgid "Yoast SEO"
 msgstr ""
 
-#: src/Integrations/Registry.php:201
+#: src/Integrations/Registry.php:205
 msgid "All in One SEO"
 msgstr ""
 
-#: src/Integrations/Registry.php:212
+#: src/Integrations/Registry.php:216
 msgid "SEOPress"
 msgstr ""
 
-#: src/Integrations/Registry.php:223
+#: src/Integrations/Registry.php:227
 msgid "Advanced Custom Fields"
 msgstr ""
 
-#: src/Integrations/Registry.php:236
+#: src/Integrations/Registry.php:240
 msgid "Meta Box"
 msgstr ""
 
-#: src/Integrations/Registry.php:247
+#: src/Integrations/Registry.php:251
 msgid "Code Block Pro"
 msgstr ""
 
-#: src/Integrations/Registry.php:255
+#: src/Integrations/Registry.php:259
 msgid "Syntax Highlighting Code Block"
 msgstr ""
 
-#: src/Integrations/Registry.php:263
+#: src/Integrations/Registry.php:267
 #: templates/connectors-admin-page.php:32
 #: templates/connectors-bunnycdn-section.php:22
 #: templates/connectors-bunnycdn-section.php:57
 msgid "BunnyCDN"
 msgstr ""
 
-#: src/Integrations/Registry.php:301
+#: src/Integrations/Registry.php:307
 msgid "E-commerce"
 msgstr ""
 
-#: src/Integrations/Registry.php:303
+#: src/Integrations/Registry.php:309
 msgid "AffiliateWP, Easy Digital Downloads, and WooCommerce."
 msgstr ""
 
-#: src/Integrations/Registry.php:308
+#: src/Integrations/Registry.php:314
 msgid "LMS"
 msgstr ""
 
-#: src/Integrations/Registry.php:310
+#: src/Integrations/Registry.php:316
 msgid "LearnDash, LifterLMS, and Sensei LMS."
 msgstr ""
 
-#: src/Integrations/Registry.php:315
+#: src/Integrations/Registry.php:321
 msgid "Forms"
 msgstr ""
 
-#: src/Integrations/Registry.php:317
+#: src/Integrations/Registry.php:323
 msgid "Fluent Booking, Fluent Forms, Gravity Forms, and Ninja Forms."
 msgstr ""
 
-#: src/Integrations/Registry.php:322
-#: src/Snippets/Locations.php:46
+#: src/Integrations/Registry.php:328
+#: src/Snippets/Locations.php:48
 msgid "Content"
 msgstr ""
 
-#: src/Integrations/Registry.php:324
+#: src/Integrations/Registry.php:330
 msgid "Co-Authors Plus."
 msgstr ""
 
-#: src/Integrations/Registry.php:329
+#: src/Integrations/Registry.php:335
 msgid "Community"
 msgstr ""
 
-#: src/Integrations/Registry.php:331
+#: src/Integrations/Registry.php:337
 msgid "bbPress."
 msgstr ""
 
-#: src/Integrations/Registry.php:336
+#: src/Integrations/Registry.php:342
 msgid "SEO"
 msgstr ""
 
-#: src/Integrations/Registry.php:338
+#: src/Integrations/Registry.php:344
 msgid "All in One SEO, Rank Math, SEOPress, and Yoast SEO."
 msgstr ""
 
-#: src/Integrations/Registry.php:343
+#: src/Integrations/Registry.php:349
 msgid "Developer"
 msgstr ""
 
-#: src/Integrations/Registry.php:345
+#: src/Integrations/Registry.php:351
 msgid "Advanced Custom Fields, Code Block Pro, Meta Box, and Syntax Highlighting."
 msgstr ""
 
-#: src/Integrations/Registry.php:350
+#: src/Integrations/Registry.php:356
 msgid "CRM"
 msgstr ""
 
-#: src/Integrations/Registry.php:352
+#: src/Integrations/Registry.php:358
 msgid "FluentCRM video events and WP Fusion tags, lists, and automation."
 msgstr ""
 
-#: src/Integrations/Registry.php:431
+#: src/Integrations/Registry.php:444
 msgid "Shop styling, snippet locations, commerce patterns, and Pro cart, customer, and product conditions."
 msgstr ""
 
-#: src/Integrations/Registry.php:436
+#: src/Integrations/Registry.php:449
 msgid "Download and checkout styling, snippet locations, and Pro cart, customer, and download conditions."
 msgstr ""
 
-#: src/Integrations/Registry.php:441
+#: src/Integrations/Registry.php:454
 msgid "Dashboard and login/register form styling, snippet locations, and Pro referral, account, and earnings conditions."
 msgstr ""
 
-#: src/Integrations/Registry.php:445
+#: src/Integrations/Registry.php:458
 msgid "Course layouts, Focus Mode chrome, pattern control, and snippet locations for LearnDash."
 msgstr ""
 
-#: src/Integrations/Registry.php:449
+#: src/Integrations/Registry.php:462
 msgid "Course and membership layouts, snippet locations, pattern control, and Pro video progression for LifterLMS."
 msgstr ""
 
-#: src/Integrations/Registry.php:454
+#: src/Integrations/Registry.php:467
 msgid "Course and lesson layouts, snippet locations, pattern control, and block conditions for Sensei LMS."
 msgstr ""
 
-#: src/Integrations/Registry.php:459
+#: src/Integrations/Registry.php:472
 msgid "Form styling, pattern control, and Pro submission status, count, and field value conditions."
 msgstr ""
 
-#: src/Integrations/Registry.php:464
+#: src/Integrations/Registry.php:477
 msgid "Calendar and appointment styling, pattern control, and Pro booking status, upcoming, and past booking conditions."
 msgstr ""
 
-#: src/Integrations/Registry.php:468
+#: src/Integrations/Registry.php:481
 msgid "Email marketing CRM. With Pro, video funnels, tags, and lists."
 msgstr ""
 
-#: src/Integrations/Registry.php:472
+#: src/Integrations/Registry.php:485
 msgid "Form styling, default theme CSS reset, and snippet locations for Gravity Forms."
 msgstr ""
 
-#: src/Integrations/Registry.php:476
+#: src/Integrations/Registry.php:489
 msgid "Form styling, default theme CSS reset, and snippet locations for Ninja Forms."
 msgstr ""
 
-#: src/Integrations/Registry.php:480
+#: src/Integrations/Registry.php:493
 msgid "Multiple bylines and guest authors for posts and pages."
 msgstr ""
 
-#: src/Integrations/Registry.php:485
+#: src/Integrations/Registry.php:498
 msgid "Forum and topic styling, Page template wrapper, breadcrumb CSS, and snippet locations."
 msgstr ""
 
-#: src/Integrations/Registry.php:490
+#: src/Integrations/Registry.php:503
 msgid "Delegates FAQ, Event, Local Business, and Video schema to Rank Math; styles Rank Math breadcrumbs; Pro video sitemaps."
 msgstr ""
 
-#: src/Integrations/Registry.php:494
+#: src/Integrations/Registry.php:507
 msgid "Delegates FAQ, Event, Local Business, and Video schema to Yoast; styles Yoast breadcrumbs; Pro Video SEO sitemaps."
 msgstr ""
 
-#: src/Integrations/Registry.php:498
+#: src/Integrations/Registry.php:511
 msgid "Delegates FAQ, Event, Local Business, and Video schema to All in One SEO; Pro video sitemaps."
 msgstr ""
 
-#: src/Integrations/Registry.php:502
+#: src/Integrations/Registry.php:515
 msgid "Delegates FAQ, Event, Local Business, and Video schema to SEOPress; styles SEOPress breadcrumbs; Pro video sitemaps."
 msgstr ""
 
-#: src/Integrations/Registry.php:507
+#: src/Integrations/Registry.php:520
 msgid "Field visibility, Query Loop pickers, and featured-image sources."
 msgstr ""
 
-#: src/Integrations/Registry.php:511
+#: src/Integrations/Registry.php:524
 msgid "Field visibility, Query Loop pickers, featured-image sources, and form styling."
 msgstr ""
 
-#: src/Integrations/Registry.php:515
+#: src/Integrations/Registry.php:528
 msgid "Theme radius and monospace overlay for Kevin Batdorf’s code block."
 msgstr ""
 
-#: src/Integrations/Registry.php:519
+#: src/Integrations/Registry.php:532
 msgid "Theme radius, padding, and line-number overlay for Weston Ruter’s highlighted Code block."
 msgstr ""
 
-#: src/Integrations/Registry.php:523
+#: src/Integrations/Registry.php:536
 msgid "CRM tags and lists via WP Fusion."
 msgstr ""
 
-#: src/Integrations/Registry.php:590
-#: templates/integrations-analytics-section.php:588
+#: src/Integrations/Registry.php:603
+#: templates/integrations-analytics-section.php:589
 msgid "Active"
 msgstr ""
 
-#: src/Integrations/Registry.php:597
+#: src/Integrations/Registry.php:610
 msgid "Inactive"
 msgstr ""
 
 #: src/Integrations/SettingsController.php:91
 #: src/Integrations/SettingsController.php:121
-#: templates/connectors-bunnycdn-section.php:298
+#: templates/connectors-bunnycdn-section.php:299
 msgid "BunnyCDN API configuration requires Aegis Pro."
 msgstr ""
 
@@ -4333,10 +4271,10 @@ msgstr ""
 msgid "Review Order →"
 msgstr ""
 
-#: src/License/AdminPage.php:52
-#: src/License/AdminPage.php:62
-#: src/License/AdminPage.php:63
-#: src/License/AdminPage.php:74
+#: src/License/AdminPage.php:64
+#: src/License/AdminPage.php:79
+#: src/License/AdminPage.php:80
+#: src/License/AdminPage.php:92
 #: templates/license-admin-page.php:53
 msgid "License"
 msgstr ""
@@ -4412,328 +4350,328 @@ msgid "Create two separate keys: a browser key with HTTP referrer restrictions (
 msgstr ""
 
 #: src/Map/IntegrationsPanel.php:204
-#: templates/connectors-bunnycdn-section.php:289
+#: templates/connectors-bunnycdn-section.php:290
 msgid "Save API Settings"
 msgstr ""
 
 #: src/Map/IntegrationsPanel.php:208
-#: templates/connectors-bunnycdn-section.php:293
+#: templates/connectors-bunnycdn-section.php:294
 msgid "Test Connection"
 msgstr ""
 
-#: src/Modal/AdminPage.php:92
-#: src/Modal/AdminPage.php:102
-#: src/Modal/AdminPage.php:103
+#: src/Modal/AdminPage.php:94
+#: src/Modal/AdminPage.php:109
+#: src/Modal/AdminPage.php:110
 #: templates/modals-admin-page.php:31
 msgid "Modals"
 msgstr ""
 
-#: src/Modal/AdminPage.php:157
+#: src/Modal/AdminPage.php:166
 msgid "Delete this modal from the page? If the page only contains this modal, the draft will also be moved to Trash."
 msgstr ""
 
-#: src/Modal/AdminPage.php:159
+#: src/Modal/AdminPage.php:168
 #: templates/modals-admin-page.php:157
 #: templates/modals-admin-page.php:158
 #: templates/modals-admin-page.php:163
 msgid "Copy modal ID"
 msgstr ""
 
-#: src/Modal/AdminPage.php:160
-#: src/Snippets/AdminPage.php:230
-#: src/Snippets/AdminPage.php:1347
+#: src/Modal/AdminPage.php:169
+#: src/Snippets/AdminPage.php:260
+#: src/Snippets/AdminPage.php:1504
 #: templates/modals-admin-page.php:169
 #: templates/modals-admin-page.php:170
 #: templates/modals-admin-page.php:175
 msgid "Copy shortcode"
 msgstr ""
 
-#: src/Modal/AdminPage.php:162
+#: src/Modal/AdminPage.php:171
 #: templates/modals-admin-page.php:191
 msgid "Trigger off"
 msgstr ""
 
-#: src/Modal/AdminPage.php:230
+#: src/Modal/AdminPage.php:249
 msgid "You do not have permission to create pages."
 msgstr ""
 
-#: src/Modal/AdminPage.php:310
+#: src/Modal/AdminPage.php:334
 msgid "You do not have permission to edit this modal."
 msgstr ""
 
-#: src/Modal/AdminPage.php:314
+#: src/Modal/AdminPage.php:338
 msgid "Could not update the modal."
 msgstr ""
 
-#: src/Modal/AdminPage.php:332
+#: src/Modal/AdminPage.php:361
 msgid "You do not have permission to delete this modal."
 msgstr ""
 
-#: src/Modal/AdminPage.php:336
+#: src/Modal/AdminPage.php:365
 msgid "Could not delete the modal."
 msgstr ""
 
-#: src/Modal/AdminPage.php:348
+#: src/Modal/AdminPage.php:379
 msgid "Blank modal"
 msgstr ""
 
-#: src/Modal/AdminPage.php:349
+#: src/Modal/AdminPage.php:380
 msgid "Empty modal with a button trigger."
 msgstr ""
 
-#: src/Modal/AdminPage.php:358
+#: src/Modal/AdminPage.php:389
 msgid "Form popup opened from a button."
 msgstr ""
 
-#: src/Modal/AdminPage.php:364
+#: src/Modal/AdminPage.php:395
 msgid "Contact modal"
 msgstr ""
 
-#: src/Modal/AdminPage.php:368
+#: src/Modal/AdminPage.php:399
 msgid "Subscribe popup on exit intent."
 msgstr ""
 
-#: src/Modal/AdminPage.php:375
+#: src/Modal/AdminPage.php:406
 msgid "Newsletter modal"
 msgstr ""
 
-#: src/Modal/AdminPage.php:379
+#: src/Modal/AdminPage.php:410
 msgid "Lightbox for an embedded video."
 msgstr ""
 
-#: src/Modal/AdminPage.php:385
+#: src/Modal/AdminPage.php:416
 msgid "Video modal"
 msgstr ""
 
-#: src/Modal/AdminPage.php:388
-#: src/Modal/AdminPage.php:396
+#: src/Modal/AdminPage.php:419
+#: src/Modal/AdminPage.php:427
 msgid "Cookie consent"
 msgstr ""
 
-#: src/Modal/AdminPage.php:389
+#: src/Modal/AdminPage.php:420
 msgid "Bottom sheet after a short delay."
 msgstr ""
 
-#: src/Modal/AdminPage.php:410
+#: src/Modal/AdminPage.php:444
 msgid "New Modal"
 msgstr ""
 
-#: src/Modal/InstanceRepository.php:191
+#: src/Modal/InstanceRepository.php:231
 #: src/Blocks/modal/index.js:61
 msgid "Button"
 msgstr ""
 
-#: src/Modal/InstanceRepository.php:193
+#: src/Modal/InstanceRepository.php:233
 #: src/Blocks/modal/index.js:64
 msgid "Text"
 msgstr ""
 
-#: src/Modal/InstanceRepository.php:194
+#: src/Modal/InstanceRepository.php:234
 #: src/Blocks/modal/index.js:70
 msgid "Image"
 msgstr ""
 
-#: src/Modal/InstanceRepository.php:195
+#: src/Modal/InstanceRepository.php:235
 msgid "Scroll depth"
 msgstr ""
 
-#: src/Modal/InstanceRepository.php:196
+#: src/Modal/InstanceRepository.php:236
 msgid "Exit intent"
 msgstr ""
 
-#: src/Modal/InstanceRepository.php:197
+#: src/Modal/InstanceRepository.php:237
 msgid "Time delay"
 msgstr ""
 
-#: src/Modal/InstanceRepository.php:356
+#: src/Modal/InstanceRepository.php:404
 msgid "Unpublished"
 msgstr ""
 
 #. translators: 1: Date, 2: Time.
-#: src/Modal/InstanceRepository.php:361
-#: src/Snippets/AdminPage.php:1207
+#: src/Modal/InstanceRepository.php:409
+#: src/Snippets/AdminPage.php:1356
 #, php-format
 msgid "%1$s at %2$s"
 msgstr ""
 
-#: src/Modal/InstanceRepository.php:362
-#: src/Snippets/AdminPage.php:1208
+#: src/Modal/InstanceRepository.php:410
+#: src/Snippets/AdminPage.php:1357
 msgid "Y/m/d"
 msgstr ""
 
-#: src/Modal/InstanceRepository.php:363
-#: src/Snippets/AdminPage.php:1209
+#: src/Modal/InstanceRepository.php:411
+#: src/Snippets/AdminPage.php:1358
 msgid "g:i a"
 msgstr ""
 
-#: src/Modal/InstanceRepository.php:367
-#: src/Snippets/AdminPage.php:238
-#: src/Snippets/AdminPage.php:1154
+#: src/Modal/InstanceRepository.php:415
+#: src/Snippets/AdminPage.php:268
+#: src/Snippets/AdminPage.php:1288
 msgid "Published"
 msgstr ""
 
-#: src/Modal/InstanceRepository.php:370
+#: src/Modal/InstanceRepository.php:418
 msgid "Missed schedule"
 msgstr ""
 
-#: src/Modal/InstanceRepository.php:371
+#: src/Modal/InstanceRepository.php:419
 msgid "Scheduled"
 msgstr ""
 
-#: src/Modal/InstanceRepository.php:373
-#: src/Snippets/AdminPage.php:1149
+#: src/Modal/InstanceRepository.php:421
+#: src/Snippets/AdminPage.php:1283
 #: templates/visibility-presets-admin-page.php:103
 msgid "Last Modified"
 msgstr ""
 
-#: src/Modal/Shortcode.php:67
-#: src/Modal/Shortcode.php:81
-#: src/Modal/Shortcode.php:91
+#: src/Modal/Shortcode.php:86
+#: src/Modal/Shortcode.php:100
+#: src/Modal/Shortcode.php:110
 msgid "Modal not found"
 msgstr ""
 
-#: src/Modal/Shortcode.php:75
+#: src/Modal/Shortcode.php:94
 msgid "Modal block is disabled"
 msgstr ""
 
-#: src/Modal/Shortcode.php:85
+#: src/Modal/Shortcode.php:104
 msgid "Modal is disabled"
 msgstr ""
 
-#: src/Settings/Controller.php:99
+#: src/Settings/Controller.php:114
 msgid "Invalid settings data."
 msgstr ""
 
-#: src/Settings/Controller.php:133
+#: src/Settings/Controller.php:148
 msgid "Settings imported successfully."
 msgstr ""
 
-#: src/Settings/Controller.php:171
+#: src/Settings/Controller.php:191
 msgid "Invalid settings group."
 msgstr ""
 
-#: src/Settings/Controller.php:176
+#: src/Settings/Controller.php:196
 msgid "Settings reset to defaults."
 msgstr ""
 
-#: src/Settings/Controller.php:191
+#: src/Settings/Controller.php:216
 msgid "Type DELETE to confirm."
 msgstr ""
 
-#: src/Settings/Controller.php:196
+#: src/Settings/Controller.php:221
 msgid "All Aegis data has been deleted."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:232
-#: src/Snippets/AdminPage.php:898
+#: src/Snippets/AdminPage.php:262
+#: src/Snippets/AdminPage.php:1028
 msgid "Copy"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:233
+#: src/Snippets/AdminPage.php:263
 msgid "Delete this snippet? There is no undo."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:234
+#: src/Snippets/AdminPage.php:264
 msgid "Regenerate the Safe Mode URL? The old URL will stop working."
 msgstr ""
 
 #. translators: %d: number of inactive snippets
-#: src/Snippets/AdminPage.php:236
+#: src/Snippets/AdminPage.php:266
 #, php-format
 msgid "%d inactive snippets hidden."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:237
+#: src/Snippets/AdminPage.php:267
 msgid "Could not import snippets."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:297
+#: src/Snippets/AdminPage.php:327
 msgid "This looks like PHP. Switch to Functions (PHP)?"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:298
+#: src/Snippets/AdminPage.php:328
 msgid "This looks like CSS. Switch to CSS?"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:299
+#: src/Snippets/AdminPage.php:329
 msgid "This looks like HTML. Switch to Content?"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:300
+#: src/Snippets/AdminPage.php:330
 msgid "Switch type"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:326
+#: src/Snippets/AdminPage.php:361
 msgid "Safe Mode Active"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:330
+#: src/Snippets/AdminPage.php:365
 msgid "AEGIS_DISABLE_SNIPPETS is defined in wp-config.php. Remove that line to turn Safe Mode off."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:332
+#: src/Snippets/AdminPage.php:367
 msgid "All code snippets and hook pattern output is disabled. Fix the offending snippet before turning Safe Mode off."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:338
+#: src/Snippets/AdminPage.php:373
 msgid "Open Snippet Settings"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:340
+#: src/Snippets/AdminPage.php:375
 msgid "Turn off Safe Mode"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:357
+#: src/Snippets/AdminPage.php:397
 msgid "Could not update snippet."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:374
+#: src/Snippets/AdminPage.php:419
 msgid "Invalid snippet export."
 msgstr ""
 
 #. translators: %d: number of imported snippets
-#: src/Snippets/AdminPage.php:383
+#: src/Snippets/AdminPage.php:428
 #, php-format
 msgid "%d snippet imported."
 msgid_plural "%d snippets imported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Snippets/AdminPage.php:401
+#: src/Snippets/AdminPage.php:451
 msgid "Snippet not found."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:448
-#: src/Snippets/AdminPage.php:455
+#: src/Snippets/AdminPage.php:511
+#: src/Snippets/AdminPage.php:518
 msgid "Could not write a temporary file."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:547
+#: src/Snippets/AdminPage.php:620
 msgid "PHP snippets are disabled in settings."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:674
+#: src/Snippets/AdminPage.php:788
 msgid "Snippet saved."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:676
+#: src/Snippets/AdminPage.php:790
 msgid "Snippet deleted."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:678
+#: src/Snippets/AdminPage.php:792
 msgid "Snippets imported."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:680
+#: src/Snippets/AdminPage.php:794
 msgid "Snippet settings saved."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:682
+#: src/Snippets/AdminPage.php:796
 msgid "Safe Mode URL regenerated. Update any copies you stored."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:710
-#: src/Snippets/AdminPage.php:737
+#: src/Snippets/AdminPage.php:829
+#: src/Snippets/AdminPage.php:861
 #: templates/hooks-admin-page.php:45
 #: templates/hooks-admin-page.php:71
 #: templates/modals-admin-page.php:61
@@ -4745,519 +4683,519 @@ msgstr ""
 msgid "Add New"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:720
+#: src/Snippets/AdminPage.php:839
 #: templates/hooks-admin-page.php:57
 #: templates/modals-admin-page.php:73
 #: templates/visibility-presets-admin-page.php:57
 msgid "Search"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:732
+#: src/Snippets/AdminPage.php:856
 msgid "No snippets yet"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:733
+#: src/Snippets/AdminPage.php:857
 msgid "Click Add New to create one."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:774
+#: src/Snippets/AdminPage.php:902
 msgid "Snippet Settings"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:774
+#: src/Snippets/AdminPage.php:902
 msgid "Control PHP snippets, frontend previews, and admin bar shortcuts."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:783
+#: src/Snippets/AdminPage.php:911
 msgid "PHP snippets"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:784
+#: src/Snippets/AdminPage.php:912
 msgid "Allow trusted administrators to run PHP files from the protected snippets directory."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:799
+#: src/Snippets/AdminPage.php:927
 msgid "Auto Safe Mode on Fatal Error"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:800
+#: src/Snippets/AdminPage.php:928
 msgid "Enable site-wide safe mode when a PHP snippet triggers a fatal error."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:816
+#: src/Snippets/AdminPage.php:944
 msgid "Highlight available hook locations on the frontend, including wp_head and template parts."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:832
+#: src/Snippets/AdminPage.php:960
 msgid "Highlight snippet injection points and show how many snippets use each location."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:847
+#: src/Snippets/AdminPage.php:975
 msgid "Admin bar shortcuts"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:848
+#: src/Snippets/AdminPage.php:976
 msgid "Show the Aegis Positions menu in the frontend admin bar with the brand icon."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:869
+#: src/Snippets/AdminPage.php:999
 msgid "Safe Mode"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:869
+#: src/Snippets/AdminPage.php:999
 msgid "Turn every snippet and hook pattern off at once. The URL works without logging in."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:878
+#: src/Snippets/AdminPage.php:1008
 msgid "Enable Safe Mode"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:879
+#: src/Snippets/AdminPage.php:1009
 msgid "Temporarily disable all snippet and hook pattern output. Admin screens still work so you can fix the offending snippet first."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:881
+#: src/Snippets/AdminPage.php:1011
 msgid "AEGIS_DISABLE_SNIPPETS is defined in wp-config.php, so Safe Mode stays on until you remove that line."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:894
+#: src/Snippets/AdminPage.php:1024
 msgid "Safe Mode URL"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:895
+#: src/Snippets/AdminPage.php:1025
 msgid "Copy this somewhere you can reach without your site. Anyone with the URL can disable custom code, so treat it like a password."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:899
+#: src/Snippets/AdminPage.php:1029
 msgid "Regenerate"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:904
+#: src/Snippets/AdminPage.php:1034
 msgid "If you cannot reach the site over HTTP, add this to wp-config.php:"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:906
+#: src/Snippets/AdminPage.php:1036
 msgid "Remove the line to turn Safe Mode off. That cannot be undone from the admin."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:952
+#: src/Snippets/AdminPage.php:1084
 msgid "Your Snippets"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:957
+#: src/Snippets/AdminPage.php:1089
 msgid "Hide inactives"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:966
+#: src/Snippets/AdminPage.php:1098
 msgid "All snippets"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:981
+#: src/Snippets/AdminPage.php:1113
 msgid "View"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:982
+#: src/Snippets/AdminPage.php:1114
 msgid "Grouped"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:983
+#: src/Snippets/AdminPage.php:1115
 msgid "Table"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:985
+#: src/Snippets/AdminPage.php:1117
 msgid "Filter by tag"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:987
+#: src/Snippets/AdminPage.php:1119
 msgid "All tags"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:992
+#: src/Snippets/AdminPage.php:1124
 msgid "Sort snippets"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:995
+#: src/Snippets/AdminPage.php:1127
 msgid "Created (newest)"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:996
+#: src/Snippets/AdminPage.php:1128
 msgid "Created (oldest)"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:997
+#: src/Snippets/AdminPage.php:1129
 msgid "Updated (newest)"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:998
+#: src/Snippets/AdminPage.php:1130
 msgid "Updated (oldest)"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:999
+#: src/Snippets/AdminPage.php:1131
 msgid "Priority (low first)"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1000
+#: src/Snippets/AdminPage.php:1132
 msgid "Priority (high first)"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1009
-#: src/Snippets/AdminPage.php:1292
+#: src/Snippets/AdminPage.php:1141
+#: src/Snippets/AdminPage.php:1449
 #: src/Blocks/map/index.js:424
 msgid "Title"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1010
-#: src/Snippets/AdminPage.php:1394
+#: src/Snippets/AdminPage.php:1142
+#: src/Snippets/AdminPage.php:1551
 #: src/Blocks/map/index.js:425
 msgid "Description"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1011
+#: src/Snippets/AdminPage.php:1143
 msgid "Type"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1012
+#: src/Snippets/AdminPage.php:1144
 msgid "Runs at"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1013
-#: src/Snippets/AdminPage.php:1390
+#: src/Snippets/AdminPage.php:1145
+#: src/Snippets/AdminPage.php:1547
 msgid "Tags"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1014
+#: src/Snippets/AdminPage.php:1146
 #: templates/modals-admin-page.php:103
 #: templates/visibility-presets-admin-page.php:88
 #: assets/admin/hook-patterns-conditions.js:397
 msgid "Date"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1015
+#: src/Snippets/AdminPage.php:1147
 #: templates/hooks-admin-page.php:92
 #: templates/modals-admin-page.php:104
 msgid "Status"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1016
+#: src/Snippets/AdminPage.php:1148
 #: templates/hooks-admin-page.php:93
 #: templates/modals-admin-page.php:105
 #: templates/visibility-presets-admin-page.php:89
 msgid "Actions"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1063
+#: src/Snippets/AdminPage.php:1195
 msgid "Ungrouped"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1161
+#: src/Snippets/AdminPage.php:1295
 msgid "Enable or disable snippet"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1165
+#: src/Snippets/AdminPage.php:1299
 #: templates/hooks-admin-page.php:172
 #: templates/modals-admin-page.php:203
 #: templates/visibility-presets-admin-page.php:108
 msgid "Edit"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1166
+#: src/Snippets/AdminPage.php:1300
 msgid "Download"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1167
+#: src/Snippets/AdminPage.php:1301
 #: templates/hooks-admin-page.php:174
 #: templates/modals-admin-page.php:204
 #: templates/visibility-presets-admin-page.php:109
 msgid "Delete"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1229
+#: src/Snippets/AdminPage.php:1380
 msgid "Available Locations"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1229
+#: src/Snippets/AdminPage.php:1380
 msgid "These hooks appear as custom run locations for Content and PHP snippets. Header, shortcode, CSS, and JavaScript locations are always available."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1245
+#: src/Snippets/AdminPage.php:1400
 msgid "Enable this location for snippets"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1293
+#: src/Snippets/AdminPage.php:1450
 msgid "Snippet title"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1298
+#: src/Snippets/AdminPage.php:1455
 msgid "Enabled"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1300
+#: src/Snippets/AdminPage.php:1457
 msgid "Create Snippet"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1300
+#: src/Snippets/AdminPage.php:1457
 msgid "Update Snippet"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1301
+#: src/Snippets/AdminPage.php:1458
 #: templates/visibility-presets-admin-page.php:136
 msgid "Cancel"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1306
+#: src/Snippets/AdminPage.php:1463
 msgid "Snippet type"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1320
-#: src/Snippets/AdminPage.php:1326
+#: src/Snippets/AdminPage.php:1477
+#: src/Snippets/AdminPage.php:1483
 msgid "Code"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1323
+#: src/Snippets/AdminPage.php:1480
 msgid "Format"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1331
+#: src/Snippets/AdminPage.php:1488
 msgid "Where to run?"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1332
+#: src/Snippets/AdminPage.php:1489
 msgid "Select snippet run location"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1340
+#: src/Snippets/AdminPage.php:1497
 msgid "Use Shortcode to display the return or print content of this snippet:"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1355
+#: src/Snippets/AdminPage.php:1512
 #: assets/admin/smart-conditions.js:179
 msgid "Advanced Conditional Logic"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1363
+#: src/Snippets/AdminPage.php:1520
 msgid "Snippet"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1366
+#: src/Snippets/AdminPage.php:1523
 msgid "Group"
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1383
+#: src/Snippets/AdminPage.php:1540
 msgid "Optional folder-style label for the snippets list."
 msgstr ""
 
-#: src/Snippets/AdminPage.php:1386
+#: src/Snippets/AdminPage.php:1543
 #: templates/hooks-admin-page.php:90
 msgid "Priority"
 msgstr ""
 
-#: src/Snippets/Locations.php:45
+#: src/Snippets/Locations.php:47
 msgid "Functions (PHP)"
 msgstr ""
 
-#: src/Snippets/Locations.php:47
+#: src/Snippets/Locations.php:49
 msgid "CSS"
 msgstr ""
 
-#: src/Snippets/Locations.php:48
+#: src/Snippets/Locations.php:50
 msgid "JavaScript"
 msgstr ""
 
-#: src/Snippets/Locations.php:76
+#: src/Snippets/Locations.php:94
 msgid "Everywhere"
 msgstr ""
 
-#: src/Snippets/Locations.php:77
+#: src/Snippets/Locations.php:95
 msgid "Frontend only"
 msgstr ""
 
-#: src/Snippets/Locations.php:78
+#: src/Snippets/Locations.php:96
 msgid "Admin only"
 msgstr ""
 
-#: src/Snippets/Locations.php:79
-#: src/Snippets/Locations.php:104
-#: src/Snippets/Locations.php:118
+#: src/Snippets/Locations.php:97
+#: src/Snippets/Locations.php:126
+#: src/Snippets/Locations.php:142
 msgid "Login screen"
 msgstr ""
 
-#: src/Snippets/Locations.php:88
+#: src/Snippets/Locations.php:108
 #: templates/modals-admin-page.php:172
 msgid "Shortcode"
 msgstr ""
 
-#: src/Snippets/Locations.php:89
+#: src/Snippets/Locations.php:109
 msgid "Site-wide header"
 msgstr ""
 
-#: src/Snippets/Locations.php:90
+#: src/Snippets/Locations.php:110
 msgid "Site-wide body open"
 msgstr ""
 
-#: src/Snippets/Locations.php:91
+#: src/Snippets/Locations.php:111
 msgid "Site-wide footer"
 msgstr ""
 
-#: src/Snippets/Locations.php:92
+#: src/Snippets/Locations.php:112
 msgid "Before content"
 msgstr ""
 
-#: src/Snippets/Locations.php:93
+#: src/Snippets/Locations.php:113
 msgid "After content"
 msgstr ""
 
-#: src/Snippets/Locations.php:102
+#: src/Snippets/Locations.php:124
 msgid "Frontend"
 msgstr ""
 
-#: src/Snippets/Locations.php:103
+#: src/Snippets/Locations.php:125
 msgid "Admin"
 msgstr ""
 
-#: src/Snippets/Locations.php:105
-#: src/Snippets/Locations.php:119
+#: src/Snippets/Locations.php:127
+#: src/Snippets/Locations.php:143
 msgid "Block editor"
 msgstr ""
 
-#: src/Snippets/Locations.php:114
+#: src/Snippets/Locations.php:138
 msgid "Frontend header"
 msgstr ""
 
-#: src/Snippets/Locations.php:115
+#: src/Snippets/Locations.php:139
 msgid "Frontend footer"
 msgstr ""
 
-#: src/Snippets/Locations.php:116
+#: src/Snippets/Locations.php:140
 msgid "Admin header"
 msgstr ""
 
-#: src/Snippets/Locations.php:128
+#: src/Snippets/Locations.php:154
 msgid "Runs on every request, like code in functions.php."
 msgstr ""
 
-#: src/Snippets/Locations.php:129
+#: src/Snippets/Locations.php:155
 msgid "Runs on the public site only."
 msgstr ""
 
-#: src/Snippets/Locations.php:130
+#: src/Snippets/Locations.php:156
 msgid "Runs in wp-admin only."
 msgstr ""
 
-#: src/Snippets/Locations.php:131
+#: src/Snippets/Locations.php:157
 msgid "Runs on the login screen."
 msgstr ""
 
-#: src/Snippets/Locations.php:132
+#: src/Snippets/Locations.php:158
 msgid "Insert snippet between the head tags of your website (frontend)."
 msgstr ""
 
-#: src/Snippets/Locations.php:133
+#: src/Snippets/Locations.php:159
 msgid "Insert snippet after the opening body tag of your website (frontend)."
 msgstr ""
 
-#: src/Snippets/Locations.php:134
+#: src/Snippets/Locations.php:160
 msgid "Insert snippet before the closing body tag of your website on all pages (frontend)."
 msgstr ""
 
-#: src/Snippets/Locations.php:135
+#: src/Snippets/Locations.php:161
 msgid "Insert snippet at the beginning of single post/page content."
 msgstr ""
 
-#: src/Snippets/Locations.php:136
+#: src/Snippets/Locations.php:162
 msgid "Insert snippet at the end of single post/page content."
 msgstr ""
 
-#: src/Snippets/Locations.php:137
+#: src/Snippets/Locations.php:163
 msgid "Only display when inserted into a post or page using shortcode."
 msgstr ""
 
-#: src/Snippets/Locations.php:138
+#: src/Snippets/Locations.php:164
 msgid "Load this CSS on the public site."
 msgstr ""
 
-#: src/Snippets/Locations.php:139
+#: src/Snippets/Locations.php:165
 msgid "Load this CSS in wp-admin."
 msgstr ""
 
-#: src/Snippets/Locations.php:140
+#: src/Snippets/Locations.php:166
 msgid "Load this CSS on the login screen."
 msgstr ""
 
-#: src/Snippets/Locations.php:141
+#: src/Snippets/Locations.php:167
 msgid "Load this CSS in the block editor."
 msgstr ""
 
-#: src/Snippets/Locations.php:142
+#: src/Snippets/Locations.php:168
 msgid "Print this script in the frontend head."
 msgstr ""
 
-#: src/Snippets/Locations.php:143
+#: src/Snippets/Locations.php:169
 msgid "Print this script in the frontend footer."
 msgstr ""
 
-#: src/Snippets/Locations.php:144
+#: src/Snippets/Locations.php:170
 msgid "Print this script in the admin head."
 msgstr ""
 
-#: src/Snippets/Locations.php:145
+#: src/Snippets/Locations.php:171
 msgid "Print this script in the admin footer."
 msgstr ""
 
-#: src/Snippets/Locations.php:146
+#: src/Snippets/Locations.php:172
 msgid "Print this script on the login screen."
 msgstr ""
 
-#: src/Snippets/Locations.php:147
+#: src/Snippets/Locations.php:173
 msgid "Print this script in the block editor."
 msgstr ""
 
-#: src/Snippets/Locations.php:154
+#: src/Snippets/Locations.php:187
 msgid "Runs at this WordPress hook."
 msgstr ""
 
-#: src/Snippets/Locations.php:217
+#: src/Snippets/Locations.php:262
 msgid "Custom hook"
 msgstr ""
 
-#: src/Snippets/Shortcode.php:47
+#: src/Snippets/Shortcode.php:57
 msgid "Snippets are disabled"
 msgstr ""
 
-#: src/Snippets/Shortcode.php:51
-#: src/Snippets/Shortcode.php:57
+#: src/Snippets/Shortcode.php:61
+#: src/Snippets/Shortcode.php:67
 msgid "Snippet not found"
 msgstr ""
 
-#: src/Snippets/Shortcode.php:61
+#: src/Snippets/Shortcode.php:71
 msgid "Snippet has an error"
 msgstr ""
 
-#: src/Snippets/Shortcode.php:67
+#: src/Snippets/Shortcode.php:77
 msgid "Snippet type is not PHP Content"
 msgstr ""
 
-#: src/Snippets/Shortcode.php:71
+#: src/Snippets/Shortcode.php:81
 msgid "Snippet run at is not shortcode"
 msgstr ""
 
-#: src/Snippets/Shortcode.php:75
+#: src/Snippets/Shortcode.php:85
 msgid "Snippet status is not published"
 msgstr ""
 
-#: src/Snippets/Shortcode.php:81
+#: src/Snippets/Shortcode.php:91
 msgid "Snippet condition is not valid"
 msgstr ""
 
-#: src/Snippets/Shortcode.php:87
+#: src/Snippets/Shortcode.php:97
 msgid "Return Data is not valid"
 msgstr ""
 
-#: src/VisibilityPresets/AdminPage.php:47
-#: src/VisibilityPresets/AdminPage.php:58
+#: src/VisibilityPresets/AdminPage.php:49
+#: src/VisibilityPresets/AdminPage.php:65
 msgid "Presets"
 msgstr ""
 
-#: src/VisibilityPresets/AdminPage.php:57
+#: src/VisibilityPresets/AdminPage.php:64
 #: templates/license-admin-page.php:21
 #: templates/visibility-presets-admin-page.php:22
 msgid "Visibility Presets"
@@ -5311,179 +5249,179 @@ msgstr ""
 msgid "Enable BunnyCDN Stream integration for the Video block."
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:99
+#: templates/connectors-bunnycdn-section.php:100
 msgid "BunnyCDN API"
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:101
+#: templates/connectors-bunnycdn-section.php:102
 msgid "Account credentials used to authenticate with BunnyCDN."
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:119
+#: templates/connectors-bunnycdn-section.php:120
 msgid "Account API Key"
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:120
+#: templates/connectors-bunnycdn-section.php:121
 msgid "Found in your BunnyCDN dashboard under Account → API."
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:128
+#: templates/connectors-bunnycdn-section.php:129
 msgid "Enter API Key"
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:138
+#: templates/connectors-bunnycdn-section.php:139
 msgid "CDN Settings"
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:140
+#: templates/connectors-bunnycdn-section.php:141
 msgid "Pull zone name, public hostname, and private URL token key."
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:152
+#: templates/connectors-bunnycdn-section.php:153
 msgid "Pull Zone Name"
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:153
+#: templates/connectors-bunnycdn-section.php:154
 msgid "The name of your CDN pull zone."
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:161
+#: templates/connectors-bunnycdn-section.php:162
 msgid "my-pullzone"
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:173
+#: templates/connectors-bunnycdn-section.php:174
 msgid "CDN Hostname"
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:174
+#: templates/connectors-bunnycdn-section.php:175
 msgid "Your CDN hostname or custom domain."
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:182
+#: templates/connectors-bunnycdn-section.php:183
 msgid "cdn.example.com"
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:194
+#: templates/connectors-bunnycdn-section.php:195
 msgid "Token Authentication Key"
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:195
+#: templates/connectors-bunnycdn-section.php:196
 msgid "Pull zone URL token authentication key for private Stream playback. Found under CDN → Pull Zone → Security."
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:203
+#: templates/connectors-bunnycdn-section.php:204
 msgid "Enter Token Auth Key"
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:213
+#: templates/connectors-bunnycdn-section.php:214
 msgid "Stream Settings"
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:215
+#: templates/connectors-bunnycdn-section.php:216
 msgid "Stream library ID, API key, and webhook secret."
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:227
+#: templates/connectors-bunnycdn-section.php:228
 msgid "Stream Library ID"
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:228
+#: templates/connectors-bunnycdn-section.php:229
 msgid "Found in Stream → Library → API."
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:236
+#: templates/connectors-bunnycdn-section.php:237
 msgid "12345"
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:248
+#: templates/connectors-bunnycdn-section.php:249
 msgid "Stream API Key"
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:249
+#: templates/connectors-bunnycdn-section.php:250
 msgid "Stream library API key (AccessKey) for upload and library requests. Found in Stream → Library → API."
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:257
+#: templates/connectors-bunnycdn-section.php:258
 msgid "Enter Stream API Key"
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:269
+#: templates/connectors-bunnycdn-section.php:270
 msgid "Webhook Signing Secret"
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:270
+#: templates/connectors-bunnycdn-section.php:271
 msgid "Your Stream library Read-Only API key. Used to verify BunnyCDN HMAC webhook signatures (X-BunnyStream-Signature). Required for secure webhooks."
 msgstr ""
 
-#: templates/connectors-bunnycdn-section.php:278
+#: templates/connectors-bunnycdn-section.php:279
 msgid "Enter Read-Only API Key"
 msgstr ""
 
-#: templates/general-settings-admin-page.php:39
+#: templates/general-settings-admin-page.php:32
 msgid "Media"
 msgstr ""
 
-#: templates/general-settings-admin-page.php:39
+#: templates/general-settings-admin-page.php:32
 msgid "Configure media upload and handling features."
 msgstr ""
 
-#: templates/general-settings-admin-page.php:48
+#: templates/general-settings-admin-page.php:41
 msgid "SVG Uploads"
 msgstr ""
 
-#: templates/general-settings-admin-page.php:49
+#: templates/general-settings-admin-page.php:42
 msgid "Allow SVG file uploads in the Media Library. Files are sanitized on upload to remove potentially harmful code."
 msgstr ""
 
-#: templates/general-settings-admin-page.php:65
+#: templates/general-settings-admin-page.php:58
 msgid "Strip Colors"
 msgstr ""
 
-#: templates/general-settings-admin-page.php:66
+#: templates/general-settings-admin-page.php:59
 msgid "Remove fill, stroke, and color attributes on upload and set fill to currentColor, allowing SVGs to inherit color from CSS."
 msgstr ""
 
-#: templates/general-settings-admin-page.php:81
+#: templates/general-settings-admin-page.php:74
 msgid "Strip Dimensions"
 msgstr ""
 
-#: templates/general-settings-admin-page.php:82
+#: templates/general-settings-admin-page.php:75
 msgid "Remove width and height attributes from the root SVG element on upload. The viewBox is preserved so the SVG scales responsively."
 msgstr ""
 
-#: templates/general-settings-admin-page.php:97
+#: templates/general-settings-admin-page.php:90
 msgid "Strip Styles"
 msgstr ""
 
-#: templates/general-settings-admin-page.php:98
+#: templates/general-settings-admin-page.php:91
 msgid "Remove inline style attributes from all SVG elements on upload. This helps ensure consistent styling through CSS classes."
 msgstr ""
 
-#: templates/general-settings-admin-page.php:111
+#: templates/general-settings-admin-page.php:104
 msgid "Data"
 msgstr ""
 
-#: templates/general-settings-admin-page.php:111
+#: templates/general-settings-admin-page.php:104
 msgid "Control what happens to Aegis settings, snippets, and Pro data when the plugins are removed."
 msgstr ""
 
-#: templates/general-settings-admin-page.php:120
+#: templates/general-settings-admin-page.php:113
 msgid "Delete data on uninstall"
 msgstr ""
 
-#: templates/general-settings-admin-page.php:121
+#: templates/general-settings-admin-page.php:114
 msgid "When enabled, deleting the Aegis plugin also deletes settings, snippets, hook patterns, analytics, and Pro license data. Leave this off if you may reinstall."
 msgstr ""
 
-#: templates/general-settings-admin-page.php:133
+#: templates/general-settings-admin-page.php:126
 msgid "Delete data now"
 msgstr ""
 
-#: templates/general-settings-admin-page.php:134
+#: templates/general-settings-admin-page.php:127
 msgid "Immediately remove all Aegis data from this site without deleting the plugins. This cannot be undone."
 msgstr ""
 
-#: templates/general-settings-admin-page.php:138
+#: templates/general-settings-admin-page.php:131
 msgid "Delete all Aegis data"
 msgstr ""
 
@@ -5550,253 +5488,253 @@ msgstr ""
 msgid "Enable or disable this hook pattern"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:21
+#: templates/integrations-analytics-section.php:22
 msgid "Basic page view tracking with Google Analytics 4."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:31
+#: templates/integrations-analytics-section.php:32
 msgid "Enable GA4"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:32
+#: templates/integrations-analytics-section.php:33
 msgid "Load the Google Analytics 4 tracking script on your site."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:48
+#: templates/integrations-analytics-section.php:49
 msgid "Measurement ID"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:49
+#: templates/integrations-analytics-section.php:50
 msgid "Your GA4 Measurement ID (e.g., G-XXXXXXXXXX)."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:67
+#: templates/integrations-analytics-section.php:68
 msgid "Anonymize IP"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:68
+#: templates/integrations-analytics-section.php:69
 msgid "Send the legacy gtag anonymize_ip flag. GA4 already anonymizes IP addresses by default."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:84
+#: templates/integrations-analytics-section.php:85
 msgid "Google Tag Manager"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:86
+#: templates/integrations-analytics-section.php:87
 msgid "Manage all your tags from a single container."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:96
+#: templates/integrations-analytics-section.php:97
 msgid "Enable GTM"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:97
+#: templates/integrations-analytics-section.php:98
 msgid "Load the Google Tag Manager container on your site."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:113
+#: templates/integrations-analytics-section.php:114
 msgid "Container ID"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:114
+#: templates/integrations-analytics-section.php:115
 msgid "Your GTM Container ID (e.g., GTM-XXXXXXX)."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:133
+#: templates/integrations-analytics-section.php:134
 msgid "GTM Data Layer"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:138
+#: templates/integrations-analytics-section.php:139
 msgid "Push page type, post metadata, and login state into dataLayer before the container loads. Consent Mode v2 (Pro) lives under Privacy and also applies to GTM-only setups."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:154
+#: templates/integrations-analytics-section.php:155
 msgid "Microsoft Clarity"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:156
+#: templates/integrations-analytics-section.php:157
 msgid "Free heatmaps and session recordings."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:166
+#: templates/integrations-analytics-section.php:167
 msgid "Enable Clarity"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:167
+#: templates/integrations-analytics-section.php:168
 msgid "Load the Microsoft Clarity tracking script in the page head."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:183
+#: templates/integrations-analytics-section.php:184
 msgid "Project ID"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:184
+#: templates/integrations-analytics-section.php:185
 msgid "From Clarity → Settings → Overview (6–16 letters or digits). The script loads in the page head."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:209
+#: templates/integrations-analytics-section.php:210
 msgid "Privacy-friendly, cookie-free analytics."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:219
+#: templates/integrations-analytics-section.php:220
 msgid "Enable Plausible"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:220
+#: templates/integrations-analytics-section.php:221
 msgid "Load the Plausible Analytics script in the page head."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:236
+#: templates/integrations-analytics-section.php:237
 msgid "Domain"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:237
+#: templates/integrations-analytics-section.php:238
 msgid "Domain from your Plausible site settings (no https:// or www.). Comma-separate multiple hosts."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:257
-#: templates/integrations-analytics-section.php:331
+#: templates/integrations-analytics-section.php:258
+#: templates/integrations-analytics-section.php:332
 msgid "Custom Script URL"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:258
+#: templates/integrations-analytics-section.php:259
 msgid "Optional. Self-hosted or first-party proxied script URL. Leave blank for plausible.io."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:281
+#: templates/integrations-analytics-section.php:282
 msgid "Simple, privacy-first website analytics."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:291
+#: templates/integrations-analytics-section.php:292
 msgid "Enable Fathom"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:292
+#: templates/integrations-analytics-section.php:293
 msgid "Load the Fathom Analytics script in the page head."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:308
-#: templates/integrations-analytics-section.php:402
+#: templates/integrations-analytics-section.php:309
+#: templates/integrations-analytics-section.php:403
 msgid "Site ID"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:309
+#: templates/integrations-analytics-section.php:310
 msgid "From Fathom → Settings → Sites (5–10 letters or digits, e.g. ABCDEFG). The script loads in the page head."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:332
+#: templates/integrations-analytics-section.php:333
 msgid "Optional. Custom domain or proxied script URL. Leave blank for cdn.usefathom.com."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:355
+#: templates/integrations-analytics-section.php:356
 msgid "Self-hosted or Matomo Cloud analytics."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:365
+#: templates/integrations-analytics-section.php:366
 msgid "Enable Matomo"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:366
+#: templates/integrations-analytics-section.php:367
 msgid "Load the Matomo tracking script in the page head."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:381
+#: templates/integrations-analytics-section.php:382
 msgid "Matomo URL"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:382
+#: templates/integrations-analytics-section.php:383
 msgid "Instance URL (https://… or host/path; trailing slash optional). Works with self-hosted and Matomo Cloud."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:403
+#: templates/integrations-analytics-section.php:404
 msgid "Positive integer Site ID from your Matomo dashboard."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:425
+#: templates/integrations-analytics-section.php:426
 msgid "Privacy Mode"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:426
+#: templates/integrations-analytics-section.php:427
 msgid "Enable Do Not Track and disable Matomo cookies in the browser. Configure IP anonymization in your Matomo admin as well."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:444
+#: templates/integrations-analytics-section.php:445
 msgid "Facebook/Instagram conversion tracking."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:455
+#: templates/integrations-analytics-section.php:456
 msgid "Enable Meta Pixel"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:460
+#: templates/integrations-analytics-section.php:461
 msgid "Load the Meta Pixel base code in the page head for Facebook and Instagram ad tracking."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:477
+#: templates/integrations-analytics-section.php:478
 msgid "Pixel ID"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:478
+#: templates/integrations-analytics-section.php:479
 msgid "Numeric Pixel ID from Meta Events Manager (5–20 digits)."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:500
+#: templates/integrations-analytics-section.php:501
 msgid "WooCommerce Events"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:501
+#: templates/integrations-analytics-section.php:502
 msgid "Track ViewContent, AddToCart (after add), InitiateCheckout, and Purchase when WooCommerce is active."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:520
+#: templates/integrations-analytics-section.php:521
 msgid "Consent, Do Not Track / GPC, and script loading for all analytics providers."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:531
+#: templates/integrations-analytics-section.php:532
 msgid "Consent Mode v2"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:536
+#: templates/integrations-analytics-section.php:537
 msgid "Set denied Consent Mode defaults (with wait_for_update) until consent is granted when GA4 and/or GTM are enabled. With Complianz Integration enabled, Aegis updates consent from Complianz category events. Other CMPs can dispatch the aegis_analytics_consent event."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:551
+#: templates/integrations-analytics-section.php:552
 msgid "Require Consent"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:552
+#: templates/integrations-analytics-section.php:553
 msgid "Hold tracking scripts as text/plain until Complianz grants consent. Requires Complianz Integration and the Complianz plugin."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:567
+#: templates/integrations-analytics-section.php:568
 msgid "Respect DNT / GPC"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:568
+#: templates/integrations-analytics-section.php:569
 msgid "Skip all tracking for visitors who send Do Not Track (DNT) or Global Privacy Control (Sec-GPC)."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:584
+#: templates/integrations-analytics-section.php:585
 msgid "Complianz Integration"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:591
+#: templates/integrations-analytics-section.php:592
 msgid "Add Complianz script attributes for Require Consent and update Consent Mode v2 from Complianz category events."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:606
+#: templates/integrations-analytics-section.php:607
 msgid "Local Script Loading"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:607
+#: templates/integrations-analytics-section.php:608
 msgid "Cache GA4 and GTM scripts locally (Clarity, Plausible, Fathom, Matomo, and Meta are not proxied). Scripts refresh automatically every 24 hours."
 msgstr ""
 
-#: templates/integrations-analytics-section.php:623
+#: templates/integrations-analytics-section.php:624
 msgid "Debug Mode"
 msgstr ""
 
-#: templates/integrations-analytics-section.php:628
+#: templates/integrations-analytics-section.php:629
 msgid "Load tracking for admins and log active providers, consent/DNT/GPC state, and script loading in the browser console."
 msgstr ""
 
@@ -5922,154 +5860,154 @@ msgstr ""
 msgid "Start from a blank modal or a pattern."
 msgstr ""
 
-#: templates/performance-admin-page.php:38
+#: templates/performance-admin-page.php:30
 msgid "Performance sections"
 msgstr ""
 
-#: templates/performance-admin-page.php:45
-#: templates/performance-admin-page.php:72
+#: templates/performance-admin-page.php:37
+#: templates/performance-admin-page.php:64
 msgid "Core Blocks"
 msgstr ""
 
-#: templates/performance-admin-page.php:55
+#: templates/performance-admin-page.php:47
 msgid "Optional WordPress core script cuts and head/API cleanup on the public site. Image lazy-load and LCP fetchpriority are handled by WordPress core."
 msgstr ""
 
-#: templates/performance-admin-page.php:58
+#: templates/performance-admin-page.php:50
 msgid "Disable oEmbed Script"
 msgstr ""
 
-#: templates/performance-admin-page.php:58
+#: templates/performance-admin-page.php:50
 msgid "Remove wp-embed and oEmbed discovery links on the frontend."
 msgstr ""
 
-#: templates/performance-admin-page.php:59
+#: templates/performance-admin-page.php:51
 msgid "Disable Dashicons for Guests"
 msgstr ""
 
-#: templates/performance-admin-page.php:59
+#: templates/performance-admin-page.php:51
 msgid "Stop loading dashicons for visitors who are not logged in."
 msgstr ""
 
-#: templates/performance-admin-page.php:60
+#: templates/performance-admin-page.php:52
 msgid "Disable Frontend Heartbeat"
 msgstr ""
 
-#: templates/performance-admin-page.php:60
+#: templates/performance-admin-page.php:52
 msgid "Stop loading Heartbeat API scripts for guests on the frontend."
 msgstr ""
 
-#: templates/performance-admin-page.php:61
+#: templates/performance-admin-page.php:53
 msgid "Disable XML-RPC"
 msgstr ""
 
-#: templates/performance-admin-page.php:61
+#: templates/performance-admin-page.php:53
 msgid "Turn off XML-RPC and remove the X-Pingback response header. Disable if a remote client still needs xmlrpc.php."
 msgstr ""
 
-#: templates/performance-admin-page.php:62
+#: templates/performance-admin-page.php:54
 msgid "Remove RSD Link"
 msgstr ""
 
-#: templates/performance-admin-page.php:62
+#: templates/performance-admin-page.php:54
 msgid "Remove the Really Simple Discovery link from wp_head."
 msgstr ""
 
-#: templates/performance-admin-page.php:63
+#: templates/performance-admin-page.php:55
 msgid "Remove Shortlink"
 msgstr ""
 
-#: templates/performance-admin-page.php:63
+#: templates/performance-admin-page.php:55
 msgid "Remove the shortlink tag from wp_head and the Link response header."
 msgstr ""
 
-#: templates/performance-admin-page.php:64
+#: templates/performance-admin-page.php:56
 msgid "Remove Generator Tag"
 msgstr ""
 
-#: templates/performance-admin-page.php:64
+#: templates/performance-admin-page.php:56
 msgid "Remove the WordPress generator meta tag and feed generator output."
 msgstr ""
 
-#: templates/performance-admin-page.php:65
+#: templates/performance-admin-page.php:57
 msgid "Remove REST API Links"
 msgstr ""
 
-#: templates/performance-admin-page.php:65
+#: templates/performance-admin-page.php:57
 msgid "Remove REST API discovery links from wp_head and headers. Does not disable the REST API."
 msgstr ""
 
-#: templates/performance-admin-page.php:66
+#: templates/performance-admin-page.php:58
 msgid "Remove Adjacent Posts Links"
 msgstr ""
 
-#: templates/performance-admin-page.php:66
+#: templates/performance-admin-page.php:58
 msgid "Remove previous/next post rel links from wp_head."
 msgstr ""
 
-#: templates/performance-admin-page.php:67
+#: templates/performance-admin-page.php:59
 msgid "Remove Emoji Scripts"
 msgstr ""
 
-#: templates/performance-admin-page.php:67
+#: templates/performance-admin-page.php:59
 msgid "Strip WordPress emoji detection scripts, styles, DNS prefetch, feeds, and TinyMCE emoji on frontend and admin."
 msgstr ""
 
-#: templates/performance-admin-page.php:72
+#: templates/performance-admin-page.php:64
 msgid "Gates for core block performance features. Slider image lazy-load stays under Blocks → Slider."
 msgstr ""
 
-#: templates/performance-admin-page.php:75
+#: templates/performance-admin-page.php:67
 msgid "Query Loop Performance"
 msgstr ""
 
-#: templates/performance-admin-page.php:75
+#: templates/performance-admin-page.php:67
 msgid "Unlock Pro Query Loop caching, lazy-load controls, skeleton loading during AJAX pagination, hover prefetch, and query optimizations. WordPress still lazy-loads Query Loop images when this is off."
 msgstr ""
 
-#: templates/performance-admin-page.php:76
+#: templates/performance-admin-page.php:68
 msgid "Embed Facades"
 msgstr ""
 
-#: templates/performance-admin-page.php:76
+#: templates/performance-admin-page.php:68
 msgid "Load YouTube and Vimeo players only after click."
 msgstr ""
 
 #. translators: %s: link to Blocks → Slider
-#: templates/performance-admin-page.php:84
+#: templates/performance-admin-page.php:76
 #, php-format
 msgid "Slider lazy-load remains at %s."
 msgstr ""
 
-#: templates/performance-admin-page.php:85
+#: templates/performance-admin-page.php:77
 msgid "Aegis → Blocks → Slider"
 msgstr ""
 
-#: templates/performance-admin-page.php:96
+#: templates/performance-admin-page.php:88
 msgid "Optional storefront script cuts. Uses WooCommerce plugin detection (not the Integrations → WooCommerce toggle). Leave cart fragments on if a classic header mini-cart must update on every page. Targets classic script handles; block cart/mini-cart may not use wc-cart-fragments."
 msgstr ""
 
-#: templates/performance-admin-page.php:106
+#: templates/performance-admin-page.php:98
 msgid "Disable Cart Fragments"
 msgstr ""
 
-#: templates/performance-admin-page.php:106
+#: templates/performance-admin-page.php:98
 msgid "Stop loading cart-fragments AJAX outside shop, product, cart, checkout, and account pages."
 msgstr ""
 
-#: templates/performance-admin-page.php:107
+#: templates/performance-admin-page.php:99
 msgid "Disable Assets Elsewhere"
 msgstr ""
 
-#: templates/performance-admin-page.php:107
+#: templates/performance-admin-page.php:99
 msgid "Dequeue WooCommerce scripts and styles on pages that are not shop, product, cart, checkout, or account."
 msgstr ""
 
-#: templates/performance-admin-page.php:108
+#: templates/performance-admin-page.php:100
 msgid "Limit Password Strength Meter"
 msgstr ""
 
-#: templates/performance-admin-page.php:108
+#: templates/performance-admin-page.php:100
 msgid "Load the password strength script only on account and checkout form pages (not the order-received thank-you screen)."
 msgstr ""
 
@@ -6388,87 +6326,87 @@ msgstr ""
 msgid "Add tag..."
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "YouTube"
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Vimeo"
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Audio"
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Bunny.net"
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Choose a video type to get started."
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "or"
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Select media"
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "YouTube Video"
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Enter a YouTube video URL."
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Embed"
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Back"
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Vimeo Video"
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Enter a Vimeo video URL."
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Bunny.net Stream"
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Enter your Bunny.net Stream details."
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Library ID"
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Video ID"
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "YouTube video preview"
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Vimeo video preview"
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Bunny Stream video preview"
 msgstr ""
 
-#: assets/editor/build/video-editor.tsx.js:1
+#: assets/editor/build/video-editor.js:1
 msgid "Video (deprecated)"
 msgstr ""
 

@@ -45,9 +45,14 @@ final class Notices {
 
 	public const AJAX_ACTION = 'aegis_dismiss_integration_notice';
 
+	/**
+	 * Initializes.
+	 *
+	 * @return void
+	 */
 	public function init(): void {
-		add_action( 'admin_notices', [ $this, 'render_notices' ] );
-		add_action( 'wp_ajax_' . self::AJAX_ACTION, [ $this, 'ajax_dismiss' ] );
+		add_action( 'admin_notices', array( $this, 'render_notices' ) );
+		add_action( 'wp_ajax_' . self::AJAX_ACTION, array( $this, 'ajax_dismiss' ) );
 	}
 
 	/**
@@ -69,7 +74,7 @@ final class Notices {
 
 		$pending = $this->get_pending_integrations();
 
-		if ( $pending === [] ) {
+		if ( $pending === array() ) {
 			return;
 		}
 
@@ -146,19 +151,19 @@ final class Notices {
 	 */
 	public function ajax_dismiss(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( [ 'message' => __( 'Security check failed.', 'aegis' ) ] );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Permission denied.', 'aegis' ) ] );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
 		}
 
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		$keys_raw = isset( $_POST['keys'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['keys'] ) ) : '';
 		$keys     = array_filter( array_map( 'sanitize_key', explode( ',', $keys_raw ) ) );
 
-		if ( $keys === [] ) {
-			wp_send_json_error( [ 'message' => __( 'No integrations specified.', 'aegis' ) ] );
+		if ( $keys === array() ) {
+			wp_send_json_error( array( 'message' => __( 'No integrations specified.', 'aegis' ) ) );
 		}
 
 		$user_id = get_current_user_id();
@@ -171,7 +176,7 @@ final class Notices {
 			update_user_meta( $user_id, self::DISMISS_META_PREFIX . $key, '1' );
 		}
 
-		wp_send_json_success( [ 'message' => __( 'Notice dismissed.', 'aegis' ) ] );
+		wp_send_json_success( array( 'message' => __( 'Notice dismissed.', 'aegis' ) ) );
 	}
 
 	/**
@@ -180,7 +185,7 @@ final class Notices {
 	 * @return array<int, array{key: string, label: string, section: string}>
 	 */
 	private function get_pending_integrations(): array {
-		$pending  = [];
+		$pending  = array();
 		$user_id  = get_current_user_id();
 		$settings = Settings::get_settings();
 
@@ -203,11 +208,11 @@ final class Notices {
 				continue;
 			}
 
-			$pending[] = [
+			$pending[] = array(
 				'key'     => $key,
 				'label'   => $integration['label'],
 				'section' => $integration['section'],
-			];
+			);
 		}
 
 		return $pending;

@@ -15,8 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$tracker = new Tracker();
-$tracker->init();
+$aegis_tracker = new Tracker();
+$aegis_tracker->init();
 
-$integrations = new IntegrationsPanel();
-$integrations->init();
+$aegis_integrations = new IntegrationsPanel();
+$aegis_integrations->init();

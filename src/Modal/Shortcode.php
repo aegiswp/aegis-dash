@@ -38,14 +38,31 @@ final class Shortcode {
 	 */
 	private static array $rendering = array();
 
+	/**
+	 * Initializes.
+	 *
+	 * @return void
+	 */
 	public static function init(): void {
 		add_action( 'init', array( self::class, 'register' ), 0 );
 	}
 
+	/**
+	 * Registers.
+	 *
+	 * @return void
+	 */
 	public static function register(): void {
 		add_shortcode( self::TAG, array( new self(), 'render' ) );
 	}
 
+	/**
+	 * Markups.
+	 *
+	 * @param string $modal_id Modal ID.
+	 *
+	 * @return string
+	 */
 	public static function markup( string $modal_id ): string {
 		$modal_id = trim( $modal_id );
 
@@ -57,6 +74,8 @@ final class Shortcode {
 	}
 
 	/**
+	 * Renders.
+	 *
 	 * @param array<string, string>|string $atts Shortcode attributes.
 	 */
 	public function render( $atts ): string {
@@ -102,6 +121,13 @@ final class Shortcode {
 		return is_string( $html ) ? $html : '';
 	}
 
+	/**
+	 * Notices.
+	 *
+	 * @param string $message Message.
+	 *
+	 * @return string
+	 */
 	private function notice( string $message ): string {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return '';

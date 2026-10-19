@@ -36,6 +36,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Serves locally proxied copies of analytics scripts (GA4 and GTM).
+ */
 class ScriptProxy {
 
 	/**
@@ -71,20 +74,20 @@ class ScriptProxy {
 	 *
 	 * @var array<string, string>
 	 */
-	private const CDN_URLS = [
+	private const CDN_URLS = array(
 		'gtag' => 'https://www.googletagmanager.com/gtag/js',
 		'gtm'  => 'https://www.googletagmanager.com/gtm.js',
-	];
+	);
 
 	/**
 	 * Local filenames for each provider.
 	 *
 	 * @var array<string, string>
 	 */
-	private const LOCAL_FILES = [
+	private const LOCAL_FILES = array(
 		'gtag' => 'gtag.js',
 		'gtm'  => 'gtm.js',
-	];
+	);
 
 	/**
 	 * Cached upload directory info.
@@ -99,7 +102,7 @@ class ScriptProxy {
 	 * @return void
 	 */
 	public function init(): void {
-		add_action( self::CRON_HOOK, [ $this, 'refresh_scripts' ] );
+		add_action( self::CRON_HOOK, array( $this, 'refresh_scripts' ) );
 	}
 
 	/**
@@ -183,7 +186,7 @@ class ScriptProxy {
 	 * @return void
 	 */
 	public function refresh_scripts(): void {
-		$settings = get_option( Settings::OPTION, [] );
+		$settings = get_option( Settings::OPTION, array() );
 
 		if ( empty( $settings['local_scripts'] ) ) {
 			return;
@@ -223,10 +226,10 @@ class ScriptProxy {
 	private function fetch_and_cache( string $url, string $path ): bool {
 		$response = wp_remote_get(
 			$url,
-			[
+			array(
 				'timeout'   => 15,
 				'sslverify' => true,
-			]
+			)
 		);
 
 		if ( is_wp_error( $response ) ) {

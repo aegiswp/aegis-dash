@@ -1,18 +1,21 @@
 <?php
 /**
  * Plugin Name:  Aegis
- * Plugin URI:   https://www.atmostfear-entertaiment.com/aegis/plugin/
+ * Plugin URI:   https://www.atmostfear-entertainment.com/aegis/plugin/
  * Description:  Companion plugin for the Aegis theme — Map and Modal blocks, settings dashboard, conditionals, hooks, analytics, and integrations. Requires the Aegis theme.
  * Author:       Atmostfear Entertainment
  * Author URI:   https://www.atmostfear-entertainment.com/
  * Version:      1.0.0
  * License:      GPL-2.0-or-later
  * License URI:  https://www.gnu.org/licenses/gpl-2.0.html
- * Requires WP:  6.9
+ * Requires at least: 7.0
  * Tested up to: 7.1.3
- * Requires PHP: 7.4
+ * Requires PHP: 8.1
  * Text Domain:  aegis
  * Domain Path:  /languages
+ * Update URI:   https://github.com/aegiswp/plugin
+ *
+ * @package Aegis\Plugin
  */
 
 declare( strict_types=1 );
@@ -46,6 +49,10 @@ add_action(
 		load_plugin_textdomain( 'aegis', false, dirname( plugin_basename( FILE ) ) . '/languages' );
 	}
 );
+
+// Updates are registered before the theme check, so a site can still receive plugin fixes without the Aegis theme active.
+require_once DIR . 'src/autoload.php';
+require_once DIR . 'config/updater.php';
 
 ( static function (): void {
 	$theme         = wp_get_theme( get_template() );

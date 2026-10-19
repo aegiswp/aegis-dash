@@ -123,6 +123,40 @@
 
 		initNavigation();
 		syncConnectorTestButtons();
+		labelToggleSwitches();
+	}
+
+	/**
+	 * Name toggle switches after their card heading.
+	 *
+	 * The switch label wraps only the checkbox and a decorative slider, so a
+	 * checkbox without aria-label would have no accessible name. Point it at
+	 * the card's heading instead.
+	 */
+	function labelToggleSwitches() {
+		let count = 0;
+
+		$( '.aegis-toggle input[type="checkbox"]' ).each( function () {
+			if ( this.getAttribute( 'aria-label' ) || this.getAttribute( 'aria-labelledby' ) ) {
+				return;
+			}
+
+			const $card = $( this ).closest(
+				'.aegis-toggle-card, .aegis-settings-card, .aegis-card, tr, li, .aegis-analytics-card'
+			);
+			const heading = $card.find( 'h2, h3, h4, strong, .aegis-toggle-label' ).get( 0 );
+
+			if ( ! heading ) {
+				return;
+			}
+
+			if ( ! heading.id ) {
+				count++;
+				heading.id = 'aegis-toggle-label-' + Date.now() + '-' + count;
+			}
+
+			this.setAttribute( 'aria-labelledby', heading.id );
+		} );
 	}
 
 	/**

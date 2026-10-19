@@ -41,6 +41,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Controller {
 
+	/**
+	 * Handles the AJAX request to save general settings.
+	 *
+	 * @return void
+	 */
 	public function ajax_save_general_settings(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
 			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
@@ -61,6 +66,11 @@ final class Controller {
 		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'aegis' ) ) );
 	}
 
+	/**
+	 * Handles the AJAX request to export settings.
+	 *
+	 * @return void
+	 */
 	public function ajax_export_settings(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
 			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
@@ -83,6 +93,11 @@ final class Controller {
 		);
 	}
 
+	/**
+	 * Handles the AJAX request to import settings.
+	 *
+	 * @return void
+	 */
 	public function ajax_import_settings(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
 			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
@@ -133,6 +148,11 @@ final class Controller {
 		wp_send_json_success( array( 'message' => __( 'Settings imported successfully.', 'aegis' ) ) );
 	}
 
+	/**
+	 * Handles the AJAX request to reset settings.
+	 *
+	 * @return void
+	 */
 	public function ajax_reset_settings(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
 			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
@@ -176,6 +196,11 @@ final class Controller {
 		wp_send_json_success( array( 'message' => __( 'Settings reset to defaults.', 'aegis' ) ) );
 	}
 
+	/**
+	 * Handles the AJAX request to purge data.
+	 *
+	 * @return void
+	 */
 	public function ajax_purge_data(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
 			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
@@ -196,6 +221,11 @@ final class Controller {
 		wp_send_json_success( array( 'message' => __( 'All Aegis data has been deleted.', 'aegis' ) ) );
 	}
 
+	/**
+	 * Handles the AJAX request to save performance.
+	 *
+	 * @return void
+	 */
 	public function ajax_save_performance(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
 			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
@@ -213,6 +243,8 @@ final class Controller {
 	}
 
 	/**
+	 * Sanitizes settings.
+	 *
 	 * @param array<string, mixed> $input Input settings.
 	 * @return array<string, array<string, bool>>
 	 */
@@ -221,6 +253,8 @@ final class Controller {
 	}
 
 	/**
+	 * Sanitizes integrations.
+	 *
 	 * @param array<string, mixed> $input Input settings.
 	 * @return array<string, bool>
 	 */
@@ -229,6 +263,8 @@ final class Controller {
 	}
 
 	/**
+	 * Sanitizes blocks.
+	 *
 	 * @param array<string, mixed> $input Input settings.
 	 * @return array<string, bool>
 	 */
@@ -237,6 +273,8 @@ final class Controller {
 	}
 
 	/**
+	 * Sanitizes pattern control.
+	 *
 	 * @param array<string, mixed> $input Input settings.
 	 * @return array<string, bool>
 	 */
@@ -245,6 +283,8 @@ final class Controller {
 	}
 
 	/**
+	 * Sanitizes bunnycdn.
+	 *
 	 * @param array<string, mixed> $input Input settings.
 	 * @return array<string, string>
 	 */
@@ -253,6 +293,8 @@ final class Controller {
 	}
 
 	/**
+	 * Sanitizes general settings.
+	 *
 	 * @param array<string, mixed> $input Input settings.
 	 * @return array<string, bool>
 	 */

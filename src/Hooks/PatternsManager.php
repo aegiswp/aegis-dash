@@ -56,6 +56,8 @@ final class PatternsManager {
 
 	/**
 	 * Plugin admin asset base URL.
+	 *
+	 * @param string $file File.
 	 */
 	private function admin_asset_url( string $file ): string {
 		return plugins_url( 'assets/admin/' . $file, \Aegis\Plugin\FILE );
@@ -75,7 +77,7 @@ final class PatternsManager {
 			return \Aegis\Plugin\Settings\Repository::get_settings();
 		}
 
-		return [];
+		return array();
 	}
 
 	/**
@@ -93,7 +95,7 @@ final class PatternsManager {
 		register_post_meta(
 			'',
 			'_aegis_conditions',
-			[
+			array(
 				'type'          => 'string',
 				'description'   => __( 'JSON-encoded conditional logic rules.', 'aegis' ),
 				'single'        => true,
@@ -102,7 +104,7 @@ final class PatternsManager {
 				'auth_callback' => static function ( $allowed, $meta_key, $post_id ) {
 					return current_user_can( 'edit_post', $post_id );
 				},
-			]
+			)
 		);
 	}
 
@@ -110,9 +112,9 @@ final class PatternsManager {
 	 * Register admin hooks for conditions UI.
 	 */
 	private function register_admin_hooks(): void {
-		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_scripts' ] );
-		add_action( 'save_post', [ $this, 'save_conditions_meta' ] );
-		add_action( 'add_meta_boxes', [ $this, 'add_conditions_meta_box' ] );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_scripts' ) );
+		add_action( 'save_post', array( $this, 'save_conditions_meta' ) );
+		add_action( 'add_meta_boxes', array( $this, 'add_conditions_meta_box' ) );
 	}
 
 	/**
@@ -121,7 +123,7 @@ final class PatternsManager {
 	 * @param string $hook Current admin page.
 	 */
 	public function enqueue_admin_scripts( string $hook ): void {
-		if ( ! in_array( $hook, [ 'post.php', 'post-new.php' ], true ) ) {
+		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
 			return;
 		}
 
@@ -216,7 +218,7 @@ final class PatternsManager {
 		add_meta_box(
 			'aegis_conditions',
 			__( 'Conditionals', 'aegis' ),
-			[ $this, 'render_conditions_meta_box' ],
+			array( $this, 'render_conditions_meta_box' ),
 			$post_type,
 			'side',
 			'default'
@@ -230,17 +232,20 @@ final class PatternsManager {
 	 */
 	public function render_conditions_meta_box( WP_Post $post ): void {
 		$raw        = get_post_meta( $post->ID, '_aegis_conditions', true );
-		$conditions = ! empty( $raw ) ? json_decode( $raw, true ) : [];
+		$conditions = ! empty( $raw ) ? json_decode( $raw, true ) : array();
 
 		if ( ! is_array( $conditions ) ) {
-			$conditions = [];
+			$conditions = array();
 		}
 
-		$roles    = [];
+		$roles    = array();
 		$wp_roles = wp_roles();
 
 		foreach ( $wp_roles->role_names as $slug => $name ) {
-			$roles[] = [ 'value' => $slug, 'label' => translate_user_role( $name ) ];
+			$roles[] = array(
+				'value' => $slug,
+				'label' => translate_user_role( $name ),
+			);
 		}
 
 		$has_pro     = defined( 'AEGIS_PRO_VERSION' );
@@ -248,9 +253,11 @@ final class PatternsManager {
 
 		wp_nonce_field( 'aegis_save_conditions', 'aegis_conditions_nonce' );
 		?>
-		<textarea id="aegis_conditions" name="aegis_conditions" class="hidden"><?php
+		<textarea id="aegis_conditions" name="aegis_conditions" class="hidden">
+		<?php
 			echo esc_textarea( wp_json_encode( $conditions ) );
-		?></textarea>
+		?>
+		</textarea>
 		<div id="aegis-conditions-ui" class="aegis-conditions-ui"></div>
 		<script>
 			window.aegisConditionsConfig = {

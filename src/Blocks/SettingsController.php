@@ -32,16 +32,16 @@ final class SettingsController {
 	 */
 	public function ajax_save_blocks(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( [ 'message' => __( 'Security check failed.', 'aegis' ) ] );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Permission denied.', 'aegis' ) ] );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
 		}
 
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-		$settings  = isset( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : [];
-		$sanitized = Settings::sanitize( is_array( $settings ) ? $settings : [] );
+		$settings  = isset( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : array();
+		$sanitized = Settings::sanitize( is_array( $settings ) ? $settings : array() );
 
 		update_option( Settings::OPTION, $sanitized );
 		Settings::flush_cache();
@@ -50,6 +50,6 @@ final class SettingsController {
 			\Aegis\Plugin\Settings\Repository::flush_cache();
 		}
 
-		wp_send_json_success( [ 'message' => __( 'Settings saved.', 'aegis' ) ] );
+		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'aegis' ) ) );
 	}
 }

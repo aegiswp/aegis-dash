@@ -35,7 +35,7 @@ final class VideoSchema {
 	 * Register render filter.
 	 */
 	public function init(): void {
-		add_filter( 'render_block_core/video', [ $this, 'append_schema' ], 30, 2 );
+		add_filter( 'render_block_core/video', array( $this, 'append_schema' ), 30, 2 );
 	}
 
 	/**
@@ -53,7 +53,7 @@ final class VideoSchema {
 			return $content;
 		}
 
-		$attrs = $block['attrs'] ?? [];
+		$attrs = $block['attrs'] ?? array();
 
 		$video_url = '';
 		if ( ! empty( $attrs['src'] ) ) {
@@ -88,7 +88,7 @@ final class VideoSchema {
 			$title = wp_strip_all_tags( (string) $attrs['caption'] );
 		}
 		if ( $title === '' ) {
-			$title = get_the_title() ?: '';
+			$title = (string) get_the_title();
 		}
 
 		$description = '';
@@ -97,19 +97,19 @@ final class VideoSchema {
 		} else {
 			$post = get_post();
 			if ( $post ) {
-				$description = wp_trim_words( $post->post_excerpt ?: $post->post_content, 30 );
+				$description = wp_trim_words( $post->post_excerpt ? $post->post_excerpt : $post->post_content, 30 );
 			}
 		}
 
-		$schema = [
+		$schema = array(
 			'@context'     => 'https://schema.org',
 			'@type'        => 'VideoObject',
 			'name'         => sanitize_text_field( $title ),
 			'description'  => sanitize_text_field( $description ),
 			'contentUrl'   => esc_url( $video_url ),
 			'thumbnailUrl' => esc_url( $thumbnail_url ),
-			'uploadDate'   => get_the_date( 'c' ) ?: '',
-		];
+			'uploadDate'   => (string) get_the_date( 'c' ),
+		);
 
 		if ( ! empty( $attrs['aegisProDuration'] ) ) {
 			$schema['duration'] = 'PT' . absint( $attrs['aegisProDuration'] ) . 'S';

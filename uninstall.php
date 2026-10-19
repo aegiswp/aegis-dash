@@ -16,7 +16,7 @@ require_once __DIR__ . '/src/autoload.php';
 
 use Aegis\Plugin\Uninstall;
 
-$purge = static function (): void {
+$aegis_purge = static function (): void {
 	if ( ! Uninstall::should_remove_data() ) {
 		return;
 	}
@@ -25,15 +25,15 @@ $purge = static function (): void {
 };
 
 if ( is_multisite() ) {
-	$site_ids = get_sites( array( 'fields' => 'ids' ) );
+	$aegis_site_ids = get_sites( array( 'fields' => 'ids' ) );
 
-	foreach ( $site_ids as $site_id ) {
-		switch_to_blog( (int) $site_id );
-		$purge();
+	foreach ( $aegis_site_ids as $aegis_site_id ) {
+		switch_to_blog( (int) $aegis_site_id );
+		$aegis_purge();
 		restore_current_blog();
 	}
 
 	return;
 }
 
-$purge();
+$aegis_purge();

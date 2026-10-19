@@ -34,10 +34,10 @@ add_filter(
 	'aegis_editor_data',
 	static function ( array $config ): array {
 		$config['blockFeatures'] = array_merge(
-			$config['blockFeatures'] ?? [],
-			[
+			$config['blockFeatures'] ?? array(),
+			array(
 				'queryLoopPerformance' => Settings::is_enabled( 'query_loop_performance' ),
-			]
+			)
 		);
 
 		return $config;

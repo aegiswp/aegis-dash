@@ -13,7 +13,6 @@ namespace Aegis\Plugin\Snippets\Executors;
 use Aegis\Plugin\Snippets\Storage;
 use function add_action;
 use function current_user_can;
-use function echo;
 use function wp_kses_post;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -26,6 +25,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class HtmlExecutor {
 
 	/**
+	 * Renders.
+	 *
 	 * @param array<string, mixed> $snippet Snippet manifest entry.
 	 */
 	public function render( array $snippet ): void {

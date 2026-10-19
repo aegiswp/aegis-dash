@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action(
 	'enqueue_block_editor_assets',
 	static function (): void {
-		$asset_file = \Aegis\Plugin\DIR . 'assets/editor/build/video-editor.tsx.asset.php';
+		$asset_file = \Aegis\Plugin\DIR . 'assets/editor/build/video-editor.asset.php';
 
 		if ( ! file_exists( $asset_file ) ) {
 			return;
@@ -26,7 +26,7 @@ add_action(
 
 		wp_register_script(
 			$handle,
-			plugins_url( 'assets/editor/build/video-editor.tsx.js', \Aegis\Plugin\FILE ),
+			plugins_url( 'assets/editor/build/video-editor.js', \Aegis\Plugin\FILE ),
 			$asset['dependencies'] ?? array(),
 			$asset['version'] ?? \Aegis\Plugin\VERSION,
 			true
@@ -55,13 +55,13 @@ add_action(
 			return;
 		}
 
-		$css_file = \Aegis\Plugin\DIR . 'assets/editor/build/video-editor.tsx.css';
+		$css_file = \Aegis\Plugin\DIR . 'assets/editor/build/video-editor.css';
 
 		if ( ! file_exists( $css_file ) ) {
 			return;
 		}
 
-		$asset_file = \Aegis\Plugin\DIR . 'assets/editor/build/video-editor.tsx.asset.php';
+		$asset_file = \Aegis\Plugin\DIR . 'assets/editor/build/video-editor.asset.php';
 		$version    = \Aegis\Plugin\VERSION;
 
 		if ( file_exists( $asset_file ) ) {
@@ -71,7 +71,7 @@ add_action(
 
 		wp_enqueue_style(
 			'aegis-video-editor',
-			plugins_url( 'assets/editor/build/video-editor.tsx.css', \Aegis\Plugin\FILE ),
+			plugins_url( 'assets/editor/build/video-editor.css', \Aegis\Plugin\FILE ),
 			array(),
 			$version
 		);

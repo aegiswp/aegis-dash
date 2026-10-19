@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$map_block = new Block();
-$map_block->init();
+$aegis_map_block = new Block();
+$aegis_map_block->init();
 
 ( new IntegrationsPanel() )->init();
 
