@@ -323,3 +323,15 @@
 	text-transform: none;
 	letter-spacing: 0;
 }
+
+/* Modal Type picker (inspector) */
+.aegis-modal-type-picker { margin: 0 0 16px; }
+.aegis-modal-type-picker__label { margin: 0 0 8px; font-size: 11px; font-weight: 500; line-height: 1.4; text-transform: uppercase; }
+.aegis-modal-type-picker__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.aegis-modal-type-picker__option { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin: 0; padding: 8px; border: 1px solid #ddd; border-radius: 4px; background: #fff; color: #1e1e1e; cursor: pointer; text-align: left; }
+.aegis-modal-type-picker__option:hover { border-color: #949494; }
+.aegis-modal-type-picker__option.is-selected { border-color: var(--wp-admin-theme-color, #3858e9); box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #3858e9); }
+.aegis-modal-type-picker__glyph { display: block; width: 100%; height: 48px; border-radius: 2px; }
+.aegis-modal-type-picker__name { font-size: 12px; font-weight: 500; line-height: 1.2; }
+.aegis-modal-type-picker__grid.is-compact { grid-template-columns: repeat(3, 1fr); }
+.aegis-modal-type-picker__glyph.is-option { background: #f0f0f0; height: 40px; }

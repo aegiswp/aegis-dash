@@ -20,11 +20,10 @@ use function is_array;
 use function is_dir;
 use function is_link;
 use function realpath;
-use function rmdir;
 use function scandir;
 use function str_starts_with;
-use function unlink;
 use function update_option;
+use function wp_delete_file;
 use function wp_clear_scheduled_hook;
 use function wp_delete_post;
 use function wp_upload_dir;
@@ -107,10 +106,18 @@ final class Uninstall {
 			'aegis_conditional_logic',
 			'aegis_conditional_permissions',
 			'aegis_blocks',
+			'aegis_core_tuning',
+			'aegis_cron_last_scheduler_run',
+			'aegis_blocks_memory',
 			'aegis_snippets_settings',
 			'aegis_integrations_defaults_v2',
 			'aegis_blocks_defaults_v2',
 			'aegis_opt_in_defaults_v3',
+			'aegis_theme_blocks_v1',
+			'aegis_theme_blocks_v2',
+			'aegis_pro_toggles_reset_v1',
+			'aegis_migrations',
+			'aegis_blocks_premigration',
 			'aegis_inactive_integrations_cleared_v1',
 			'aegis_map_pro_toggles_v1',
 			'aegis_marquee_pro_toggles_v1',
@@ -306,9 +313,10 @@ final class Uninstall {
 				continue;
 			}
 
-			unlink( $path );
+			wp_delete_file( $path );
 		}
 
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Removes the plugin's own empty folder during uninstall; WP_Filesystem could ask for credentials there.
 		rmdir( $dir );
 	}
 }

@@ -11,14 +11,12 @@ declare( strict_types=1 );
 namespace Aegis\Plugin\Integrations;
 
 use function __;
-use function _n;
 use function add_action;
 use function admin_url;
 use function check_ajax_referer;
 use function current_user_can;
 use function esc_attr;
 use function esc_html;
-use function esc_js;
 use function esc_url;
 use function get_user_meta;
 use function get_current_user_id;
@@ -28,6 +26,7 @@ use function sanitize_text_field;
 use function sprintf;
 use function update_user_meta;
 use function wp_create_nonce;
+use function wp_json_encode;
 use function wp_send_json_error;
 use function wp_send_json_success;
 use function wp_unslash;
@@ -37,13 +36,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Shows a combined admin notice when plugins are active but integration toggles are off.
+ * Shows one admin notice per active plugin whose integration toggle is off.
  */
 final class Notices {
 
 	public const DISMISS_META_PREFIX = 'aegis_integration_notice_dismissed_';
 
 	public const AJAX_ACTION = 'aegis_dismiss_integration_notice';
+
+	/**
+	 * How long a dismissal hides one integration's notice.
+	 */
+	public const DISMISS_SECONDS = 15 * DAY_IN_SECONDS;
 
 	/**
 	 * Initializes.
@@ -56,7 +60,7 @@ final class Notices {
 	}
 
 	/**
-	 * Render combined integration notice on admin screens.
+	 * Render one notice per pending integration on admin screens.
 	 */
 	public function render_notices(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -79,59 +83,51 @@ final class Notices {
 		}
 
 		$nonce = wp_create_nonce( 'aegis_settings_nonce' );
-		?>
-		<div class="notice notice-warning is-dismissible aegis-integration-notice" data-aegis-notice-nonce="<?php echo esc_attr( $nonce ); ?>">
-			<p>
-				<strong><?php esc_html_e( 'Aegis Integrations', 'aegis' ); ?></strong>
-				<?php
-				echo esc_html(
-					sprintf(
-						/* translators: %d: number of active plugins without integration enabled */
-						_n(
-							'%d active plugin is not connected to Aegis:',
-							'%d active plugins are not connected to Aegis:',
-							count( $pending ),
-							'aegis'
-						),
-						count( $pending )
-					)
-				);
-				?>
-			</p>
-			<ul style="list-style: disc; margin-left: 1.5em;">
-				<?php foreach ( $pending as $integration ) : ?>
-				<li>
+
+		foreach ( $pending as $integration ) {
+			?>
+			<div class="notice notice-warning is-dismissible aegis-integration-notice" data-aegis-integration="<?php echo esc_attr( $integration['key'] ); ?>">
+				<p>
+					<strong><?php esc_html_e( 'Aegis Integrations', 'aegis-dash' ); ?></strong>
+					<?php
+					echo esc_html(
+						sprintf(
+							/* translators: %s: plugin name */
+							__( '%s is active and not connected to Aegis.', 'aegis-dash' ),
+							$integration['label']
+						)
+					);
+					?>
 					<a href="<?php echo esc_url( $this->get_settings_url( $integration ) ); ?>">
-						<?php echo esc_html( $integration['label'] ); ?>
+						<?php esc_html_e( 'Manage integrations', 'aegis-dash' ); ?>
 					</a>
-				</li>
-				<?php endforeach; ?>
-			</ul>
-			<p>
-				<a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-integrations' ) ); ?>">
-					<?php esc_html_e( 'Manage integrations', 'aegis' ); ?>
-				</a>
-			</p>
-		</div>
+				</p>
+			</div>
+			<?php
+		}
+		?>
 		<script>
 		( function () {
-			const notice = document.querySelector( '.aegis-integration-notice.is-dismissible' );
-			if ( ! notice ) {
-				return;
-			}
+			const nonce = <?php echo wp_json_encode( $nonce ); ?>;
 
-			const dismissBtn = notice.querySelector( '.notice-dismiss' );
-			if ( ! dismissBtn ) {
-				return;
-			}
+			document.addEventListener( 'click', function ( event ) {
+				const button = event.target.closest( '.aegis-integration-notice .notice-dismiss' );
 
-			dismissBtn.addEventListener( 'click', function () {
-				const pendingKeys = <?php echo wp_json_encode( array_column( $pending, 'key' ) ); ?>;
-				const nonce = notice.getAttribute( 'data-aegis-notice-nonce' );
+				if ( ! button ) {
+					return;
+				}
+
+				const notice = button.closest( '.aegis-integration-notice' );
+				const key = notice ? notice.getAttribute( 'data-aegis-integration' ) : '';
+
+				if ( ! key ) {
+					return;
+				}
+
 				const body = new URLSearchParams( {
-					action: '<?php echo esc_js( self::AJAX_ACTION ); ?>',
+					action: <?php echo wp_json_encode( self::AJAX_ACTION ); ?>,
 					nonce: nonce,
-					keys: pendingKeys.join( ',' ),
+					key: key,
 				} );
 
 				fetch( ajaxurl, {
@@ -147,36 +143,26 @@ final class Notices {
 	}
 
 	/**
-	 * AJAX handler — dismiss integration notice(s) for the current user.
+	 * AJAX handler — snooze one integration notice for the current user.
 	 */
 	public function ajax_dismiss(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-		$keys_raw = isset( $_POST['keys'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['keys'] ) ) : '';
-		$keys     = array_filter( array_map( 'sanitize_key', explode( ',', $keys_raw ) ) );
+		$key = isset( $_POST['key'] ) ? sanitize_key( wp_unslash( (string) $_POST['key'] ) ) : '';
 
-		if ( $keys === array() ) {
-			wp_send_json_error( array( 'message' => __( 'No integrations specified.', 'aegis' ) ) );
+		if ( $key === '' || Registry::get( $key ) === null ) {
+			wp_send_json_error( array( 'message' => __( 'No integration specified.', 'aegis-dash' ) ) );
 		}
 
-		$user_id = get_current_user_id();
+		update_user_meta( get_current_user_id(), self::DISMISS_META_PREFIX . $key, time() );
 
-		foreach ( $keys as $key ) {
-			if ( Registry::get( $key ) === null ) {
-				continue;
-			}
-
-			update_user_meta( $user_id, self::DISMISS_META_PREFIX . $key, '1' );
-		}
-
-		wp_send_json_success( array( 'message' => __( 'Notice dismissed.', 'aegis' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Notice dismissed.', 'aegis-dash' ) ) );
 	}
 
 	/**
@@ -185,9 +171,8 @@ final class Notices {
 	 * @return array<int, array{key: string, label: string, section: string}>
 	 */
 	private function get_pending_integrations(): array {
-		$pending  = array();
-		$user_id  = get_current_user_id();
-		$settings = Settings::get_settings();
+		$pending = array();
+		$user_id = get_current_user_id();
 
 		foreach ( Registry::get_all() as $integration ) {
 			$key = $integration['key'];
@@ -204,7 +189,7 @@ final class Notices {
 				continue;
 			}
 
-			if ( get_user_meta( $user_id, self::DISMISS_META_PREFIX . $key, true ) ) {
+			if ( $this->is_dismissed( $user_id, $key ) ) {
 				continue;
 			}
 
@@ -216,6 +201,24 @@ final class Notices {
 		}
 
 		return $pending;
+	}
+
+	/**
+	 * Whether this user dismissed the notice within the snooze window.
+	 *
+	 * Older saves stored "1" instead of a timestamp. Those count as expired.
+	 *
+	 * @param int    $user_id User ID.
+	 * @param string $key     Integration key.
+	 */
+	private function is_dismissed( int $user_id, string $key ): bool {
+		$dismissed_at = (int) get_user_meta( $user_id, self::DISMISS_META_PREFIX . $key, true );
+
+		if ( $dismissed_at <= 1 ) {
+			return false;
+		}
+
+		return ( time() - $dismissed_at ) < self::DISMISS_SECONDS;
 	}
 
 	/**

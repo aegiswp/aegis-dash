@@ -74,6 +74,7 @@ final class Settings {
 			'php_enabled'              => ! empty( $stored['php_enabled'] ),
 			'disabled_locations'       => is_array( $disabled ) ? array_values( array_unique( array_map( 'sanitize_key', $disabled ) ) ) : array(),
 			'safe_mode'                => ! empty( $stored['safe_mode'] ),
+			'safe_mode_admin_bar'      => ! empty( $stored['safe_mode_admin_bar'] ),
 			'auto_safe_mode_on_fatal'  => ! isset( $stored['auto_safe_mode_on_fatal'] ) || ! empty( $stored['auto_safe_mode_on_fatal'] ),
 			'safe_mode_token'          => self::normalize_token( (string) ( $stored['safe_mode_token'] ?? '' ) ),
 		);
@@ -99,11 +100,31 @@ final class Settings {
 	}
 
 	/**
+	 * Whether the current user may create, enable or import PHP code.
+	 *
+	 * PHP snippets run arbitrary code on the server. Like WordPress's own file editors, they
+	 * are off when DISALLOW_FILE_EDIT is set, and on a multisite network only a super admin
+	 * can add them.
+	 */
+	public static function user_can_manage_php(): bool {
+		if ( defined( 'DISALLOW_FILE_EDIT' ) && DISALLOW_FILE_EDIT ) {
+			return false;
+		}
+
+		return is_multisite() ? is_super_admin() : current_user_can( 'manage_options' );
+	}
+
+	/**
 	 * Checks whether it is PHP enabled.
 	 *
 	 * @return bool
 	 */
 	public static function is_php_enabled(): bool {
+		// A site that turns off file editing (DISALLOW_FILE_EDIT) also turns off PHP snippets.
+		if ( defined( 'DISALLOW_FILE_EDIT' ) && DISALLOW_FILE_EDIT ) {
+			return false;
+		}
+
 		$settings = self::get_settings();
 
 		return ! empty( $settings['php_enabled'] );
@@ -297,9 +318,10 @@ final class Settings {
 		update_option(
 			self::OPTION,
 			array(
-				'php_enabled'             => ! empty( $input['php_enabled'] ),
+				'php_enabled'             => self::user_can_manage_php() ? ! empty( $input['php_enabled'] ) : ! empty( self::get_settings()['php_enabled'] ),
 				'disabled_locations'      => $disabled,
 				'safe_mode'               => ! empty( $input['safe_mode'] ),
+				'safe_mode_admin_bar'     => array_key_exists( 'safe_mode_admin_bar', $input ) ? ! empty( $input['safe_mode_admin_bar'] ) : ! empty( self::get_settings()['safe_mode_admin_bar'] ),
 				'auto_safe_mode_on_fatal' => ! empty( $input['auto_safe_mode_on_fatal'] ),
 				'safe_mode_token'         => self::get_safe_mode_token(),
 			)

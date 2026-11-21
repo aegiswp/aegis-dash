@@ -6,6 +6,10 @@
  * Template Types: page-wishlist
  * Inserter: false
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->
@@ -17,17 +21,17 @@
 	<!-- wp:woocommerce/breadcrumbs /-->
 
 	<!-- wp:heading {"textAlign":"center","level":1,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|md"}}},"fontSize":"36"} -->
-	<h1 class="wp-block-heading has-text-align-center has-36-font-size" style="margin-bottom:var(--wp--preset--spacing--md)"><?php echo esc_html__( 'My Wishlist', 'aegis' ); ?></h1>
+	<h1 class="wp-block-heading has-text-align-center has-36-font-size" style="margin-bottom:var(--wp--preset--spacing--md)"><?php echo esc_html__( 'My Wishlist', 'aegis-dash' ); ?></h1>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"align":"center","textColor":"neutral-600","fontSize":"16"} -->
-	<p class="aligncenter has-text-align-center has-neutral-600-color has-text-color has-16-font-size aligncenter"><?php echo esc_html__( 'Save your favorite items and come back to them anytime.', 'aegis' ); ?></p>
+	<p class="aligncenter has-text-align-center has-neutral-600-color has-text-color has-16-font-size aligncenter"><?php echo esc_html__( 'Save your favorite items and come back to them anytime.', 'aegis-dash' ); ?></p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|md","bottom":"var:preset|spacing|lg"}}},"layout":{"type":"constrained"}} -->
 	<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--md);padding-bottom:var(--wp--preset--spacing--lg)">
 		<!-- wp:shortcode -->
-		[ti_wishlisttable]
+		[ti_wishlistsview]
 		<!-- /wp:shortcode -->
 	</div>
 	<!-- /wp:group -->
@@ -40,7 +44,7 @@
 		<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 		<div class="wp-block-buttons">
 			<!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $shop_url ); ?>"><?php echo esc_html__( 'Continue Shopping', 'aegis' ); ?></a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $shop_url ); ?>"><?php echo esc_html__( 'Continue Shopping', 'aegis-dash' ); ?></a></div>
 <!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->

@@ -67,9 +67,12 @@ final class Settings {
 	 */
 	public static function get_settings(): array {
 		$stored = get_option( self::OPTION_KEY, array() );
-		$merged = array_merge(
-			self::DEFAULTS,
-			is_array( $stored ) ? $stored : array()
+		$merged = Secrets::decrypt_keys(
+			array_merge(
+				self::DEFAULTS,
+				is_array( $stored ) ? $stored : array()
+			),
+			self::SECRET_KEYS
 		);
 
 		return array_intersect_key(
@@ -100,6 +103,8 @@ final class Settings {
 	 */
 	public static function sanitize( array $input ): array {
 		$existing  = self::get_settings();
+		// Already-encrypted values arrive when WordPress runs this callback a second time on save.
+		$input     = Secrets::decrypt_keys( $input, self::SECRET_KEYS );
 		$merged    = Secrets::merge_on_save( $existing, $input, self::SECRET_KEYS );
 		$sanitized = array();
 
@@ -130,7 +135,8 @@ final class Settings {
 			}
 		}
 
-		return $sanitized;
+		// Keys are stored encrypted. Readers get the plain value from get_settings().
+		return Secrets::encrypt_keys( $sanitized, self::SECRET_KEYS );
 	}
 
 	/**
@@ -140,6 +146,27 @@ final class Settings {
 	 */
 	public static function save( array $input ): void {
 		update_option( self::OPTION_KEY, self::sanitize( $input ), false );
+	}
+
+	/**
+	 * Encrypt Google Maps keys saved in plain text by earlier versions.
+	 */
+	public static function encrypt_stored_secrets(): void {
+		$raw = get_option( self::OPTION_KEY, array() );
+
+		if ( ! is_array( $raw ) ) {
+			return;
+		}
+
+		$encrypted = Secrets::encrypt_keys( $raw, self::SECRET_KEYS );
+
+		if ( $encrypted !== $raw ) {
+			global $wpdb;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time re-save of the same option.
+			$wpdb->update( $wpdb->options, array( 'option_value' => maybe_serialize( $encrypted ) ), array( 'option_name' => self::OPTION_KEY ) );
+			wp_cache_delete( self::OPTION_KEY, 'options' );
+			wp_cache_delete( 'alloptions', 'options' );
+		}
 	}
 
 	/**
@@ -153,7 +180,7 @@ final class Settings {
 	 * Persist legacy `api_key` and Fieldify `aegis[googleMaps]` into Connectors keys once.
 	 */
 	public static function migrate_legacy_options(): void {
-		if ( get_option( self::MIGRATION_FLAG ) ) {
+		if ( \Aegis\Plugin\Settings\Migration::is_done( self::MIGRATION_FLAG ) ) {
 			return;
 		}
 
@@ -190,10 +217,10 @@ final class Settings {
 				array_merge( self::DEFAULTS, $stored ),
 				self::DEFAULTS
 			);
-			update_option( self::OPTION_KEY, $clean, false );
+			update_option( self::OPTION_KEY, Secrets::encrypt_keys( $clean, self::SECRET_KEYS ), false );
 		}
 
-		update_option( self::MIGRATION_FLAG, true, false );
+		\Aegis\Plugin\Settings\Migration::mark_done( self::MIGRATION_FLAG );
 	}
 
 	/**

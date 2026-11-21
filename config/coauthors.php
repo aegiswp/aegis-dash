@@ -54,7 +54,7 @@ add_action(
 					register_block_pattern_category(
 						'author',
 						array(
-							'label' => __( 'Author', 'aegis' ),
+							'label' => __( 'Author', 'aegis-dash' ),
 						)
 					);
 				}

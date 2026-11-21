@@ -183,22 +183,22 @@ final class LocationRegistry {
 	private static function get_global_locations(): array {
 		return array(
 			'wp_head'             => array(
-				'label'    => __( 'Document head', 'aegis' ),
+				'label'    => __( 'Document head', 'aegis-dash' ),
 				'scope'    => 'frontend',
 				'requires' => null,
 			),
 			'wp_body_open'        => array(
-				'label'    => __( 'After body open', 'aegis' ),
+				'label'    => __( 'After body open', 'aegis-dash' ),
 				'scope'    => 'frontend',
 				'requires' => null,
 			),
 			'wp_footer'           => array(
-				'label'    => __( 'Document footer', 'aegis' ),
+				'label'    => __( 'Document footer', 'aegis-dash' ),
 				'scope'    => 'frontend',
 				'requires' => null,
 			),
 			'wp_enqueue_scripts'  => array(
-				'label'    => __( 'Enqueue scripts (frontend)', 'aegis' ),
+				'label'    => __( 'Enqueue scripts (frontend)', 'aegis-dash' ),
 				'scope'    => 'frontend',
 				'requires' => null,
 			),
@@ -213,17 +213,17 @@ final class LocationRegistry {
 	private static function get_admin_locations(): array {
 		return array(
 			'admin_head'             => array(
-				'label'    => __( 'Admin head', 'aegis' ),
+				'label'    => __( 'Admin head', 'aegis-dash' ),
 				'scope'    => 'admin',
 				'requires' => null,
 			),
 			'admin_footer'           => array(
-				'label'    => __( 'Admin footer', 'aegis' ),
+				'label'    => __( 'Admin footer', 'aegis-dash' ),
 				'scope'    => 'admin',
 				'requires' => null,
 			),
 			'admin_enqueue_scripts'  => array(
-				'label'    => __( 'Enqueue scripts (admin)', 'aegis' ),
+				'label'    => __( 'Enqueue scripts (admin)', 'aegis-dash' ),
 				'scope'    => 'admin',
 				'requires' => null,
 			),
@@ -238,12 +238,12 @@ final class LocationRegistry {
 	private static function get_login_locations(): array {
 		return array(
 			'login_head'   => array(
-				'label'    => __( 'Login head', 'aegis' ),
+				'label'    => __( 'Login head', 'aegis-dash' ),
 				'scope'    => 'login',
 				'requires' => null,
 			),
 			'login_footer' => array(
-				'label'    => __( 'Login footer', 'aegis' ),
+				'label'    => __( 'Login footer', 'aegis-dash' ),
 				'scope'    => 'login',
 				'requires' => null,
 			),
@@ -258,7 +258,7 @@ final class LocationRegistry {
 	private static function get_editor_locations(): array {
 		return array(
 			'enqueue_block_editor_assets' => array(
-				'label'    => __( 'Block editor assets', 'aegis' ),
+				'label'    => __( 'Block editor assets', 'aegis-dash' ),
 				'scope'    => 'editor',
 				'requires' => null,
 			),
@@ -280,7 +280,7 @@ final class LocationRegistry {
 			$locations[ "aegis_before_{$slug}" ] = array(
 				'label'    => sprintf(
 					/* translators: %s: template part slug */
-					__( 'Before %s template part', 'aegis' ),
+					__( 'Before %s template part', 'aegis-dash' ),
 					$label
 				),
 				'scope'    => 'frontend',
@@ -290,7 +290,7 @@ final class LocationRegistry {
 			$locations[ "aegis_after_{$slug}" ] = array(
 				'label'    => sprintf(
 					/* translators: %s: template part slug */
-					__( 'After %s template part', 'aegis' ),
+					__( 'After %s template part', 'aegis-dash' ),
 					$label
 				),
 				'scope'    => 'frontend',
@@ -299,13 +299,13 @@ final class LocationRegistry {
 		}
 
 		$locations['aegis_before_content'] = array(
-			'label'    => __( 'Before post content', 'aegis' ),
+			'label'    => __( 'Before post content', 'aegis-dash' ),
 			'scope'    => 'frontend',
 			'requires' => null,
 		);
 
 		$locations['aegis_after_content'] = array(
-			'label'    => __( 'After post content', 'aegis' ),
+			'label'    => __( 'After post content', 'aegis-dash' ),
 			'scope'    => 'frontend',
 			'requires' => null,
 		);

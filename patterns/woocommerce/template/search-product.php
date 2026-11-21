@@ -6,6 +6,10 @@
  * Template Types: search-product
  * Inserter: false
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->
 
@@ -35,13 +39,13 @@
 			<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|md"}},"layout":{"type":"flex","orientation":"vertical"}} -->
 			<div class="wp-block-group">
 				<!-- wp:heading {"level":4,"fontSize":"16"} -->
-				<h4 class="wp-block-heading has-16-font-size"><?php echo esc_html__( 'Refine Results', 'aegis' ); ?></h4>
+				<h4 class="wp-block-heading has-16-font-size"><?php echo esc_html__( 'Refine Results', 'aegis-dash' ); ?></h4>
 				<!-- /wp:heading -->
 
-				<!-- wp:woocommerce/filter-wrapper {"filterType":"price-filter","heading":"<?php echo esc_attr__( 'Price', 'aegis' ); ?>"} -->
+				<!-- wp:woocommerce/filter-wrapper {"filterType":"price-filter","heading":"<?php echo esc_attr__( 'Price', 'aegis-dash' ); ?>"} -->
 				<div class="wp-block-woocommerce-filter-wrapper">
 					<!-- wp:heading {"level":5,"fontSize":"14"} -->
-					<h5 class="wp-block-heading has-14-font-size"><?php echo esc_html__( 'Price', 'aegis' ); ?></h5>
+					<h5 class="wp-block-heading has-14-font-size"><?php echo esc_html__( 'Price', 'aegis-dash' ); ?></h5>
 					<!-- /wp:heading -->
 
 					<!-- wp:woocommerce/price-filter {"heading":"","lock":{"remove":true}} -->
@@ -52,10 +56,10 @@
 				</div>
 				<!-- /wp:woocommerce/filter-wrapper -->
 
-				<!-- wp:woocommerce/filter-wrapper {"filterType":"attribute-filter","heading":"<?php echo esc_attr__( 'Color', 'aegis' ); ?>"} -->
+				<!-- wp:woocommerce/filter-wrapper {"filterType":"attribute-filter","heading":"<?php echo esc_attr__( 'Color', 'aegis-dash' ); ?>"} -->
 				<div class="wp-block-woocommerce-filter-wrapper">
 					<!-- wp:heading {"level":5,"fontSize":"14"} -->
-					<h5 class="wp-block-heading has-14-font-size"><?php echo esc_html__( 'Color', 'aegis' ); ?></h5>
+					<h5 class="wp-block-heading has-14-font-size"><?php echo esc_html__( 'Color', 'aegis-dash' ); ?></h5>
 					<!-- /wp:heading -->
 
 					<!-- wp:woocommerce/attribute-filter {"attributeId":0,"heading":"","lock":{"remove":true},"showCounts":true,"headingLevel":3,"queryType":"or"} -->
@@ -64,10 +68,10 @@
 				</div>
 				<!-- /wp:woocommerce/filter-wrapper -->
 
-				<!-- wp:woocommerce/filter-wrapper {"filterType":"stock-filter","heading":"<?php echo esc_attr__( 'Availability', 'aegis' ); ?>"} -->
+				<!-- wp:woocommerce/filter-wrapper {"filterType":"stock-filter","heading":"<?php echo esc_attr__( 'Availability', 'aegis-dash' ); ?>"} -->
 				<div class="wp-block-woocommerce-filter-wrapper">
 					<!-- wp:heading {"level":5,"fontSize":"14"} -->
-					<h5 class="wp-block-heading has-14-font-size"><?php echo esc_html__( 'Availability', 'aegis' ); ?></h5>
+					<h5 class="wp-block-heading has-14-font-size"><?php echo esc_html__( 'Availability', 'aegis-dash' ); ?></h5>
 					<!-- /wp:heading -->
 
 					<!-- wp:woocommerce/stock-filter {"heading":"","lock":{"remove":true},"showCounts":true,"headingLevel":3} -->
@@ -76,10 +80,10 @@
 				</div>
 				<!-- /wp:woocommerce/filter-wrapper -->
 
-				<!-- wp:woocommerce/filter-wrapper {"filterType":"rating-filter","heading":"<?php echo esc_attr__( 'Rating', 'aegis' ); ?>"} -->
+				<!-- wp:woocommerce/filter-wrapper {"filterType":"rating-filter","heading":"<?php echo esc_attr__( 'Rating', 'aegis-dash' ); ?>"} -->
 				<div class="wp-block-woocommerce-filter-wrapper">
 					<!-- wp:heading {"level":5,"fontSize":"14"} -->
-					<h5 class="wp-block-heading has-14-font-size"><?php echo esc_html__( 'Rating', 'aegis' ); ?></h5>
+					<h5 class="wp-block-heading has-14-font-size"><?php echo esc_html__( 'Rating', 'aegis-dash' ); ?></h5>
 					<!-- /wp:heading -->
 
 					<!-- wp:woocommerce/rating-filter {"heading":"","lock":{"remove":true},"showCounts":true,"headingLevel":3} -->
@@ -88,10 +92,10 @@
 				</div>
 				<!-- /wp:woocommerce/filter-wrapper -->
 
-				<!-- wp:woocommerce/filter-wrapper {"filterType":"active-filters","heading":"<?php echo esc_attr__( 'Active Filters', 'aegis' ); ?>"} -->
+				<!-- wp:woocommerce/filter-wrapper {"filterType":"active-filters","heading":"<?php echo esc_attr__( 'Active Filters', 'aegis-dash' ); ?>"} -->
 				<div class="wp-block-woocommerce-filter-wrapper">
 					<!-- wp:heading {"level":5,"fontSize":"14"} -->
-					<h5 class="wp-block-heading has-14-font-size"><?php echo esc_html__( 'Active Filters', 'aegis' ); ?></h5>
+					<h5 class="wp-block-heading has-14-font-size"><?php echo esc_html__( 'Active Filters', 'aegis-dash' ); ?></h5>
 					<!-- /wp:heading -->
 
 					<!-- wp:woocommerce/active-filters {"heading":"","lock":{"remove":true},"headingLevel":3,"displayStyle":"list"} -->
@@ -136,17 +140,17 @@
 				<!-- wp:group {"layout":{"type":"flex","orientation":"vertical","justifyContent":"center","flexWrap":"wrap"}} -->
 				<div class="wp-block-group">
 					<!-- wp:paragraph {"fontSize":"18"} -->
-					<p class="has-18-font-size"><strong><?php echo esc_html__( 'No products found', 'aegis' ); ?></strong></p>
+					<p class="has-18-font-size"><strong><?php echo esc_html__( 'No products found', 'aegis-dash' ); ?></strong></p>
 					<!-- /wp:paragraph -->
 
 					<!-- wp:paragraph {"textColor":"neutral-600"} -->
-					<p class="has-neutral-600-color has-text-color"><?php echo esc_html__( 'Sorry, we couldn\'t find any products matching your search. Try a different keyword or browse our store.', 'aegis' ); ?></p>
+					<p class="has-neutral-600-color has-text-color"><?php echo esc_html__( 'Sorry, we couldn\'t find any products matching your search. Try a different keyword or browse our store.', 'aegis-dash' ); ?></p>
 					<!-- /wp:paragraph -->
 
 					<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 					<div class="wp-block-buttons">
 						<!-- wp:button {"className":"is-style-outline","fontSize":"14"} -->
-<div class="wp-block-button has-custom-font-size has-14-font-size is-style-outline"><a class="wp-block-button__link has-14-font-size has-custom-font-size wp-element-button" href="#"><?php echo esc_html__( 'Browse All Products', 'aegis' ); ?></a></div>
+<div class="wp-block-button has-custom-font-size has-14-font-size is-style-outline"><a class="wp-block-button__link has-14-font-size has-custom-font-size wp-element-button" href="#"><?php echo esc_html__( 'Browse All Products', 'aegis-dash' ); ?></a></div>
 <!-- /wp:button -->
 					</div>
 					<!-- /wp:buttons -->

@@ -13,6 +13,10 @@ namespace Aegis\Plugin\Performance;
 use Aegis\Plugin\Blocks\Settings;
 use Aegis\Plugin\Integrations\WooCommerce as WooCommerceHelper;
 use function add_action;
+use function remove_filter;
+use function is_array;
+use function array_diff;
+use function apply_filters;
 use function add_filter;
 use function function_exists;
 use function is_account_page;
@@ -46,6 +50,11 @@ final class FrontendOptimizations {
 	 * @return void
 	 */
 	public function init(): void {
+		// WordPress 7.2 adds a /random/ address. The filter has to be in place before the rewrite rules are built.
+		if ( Settings::is_enabled( 'perf_disable_random_redirect' ) ) {
+			add_filter( 'wp_enable_random_content_redirect', '__return_false' );
+		}
+
 		add_action( 'init', array( $this, 'bootstrap' ), 20 );
 	}
 
@@ -57,6 +66,11 @@ final class FrontendOptimizations {
 	public function bootstrap(): void {
 		if ( Settings::is_enabled( 'perf_disable_xmlrpc' ) ) {
 			$this->disable_xmlrpc();
+		}
+
+		// Emoji scripts load on the frontend and in the admin, so this runs before the frontend-only checks below.
+		if ( Settings::is_enabled( 'perf_remove_emoji' ) ) {
+			$this->remove_emoji();
 		}
 
 		if (
@@ -117,6 +131,39 @@ final class FrontendOptimizations {
 				add_action( 'wp_print_scripts', array( $this, 'dequeue_woo_password_strength' ), 100 );
 			}
 		}
+	}
+
+	/**
+	 * Remove WordPress emoji detection scripts, styles, DNS prefetch, feed conversion, and the TinyMCE emoji plugin.
+	 *
+	 * @return void
+	 */
+	private function remove_emoji(): void {
+		remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+		remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+		remove_action( 'admin_print_styles', 'print_emoji_styles' );
+		remove_action( 'wp_print_styles', 'print_emoji_styles' );
+		remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
+		remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
+		remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
+		add_filter( 'emoji_svg_url', '__return_false' );
+		add_filter(
+			'tiny_mce_plugins',
+			static fn( $plugins ) => is_array( $plugins ) ? array_diff( $plugins, array( 'wpemoji' ) ) : array()
+		);
+		add_filter(
+			'wp_resource_hints',
+			static function ( array $urls, string $relation_type ): array {
+				if ( 'dns-prefetch' === $relation_type ) {
+					// phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter name. Only removes core's emoji dns-prefetch hint; nothing is loaded from this address.
+					$urls = array_diff( $urls, array( apply_filters( 'emoji_svg_url', 'https://s.w.org/images/core/emoji/2/svg/' ) ) );
+				}
+
+				return $urls;
+			},
+			10,
+			2
+		);
 	}
 
 	/**

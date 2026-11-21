@@ -32,11 +32,11 @@ final class SettingsController {
 	 */
 	public function ajax_save_settings(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
 		}
 
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
@@ -50,6 +50,6 @@ final class SettingsController {
 			\Aegis\Plugin\Settings\Repository::flush_cache();
 		}
 
-		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'aegis' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'aegis-dash' ) ) );
 	}
 }

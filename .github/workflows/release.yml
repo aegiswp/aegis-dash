@@ -7,6 +7,9 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -31,10 +34,10 @@ jobs:
           echo "RELEASE_TAG=$TAG" >> $GITHUB_ENV
 
       - name: Checkout Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
@@ -49,7 +52,7 @@ jobs:
         run: npm run build
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.3'
           tools: composer
@@ -77,7 +80,7 @@ jobs:
       - name: Package plugin (installable build only)
         id: package_plugin
         run: |
-          PLUGIN_SLUG="aegis"
+          PLUGIN_SLUG="aegis-dash"
           rm -rf "$PLUGIN_SLUG" "${PLUGIN_SLUG}.zip" "${PLUGIN_SLUG}.zip.sha256"
 
           mkdir -p "$PLUGIN_SLUG"
@@ -85,14 +88,25 @@ jobs:
           # Includes: PHP runtime, patterns, templates, languages, compiled assets.
           rsync -am ./ "$PLUGIN_SLUG"/ --exclude-from='.distignore'
 
-          test -f "$PLUGIN_SLUG/aegis.php"
+          test -f "$PLUGIN_SLUG/aegis-dash.php"
           test -f "$PLUGIN_SLUG/uninstall.php"
           # Admin screens load these directly (src/Admin/Menu.php).
           test -f "$PLUGIN_SLUG/assets/admin/src/js/admin-settings.js"
           test -f "$PLUGIN_SLUG/assets/admin/src/css/admin-settings.css"
-          test -f "$PLUGIN_SLUG/assets/editor/build/video-editor.js"
           test -f "$PLUGIN_SLUG/index.php"
           test -f "$PLUGIN_SLUG/src/autoload.php"
+          # Compiled blocks, their manifest, and the bundled Splide files.
+          test -f "$PLUGIN_SLUG/src/Blocks/blocks-manifest.php"
+          for block in countdown related-posts slide slider toggle toggle-content; do
+            test -f "$PLUGIN_SLUG/src/Blocks/$block/block.json"
+            test -f "$PLUGIN_SLUG/src/Blocks/$block/render.php"
+            test -f "$PLUGIN_SLUG/src/Blocks/$block/index.js"
+            test -f "$PLUGIN_SLUG/src/Blocks/$block/index.asset.php"
+          done
+          test -f "$PLUGIN_SLUG/assets/lib/splide/splide.js"
+          test -f "$PLUGIN_SLUG/assets/lib/splide/splide.css"
+          test -f "$PLUGIN_SLUG/assets/editor/related-posts-query-variation.js"
+          test ! -e "$PLUGIN_SLUG/src/Blocks/slider/index.tsx"
           test ! -e "$PLUGIN_SLUG/vendor"
           test ! -e "$PLUGIN_SLUG/.github"
           test ! -e "$PLUGIN_SLUG/docs"
@@ -102,7 +116,7 @@ jobs:
 
           echo "Files in dist: $(find "$PLUGIN_SLUG" -type f | wc -l)"
           zip -r "${PLUGIN_SLUG}.zip" "$PLUGIN_SLUG"
-          unzip -l "${PLUGIN_SLUG}.zip" | head -n 20 | grep -q "aegis/aegis.php"
+          unzip -l "${PLUGIN_SLUG}.zip" | head -n 20 | grep -q "aegis-dash/aegis-dash.php"
 
           sha256sum "${PLUGIN_SLUG}.zip" > "${PLUGIN_SLUG}.zip.sha256"
           cat "${PLUGIN_SLUG}.zip.sha256"
@@ -111,11 +125,11 @@ jobs:
           echo "checksum_path=${PLUGIN_SLUG}.zip.sha256" >> $GITHUB_OUTPUT
 
       - name: Create GitHub Release (Draft)
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           files: |
-            aegis.zip
-            aegis.zip.sha256
+            aegis-dash.zip
+            aegis-dash.zip.sha256
           draft: true
           generate_release_notes: true
           body: |
@@ -124,11 +138,11 @@ jobs:
             **Status**: Draft (awaiting review)
 
             ### Install
-            Download `aegis.zip`, upload via **Plugins → Add New → Upload Plugin**, or unzip to `wp-content/plugins/aegis/`.
-            Requires the [Aegis theme](https://github.com/aegiswp/theme).
+            Download `aegis-dash.zip`, upload via **Plugins → Add New → Upload Plugin**, or unzip to `wp-content/plugins/aegis-dash/`.
+            Requires the [Aegis theme](https://github.com/aegiswp/aegis).
 
             ### Package notes
-            - Zip root folder is `aegis/`
+            - Zip root folder is `aegis-dash/`
             - Dev files excluded via `.distignore` (GitHub, docs, Node, Composer, sources)
             - SHA256 checksum attached
         env:

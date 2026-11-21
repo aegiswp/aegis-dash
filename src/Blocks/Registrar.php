@@ -3,7 +3,8 @@
  * Registers plugin-owned block metadata collections.
  *
  * Map and Modal blocks are registered by Map\Block and Modal\Block.
- * Theme-owned blocks (countdown, slider, toggle, related-posts) register from the theme.
+ * Countdown, Slider, Slide, Toggle, Toggle Content and Related Posts are registered by
+ * ThemeBlocksRegistrar (they were theme blocks before plugin 1.1.0).
  *
  * @package Aegis\Plugin\Blocks
  * @since   1.0.0
@@ -33,6 +34,7 @@ final class Registrar {
 	 */
 	public static function init(): void {
 		add_action( 'init', array( self::class, 'register' ), 9 );
+		\add_filter( 'aegis_code_block_default', array( Settings::class, 'code_block_default' ), 10, 2 );
 	}
 
 	/**

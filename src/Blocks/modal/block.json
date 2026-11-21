@@ -7,7 +7,7 @@
   "category": "design",
   "description": "A fully accessible modal/popup block with multiple trigger types and animations.",
   "icon": "editor-expand",
-  "textdomain": "aegis",
+  "textdomain": "aegis-dash",
   "keywords": [
     "modal",
     "popup",

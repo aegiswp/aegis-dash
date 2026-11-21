@@ -1,0 +1,159 @@
+/**
+ * Deactivation feedback dialog on the Plugins screen.
+ *
+ * Sized like the WordPress admin's own modals: 2px controls from core
+ * (.button, .large-text), 8px dialog corners, 24px padding, 13px text.
+ *
+ * @package Aegis\Plugin
+ * @since   1.0.3
+ */
+
+.aegis-feedback {
+	width: min(560px, calc(100vw - 32px));
+	max-height: calc(100vh - 64px);
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: var(--aegis-surface, #fff);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+	color: var(--aegis-text, #1e1e1e);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.aegis-feedback::backdrop {
+	background: rgba(0, 0, 0, 0.35);
+}
+
+.aegis-feedback-form {
+	display: flex;
+	flex-direction: column;
+	max-height: calc(100vh - 64px);
+}
+
+.aegis-feedback-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 20px 24px 12px;
+}
+
+.aegis-feedback-head h2 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.aegis-feedback-close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 2px;
+	background: transparent;
+	color: var(--aegis-text, #1e1e1e);
+	cursor: pointer;
+}
+
+.aegis-feedback-close:hover {
+	background: var(--aegis-border-subtle, #f0f0f0);
+}
+
+.aegis-feedback-close:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 0;
+}
+
+.aegis-feedback-body {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 0 24px 20px;
+	overflow-y: auto;
+}
+
+.aegis-feedback-body > p {
+	margin: 0;
+}
+
+.aegis-feedback-reasons {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.aegis-feedback-reason label,
+.aegis-feedback-options label {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.aegis-feedback-reason input[type="radio"],
+.aegis-feedback-options input[type="checkbox"] {
+	flex: none;
+	margin: 1px 0 0;
+}
+
+.aegis-feedback-reason textarea {
+	margin: 8px 0 0 24px;
+	width: calc(100% - 24px);
+	min-height: 64px;
+	resize: vertical;
+}
+
+.aegis-feedback-options {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding-top: 16px;
+	border-top: 1px solid var(--aegis-border-subtle, #f0f0f0);
+}
+
+.aegis-feedback-options input[type="email"] {
+	margin-left: 24px;
+	width: calc(100% - 24px);
+	max-width: 320px;
+}
+
+.aegis-feedback-body .description {
+	margin: 0;
+	color: var(--aegis-text-secondary, #646970);
+}
+
+.aegis-feedback-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 16px 24px;
+	border-top: 1px solid var(--aegis-border-subtle, #f0f0f0);
+}
+
+.aegis-feedback-actions {
+	display: flex;
+	gap: 8px;
+}
+
+.aegis-feedback [hidden] {
+	display: none;
+}
+
+@media (max-width: 600px) {
+	.aegis-feedback-foot {
+		flex-wrap: wrap;
+	}
+
+	.aegis-feedback-actions {
+		flex-wrap: wrap;
+		width: 100%;
+	}
+}

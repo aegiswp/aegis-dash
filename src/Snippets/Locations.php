@@ -44,10 +44,10 @@ final class Locations {
 	 */
 	public static function types(): array {
 		return array(
-			self::TYPE_PHP     => __( 'Functions (PHP)', 'aegis' ),
-			self::TYPE_CONTENT => __( 'Content', 'aegis' ),
-			self::TYPE_CSS     => __( 'CSS', 'aegis' ),
-			self::TYPE_JS      => __( 'JavaScript', 'aegis' ),
+			self::TYPE_PHP     => __( 'Functions (PHP)', 'aegis-dash' ),
+			self::TYPE_CONTENT => __( 'Content', 'aegis-dash' ),
+			self::TYPE_CSS     => __( 'CSS', 'aegis-dash' ),
+			self::TYPE_JS      => __( 'JavaScript', 'aegis-dash' ),
 		);
 	}
 
@@ -91,10 +91,10 @@ final class Locations {
 	 */
 	public static function php_locations(): array {
 		return array(
-			'php_everywhere' => __( 'Everywhere', 'aegis' ),
-			'php_frontend'   => __( 'Frontend only', 'aegis' ),
-			'php_admin'      => __( 'Admin only', 'aegis' ),
-			'php_login'      => __( 'Login screen', 'aegis' ),
+			'php_everywhere' => __( 'Everywhere', 'aegis-dash' ),
+			'php_frontend'   => __( 'Frontend only', 'aegis-dash' ),
+			'php_admin'      => __( 'Admin only', 'aegis-dash' ),
+			'php_login'      => __( 'Login screen', 'aegis-dash' ),
 		);
 	}
 
@@ -105,12 +105,12 @@ final class Locations {
 	 */
 	public static function content_locations(): array {
 		return array(
-			'shortcode'      => __( 'Shortcode', 'aegis' ),
-			'wp_head'        => __( 'Site-wide header', 'aegis' ),
-			'wp_body_open'   => __( 'Site-wide body open', 'aegis' ),
-			'wp_footer'      => __( 'Site-wide footer', 'aegis' ),
-			'before_content' => __( 'Before content', 'aegis' ),
-			'after_content'  => __( 'After content', 'aegis' ),
+			'shortcode'      => __( 'Shortcode', 'aegis-dash' ),
+			'wp_head'        => __( 'Site-wide header', 'aegis-dash' ),
+			'wp_body_open'   => __( 'Site-wide body open', 'aegis-dash' ),
+			'wp_footer'      => __( 'Site-wide footer', 'aegis-dash' ),
+			'before_content' => __( 'Before content', 'aegis-dash' ),
+			'after_content'  => __( 'After content', 'aegis-dash' ),
 		);
 	}
 
@@ -121,10 +121,10 @@ final class Locations {
 	 */
 	public static function css_locations(): array {
 		return array(
-			'css_frontend' => __( 'Frontend', 'aegis' ),
-			'css_admin'    => __( 'Admin', 'aegis' ),
-			'css_login'    => __( 'Login screen', 'aegis' ),
-			'css_editor'   => __( 'Block editor', 'aegis' ),
+			'css_frontend' => __( 'Frontend', 'aegis-dash' ),
+			'css_admin'    => __( 'Admin', 'aegis-dash' ),
+			'css_login'    => __( 'Login screen', 'aegis-dash' ),
+			'css_editor'   => __( 'Block editor', 'aegis-dash' ),
 		);
 	}
 
@@ -135,12 +135,12 @@ final class Locations {
 	 */
 	public static function js_locations(): array {
 		return array(
-			'js_frontend_header' => __( 'Frontend header', 'aegis' ),
-			'js_frontend_footer' => __( 'Frontend footer', 'aegis' ),
-			'js_admin_header'    => __( 'Admin header', 'aegis' ),
-			'js_admin_footer'    => __( 'Admin footer', 'aegis' ),
-			'js_login'           => __( 'Login screen', 'aegis' ),
-			'js_editor'          => __( 'Block editor', 'aegis' ),
+			'js_frontend_header' => __( 'Frontend header', 'aegis-dash' ),
+			'js_frontend_footer' => __( 'Frontend footer', 'aegis-dash' ),
+			'js_admin_header'    => __( 'Admin header', 'aegis-dash' ),
+			'js_admin_footer'    => __( 'Admin footer', 'aegis-dash' ),
+			'js_login'           => __( 'Login screen', 'aegis-dash' ),
+			'js_editor'          => __( 'Block editor', 'aegis-dash' ),
 		);
 	}
 
@@ -151,26 +151,26 @@ final class Locations {
 	 */
 	public static function location_help(): array {
 		return array(
-			'php_everywhere'     => __( 'Runs on every request, like code in functions.php.', 'aegis' ),
-			'php_frontend'       => __( 'Runs on the public site only.', 'aegis' ),
-			'php_admin'          => __( 'Runs in wp-admin only.', 'aegis' ),
-			'php_login'          => __( 'Runs on the login screen.', 'aegis' ),
-			'wp_head'            => __( 'Insert snippet between the head tags of your website (frontend).', 'aegis' ),
-			'wp_body_open'       => __( 'Insert snippet after the opening body tag of your website (frontend).', 'aegis' ),
-			'wp_footer'          => __( 'Insert snippet before the closing body tag of your website on all pages (frontend).', 'aegis' ),
-			'before_content'     => __( 'Insert snippet at the beginning of single post/page content.', 'aegis' ),
-			'after_content'      => __( 'Insert snippet at the end of single post/page content.', 'aegis' ),
-			'shortcode'          => __( 'Only display when inserted into a post or page using shortcode.', 'aegis' ),
-			'css_frontend'       => __( 'Load this CSS on the public site.', 'aegis' ),
-			'css_admin'          => __( 'Load this CSS in wp-admin.', 'aegis' ),
-			'css_login'          => __( 'Load this CSS on the login screen.', 'aegis' ),
-			'css_editor'         => __( 'Load this CSS in the block editor.', 'aegis' ),
-			'js_frontend_header' => __( 'Print this script in the frontend head.', 'aegis' ),
-			'js_frontend_footer' => __( 'Print this script in the frontend footer.', 'aegis' ),
-			'js_admin_header'    => __( 'Print this script in the admin head.', 'aegis' ),
-			'js_admin_footer'    => __( 'Print this script in the admin footer.', 'aegis' ),
-			'js_login'           => __( 'Print this script on the login screen.', 'aegis' ),
-			'js_editor'          => __( 'Print this script in the block editor.', 'aegis' ),
+			'php_everywhere'     => __( 'Runs on every request, like code in functions.php.', 'aegis-dash' ),
+			'php_frontend'       => __( 'Runs on the public site only.', 'aegis-dash' ),
+			'php_admin'          => __( 'Runs in wp-admin only.', 'aegis-dash' ),
+			'php_login'          => __( 'Runs on the login screen.', 'aegis-dash' ),
+			'wp_head'            => __( 'Insert snippet between the head tags of your website (frontend).', 'aegis-dash' ),
+			'wp_body_open'       => __( 'Insert snippet after the opening body tag of your website (frontend).', 'aegis-dash' ),
+			'wp_footer'          => __( 'Insert snippet before the closing body tag of your website on all pages (frontend).', 'aegis-dash' ),
+			'before_content'     => __( 'Insert snippet at the beginning of single post/page content.', 'aegis-dash' ),
+			'after_content'      => __( 'Insert snippet at the end of single post/page content.', 'aegis-dash' ),
+			'shortcode'          => __( 'Only display when inserted into a post or page using shortcode.', 'aegis-dash' ),
+			'css_frontend'       => __( 'Load this CSS on the public site.', 'aegis-dash' ),
+			'css_admin'          => __( 'Load this CSS in wp-admin.', 'aegis-dash' ),
+			'css_login'          => __( 'Load this CSS on the login screen.', 'aegis-dash' ),
+			'css_editor'         => __( 'Load this CSS in the block editor.', 'aegis-dash' ),
+			'js_frontend_header' => __( 'Print this script in the frontend head.', 'aegis-dash' ),
+			'js_frontend_footer' => __( 'Print this script in the frontend footer.', 'aegis-dash' ),
+			'js_admin_header'    => __( 'Print this script in the admin head.', 'aegis-dash' ),
+			'js_admin_footer'    => __( 'Print this script in the admin footer.', 'aegis-dash' ),
+			'js_login'           => __( 'Print this script on the login screen.', 'aegis-dash' ),
+			'js_editor'          => __( 'Print this script in the block editor.', 'aegis-dash' ),
 		);
 	}
 
@@ -184,7 +184,7 @@ final class Locations {
 	public static function help_for( string $location ): string {
 		$help = self::location_help();
 
-		return $help[ $location ] ?? __( 'Runs at this WordPress hook.', 'aegis' );
+		return $help[ $location ] ?? __( 'Runs at this WordPress hook.', 'aegis-dash' );
 	}
 
 	/**
@@ -259,7 +259,7 @@ final class Locations {
 	 */
 	public static function for_editor( array $custom_hooks ): array {
 		$custom_group = array(
-			'label'   => __( 'Custom hook', 'aegis' ),
+			'label'   => __( 'Custom hook', 'aegis-dash' ),
 			'options' => $custom_hooks,
 		);
 

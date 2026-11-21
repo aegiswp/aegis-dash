@@ -1,6 +1,6 @@
 # Installable plugin zip (WordPress) — not the full dev repository.
 # Consumed by: .github/workflows/release.yml (rsync --exclude-from=.distignore).
-# Keep: aegis.php, uninstall.php, src/, config/, patterns/, templates/,
+# Keep: aegis-dash.php, uninstall.php, src/, config/, patterns/, templates/,
 # languages/, public/, compiled assets under assets/*/build and src/Blocks.
 # After changes here, align export-ignore in .gitattributes for `git archive` parity.
 
@@ -47,10 +47,9 @@ README.md
 BUILD.md
 CHANGELOG.md
 CONTRIBUTING.md
+DESIGN.md
 CONTRIBUTORS.md
 CODE_OF_CONDUCT.md
-AGENTS.md
-CLAUDE.md
 STUDIO.md
 docs/
 
@@ -87,11 +86,14 @@ src/Blocks/*/edit.tsx
 src/Blocks/*/save.tsx
 src/Blocks/*/view.ts
 src/Blocks/*/style.scss
+src/Blocks/*/editor.scss
+src/types/
+webpack.blocks.config.js
 
 # Local packaging scratch
-/aegis/
-/aegis.zip
-/aegis.zip.sha256
+/aegis-dash/
+/aegis-dash.zip
+/aegis-dash.zip.sha256
 
 # Stray temp files
 *.tmp

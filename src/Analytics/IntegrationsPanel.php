@@ -49,49 +49,49 @@ final class IntegrationsPanel {
 		return array(
 			array(
 				'id'    => 'ga4',
-				'label' => __( 'Google Analytics', 'aegis' ),
+				'label' => __( 'Google Analytics', 'aegis-dash' ),
 				'icon'  => 'chart-bar',
 				'brand' => 'google-analytics',
 			),
 			array(
 				'id'    => 'gtm',
-				'label' => __( 'Tag Manager', 'aegis' ),
+				'label' => __( 'Tag Manager', 'aegis-dash' ),
 				'icon'  => 'tag',
 				'brand' => 'google-tag-manager',
 			),
 			array(
 				'id'    => 'clarity',
-				'label' => __( 'Clarity', 'aegis' ),
+				'label' => __( 'Clarity', 'aegis-dash' ),
 				'icon'  => 'visibility',
 				'brand' => 'microsoft-clarity',
 			),
 			array(
 				'id'    => 'plausible',
-				'label' => __( 'Plausible', 'aegis' ),
+				'label' => __( 'Plausible', 'aegis-dash' ),
 				'icon'  => 'chart-line',
 				'brand' => 'plausible',
 			),
 			array(
 				'id'    => 'fathom',
-				'label' => __( 'Fathom', 'aegis' ),
+				'label' => __( 'Fathom', 'aegis-dash' ),
 				'icon'  => 'chart-area',
 				'brand' => 'fathom',
 			),
 			array(
 				'id'    => 'matomo',
-				'label' => __( 'Matomo', 'aegis' ),
+				'label' => __( 'Matomo', 'aegis-dash' ),
 				'icon'  => 'chart-pie',
 				'brand' => 'matomo',
 			),
 			array(
 				'id'    => 'meta-pixel',
-				'label' => __( 'Meta Pixel', 'aegis' ),
+				'label' => __( 'Meta Pixel', 'aegis-dash' ),
 				'icon'  => 'megaphone',
 				'brand' => 'meta',
 			),
 			array(
 				'id'    => 'privacy',
-				'label' => __( 'Privacy', 'aegis' ),
+				'label' => __( 'Privacy', 'aegis-dash' ),
 				'icon'  => 'shield',
 				'brand' => '',
 			),
@@ -106,7 +106,7 @@ final class IntegrationsPanel {
 
 		foreach ( $this->nav_items() as $item ) {
 			?>
-		<a href="#<?php echo esc_attr( $item['id'] ); ?>" class="aegis-nav-item">
+		<a href="#<?php echo esc_attr( $item['id'] ); ?>" class="aegis-ui-subnav-item">
 			<?php $renderer->render_ui_icon( $item['icon'], $item['brand'] ); ?>
 			<?php echo esc_html( $item['label'] ); ?>
 		</a>
@@ -137,11 +137,11 @@ final class IntegrationsPanel {
 	 */
 	public function ajax_save(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
 		}
 
 		$settings = isset( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
@@ -152,11 +152,11 @@ final class IntegrationsPanel {
 
 		$warnings = Settings::save( $settings );
 
-		$response = array( 'message' => __( 'Analytics settings saved.', 'aegis' ) );
+		$response = array( 'message' => __( 'Analytics settings saved.', 'aegis-dash' ) );
 
 		if ( $warnings ) {
 			$response['warnings'] = $warnings;
-			$response['message']  = __( 'Analytics settings saved with warnings.', 'aegis' );
+			$response['message']  = __( 'Analytics settings saved with warnings.', 'aegis-dash' );
 		}
 
 		wp_send_json_success( $response );

@@ -60,40 +60,40 @@
 	var boolFields = [ 'user_status', 'user_role', 'user_capability', 'wp_fusion_tag', 'wp_fusion_list', 'wp_fusion_logged_in' ];
 
 	var fieldOptions = [
-		{ value: 'post_type', label: __( 'Page / Post Type', 'aegis' ) },
+		{ value: 'post_type', label: __( 'Page / Post Type', 'aegis-dash' ) },
 	];
 
 	if ( isEnabled( 'user', 'user_status' ) ) {
-		fieldOptions.push( { value: 'user_status', label: __( 'User / Logged-in', 'aegis' ) } );
+		fieldOptions.push( { value: 'user_status', label: __( 'User / Logged-in', 'aegis-dash' ) } );
 	}
 	if ( isEnabled( 'user', 'user_role' ) ) {
-		fieldOptions.push( { value: 'user_role', label: __( 'User Role', 'aegis' ) } );
+		fieldOptions.push( { value: 'user_role', label: __( 'User Role', 'aegis-dash' ) } );
 	}
 	if ( isEnabled( 'user', 'user_capability' ) ) {
-		fieldOptions.push( { value: 'user_capability', label: __( 'User Capability', 'aegis' ) } );
+		fieldOptions.push( { value: 'user_capability', label: __( 'User Capability', 'aegis-dash' ) } );
 	}
 	if ( isEnabled( 'pro_conditions', 'advanced_location' ) ) {
-		fieldOptions.push( { value: 'page_url', label: __( 'Page / URL', 'aegis' ) } );
+		fieldOptions.push( { value: 'page_url', label: __( 'Page / URL', 'aegis-dash' ) } );
 	}
 	if ( isEnabled( 'visibility', 'query_string' ) ) {
-		fieldOptions.push( { value: 'query_string', label: __( 'Query Parameter', 'aegis' ) } );
+		fieldOptions.push( { value: 'query_string', label: __( 'Query Parameter', 'aegis-dash' ) } );
 	}
 	if ( isEnabled( 'wp_fusion', 'tags' ) ) {
-		fieldOptions.push( { value: 'wp_fusion_tag', label: __( 'WP Fusion Tag', 'aegis' ) } );
+		fieldOptions.push( { value: 'wp_fusion_tag', label: __( 'WP Fusion Tag', 'aegis-dash' ) } );
 	}
 	if ( isEnabled( 'wp_fusion', 'lists' ) ) {
-		fieldOptions.push( { value: 'wp_fusion_list', label: __( 'WP Fusion List', 'aegis' ) } );
+		fieldOptions.push( { value: 'wp_fusion_list', label: __( 'WP Fusion List', 'aegis-dash' ) } );
 	}
 	if ( isEnabled( 'wp_fusion', 'tags' ) || isEnabled( 'wp_fusion', 'lists' ) ) {
-		fieldOptions.push( { value: 'wp_fusion_logged_in', label: __( 'WP Fusion Logged-in (CRM)', 'aegis' ) } );
+		fieldOptions.push( { value: 'wp_fusion_logged_in', label: __( 'WP Fusion Logged-in (CRM)', 'aegis-dash' ) } );
 	}
 
 	var operatorOptions = [
-		{ value: 'is', label: __( 'Equal', 'aegis' ) },
-		{ value: 'isNot', label: __( 'Is not', 'aegis' ) },
-		{ value: 'contains', label: __( 'Includes', 'aegis' ) },
-		{ value: 'notContains', label: __( "Doesn't contain", 'aegis' ) },
-		{ value: 'startsWith', label: __( 'Starts with', 'aegis' ) },
+		{ value: 'is', label: __( 'Equal', 'aegis-dash' ) },
+		{ value: 'isNot', label: __( 'Is not', 'aegis-dash' ) },
+		{ value: 'contains', label: __( 'Includes', 'aegis-dash' ) },
+		{ value: 'notContains', label: __( "Doesn't contain", 'aegis-dash' ) },
+		{ value: 'startsWith', label: __( 'Starts with', 'aegis-dash' ) },
 	];
 
 	var boolOperatorOptions = operatorOptions.filter( function ( o ) {
@@ -129,7 +129,7 @@
 				value: value,
 				label: sprintf(
 					/* translators: %s: saved WP Fusion tag or list ID */
-					__( '%s (saved)', 'aegis' ),
+					__( '%s (saved)', 'aegis-dash' ),
 					value
 				),
 			} );
@@ -176,14 +176,14 @@
 				onClick: function () {
 					body.classList.toggle( 'hidden' );
 				},
-			}, __( 'Advanced Conditional Logic', 'aegis' ) );
+			}, __( 'Advanced Conditional Logic', 'aegis-dash' ) );
 			mount.appendChild( headerBtn );
 		}
 
 		mount.appendChild( body );
 
 		var enableRow = el( 'div', { className: 'aegis-smart-conditions-enable' } );
-		enableRow.appendChild( el( 'span', null, __( 'Enable Conditional Logic', 'aegis' ) ) );
+		enableRow.appendChild( el( 'span', null, __( 'Enable Conditional Logic', 'aegis-dash' ) ) );
 		var enableWrap = el( 'label', { className: 'aegis-toggle' } );
 		var enableToggle = el( 'input', { type: 'checkbox' } );
 		enableToggle.checked = !! conditions.smartLogic.enabled;
@@ -205,8 +205,8 @@
 		var actionRow = el( 'div', { className: 'aegis-smart-logic-action' } );
 		var actionSelect = el( 'select' );
 		[
-			{ value: 'show', label: __( 'Show', 'aegis' ) },
-			{ value: 'hide', label: __( 'Hide', 'aegis' ) },
+			{ value: 'show', label: __( 'Show', 'aegis-dash' ) },
+			{ value: 'hide', label: __( 'Hide', 'aegis-dash' ) },
 		].forEach( function ( opt ) {
 			var o = el( 'option', { value: opt.value }, opt.label );
 			if ( opt.value === conditions.smartLogic.action ) {
@@ -219,7 +219,7 @@
 			sync();
 		} );
 		actionRow.appendChild( actionSelect );
-		actionRow.appendChild( document.createTextNode( ' ' + __( 'this snippet if', 'aegis' ) ) );
+		actionRow.appendChild( document.createTextNode( ' ' + __( 'this snippet if', 'aegis-dash' ) ) );
 		builder.appendChild( actionRow );
 
 		var groupsWrap = el( 'div', { className: 'aegis-smart-groups' } );
@@ -236,8 +236,8 @@
 			if ( field === 'user_status' ) {
 				input = el( 'select' );
 				[
-					{ value: 'logged-in', label: __( 'Logged in', 'aegis' ) },
-					{ value: 'logged-out', label: __( 'Logged out', 'aegis' ) },
+					{ value: 'logged-in', label: __( 'Logged in', 'aegis-dash' ) },
+					{ value: 'logged-out', label: __( 'Logged out', 'aegis-dash' ) },
 				].forEach( function ( opt ) {
 					var o = el( 'option', { value: opt.value }, opt.label );
 					var current = String( rule.value );
@@ -250,7 +250,7 @@
 				var roleList = clConfig.roles || [];
 				if ( roleList.length ) {
 					input = el( 'select' );
-					input.appendChild( el( 'option', { value: '' }, __( 'Select role', 'aegis' ) ) );
+					input.appendChild( el( 'option', { value: '' }, __( 'Select role', 'aegis-dash' ) ) );
 					roleList.forEach( function ( role ) {
 						var value = role.value || role;
 						var label = role.label || value;
@@ -264,7 +264,7 @@
 					input = el( 'input', {
 						type: 'text',
 						value: rule.value || '',
-						placeholder: __( 'administrator, editor', 'aegis' ),
+						placeholder: __( 'administrator, editor', 'aegis-dash' ),
 					} );
 				}
 			} else if ( field === 'wp_fusion_tag' || field === 'wp_fusion_list' ) {
@@ -276,7 +276,7 @@
 					fusionSelectOptions(
 						fusionChoices,
 						rule.value,
-						field === 'wp_fusion_list' ? __( 'Select list', 'aegis' ) : __( 'Select tag', 'aegis' )
+						field === 'wp_fusion_list' ? __( 'Select list', 'aegis-dash' ) : __( 'Select tag', 'aegis-dash' )
 					).forEach( function ( choice ) {
 						var o = el( 'option', { value: choice.value }, choice.label );
 						if ( String( rule.value || '' ) === String( choice.value ) ) {
@@ -288,15 +288,15 @@
 					input = el( 'input', {
 						type: 'text',
 						value: rule.value || '',
-						placeholder: field === 'wp_fusion_list' ? __( 'List ID or slug', 'aegis' ) : __( 'Tag ID or slug', 'aegis' ),
+						placeholder: field === 'wp_fusion_list' ? __( 'List ID or slug', 'aegis-dash' ) : __( 'Tag ID or slug', 'aegis-dash' ),
 					} );
 				}
 			} else {
-				var placeholder = __( 'Value', 'aegis' );
+				var placeholder = __( 'Value', 'aegis-dash' );
 				if ( field === 'post_type' ) {
-					placeholder = __( 'post, page, product', 'aegis' );
+					placeholder = __( 'post, page, product', 'aegis-dash' );
 				} else if ( field === 'user_capability' ) {
-					placeholder = __( 'edit_posts', 'aegis' );
+					placeholder = __( 'edit_posts', 'aegis-dash' );
 				}
 
 				input = el( 'input', {
@@ -323,7 +323,7 @@
 			groupsWrap.innerHTML = '';
 			conditions.smartLogic.groups.forEach( function ( group, groupIdx ) {
 				if ( groupIdx > 0 ) {
-					groupsWrap.appendChild( el( 'div', { className: 'aegis-smart-group-or' }, __( 'OR', 'aegis' ) ) );
+					groupsWrap.appendChild( el( 'div', { className: 'aegis-smart-group-or' }, __( 'OR', 'aegis-dash' ) ) );
 				}
 
 				var groupEl = el( 'div', { className: 'aegis-smart-group' } );
@@ -376,7 +376,7 @@
 					var removeBtn = el( 'button', {
 						type: 'button',
 						className: 'aegis-smart-rule-remove',
-						title: __( 'Remove', 'aegis' ),
+						title: __( 'Remove', 'aegis-dash' ),
 						onClick: function () {
 							group.rules.splice( ruleIdx, 1 );
 							renderGroups();
@@ -396,7 +396,7 @@
 						renderGroups();
 						sync();
 					},
-				}, __( '+ And', 'aegis' ) );
+				}, __( '+ And', 'aegis-dash' ) );
 				actions.appendChild( addRule );
 				groupEl.appendChild( actions );
 				groupsWrap.appendChild( groupEl );
@@ -416,7 +416,7 @@
 				renderGroups();
 				sync();
 			},
-		}, __( '+ Add new group', 'aegis' ) );
+		}, __( '+ Add new group', 'aegis-dash' ) );
 		builder.appendChild( addGroup );
 
 		sync();
@@ -426,7 +426,7 @@
 		var tags = Array.isArray( initialTags ) ? initialTags.slice() : [];
 
 		container.className = 'aegis-tag-chips';
-		var input = el( 'input', { type: 'text', className: 'aegis-tag-chips-input', placeholder: __( 'Add tag...', 'aegis' ) } );
+		var input = el( 'input', { type: 'text', className: 'aegis-tag-chips-input', placeholder: __( 'Add tag...', 'aegis-dash' ) } );
 
 		function render() {
 			container.innerHTML = '';

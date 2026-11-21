@@ -26,12 +26,16 @@ When delegation is enabled for an active SEO plugin:
 
 ## How It Works
 
+![The SEO section of Aegis → Integrations with the detected SEO plugin and its schema delegation toggles.](../screenshots/seo-schema-delegation.png)
+
+*Schema delegation settings.*
+
 1. Enable the SEO plugin integration at **Aegis → Integrations → SEO** (Rank Math, Yoast SEO, All in One SEO, or SEOPress). Schema extras stay locked until that plugin is active **and** its integration is on.
 2. Enable schema delegation toggles under that plugin (FAQ, Event, Local Business, Video; Video Sitemap needs **Pro**). The `seo_*` keys are shared: the same extras appear under each installed SEO plugin, and runtime uses the currently active SEO plugin plus its integration toggle.
 3. When delegation is active, the plugin SEO Manager suppresses duplicate schema from Aegis blocks.
 4. The active SEO plugin becomes the canonical schema source.
 
-Co-Authors Plus **Author Schema** (`cap_author_schema` on **Integrations → Content**) is separate. It is off by default and skipped by Enable All. Turn it on only if you want Aegis to emit Person JSON-LD for co-authors; leave it off when Yoast, Rank Math, or another SEO plugin already outputs author schema.
+Co-Authors Plus **Author Schema** (`cap_author_schema` on **Integrations → Content**) is separate. It is off by default and skipped by **Enable All**. Turn it on only if you want Aegis to emit Person JSON-LD for co-authors; leave it off when Yoast, Rank Math, or another SEO plugin already outputs author schema.
 
 ## Breadcrumbs
 
@@ -53,7 +57,7 @@ Each SEO adapter exposes a filter hook to allow custom modification of schema da
 
 ## Video Schema
 
-Basic video schema is handled by the free plugin `Aegis\Plugin\Blocks\VideoSchema`. Video sitemap adapters require **Aegis Pro**. See [Video Stack](../../../aegis-pro/docs/features/video-stack.md).
+The **Video Sitemap** and **Video Schema** rows under each SEO plugin are drawn by Aegis Video (`aegis_seo_integration_rows` action) and save to the same `seo_video_*` keys; without Aegis Video they are hidden and read as off. Basic video schema comes from the **Aegis Video** add-on (**Schema Markup** under **Aegis → Video → Settings**). It still steps aside when an SEO plugin handles Video schema here. Video sitemap adapters require **Aegis Pro** and Aegis Video. See [Video Stack](../../../aegis-pro/docs/features/video-stack.md).
 
 ## Next Steps
 

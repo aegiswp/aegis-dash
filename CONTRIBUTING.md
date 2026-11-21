@@ -1,13 +1,13 @@
 # Contributing to the Aegis Plugin
 
-Thank you for your interest in contributing to the Aegis free WordPress plugin ([github.com/aegiswp/plugin](https://github.com/aegiswp/plugin)).
+Thank you for your interest in contributing to the Aegis free WordPress plugin ([github.com/aegiswp/aegis-dash](https://github.com/aegiswp/aegis-dash)).
 
 ## Development Setup
 
-1. Clone the repository into `wp-content/plugins/aegis` (or symlink it there):
+1. Clone the repository into `wp-content/plugins/aegis-dash` (or symlink it there):
 
 ```bash
-git clone https://github.com/aegiswp/plugin.git
+git clone https://github.com/aegiswp/aegis-dash.git
 cd plugin
 ```
 
@@ -54,7 +54,7 @@ Use the PR template. Include testing notes (WordPress, PHP, browser) and confirm
 
 ## Related Repositories
 
-- Theme: [aegiswp/theme](https://github.com/aegiswp/theme)
+- Theme: [aegiswp/aegis](https://github.com/aegiswp/aegis)
 - Pro: [aegiswp/pro](https://github.com/aegiswp/pro)
 
 ## License

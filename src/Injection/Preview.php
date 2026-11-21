@@ -139,7 +139,7 @@ final class Preview {
 		$label = esc_html(
 			sprintf(
 				/* translators: %s: number of active hook patterns and snippets */
-				_n( '%s Position', '%s Positions', $total, 'aegis' ),
+				_n( '%s Position', '%s Positions', $total, 'aegis-dash' ),
 				number_format_i18n( $total )
 			)
 		);
@@ -150,7 +150,7 @@ final class Preview {
 				'title' => $icon . '<span class="ab-label">' . $label . '</span>',
 				'href'  => admin_url( 'admin.php?page=aegis-snippets' ),
 				'meta'  => array(
-					'title' => _n( 'Aegis Position', 'Aegis Positions', $total, 'aegis' ),
+					'title' => _n( 'Aegis Position', 'Aegis Positions', $total, 'aegis-dash' ),
 				),
 			)
 		);
@@ -158,18 +158,18 @@ final class Preview {
 		$hooks_title = esc_html(
 			sprintf(
 				/* translators: %s: number of active hook patterns */
-				_n( '%s Hook', '%s Hooks', $hook_count, 'aegis' ),
+				_n( '%s Hook', '%s Hooks', $hook_count, 'aegis-dash' ),
 				number_format_i18n( $hook_count )
 			)
-		) . ' (' . esc_html( $hooks_on ? __( 'On', 'aegis' ) : __( 'Off', 'aegis' ) ) . ')';
+		) . ' (' . esc_html( $hooks_on ? __( 'On', 'aegis-dash' ) : __( 'Off', 'aegis-dash' ) ) . ')';
 
 		$snippets_title = esc_html(
 			sprintf(
 				/* translators: %s: number of active snippets */
-				_n( '%s Snippet', '%s Snippets', $snippet_count, 'aegis' ),
+				_n( '%s Snippet', '%s Snippets', $snippet_count, 'aegis-dash' ),
 				number_format_i18n( $snippet_count )
 			)
-		) . ' (' . esc_html( $snippets_on ? __( 'On', 'aegis' ) : __( 'Off', 'aegis' ) ) . ')';
+		) . ' (' . esc_html( $snippets_on ? __( 'On', 'aegis-dash' ) : __( 'Off', 'aegis-dash' ) ) . ')';
 
 		$admin_bar->add_node(
 			array(
@@ -179,8 +179,8 @@ final class Preview {
 				'href'   => $this->toggle_url( 'hooks' ),
 				'meta'   => array(
 					'title' => $hooks_on
-						? __( 'Hide hook positions', 'aegis' )
-						: __( 'Show hook positions', 'aegis' ),
+						? __( 'Hide hook positions', 'aegis-dash' )
+						: __( 'Show hook positions', 'aegis-dash' ),
 				),
 			)
 		);
@@ -193,8 +193,8 @@ final class Preview {
 				'href'   => $this->toggle_url( 'snippets' ),
 				'meta'   => array(
 					'title' => $snippets_on
-						? __( 'Hide snippet positions', 'aegis' )
-						: __( 'Show snippet positions', 'aegis' ),
+						? __( 'Hide snippet positions', 'aegis-dash' )
+						: __( 'Show snippet positions', 'aegis-dash' ),
 				),
 			)
 		);
@@ -214,7 +214,7 @@ final class Preview {
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( wp_unslash( (string) $_GET['_wpnonce'] ), 'aegis_preview_toggle' ) ) {
+		if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( (string) $_GET['_wpnonce'] ) ), 'aegis_preview_toggle' ) ) {
 			return;
 		}
 
@@ -301,7 +301,7 @@ final class Preview {
 			add_action(
 				'wp_body_open',
 				function () use ( $hooks_on, $snippets_on ): void {
-					echo $this->build_marker_html( 'wp_head', __( 'Document head', 'aegis' ), $hooks_on, $snippets_on ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo $this->build_marker_html( 'wp_head', __( 'Document head', 'aegis-dash' ), $hooks_on, $snippets_on ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				},
 				0
 			);
@@ -311,7 +311,7 @@ final class Preview {
 			add_action(
 				'wp_footer',
 				function () use ( $hooks_on, $snippets_on ): void {
-					echo $this->build_marker_html( 'wp_enqueue_scripts', __( 'Enqueue scripts (CSS/JS snippets)', 'aegis' ), $hooks_on, $snippets_on ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo $this->build_marker_html( 'wp_enqueue_scripts', __( 'Enqueue scripts (CSS/JS snippets)', 'aegis-dash' ), $hooks_on, $snippets_on ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				},
 				0
 			);
@@ -381,7 +381,7 @@ final class Preview {
 			$meta_parts[] = esc_html(
 				sprintf(
 					/* translators: %d: number of hook patterns */
-					_n( '%d hook', '%d hooks', $hook_count, 'aegis' ),
+					_n( '%d hook', '%d hooks', $hook_count, 'aegis-dash' ),
 					$hook_count
 				)
 			);
@@ -391,7 +391,7 @@ final class Preview {
 			$meta_parts[] = esc_html(
 				sprintf(
 					/* translators: %d: number of snippets */
-					_n( '%d snippet', '%d snippets', $snippet_count, 'aegis' ),
+					_n( '%d snippet', '%d snippets', $snippet_count, 'aegis-dash' ),
 					$snippet_count
 				)
 			);

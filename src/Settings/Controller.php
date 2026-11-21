@@ -48,11 +48,11 @@ final class Controller {
 	 */
 	public function ajax_save_general_settings(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
 		}
 
 		$settings  = isset( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
@@ -63,7 +63,7 @@ final class Controller {
 		$remove_data = isset( $_POST['removeData'] ) && '1' === (string) wp_unslash( $_POST['removeData'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		Uninstall::set_remove_data( $remove_data );
 
-		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'aegis' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'aegis-dash' ) ) );
 	}
 
 	/**
@@ -73,11 +73,11 @@ final class Controller {
 	 */
 	public function ajax_export_settings(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
 		}
 
 		wp_send_json_success(
@@ -87,6 +87,7 @@ final class Controller {
 				'blocks'            => Repository::get_block_settings(),
 				'general'           => Repository::get_general_settings(),
 				'analytics'         => AnalyticsSettings::get_settings(),
+				'core_tuning'       => \Aegis\Plugin\Performance\CoreTuning::get(),
 				'version'           => '1.0.0',
 				'exported_at'       => current_time( 'mysql' ),
 			)
@@ -100,18 +101,19 @@ final class Controller {
 	 */
 	public function ajax_import_settings(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
 		}
 
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- JSON text: decoded, then each section is sanitized before it is saved.
 		$settings_json = isset( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : '';
 		$settings      = json_decode( $settings_json, true );
 
 		if ( ! is_array( $settings ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid settings data.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid settings data.', 'aegis-dash' ) ) );
 		}
 
 		if ( isset( $settings['conditional_logic'] ) && is_array( $settings['conditional_logic'] ) ) {
@@ -143,9 +145,13 @@ final class Controller {
 			AnalyticsSettings::save( $settings['analytics'] );
 		}
 
+		if ( isset( $settings['core_tuning'] ) && is_array( $settings['core_tuning'] ) ) {
+			\Aegis\Plugin\Performance\CoreTuning::save( $settings['core_tuning'] );
+		}
+
 		Repository::flush_cache();
 
-		wp_send_json_success( array( 'message' => __( 'Settings imported successfully.', 'aegis' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Settings imported successfully.', 'aegis-dash' ) ) );
 	}
 
 	/**
@@ -155,11 +161,11 @@ final class Controller {
 	 */
 	public function ajax_reset_settings(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
 		}
 
 		$group = isset( $_POST['group'] ) ? sanitize_text_field( wp_unslash( $_POST['group'] ) ) : '';
@@ -183,17 +189,18 @@ final class Controller {
 				break;
 			case 'performance':
 				BlocksSettings::reset_performance();
+				delete_option( \Aegis\Plugin\Performance\CoreTuning::OPTION );
 				break;
 			case 'general':
 				delete_option( GeneralSettings::OPTION );
 				break;
 			default:
-				wp_send_json_error( array( 'message' => __( 'Invalid settings group.', 'aegis' ) ) );
+				wp_send_json_error( array( 'message' => __( 'Invalid settings group.', 'aegis-dash' ) ) );
 		}
 
 		Repository::flush_cache();
 
-		wp_send_json_success( array( 'message' => __( 'Settings reset to defaults.', 'aegis' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Settings reset to defaults.', 'aegis-dash' ) ) );
 	}
 
 	/**
@@ -203,22 +210,22 @@ final class Controller {
 	 */
 	public function ajax_purge_data(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
 		}
 
 		$confirm = isset( $_POST['confirm'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['confirm'] ) ) : '';
 
 		if ( 'DELETE' !== $confirm ) {
-			wp_send_json_error( array( 'message' => __( 'Type DELETE to confirm.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Type DELETE to confirm.', 'aegis-dash' ) ) );
 		}
 
 		Uninstall::purge();
 
-		wp_send_json_success( array( 'message' => __( 'All Aegis data has been deleted.', 'aegis' ) ) );
+		wp_send_json_success( array( 'message' => __( 'All Aegis data has been deleted.', 'aegis-dash' ) ) );
 	}
 
 	/**
@@ -228,18 +235,25 @@ final class Controller {
 	 */
 	public function ajax_save_performance(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
 		}
 
 		$settings = isset( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		BlocksSettings::save_performance( is_array( $settings ) ? $settings : array() );
+
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$tuning = isset( $_POST['tuning'] ) ? wp_unslash( $_POST['tuning'] ) : array();
+
+		if ( is_array( $tuning ) && array() !== $tuning ) {
+			\Aegis\Plugin\Performance\CoreTuning::save( $tuning );
+		}
 		Repository::flush_cache();
 
-		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'aegis' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'aegis-dash' ) ) );
 	}
 
 	/**

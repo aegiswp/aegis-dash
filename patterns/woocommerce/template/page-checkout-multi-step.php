@@ -6,6 +6,10 @@
  * Template Types: page-checkout-multi-step
  * Inserter: false
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->
@@ -17,7 +21,7 @@
 	<!-- wp:woocommerce/breadcrumbs /-->
 
 	<!-- wp:heading {"textAlign":"center","level":1,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|sm"}}},"fontSize":"36"} -->
-	<h1 class="wp-block-heading has-text-align-center has-36-font-size" style="margin-bottom:var(--wp--preset--spacing--sm)"><?php echo esc_html__( 'Checkout', 'aegis' ); ?></h1>
+	<h1 class="wp-block-heading has-text-align-center has-36-font-size" style="margin-bottom:var(--wp--preset--spacing--sm)"><?php echo esc_html__( 'Checkout', 'aegis-dash' ); ?></h1>
 	<!-- /wp:heading -->
 
 	<!-- wp:group {"align":"wide","className":"aegis-checkout-steps","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|md"}}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center"}} -->
@@ -29,7 +33,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"fontSize":"14"} -->
-			<p class="has-14-font-size"><?php echo esc_html__( 'Shipping', 'aegis' ); ?></p>
+			<p class="has-14-font-size"><?php echo esc_html__( 'Shipping', 'aegis-dash' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -45,7 +49,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"fontSize":"14"} -->
-			<p class="has-14-font-size"><?php echo esc_html__( 'Payment', 'aegis' ); ?></p>
+			<p class="has-14-font-size"><?php echo esc_html__( 'Payment', 'aegis-dash' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -61,7 +65,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"fontSize":"14"} -->
-			<p class="has-14-font-size"><?php echo esc_html__( 'Review', 'aegis' ); ?></p>
+			<p class="has-14-font-size"><?php echo esc_html__( 'Review', 'aegis-dash' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -129,7 +133,7 @@
 		<!-- wp:buttons -->
 		<div class="wp-block-buttons">
 			<!-- wp:button {"className":"is-style-outline aegis-checkout-prev","style":{"display":{"all":"none"}}} -->
-<div class="wp-block-button is-style-outline aegis-checkout-prev"><a class="wp-block-button__link wp-element-button" href="#"><?php echo esc_html__( '← Previous Step', 'aegis' ); ?></a></div>
+<div class="wp-block-button is-style-outline aegis-checkout-prev"><a class="wp-block-button__link wp-element-button" href="#"><?php echo esc_html__( '← Previous Step', 'aegis-dash' ); ?></a></div>
 <!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->
@@ -137,7 +141,7 @@
 		<!-- wp:buttons -->
 		<div class="wp-block-buttons">
 			<!-- wp:button {"className":"aegis-checkout-next"} -->
-<div class="wp-block-button aegis-checkout-next"><a class="wp-block-button__link wp-element-button" href="#"><?php echo esc_html__( 'Continue to Payment →', 'aegis' ); ?></a></div>
+<div class="wp-block-button aegis-checkout-next"><a class="wp-block-button__link wp-element-button" href="#"><?php echo esc_html__( 'Continue to Payment →', 'aegis-dash' ); ?></a></div>
 <!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->
@@ -147,7 +151,7 @@
 	<!-- wp:group {"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|md"}}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center"}} -->
 	<div class="wp-block-group alignwide" style="margin-top:var(--wp--preset--spacing--md)">
 		<!-- wp:paragraph {"align":"center","textColor":"neutral-600","fontSize":"14"} -->
-		<p class="aligncenter has-text-align-center has-neutral-600-color has-text-color has-14-font-size aligncenter">🔒 <?php echo esc_html__( 'Secure checkout powered by industry-standard encryption', 'aegis' ); ?></p>
+		<p class="aligncenter has-text-align-center has-neutral-600-color has-text-color has-14-font-size aligncenter">🔒 <?php echo esc_html__( 'Secure checkout powered by industry-standard encryption', 'aegis-dash' ); ?></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

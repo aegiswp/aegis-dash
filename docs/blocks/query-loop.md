@@ -58,6 +58,10 @@ Offset and sticky-post handling have no extra of their own. They apply whenever 
 
 ## Usage
 
+![A Query Loop block selected in the editor with the Aegis query options (query type, post type, order) in the block settings sidebar.](../screenshots/query-loop-editor.png)
+
+*Aegis options added to the Query Loop block.*
+
 1. Enable the extras you need at **Aegis → Blocks → Query Loop**.
 2. Insert a **Query Loop** block.
 3. Open the inspector panels that match those extras (Query Parameters, **Layout**, No Results, and Pro panels). Layout lives on the Query Loop inspector, not on the Display panel. Pro panels expose the full settings each module uses, not just an enable toggle.
@@ -77,5 +81,5 @@ Layout CSS (`query-layout.css`, class `aegis-query-layout`) loads on the fronten
 - [[block-variations]] — Variation and enhancement toggles
 - [Theme Block Variations](../../../../themes/aegis/docs/blocks/block-variations.md)
 - [Query Loop Pro](../../../aegis-pro/docs/features/query-loop-pro.md)
-- [Theme Related Posts](../../../../themes/aegis/docs/blocks/related-posts.md) — Theme `aegis/related-posts` (not Query Loop)
+- [Theme Related Posts](related-posts.md) — Theme `aegis/related-posts` (not Query Loop)
 - [Performance](../features/performance.md) — Query Loop Performance

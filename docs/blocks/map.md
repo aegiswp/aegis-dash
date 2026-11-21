@@ -18,6 +18,10 @@ The theme does not register this block. Enable it (or any Map extra) at **Aegis 
 
 **Aegis → Connectors → Google Maps**
 
+![Aegis → Connectors → Google Maps with the provider toggle and the Browser API Key and Server API Key fields.](../screenshots/connectors-google-maps.png)
+
+*Google Maps keys live in Aegis → Connectors.*
+
 | Setting | Purpose |
 |---------|---------|
 | Google Maps toggle | Enables Google as a Map block provider (Save Settings) |
@@ -68,6 +72,10 @@ Enable extras at **Aegis → Blocks → Map**. They are grouped by provider. The
 Pro inspector panels and frontend output follow these toggles. Schema markup is a free feature, not a Pro panel.
 
 ## Usage
+
+![A Map block in the editor showing an OpenStreetMap map with a marker, and the block settings for provider, address, latitude, longitude, zoom, and height.](../screenshots/map-editor.png)
+
+*Set the location and map options in the block settings.*
 
 1. Install and activate the **Aegis theme** and **Aegis plugin**.
 2. Enable the Map block extras you need at **Aegis → Blocks → Map**.

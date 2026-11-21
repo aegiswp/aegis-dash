@@ -10,6 +10,7 @@ declare( strict_types=1 );
 
 use Aegis\Plugin\Injection\LocationRegistry;
 use Aegis\Plugin\Injection\Preview;
+use Aegis\Plugin\Snippets\SafeModeBar;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -26,6 +27,7 @@ add_action(
 	'init',
 	static function (): void {
 		( new Preview() )->init();
+		( new SafeModeBar() )->init();
 	},
 	15
 );

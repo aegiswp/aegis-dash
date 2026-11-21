@@ -1,6 +1,6 @@
 <?php
 /**
- * General (media) settings repository.
+ * General settings repository.
  *
  * @package Aegis\Plugin\General
  * @since   1.0.0
@@ -28,14 +28,11 @@ final class Settings {
 	/**
 	 * Default values.
 	 *
+	 * Empty since SVG uploads were removed; the option and filters stay for add-ons.
+	 *
 	 * @var array<string, bool>
 	 */
-	public const DEFAULTS = array(
-		'svg_upload'           => false,
-		'svg_strip_colors'     => false,
-		'svg_strip_dimensions' => false,
-		'svg_strip_styles'     => false,
-	);
+	public const DEFAULTS = array();
 
 	/**
 	 * Settings cached for the current request.
@@ -83,14 +80,17 @@ final class Settings {
 	}
 
 	/**
-	 * Checks whether it is SVG upload enabled.
+	 * Whether SVG uploads are enabled.
+	 *
+	 * SVG uploads were removed, so this is always false. Kept so older
+	 * Aegis Pro releases that call it keep working.
+	 *
+	 * @deprecated 1.0.3
 	 *
 	 * @return bool
 	 */
 	public static function is_svg_upload_enabled(): bool {
-		$settings = self::get_settings();
-
-		return $settings['svg_upload'] ?? false;
+		return false;
 	}
 
 	/**

@@ -4,46 +4,37 @@ Copy-paste examples for every public hook in the Aegis plugin. Each snippet is a
 
 ## Where to Put Snippets
 
-Use a **child theme** of Aegis, so updates never overwrite your code. Create `wp-content/themes/aegis-child/` with:
+Add snippets through a plugin, not a theme's `functions.php`. Code in a plugin survives theme updates and keeps working if you switch themes.
 
-**style.css**
+### Aegis Code Snippets (recommended)
 
-```css
-/*
-Theme Name: Aegis Child
-Template:   aegis
-Version:    1.0.0
-*/
-```
+The free Aegis plugin has a built-in [Code Snippets](../features/code-snippets.md) screen:
 
-**functions.php**
+1. Go to **Aegis → Code Snippets → Settings** and turn on **PHP Enabled**.
+2. Add a snippet and choose the **Functions (PHP)** type.
+3. Paste the code, leave **Where to Run** on **Everywhere** (or pick **Frontend only** or **Admin only**), turn the snippet on, and save.
+
+Functions snippets run early on `init`. A snippet that hooks something WordPress or the theme runs before `init` (for example `after_setup_theme`) belongs in a site-specific plugin instead. If a snippet causes a fatal error, Safe Mode pauses snippets so you can fix it.
+
+### A Site-Specific Plugin
+
+Create `wp-content/plugins/my-site-snippets/my-site-snippets.php`:
 
 ```php
 <?php
+/**
+ * Plugin Name: My Site Snippets
+ * Description: Custom code for this site.
+ */
+
 defined( 'ABSPATH' ) || exit;
 
 // Paste snippets below.
 ```
 
-Activate **Aegis Child** at **Appearance → Themes**, then paste each snippet at the end of `functions.php`. You can also add them as PHP snippets on the plugin's **Aegis → Snippets** screen.
+Activate **My Site Snippets** under **Plugins**, then paste each snippet at the end of the file. Any other code snippets plugin works too.
 
 > Filters must **return** a value. Test on a staging site first.
-
----
-
-## Updates
-
-### Update the Plugin From a Fork or Mirror
-
-`aegis_plugin_update_repository` — the GitHub repository (`owner/name`) checked for plugin updates. Default: `aegiswp/plugin`.
-
-```php
-add_filter( 'aegis_plugin_update_repository', function ( string $repository ): string {
-	return 'my-agency/aegis-plugin';
-} );
-```
-
-The repository's latest release must include an `aegis.zip` asset.
 
 ---
 
@@ -85,19 +76,69 @@ add_action( 'aegis_admin_before_snippets_page', function (): void {
 } );
 ```
 
+### Build an Add-on Screen
+
+Add-ons such as Aegis Docs use these hooks to fit into the Aegis admin.
+
+Load your screen's styles and scripts on your own screen only (check the hook suffix or the `page` query argument), with `aegis-admin-ui` as a dependency for the shared kit. Aegis screens are normal page loads, so nothing else needs your files. Print the data your screen starts with into the page, for example as a `<script type="application/json">` block, so it draws without waiting for a REST request.
+
+The Aegis menu is organised as **Aegis → Plugins → [Plugin]**. Screens without a `plugin` key belong to Aegis Dash. To list your screen as a plugin of its own, add `'group' => 'add-ons'` to its `aegis_admin_tabs` entry (the tab becomes one link under **Plugins**). To group several screens under one plugin name, give each the same `'plugin' => 'your-plugin'` and register the name with the `aegis_admin_plugin_labels` filter (`key => label`).
+
+| Hook | Type | Arguments | Use |
+|------|------|-----------|-----|
+| `aegis_general_settings_sections` | action | `Renderer $renderer` | Print your own section inside the **Aegis → Settings** form, so it saves with the rest |
+| `aegis_admin_page_description` | filter | `string $description`, `string $tab_key` | The description under an admin tab's title |
+| `aegis_admin_settings_url` | filter | `string $url`, `string $page` | The **Settings** link in the top bar. Return an empty string for none |
+| `aegis_admin_docs_url` | filter | `string $url`, `string $page` | The **Documentation** link in the top bar. Default: https://www.atmostfear-entertainment.com/docs/aegis/plugin/aegis-dash/ |
+| `aegis_dashboard_addons` | filter | `array $addons` | Add a card to the Aegis dashboard. Each card: `label`, `icon` (dashicon slug), `status` (default `Active`), `tone` (`ok`, `warn`, `err`, `info`, or empty), `summary`, `url`, `action`, `settings_url` |
+
+```php
+add_filter( 'aegis_admin_docs_url', function ( string $url, string $page ): string {
+	return 'my-addon' === $page ? 'https://example.com/docs/my-addon/' : $url;
+}, 10, 2 );
+
+add_filter( 'aegis_dashboard_addons', function ( array $addons ): array {
+	$addons['my-addon'] = array(
+		'label'        => 'My Add-on',
+		'icon'         => 'admin-generic',
+		'summary'      => '3 items',
+		'url'          => admin_url( 'admin.php?page=my-addon' ),
+		'action'       => 'Open My Add-on',
+		'settings_url' => admin_url( 'admin.php?page=my-addon&tab=settings' ),
+	);
+	return $addons;
+} );
+```
+
 ### Extend the Conditionals and Connectors Screens
 
 `aegis_admin_conditionals_sections` adds markup after the Conditionals sections. `aegis_connectors_nav_items`, `aegis_connectors_maps_section`, and `aegis_connectors_analytics_section` add items to the Connectors sidebar and panels.
 
+These screens use the shared admin UI kit: a section list item is `.aegis-ui-subnav-item`, a panel is `.aegis-ui-section` (Aegis shows one at a time and adds `is-active`), and settings go in a card of rows (`.aegis-ui-card.aegis-ui-fields` holding `.aegis-ui-setting` rows). `Aegis\Plugin\Admin\UI::toggle()` prints a ready-made switch row.
+
 ```php
 add_action( 'aegis_connectors_nav_items', function (): void {
-	echo '<a href="#my-service" class="aegis-nav-item">My Service</a>';
+	echo '<a href="#my-service" class="aegis-ui-subnav-item"><span class="dashicons dashicons-cloud" aria-hidden="true"></span>My Service</a>';
 } );
 
 add_action( 'aegis_connectors_analytics_section', function (): void {
-	echo '<section id="my-service" class="aegis-settings-section"><h2>My Service</h2><p>Settings go here.</p></section>';
+	?>
+	<section id="my-service" class="aegis-ui-section">
+		<div class="aegis-ui-head">
+			<div class="aegis-ui-head-text">
+				<h2>My Service</h2>
+				<p>Settings go here.</p>
+			</div>
+		</div>
+		<div class="aegis-ui-card aegis-ui-fields">
+			<?php echo \Aegis\Plugin\Admin\UI::toggle( 'my_service[enabled]', true, 'Enable My Service', 'Load the tracking script on the front end.' ); ?>
+		</div>
+	</section>
+	<?php
 } );
 ```
+
+The old `aegis-nav-item`, `aegis-settings-section`, `aegis-settings-grid`, and `aegis-toggle-card` classes no longer have any styling or behaviour on these screens.
 
 ---
 
@@ -110,7 +151,7 @@ add_action( 'aegis_connectors_analytics_section', function (): void {
 ```php
 add_filter( 'aegis_injection_locations', function ( array $locations ): array {
 	$locations['theme']['my_theme_after_hero'] = array(
-		'label'    => 'After hero (child theme)',
+		'label'    => 'After hero (custom)',
 		'scope'    => 'frontend',
 		'requires' => null,
 	);
@@ -163,6 +204,30 @@ add_action( 'aegis_before_gform', function ( $form ): void {
 	}
 } );
 ```
+
+---
+
+## Snippet Library
+
+### Add Snippets to the Library
+
+`aegis_snippet_library` — the entries in the **Library** button of the snippet editor, each as `array( 'group', 'type', 'label', 'desc', 'code' )`. `type` is `php`, `content`, `css`, or `js`. Add an optional `requires` (`woocommerce`, `yoast`, `gravityforms`, `aegis-ads`, `aegis-docs`, `aegis-forms`, `aegis-pro`, or the name of a function or class) to show the entry only while that plugin is active.
+
+```php
+add_filter( 'aegis_snippet_library', function ( array $entries ): array {
+	$entries[] = array(
+		'group' => 'My Plugin',
+		'type'  => 'php',
+		'label' => 'Disable My Plugin Notices',
+		'desc'  => 'Hides the dashboard notices from My Plugin.',
+		'code'  => "<?php\nadd_filter( 'my_plugin_show_notices', '__return_false' );\n",
+	);
+
+	return $entries;
+} );
+```
+
+Add entries only while your plugin is active, so the group disappears with it.
 
 ---
 
@@ -254,7 +319,7 @@ add_action( 'aegis_uninstall_purge', function (): void {
 } );
 ```
 
-Because this runs during plugin deletion, put it in a plugin or mu-plugin rather than a child theme if you rely on it.
+Because this runs during plugin deletion, put it in a site-specific plugin or mu-plugin rather than a snippet or a theme if you rely on it.
 
 ---
 

@@ -10,6 +10,7 @@ declare( strict_types=1 );
 
 use Aegis\Plugin\Blocks\Settings;
 use Aegis\Plugin\Performance\AdminPage;
+use Aegis\Plugin\Performance\CoreTuning;
 use Aegis\Plugin\Performance\FrontendOptimizations;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -17,6 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 ( new FrontendOptimizations() )->init();
+( new CoreTuning() )->init();
 
 add_action(
 	'after_setup_theme',

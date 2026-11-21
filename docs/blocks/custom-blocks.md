@@ -1,28 +1,32 @@
-# Custom Blocks (Plugin)
+# Custom Blocks
 
-The Aegis plugin registers **Map** and **Modal** blocks only. Theme-owned blocks and `core/video` enhancements are handled elsewhere.
+Aegis Dash registers eight blocks: **Map** and **Modal**, and, since 1.1.0, **Countdown**, **Slider**, **Slide**, **Toggle**, **Toggle Content** and **Related Posts**, which used to be Aegis theme blocks. `core/video` is not a separate block: the theme framework enhances it and the Aegis Video add-on provides the player.
 
 ## Block Ownership
 
 | Block | Registered by | Notes |
 |-------|---------------|-------|
-| `aegis/map` | **Plugin** | Google Maps + OpenStreetMap fallback |
-| `aegis/modal` | **Plugin** | Popup/overlay dialogs |
-| `aegis/countdown`, `slider`, `slide`, `toggle`, `toggle-content`, `related-posts` | **Theme** | Six theme blocks — see [Theme Custom Blocks](../../../../themes/aegis/docs/blocks/custom-blocks.md) |
-| `core/video` | **WordPress core** | Enhanced by theme framework + plugin editor scripts (not a separate `aegis/video` block) |
+| `aegis/map` | **Aegis Dash** | Google Maps + OpenStreetMap fallback |
+| `aegis/modal` | **Aegis Dash** | Popup/overlay dialogs |
+| `aegis/countdown`, `slider`, `slide`, `toggle`, `toggle-content`, `related-posts` | **Aegis Dash** (since 1.1.0) | Moved from the theme; block names, markup, CSS classes and script handles are unchanged, so saved content keeps working. See [Countdown](countdown.md), [Slider and Slide](slider.md), [Toggle](toggle.md) and [Related Posts](related-posts.md) |
+| `core/video` | **WordPress core** | Enhanced by the theme framework; the Aegis Video add-on provides the player (not a separate `aegis/video` block) |
 
-The plugin does **not** register portable copies of theme blocks. Map and Modal require both the Aegis theme and this plugin.
+Aegis Dash registers the six moved blocks only when the theme has not already registered them (older theme releases), and only on the Aegis theme or a child theme.
 
 ## Feature Toggles
 
 Enable or disable block features at **Aegis → Blocks** (`admin.php?page=aegis-blocks`). Features are **off by default** on new installs.
+
+![Aegis → Blocks with a block's section expanded and its feature toggles switched on and off.](../screenshots/blocks-feature-toggles.png)
+
+*Turn block features on or off in Aegis → Blocks.*
 
 Parent block sections:
 
 | Section | Block / variation |
 |---------|-------------------|
 | Accordion | List variation |
-| Countdown | Countdown block (theme) |
+| Countdown | Countdown block — [Countdown](countdown.md) |
 | Counter | Paragraph variation |
 | Icon | Core Icon block (`core/icon`). Aegis collections register on the WordPress Icon library (WP 7.1+). There is no Image Icon variation. |
 | Lightbox | Core Image lightbox extras (grouped nav, zoom, thumbnails, swipe) — [Theme Lightbox](../../../../themes/aegis/docs/features/image-lightbox.md) |
@@ -32,10 +36,10 @@ Parent block sections:
 | Modal | Modal block (plugin) |
 | Newsletter | Search variation — [[newsletter]] |
 | Query Loop | Core query enhancement — [[query-loop]] |
-| Related Posts | Related Posts block (theme) — extras at **Aegis → Blocks → Related Posts**; see [Theme Related Posts](../../../../themes/aegis/docs/blocks/related-posts.md) |
-| Slider | Slider block (theme) — extras at **Aegis → Blocks → Slider**; see [Theme Slider](../../../../themes/aegis/docs/blocks/slider.md) |
+| Related Posts | Related Posts block — extras at **Aegis → Blocks → Related Posts**; see [Related Posts](related-posts.md) |
+| Slider | Slider and Slide blocks — extras at **Aegis → Blocks → Slider**; see [Slider and Slide](slider.md) |
 | SVG | Image variation (`is-style-svg` on `core/image`). Style registered in PHP. Extras at **Aegis → Blocks → SVG**. Paste markup in **SVG Settings**. Decorative icons use the Icon block, not this variation. |
-| Toggle | Toggle block (theme) |
+| Toggle | Toggle and Toggle Content blocks — [Toggle](toggle.md) |
 | Video | Core video enhancement |
 
 Each section includes sub-feature toggles. Items marked **Pro** require Aegis Pro.
@@ -66,7 +70,7 @@ Theme-owned (`aegis/slider` + `aegis/slide`). There is no parent Slider toggle: 
 
 Free extras: Slide, Fade, Navigation Arrows, Pagination Dots, Infinite Loop, Keyboard Navigation, Responsive Slides. Pro extras: Autoplay, Advanced Effects (fade), Thumbnails, Lightbox, Mousewheel, Aspect Ratio, Lazy Loading, Arrow Styles, Dot Styles.
 
-Splide registers as WordPress handles (`splide`, `splide-autoscroll`) so the view script can mount. Default **Slides Per Page** is 1; existing saved blocks keep their stored value. Full attributes and Pro vs Splide notes: [Theme Slider](../../../../themes/aegis/docs/blocks/slider.md).
+Splide registers as WordPress handles (`splide`, `splide-autoscroll`) so the view script can mount. Default **Slides Per Page** is 1; existing saved blocks keep their stored value. Full attributes and Pro vs Splide notes: [Slider and Slide](slider.md).
 
 ## Related Posts Block
 
@@ -83,15 +87,15 @@ Theme-owned (`aegis/related-posts`). There is no parent Related Posts toggle: en
 
 Heading, post count, columns, and display toggles stay available when the block is registered. Theme patterns `blog-related-posts-{grid,list,cards,minimal}` unregister when the block is implied off. Do not ship duplicate related-posts patterns from this plugin.
 
-Full attributes, query filter, and Pro vs Query Loop notes: [Theme Related Posts](../../../../themes/aegis/docs/blocks/related-posts.md).
+Full attributes, query filter, and Pro vs Query Loop notes: [Related Posts](related-posts.md).
 
 ## Countdown Block
 
-Theme-owned (`aegis/countdown`). There is no parent Countdown toggle: enabling any extra at **Aegis → Blocks → Countdown** implies the block.
+Plugin-owned (`aegis/countdown`). There is no parent Countdown toggle: enabling any extra at **Aegis → Blocks → Countdown** implies the block.
 
 Free extras: segment toggles, custom labels, separator, layout, expiry message, timezone, Schema.org Event. Pro extras: evergreen timer, animation styles, auto-restart, expiry actions, urgency styling.
 
-The datetime picker stays available when the block is registered. Full attributes: [Theme Countdown](../../../../themes/aegis/docs/blocks/countdown.md).
+The datetime picker stays available when the block is registered. Full attributes: [Theme Countdown](countdown.md).
 
 ## Compare Block
 
@@ -107,7 +111,7 @@ Theme-owned (`aegis/toggle` + `aegis/toggle-content`). There is no parent Toggle
 
 Free extras: pill, switch, and button switcher styles; alignment; custom labels. Pro extras: URL sync, state persistence, animations (fade, slide, flip, scale on click), nested toggles, conditional visibility.
 
-Pill and button styles follow Aegis light/dark tokens (page surface and theme button colors). The block is a two-view content switcher, not an accordion. Heading tag, icon type, FAQ schema, and allow-multiple were accordion leftovers and are removed. Full attributes: [Theme Toggle](../../../../themes/aegis/docs/blocks/toggle.md).
+Pill and button styles follow Aegis light/dark tokens (page surface and theme button colors). The block is a two-view content switcher, not an accordion. Heading tag, icon type, FAQ schema, and allow-multiple were accordion leftovers and are removed. Full attributes: [Theme Toggle](toggle.md).
 
 ## Next Steps
 
@@ -116,10 +120,10 @@ Pill and button styles follow Aegis light/dark tokens (page surface and theme bu
 - [[modal]] — Modal block details
 - [[marquee]] — Group Marquee variation
 - [[newsletter]] — Search Newsletter variation
-- [Theme Slider](../../../../themes/aegis/docs/blocks/slider.md) — Slider extras
-- [Theme Related Posts](../../../../themes/aegis/docs/blocks/related-posts.md) — Related Posts extras
-- [Theme Countdown](../../../../themes/aegis/docs/blocks/countdown.md) — Countdown extras
-- [Theme Toggle](../../../../themes/aegis/docs/blocks/toggle.md) — Toggle extras
+- [Slider and Slide](slider.md) — Slider extras
+- [Related Posts](related-posts.md) — Related Posts extras
+- [Theme Countdown](countdown.md) — Countdown extras
+- [Theme Toggle](toggle.md) — Toggle extras
 - [[modals]] — Modals admin tab
 - [[integrations-dashboard]] — Google Maps API keys
 - [Pro Blocks](../../../aegis-pro/docs/features/pro-blocks.md) — Compare extras

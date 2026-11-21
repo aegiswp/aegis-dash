@@ -6,13 +6,18 @@ The Aegis plugin includes a privacy-first analytics framework that supports mult
 
 Analytics settings are in the WordPress admin:
 
+![Aegis → Connectors with the Google Analytics section open, showing the Measurement ID field and the IP anonymization toggle.](../screenshots/connectors-google-analytics.png)
+
+*Analytics providers are set up in Aegis → Connectors.*
+
 1. Navigate to **Aegis → Connectors**.
 2. Open the provider tab (**Google Analytics**, **Tag Manager**, **Clarity**, **Plausible**, **Fathom**, **Matomo**, or **Meta Pixel**).
 3. Enable the provider and enter credentials.
 4. Configure shared consent options on **Privacy**.
 5. Save your settings.
 
-> **Note:** Analytics is not configured under Appearance → Editor → Styles. All analytics settings live on the plugin Connectors screen.
+> [!NOTE]
+> Analytics is not configured under Appearance → Editor → Styles. All analytics settings live on the plugin Connectors screen.
 
 ## Supported Providers
 
@@ -32,6 +37,10 @@ Analytics settings are in the WordPress admin:
 ## Privacy Settings
 
 Shared options on the Connectors **Privacy** tab (`#privacy`):
+
+![The Privacy section of Aegis → Connectors with the consent and Do Not Track toggles.](../screenshots/analytics-privacy.png)
+
+*Privacy settings apply to every analytics provider.*
 
 | Setting | Description |
 |---------|-------------|
@@ -147,7 +156,7 @@ With **Debug Mode** (Pro) on, admins also see console lines listing providers wi
 
 ## Export and reset
 
-Provider settings live in `aegis_analytics` and are included in the global settings export. **Reset Defaults** on **Aegis → Connectors** clears analytics along with BunnyCDN/Maps connector toggles and credentials — see [[connectors]] and [[general-settings]].
+Provider settings live in `aegis_analytics` and are included in the global settings export. **Tools → Reset defaults** on **Aegis → Connectors** clears analytics along with BunnyCDN/Maps connector toggles and credentials — see [[connectors]] and [[general-settings]].
 
 ## Next Steps
 

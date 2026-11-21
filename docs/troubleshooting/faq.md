@@ -28,11 +28,11 @@ No. The free plugin includes Map and Modal blocks, integration toggles, code sni
 
 ### Where do I configure analytics?
 
-**Aegis → Connectors** — one tab per provider (Google Analytics, Tag Manager, Clarity, Plausible, Fathom, Matomo, Meta Pixel). Shared consent settings (**Consent Mode v2**, Require Consent, DNT/GPC, Complianz, local scripts, Debug Mode) are on **Privacy**. Debug Mode (Pro) lists valid providers plus privacy state and bypasses DNT/GPC for that admin. Settings export with the global bundle (`analytics`); **Reset Defaults** on Connectors clears them with other connector credentials.
+**Aegis → Connectors** — one tab per provider (Google Analytics, Tag Manager, Clarity, Plausible, Fathom, Matomo, Meta Pixel). Shared consent settings (**Consent Mode v2**, Require Consent, DNT/GPC, Complianz, local scripts, Debug Mode) are on **Privacy**. Debug Mode (Pro) lists valid providers plus privacy state and bypasses DNT/GPC for that admin. Settings export with the global bundle (`analytics`); **Tools → Reset defaults** on Connectors clears them with other connector credentials.
 
-### Where are SVG upload settings?
+### Can I upload SVG files?
 
-**Aegis → Settings** — not under Blocks (Blocks has a separate SVG Image variation toggle). Decorative icons use **Aegis → Blocks → Icon** on the WordPress Icon block (`core/icon`), not an Image Icon variation.
+No. Aegis does not allow SVG uploads to the Media Library, because an SVG file can contain scripts. Paste SVG markup into the **SVG** Image variation (**Aegis → Blocks → SVG**) instead. Decorative icons use **Aegis → Blocks → Icon** on the WordPress Icon block (`core/icon`), not an Image Icon variation.
 
 ### Where is WP Fusion configured?
 
@@ -130,7 +130,7 @@ See [Performance](../features/performance.md) for details. Pro per-block Query L
 
 ### Are performance toggles included in export?
 
-Yes. They are stored in the `blocks` group of the global export bundle — see [General Settings](../features/general-settings.md). When Pro is inactive, `perf_remove_emoji` and `query_loop_performance` export as off (same Pro gates as reads/saves).
+Yes. They are stored in the `blocks` group of the global export bundle — see [General Settings](../features/general-settings.md). When Pro is inactive, `query_loop_performance` exports as off (same Pro gates as reads/saves).
 
 ## Data and Privacy
 

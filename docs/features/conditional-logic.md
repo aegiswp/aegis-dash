@@ -6,6 +6,10 @@ The Aegis plugin provides conditional logic that controls block visibility and p
 
 Core visibility settings are at **Aegis → Conditionals** (`admin.php?page=aegis-settings`). Turning an extra on shows its controls in the block editor (Visibility extras in the **Visibility** panel, Image Source extras in **Image Source (Pro)** on Featured Image). Turning it off hides the inspector and ignores saved rules of that type.
 
+![Aegis → Conditionals with the condition types Visibility, Accessibility, User, Schedule, and Image Source, each with its toggles.](../screenshots/conditionals.png)
+
+*Choose which condition types are available in Aegis → Conditionals.*
+
 Plugin-specific extras are **not** on this page. They sit under the matching plugin on **Aegis → Integrations**. Smart Logic **Page / Post Type** has no extra (always available). Visibility Presets are **Aegis → Presets** (Pro).
 
 | Screen | What it gates |
@@ -103,11 +107,15 @@ Plugin-specific condition defaults (WooCommerce, EDD, AffiliateWP, LMS, Fluent F
 
 Saved preset libraries live at **Aegis → Presets** (Pro). See [[visibility-presets]].
 
-The toolbar supports **Export**, **Import**, and **Reset Defaults** for conditionals settings.
+**Tools** at the top right has **Export**, **Import**, and **Reset Defaults** for conditionals settings.
 
 ## Block Editor Conditions
 
 Anyone who can edit posts can edit conditions. There is no separate role allow-list.
+
+![A Group block selected in the editor with the Aegis visibility conditions in the sidebar: Lockdown, user status, user role and capability rules, and the schedule. Numbered callouts: 1 The Aegis visibility conditions panel.](../screenshots/block-conditions.png)
+
+*Add conditions to any block from its settings sidebar.*
 
 1. Select any block.
 2. In the block settings sidebar, open **Visibility**.

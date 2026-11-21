@@ -1,6 +1,6 @@
 {
   "name": "aegis-plugin",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Aegis — companion plugin for the Aegis block theme",
   "author": "Atmostfear Entertainment",
@@ -11,13 +11,13 @@
     "Block Theme",
     "Aegis"
   ],
-  "homepage": "https://github.com/aegiswp/plugin#readme",
+  "homepage": "https://github.com/aegiswp/aegis-dash#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aegiswp/plugin.git"
+    "url": "git+https://github.com/aegiswp/aegis-dash.git"
   },
   "bugs": {
-    "url": "https://github.com/aegiswp/plugin/issues"
+    "url": "https://github.com/aegiswp/aegis-dash/issues"
   },
   "engines": {
     "node": ">=22.13.0",
@@ -32,24 +32,31 @@
     "@wordpress/blocks": "^16.2.0",
     "@wordpress/components": "^42.0.0",
     "@wordpress/compose": "^8.10.0",
+    "@wordpress/data": "^10.57.0",
+    "@wordpress/date": "^5.57.0",
     "@wordpress/element": "^9.0.0",
     "@wordpress/hooks": "^4.57.0",
     "@wordpress/i18n": "^6.30.0",
+    "@wordpress/primitives": "^4.57.0",
     "@wordpress/scripts": "^36.1.0",
+    "@wordpress/server-side-render": "^6.33.0",
     "typescript": "^6.0.3"
   },
   "overrides": {
     "@simple-git/argv-parser": "^2.0.1",
     "axios": ">=1.15.0",
     "basic-ftp": ">=5.3.0",
+    "fast-uri": "3.1.9",
     "fast-xml-parser": ">=5.7.2",
     "glob": ">=10.5.0",
     "immutable": ">=5.1.9",
+    "js-yaml@5": "5.4.1",
     "launch-editor": ">=2.14.2",
     "lodash": ">=4.17.21",
     "lodash-es": ">=4.17.21",
     "minimatch": ">=9.0.0",
     "postcss": ">=8.5.30",
+    "postcss-selector-parser@6": "6.1.5",
     "qs": ">=6.16.1",
     "serialize-javascript": ">=7.0.5",
     "shell-quote": ">=1.12.0",
@@ -61,16 +68,18 @@
     "ws": ">=8.22.0"
   },
   "scripts": {
-    "build": "npm run build:admin && npm run build:editor",
+    "build": "npm run build:admin && npm run build:blocks",
     "build:admin": "wp-scripts build index.js --webpack-src-dir=assets/admin/src --output-path=assets/admin/build",
-    "build:editor": "wp-scripts build video-editor.tsx --webpack-src-dir=assets/editor --output-path=assets/editor/build",
+    "build:blocks": "wp-scripts build --webpack-copy-php --config webpack.blocks.config.js && php tools/generate-blocks-manifest.php",
     "start": "wp-scripts start",
     "start:admin": "wp-scripts start index.js --webpack-src-dir=assets/admin/src --output-path=assets/admin/build",
-    "start:editor": "wp-scripts start video-editor.tsx --webpack-src-dir=assets/editor --output-path=assets/editor/build",
-    "translate": "wp i18n make-pot . languages/aegis.pot --domain=aegis --skip-block-json --exclude=node_modules,vendor,.git,tests,docs,assets/admin/build",
-    "translate:studio": "studio wp --path ../../.. i18n make-pot wp-content/plugins/aegis wp-content/plugins/aegis/languages/aegis.pot --domain=aegis --skip-block-json --exclude=node_modules,vendor,.git,tests,docs,assets/admin/build",
-    "lint:js": "wp-scripts lint-js assets/editor",
+    "start:blocks": "wp-scripts start --webpack-copy-php --config webpack.blocks.config.js",
+    "translate": "wp i18n make-pot . languages/aegis-dash.pot --domain=aegis-dash --skip-block-json --exclude=node_modules,vendor,.git,tests,docs,assets/admin/build",
+    "translate:studio": "studio wp --path ../../.. i18n make-pot wp-content/plugins/aegis-dash wp-content/plugins/aegis-dash/languages/aegis-dash.pot --domain=aegis-dash --skip-block-json --exclude=node_modules,vendor,.git,tests,docs,assets/admin/build",
+    "lint:js": "wp-scripts lint-js assets/admin/src",
+    "lint:blocks": "wp-scripts lint-js \"src/Blocks/**/*.{ts,tsx}\"",
+    "lint:types": "tsc --noEmit -p tsconfig.json",
     "lint:pkg-json": "wp-scripts lint-pkg-json",
-    "lint": "npm run lint:js && npm run lint:pkg-json"
+    "lint": "npm run lint:js && npm run lint:blocks && npm run lint:types && npm run lint:pkg-json"
   }
 }

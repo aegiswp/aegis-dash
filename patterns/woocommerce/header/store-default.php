@@ -8,6 +8,10 @@
  * Description: A full store header with logo, shop navigation, search, customer account, and mini-cart.
  * Viewport Width: 1280
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 
 <!-- wp:group {"metadata":{"categories":["header"],"patternName":"store-default","name":"Store Header Default"},"align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"right":"var:preset|spacing|xs","left":"var:preset|spacing|xs"}},"zIndex":{"all":"99"}},"layout":{"type":"constrained"}} -->
@@ -30,7 +34,7 @@
 
 		<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|xs"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"right"}} -->
 		<div class="wp-block-group">
-			<!-- wp:search {"label":"","showLabel":false,"placeholder":"<?php echo esc_attr__( 'Search products…', 'aegis' ); ?>","width":200,"widthUnit":"px","buttonText":"Search","buttonPosition":"button-inside","buttonUseIcon":true,"style":{"display":{"mobile":"none"}},"fontSize":"14"} /-->
+			<!-- wp:search {"label":"","showLabel":false,"placeholder":"<?php echo esc_attr__( 'Search products…', 'aegis-dash' ); ?>","width":200,"widthUnit":"px","buttonText":"Search","buttonPosition":"button-inside","buttonUseIcon":true,"style":{"display":{"mobile":"none"}},"fontSize":"14"} /-->
 
 			<!-- wp:woocommerce/customer-account {"displayStyle":"icon_only","iconStyle":"line","iconClass":"wc-block-customer-account__account-icon","style":{"typography":{"fontSize":"var(\u002d\u002dwp\u002d\u002dpreset\u002d\u002dfont-size\u002d\u002d14)"}}} /-->
 

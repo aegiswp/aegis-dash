@@ -40,6 +40,28 @@ body.aegis-plugin-admin,
 	--aegis-radius-sm: var(--wpds-border-radius-md, 4px);
 	--aegis-radius-md: var(--wpds-border-radius-lg, 8px);
 	--aegis-radius-lg: var(--wpds-border-radius-xl, 12px);
+
+	/*
+	 * Shared admin UI kit (admin-ui.css). Values follow the theme's theme.json scale,
+	 * fixed rather than fluid: spacing xxxs–md, radius 4 / 6 (custom.border.radius) / 8.
+	 */
+	--aegis-ui-space-1: 4px;
+	--aegis-ui-space-2: 8px;
+	--aegis-ui-space-3: 12px;
+	--aegis-ui-space-4: 16px;
+	--aegis-ui-space-5: 24px;
+	--aegis-ui-space-6: 32px;
+	--aegis-ui-radius-control: 2px;
+	--aegis-ui-radius-tile: 6px;
+	--aegis-ui-radius-card: 8px;
+	--aegis-ui-text-secondary: #646970;
+	--aegis-ui-shadow-card: 0 1px 2px rgba(107, 114, 128, 0.12);
+	--aegis-ui-shadow-float: 0 4px 16px rgba(107, 114, 128, 0.18);
+	--aegis-ui-font-sm: 12px;
+	--aegis-ui-font-base: 13px;
+	--aegis-ui-font-md: 14px;
+	--aegis-ui-font-lg: 18px;
+	--aegis-ui-font-xl: 24px;
 }
 
 .aegis-admin-page {
@@ -55,12 +77,6 @@ body.aegis-plugin-admin,
 	display: none !important;
 }
 
-.aegis-admin-page .aegis-settings-wrap {
-	max-width: none;
-	margin: 0;
-	padding: 0;
-}
-
 /* Page titles — plain, no card chrome; top spacing from .wrap h1 rules. */
 .aegis-admin-page .aegis-settings-header {
 	background: none;
@@ -71,73 +87,12 @@ body.aegis-plugin-admin,
 	margin: 0 0 12px;
 }
 
-.aegis-admin-page .aegis-dashboard-hero-card,
-.aegis-admin-page .aegis-dashboard-system-card,
-.aegis-admin-page .aegis-stat-card,
-.aegis-admin-page .aegis-action-card,
-.aegis-admin-page .aegis-license-feature-card,
-.aegis-admin-page .aegis-block-card {
-	border-radius: var(--aegis-radius-lg);
-	box-shadow: var(--aegis-shadow-xs);
-}
-
-.aegis-admin-page .aegis-settings-layout {
-	background: var(--aegis-surface);
-	border: 1px solid var(--aegis-border);
-	border-radius: var(--aegis-radius-lg);
-	box-shadow: var(--aegis-shadow-xs);
-}
-
-.aegis-admin-page .aegis-toggle-card {
-	border-radius: 0;
-	box-shadow: none;
-}
-
-.aegis-admin-page .aegis-dashboard-hero-card,
-.aegis-admin-page .aegis-dashboard-system-card {
-	background: var(--aegis-surface);
-	border: 1px solid var(--aegis-border);
-}
-
-.aegis-admin-page .aegis-settings-nav {
-	background: var(--aegis-sidenav-bg, #1d2327);
-	border-right: none;
-}
-
-.aegis-admin-page .aegis-nav-item {
-	border-left-width: 4px;
-	border-radius: 0;
-	font-size: 13px;
-	color: var(--aegis-sidenav-fg, #f0f0f1);
-}
-
-.aegis-admin-page .aegis-nav-item:hover,
-.aegis-admin-page .aegis-nav-item:focus {
-	color: var(--aegis-sidenav-hover-fg, #72aee6);
-	background: var(--aegis-sidenav-hover-bg, #2c3338);
-}
-
-.aegis-admin-page .aegis-nav-item.active {
-	background: var(--aegis-sidenav-current-bg, var(--wp-admin-theme-color, #2271b1));
-	color: var(--aegis-sidenav-current-fg, #fff);
-}
-
-.aegis-admin-page .aegis-settings-section > h2,
-.aegis-admin-page .aegis-dashboard-section > h2,
-.aegis-admin-page .aegis-dashboard-hero-card-body h1 {
-	color: var(--aegis-text);
-	font-weight: 600;
-}
-
 .aegis-admin-page .aegis-settings-header h1 {
 	color: var(--aegis-text);
 	font-weight: 400;
 }
 
-.aegis-admin-page .aegis-settings-header p,
-.aegis-admin-page .aegis-settings-section > .description,
-.aegis-admin-page .aegis-dashboard-hero-card-body p,
-.aegis-admin-page .aegis-toggle-text p {
+.aegis-admin-page .aegis-settings-header p {
 	color: var(--aegis-text-muted);
 }
 
@@ -145,41 +100,4 @@ body.aegis-plugin-admin,
 .aegis-admin-page .aegis-notice-error {
 	border-radius: var(--aegis-radius-md);
 	font-size: 13px;
-}
-
-.aegis-admin-page .aegis-stat-card,
-.aegis-admin-page .aegis-action-card {
-	background: var(--aegis-surface);
-	border: 1px solid var(--aegis-border);
-}
-
-.aegis-admin-page .aegis-toolbar {
-	background: var(--aegis-surface);
-	border: 1px solid var(--aegis-border);
-	border-radius: 8px;
-	box-shadow: none;
-}
-
-.aegis-settings-notice {
-	margin-top: var(--wpds-dimension-padding-lg, 16px);
-	padding: var(--wpds-dimension-padding-md, 12px);
-	background: var(--aegis-info-bg);
-	border-left: var(--wpds-border-width-md, 4px) solid var(--aegis-info-border);
-	border-radius: var(--aegis-radius-sm);
-}
-
-.aegis-settings-notice p {
-	margin: 0;
-}
-
-.aegis-toggle-subcard.aegis-toggle-subcard-accent {
-	border-left: 3px solid var(--aegis-accent);
-}
-
-.aegis-status-enabled {
-	color: var(--aegis-success-text);
-}
-
-.aegis-status-disabled {
-	color: var(--aegis-text-muted);
 }

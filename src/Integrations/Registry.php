@@ -49,7 +49,7 @@ final class Registry {
 		self::$integrations = array(
 			'woocommerce' => array(
 				'key'              => 'woocommerce',
-				'label'            => __( 'WooCommerce', 'aegis' ),
+				'label'            => __( 'WooCommerce', 'aegis-dash' ),
 				'section'          => 'ecommerce',
 				'plugin_check'     => 'woocommerce',
 				'plugin_files'     => array( 'woocommerce/woocommerce.php' ),
@@ -57,7 +57,7 @@ final class Registry {
 			),
 			'easy_digital_downloads' => array(
 				'key'              => 'easy_digital_downloads',
-				'label'            => __( 'Easy Digital Downloads', 'aegis' ),
+				'label'            => __( 'Easy Digital Downloads', 'aegis-dash' ),
 				'section'          => 'ecommerce',
 				'plugin_check'     => 'easy_digital_downloads',
 				'plugin_files'     => array(
@@ -68,7 +68,7 @@ final class Registry {
 			),
 			'wp_fusion' => array(
 				'key'              => 'wp_fusion',
-				'label'            => __( 'WP Fusion', 'aegis' ),
+				'label'            => __( 'WP Fusion', 'aegis-dash' ),
 				'section'          => 'crm',
 				'plugin_check'     => 'wp_fusion',
 				'plugin_files'     => array(
@@ -79,7 +79,7 @@ final class Registry {
 			),
 			'affiliate_wp' => array(
 				'key'              => 'affiliate_wp',
-				'label'            => __( 'AffiliateWP', 'aegis' ),
+				'label'            => __( 'AffiliateWP', 'aegis-dash' ),
 				'section'          => 'ecommerce',
 				'plugin_check'     => 'affiliate_wp',
 				'plugin_files'     => array( 'affiliate-wp/affiliate-wp.php' ),
@@ -87,7 +87,7 @@ final class Registry {
 			),
 			'learndash' => array(
 				'key'              => 'learndash',
-				'label'            => __( 'LearnDash', 'aegis' ),
+				'label'            => __( 'LearnDash', 'aegis-dash' ),
 				'section'          => 'lms',
 				'plugin_check'     => 'learndash',
 				'plugin_files'     => array(
@@ -98,7 +98,7 @@ final class Registry {
 			),
 			'lifter_lms' => array(
 				'key'              => 'lifter_lms',
-				'label'            => __( 'LifterLMS', 'aegis' ),
+				'label'            => __( 'LifterLMS', 'aegis-dash' ),
 				'section'          => 'lms',
 				'plugin_check'     => 'lifter_lms',
 				'plugin_files'     => array( 'lifterlms/lifterlms.php' ),
@@ -106,7 +106,7 @@ final class Registry {
 			),
 			'sensei_lms' => array(
 				'key'              => 'sensei_lms',
-				'label'            => __( 'Sensei LMS', 'aegis' ),
+				'label'            => __( 'Sensei LMS', 'aegis-dash' ),
 				'section'          => 'lms',
 				'plugin_check'     => 'sensei_lms',
 				'plugin_files'     => array(
@@ -118,7 +118,7 @@ final class Registry {
 			),
 			'fluent_forms' => array(
 				'key'              => 'fluent_forms',
-				'label'            => __( 'Fluent Forms', 'aegis' ),
+				'label'            => __( 'Fluent Forms', 'aegis-dash' ),
 				'section'          => 'forms',
 				'plugin_check'     => 'fluent_forms',
 				'plugin_files'     => array(
@@ -129,7 +129,7 @@ final class Registry {
 			),
 			'fluent_booking' => array(
 				'key'              => 'fluent_booking',
-				'label'            => __( 'Fluent Booking', 'aegis' ),
+				'label'            => __( 'Fluent Booking', 'aegis-dash' ),
 				'section'          => 'forms',
 				'plugin_check'     => 'fluent_booking',
 				'plugin_files'     => array(
@@ -140,7 +140,7 @@ final class Registry {
 			),
 			'fluent_crm' => array(
 				'key'              => 'fluent_crm',
-				'label'            => __( 'FluentCRM', 'aegis' ),
+				'label'            => __( 'FluentCRM', 'aegis-dash' ),
 				'section'          => 'crm',
 				'plugin_check'     => 'fluent_crm',
 				'plugin_files'     => array( 'fluent-crm/fluent-crm.php' ),
@@ -148,7 +148,7 @@ final class Registry {
 			),
 			'gravity_forms' => array(
 				'key'              => 'gravity_forms',
-				'label'            => __( 'Gravity Forms', 'aegis' ),
+				'label'            => __( 'Gravity Forms', 'aegis-dash' ),
 				'section'          => 'forms',
 				'plugin_check'     => 'gravity_forms',
 				'plugin_files'     => array( 'gravityforms/gravityforms.php' ),
@@ -156,7 +156,7 @@ final class Registry {
 			),
 			'ninja_forms' => array(
 				'key'              => 'ninja_forms',
-				'label'            => __( 'Ninja Forms', 'aegis' ),
+				'label'            => __( 'Ninja Forms', 'aegis-dash' ),
 				'section'          => 'forms',
 				'plugin_check'     => 'ninja_forms',
 				'plugin_files'     => array( 'ninja-forms/ninja-forms.php' ),
@@ -164,7 +164,7 @@ final class Registry {
 			),
 			'co_authors_plus' => array(
 				'key'              => 'co_authors_plus',
-				'label'            => __( 'Co-Authors Plus', 'aegis' ),
+				'label'            => __( 'Co-Authors Plus', 'aegis-dash' ),
 				'section'          => 'content',
 				'plugin_check'     => 'co_authors_plus',
 				'plugin_files'     => array( 'co-authors-plus/co-authors-plus.php' ),
@@ -172,7 +172,7 @@ final class Registry {
 			),
 			'bbpress' => array(
 				'key'              => 'bbpress',
-				'label'            => __( 'bbPress', 'aegis' ),
+				'label'            => __( 'bbPress', 'aegis-dash' ),
 				'section'          => 'community',
 				'plugin_check'     => 'bbpress',
 				'plugin_files'     => array( 'bbpress/bbpress.php' ),
@@ -180,7 +180,7 @@ final class Registry {
 			),
 			'rank_math' => array(
 				'key'              => 'rank_math',
-				'label'            => __( 'Rank Math', 'aegis' ),
+				'label'            => __( 'Rank Math', 'aegis-dash' ),
 				'section'          => 'seo',
 				'plugin_check'     => 'rank_math',
 				'plugin_files'     => array(
@@ -191,7 +191,7 @@ final class Registry {
 			),
 			'yoast_seo' => array(
 				'key'              => 'yoast_seo',
-				'label'            => __( 'Yoast SEO', 'aegis' ),
+				'label'            => __( 'Yoast SEO', 'aegis-dash' ),
 				'section'          => 'seo',
 				'plugin_check'     => 'yoast_seo',
 				'plugin_files'     => array(
@@ -202,7 +202,7 @@ final class Registry {
 			),
 			'aioseo' => array(
 				'key'              => 'aioseo',
-				'label'            => __( 'All in One SEO', 'aegis' ),
+				'label'            => __( 'All in One SEO', 'aegis-dash' ),
 				'section'          => 'seo',
 				'plugin_check'     => 'aioseo',
 				'plugin_files'     => array(
@@ -213,7 +213,7 @@ final class Registry {
 			),
 			'seopress' => array(
 				'key'              => 'seopress',
-				'label'            => __( 'SEOPress', 'aegis' ),
+				'label'            => __( 'SEOPress', 'aegis-dash' ),
 				'section'          => 'seo',
 				'plugin_check'     => 'seopress',
 				'plugin_files'     => array(
@@ -224,7 +224,7 @@ final class Registry {
 			),
 			'advanced_custom_fields' => array(
 				'key'              => 'advanced_custom_fields',
-				'label'            => __( 'Advanced Custom Fields', 'aegis' ),
+				'label'            => __( 'Advanced Custom Fields', 'aegis-dash' ),
 				'section'          => 'developer',
 				'plugin_check'     => 'acf',
 				'plugin_files'     => array(
@@ -237,7 +237,7 @@ final class Registry {
 			),
 			'meta_box' => array(
 				'key'              => 'meta_box',
-				'label'            => __( 'Meta Box', 'aegis' ),
+				'label'            => __( 'Meta Box', 'aegis-dash' ),
 				'section'          => 'developer',
 				'plugin_check'     => 'meta_box',
 				'plugin_files'     => array(
@@ -248,7 +248,7 @@ final class Registry {
 			),
 			'code_block_pro' => array(
 				'key'              => 'code_block_pro',
-				'label'            => __( 'Code Block Pro', 'aegis' ),
+				'label'            => __( 'Code Block Pro', 'aegis-dash' ),
 				'section'          => 'developer',
 				'plugin_check'     => 'code_block_pro',
 				'plugin_files'     => array( 'code-block-pro/code-block-pro.php' ),
@@ -256,7 +256,7 @@ final class Registry {
 			),
 			'syntax_highlighting' => array(
 				'key'              => 'syntax_highlighting',
-				'label'            => __( 'Syntax Highlighting Code Block', 'aegis' ),
+				'label'            => __( 'Syntax Highlighting Code Block', 'aegis-dash' ),
 				'section'          => 'developer',
 				'plugin_check'     => 'syntax_highlighting',
 				'plugin_files'     => array( 'syntax-highlighting-code-block/syntax-highlighting-code-block.php' ),
@@ -264,14 +264,14 @@ final class Registry {
 			),
 			'bunny_cdn' => array(
 				'key'              => 'bunny_cdn',
-				'label'            => __( 'BunnyCDN', 'aegis' ),
+				'label'            => __( 'BunnyCDN', 'aegis-dash' ),
 				'section'          => 'bunnycdn',
 				'plugin_check'     => 'bunny_cdn',
 				'is_plugin_active' => static fn(): bool => BunnyCDN::is_plugin_active(),
 			),
 			'google_maps' => array(
 				'key'              => 'google_maps',
-				'label'            => __( 'Google Maps', 'aegis' ),
+				'label'            => __( 'Google Maps', 'aegis-dash' ),
 				'section'          => 'maps',
 				'plugin_check'     => 'google_maps',
 				'is_plugin_active' => static fn(): bool => true,
@@ -304,58 +304,58 @@ final class Registry {
 		$sections = array(
 			array(
 				'id'          => 'ecommerce',
-				'label'       => __( 'E-commerce', 'aegis' ),
+				'label'       => __( 'E-commerce', 'aegis-dash' ),
 				'icon'        => 'cart',
-				'description' => __( 'AffiliateWP, Easy Digital Downloads, and WooCommerce.', 'aegis' ),
+				'description' => __( 'AffiliateWP, Easy Digital Downloads, and WooCommerce.', 'aegis-dash' ),
 				'keys'        => array( 'woocommerce', 'easy_digital_downloads', 'affiliate_wp' ),
 			),
 			array(
 				'id'          => 'lms',
-				'label'       => __( 'LMS', 'aegis' ),
+				'label'       => __( 'LMS', 'aegis-dash' ),
 				'icon'        => 'welcome-learn-more',
-				'description' => __( 'LearnDash, LifterLMS, and Sensei LMS.', 'aegis' ),
+				'description' => __( 'LearnDash, LifterLMS, and Sensei LMS.', 'aegis-dash' ),
 				'keys'        => array( 'learndash', 'lifter_lms', 'sensei_lms' ),
 			),
 			array(
 				'id'          => 'forms',
-				'label'       => __( 'Forms', 'aegis' ),
+				'label'       => __( 'Forms', 'aegis-dash' ),
 				'icon'        => 'feedback',
-				'description' => __( 'Fluent Booking, Fluent Forms, Gravity Forms, and Ninja Forms.', 'aegis' ),
+				'description' => __( 'Fluent Booking, Fluent Forms, Gravity Forms, and Ninja Forms.', 'aegis-dash' ),
 				'keys'        => array( 'fluent_forms', 'fluent_booking', 'gravity_forms', 'ninja_forms' ),
 			),
 			array(
 				'id'          => 'content',
-				'label'       => __( 'Content', 'aegis' ),
+				'label'       => __( 'Content', 'aegis-dash' ),
 				'icon'        => 'admin-post',
-				'description' => __( 'Co-Authors Plus.', 'aegis' ),
+				'description' => __( 'Co-Authors Plus.', 'aegis-dash' ),
 				'keys'        => array( 'co_authors_plus' ),
 			),
 			array(
 				'id'          => 'community',
-				'label'       => __( 'Community', 'aegis' ),
+				'label'       => __( 'Community', 'aegis-dash' ),
 				'icon'        => 'buddicons-forums',
-				'description' => __( 'bbPress.', 'aegis' ),
+				'description' => __( 'bbPress.', 'aegis-dash' ),
 				'keys'        => array( 'bbpress' ),
 			),
 			array(
 				'id'          => 'seo',
-				'label'       => __( 'SEO', 'aegis' ),
+				'label'       => __( 'SEO', 'aegis-dash' ),
 				'icon'        => 'chart-line',
-				'description' => __( 'All in One SEO, Rank Math, SEOPress, and Yoast SEO.', 'aegis' ),
+				'description' => __( 'All in One SEO, Rank Math, SEOPress, and Yoast SEO.', 'aegis-dash' ),
 				'keys'        => array( 'rank_math', 'yoast_seo', 'aioseo', 'seopress' ),
 			),
 			array(
 				'id'          => 'developer',
-				'label'       => __( 'Developer', 'aegis' ),
+				'label'       => __( 'Developer', 'aegis-dash' ),
 				'icon'        => 'admin-generic',
-				'description' => __( 'Advanced Custom Fields, Code Block Pro, Meta Box, and Syntax Highlighting.', 'aegis' ),
+				'description' => __( 'Advanced Custom Fields, Code Block Pro, Meta Box, and Syntax Highlighting.', 'aegis-dash' ),
 				'keys'        => array( 'advanced_custom_fields', 'meta_box', 'code_block_pro', 'syntax_highlighting' ),
 			),
 			array(
 				'id'          => 'crm',
-				'label'       => __( 'CRM', 'aegis' ),
+				'label'       => __( 'CRM', 'aegis-dash' ),
 				'icon'        => 'tag',
-				'description' => __( 'FluentCRM video events and WP Fusion tags, lists, and automation.', 'aegis' ),
+				'description' => __( 'FluentCRM video events and WP Fusion tags, lists, and automation.', 'aegis-dash' ),
 				'keys'        => array( 'fluent_crm', 'wp_fusion' ),
 			),
 		);
@@ -441,99 +441,99 @@ final class Registry {
 			'woocommerce'            => array(
 				'icon'        => 'cart',
 				'brand'       => 'woocommerce',
-				'description' => __( 'Shop styling, snippet locations, commerce patterns, and Pro cart, customer, and product conditions.', 'aegis' ),
+				'description' => __( 'Shop styling, snippet locations, commerce patterns, and Pro cart, customer, and product conditions.', 'aegis-dash' ),
 			),
 			'easy_digital_downloads' => array(
 				'icon'        => 'download',
 				'brand'       => 'easy-digital-downloads',
-				'description' => __( 'Download and checkout styling, snippet locations, and Pro cart, customer, and download conditions.', 'aegis' ),
+				'description' => __( 'Download and checkout styling, snippet locations, and Pro cart, customer, and download conditions.', 'aegis-dash' ),
 			),
 			'affiliate_wp'           => array(
 				'icon'        => 'groups',
 				'brand'       => 'affiliate-wp',
-				'description' => __( 'Dashboard and login/register form styling, snippet locations, and Pro referral, account, and earnings conditions.', 'aegis' ),
+				'description' => __( 'Dashboard and login/register form styling, snippet locations, and Pro referral, account, and earnings conditions.', 'aegis-dash' ),
 			),
 			'learndash'              => array(
 				'icon'        => 'welcome-learn-more',
-				'description' => __( 'Course layouts, Focus Mode chrome, pattern control, and snippet locations for LearnDash.', 'aegis' ),
+				'description' => __( 'Course layouts, Focus Mode chrome, pattern control, and snippet locations for LearnDash.', 'aegis-dash' ),
 			),
 			'lifter_lms'             => array(
 				'icon'        => 'awards',
-				'description' => __( 'Course and membership layouts, snippet locations, pattern control, and Pro video progression for LifterLMS.', 'aegis' ),
+				'description' => __( 'Course and membership layouts, snippet locations, pattern control, and Pro video progression for LifterLMS.', 'aegis-dash' ),
 			),
 			'sensei_lms'             => array(
 				'icon'        => 'book',
 				'brand'       => 'sensei-lms',
-				'description' => __( 'Course and lesson layouts, snippet locations, pattern control, and block conditions for Sensei LMS.', 'aegis' ),
+				'description' => __( 'Course and lesson layouts, snippet locations, pattern control, and block conditions for Sensei LMS.', 'aegis-dash' ),
 			),
 			'fluent_forms'           => array(
 				'icon'        => 'feedback',
 				'brand'       => 'fluent-forms',
-				'description' => __( 'Form styling, pattern control, and Pro submission status, count, and field value conditions.', 'aegis' ),
+				'description' => __( 'Form styling, pattern control, and Pro submission status, count, and field value conditions.', 'aegis-dash' ),
 			),
 			'fluent_booking'         => array(
 				'icon'        => 'calendar-alt',
 				'brand'       => 'fluentbooking',
-				'description' => __( 'Calendar and appointment styling, pattern control, and Pro booking status, upcoming, and past booking conditions.', 'aegis' ),
+				'description' => __( 'Calendar and appointment styling, pattern control, and Pro booking status, upcoming, and past booking conditions.', 'aegis-dash' ),
 			),
 			'fluent_crm'             => array(
 				'icon'        => 'email',
-				'description' => __( 'Email marketing CRM. With Pro, video funnels, tags, and lists.', 'aegis' ),
+				'description' => __( 'Email marketing CRM. With Pro, video funnels, tags, and lists.', 'aegis-dash' ),
 			),
 			'gravity_forms'          => array(
 				'icon'        => 'feedback',
-				'description' => __( 'Form styling, default theme CSS reset, and snippet locations for Gravity Forms.', 'aegis' ),
+				'description' => __( 'Form styling, default theme CSS reset, and snippet locations for Gravity Forms.', 'aegis-dash' ),
 			),
 			'ninja_forms'            => array(
 				'icon'        => 'feedback',
-				'description' => __( 'Form styling, default theme CSS reset, and snippet locations for Ninja Forms.', 'aegis' ),
+				'description' => __( 'Form styling, default theme CSS reset, and snippet locations for Ninja Forms.', 'aegis-dash' ),
 			),
 			'co_authors_plus'        => array(
 				'icon'        => 'groups',
-				'description' => __( 'Multiple bylines and guest authors for posts and pages.', 'aegis' ),
+				'description' => __( 'Multiple bylines and guest authors for posts and pages.', 'aegis-dash' ),
 			),
 			'bbpress'                => array(
 				'icon'        => 'groups',
 				'brand'       => 'bbpress',
-				'description' => __( 'Forum and topic styling, Page template wrapper, breadcrumb CSS, and snippet locations.', 'aegis' ),
+				'description' => __( 'Forum and topic styling, Page template wrapper, breadcrumb CSS, and snippet locations.', 'aegis-dash' ),
 			),
 			'rank_math'              => array(
 				'icon'        => 'chart-line',
 				'brand'       => 'rankmath',
-				'description' => __( 'Delegates FAQ, Event, Local Business, and Video schema to Rank Math; styles Rank Math breadcrumbs; Pro video sitemaps.', 'aegis' ),
+				'description' => __( 'Delegates FAQ, Event, Local Business, and Video schema to Rank Math; styles Rank Math breadcrumbs; Pro video sitemaps.', 'aegis-dash' ),
 			),
 			'yoast_seo'              => array(
 				'icon'        => 'chart-line',
-				'description' => __( 'Delegates FAQ, Event, Local Business, and Video schema to Yoast; styles Yoast breadcrumbs; Pro Video SEO sitemaps.', 'aegis' ),
+				'description' => __( 'Delegates FAQ, Event, Local Business, and Video schema to Yoast; styles Yoast breadcrumbs; Pro Video SEO sitemaps.', 'aegis-dash' ),
 			),
 			'aioseo'                 => array(
 				'icon'        => 'chart-line',
-				'description' => __( 'Delegates FAQ, Event, Local Business, and Video schema to All in One SEO; Pro video sitemaps.', 'aegis' ),
+				'description' => __( 'Delegates FAQ, Event, Local Business, and Video schema to All in One SEO; Pro video sitemaps.', 'aegis-dash' ),
 			),
 			'seopress'               => array(
 				'icon'        => 'chart-line',
-				'description' => __( 'Delegates FAQ, Event, Local Business, and Video schema to SEOPress; styles SEOPress breadcrumbs; Pro video sitemaps.', 'aegis' ),
+				'description' => __( 'Delegates FAQ, Event, Local Business, and Video schema to SEOPress; styles SEOPress breadcrumbs; Pro video sitemaps.', 'aegis-dash' ),
 			),
 			'advanced_custom_fields' => array(
 				'icon'        => 'admin-generic',
 				'brand'       => 'acf',
-				'description' => __( 'Field visibility, Query Loop pickers, and featured-image sources.', 'aegis' ),
+				'description' => __( 'Field visibility, Query Loop pickers, and featured-image sources.', 'aegis-dash' ),
 			),
 			'meta_box'               => array(
 				'icon'        => 'admin-generic',
-				'description' => __( 'Field visibility, Query Loop pickers, featured-image sources, and form styling.', 'aegis' ),
+				'description' => __( 'Field visibility, Query Loop pickers, featured-image sources, and form styling.', 'aegis-dash' ),
 			),
 			'code_block_pro'         => array(
 				'icon'        => 'editor-code',
-				'description' => __( 'Theme radius and monospace overlay for Kevin Batdorf’s code block.', 'aegis' ),
+				'description' => __( 'Theme radius and monospace overlay for Kevin Batdorf’s code block.', 'aegis-dash' ),
 			),
 			'syntax_highlighting'    => array(
 				'icon'        => 'editor-code',
-				'description' => __( 'Theme radius, padding, and line-number overlay for Weston Ruter’s highlighted Code block.', 'aegis' ),
+				'description' => __( 'Theme radius, padding, and line-number overlay for Weston Ruter’s highlighted Code block.', 'aegis-dash' ),
 			),
 			'wp_fusion'              => array(
 				'icon'        => 'tag',
-				'description' => __( 'CRM tags and lists via WP Fusion.', 'aegis' ),
+				'description' => __( 'CRM tags and lists via WP Fusion.', 'aegis-dash' ),
 			),
 		);
 	}
@@ -593,27 +593,27 @@ final class Registry {
 		if ( $integration === null ) {
 			return array(
 				'class' => 'not-installed',
-				'label' => __( 'Not Installed', 'aegis' ),
+				'label' => __( 'Not Installed', 'aegis-dash' ),
 			);
 		}
 
 		if ( ( $integration['is_plugin_active'] )() ) {
 			return array(
 				'class' => 'active',
-				'label' => __( 'Active', 'aegis' ),
+				'label' => __( 'Active', 'aegis-dash' ),
 			);
 		}
 
 		if ( self::plugin_files_installed( $integration['plugin_files'] ?? array() ) ) {
 			return array(
 				'class' => 'inactive',
-				'label' => __( 'Inactive', 'aegis' ),
+				'label' => __( 'Inactive', 'aegis-dash' ),
 			);
 		}
 
 		return array(
 			'class' => 'not-installed',
-			'label' => __( 'Not Installed', 'aegis' ),
+			'label' => __( 'Not Installed', 'aegis-dash' ),
 		);
 	}
 

@@ -9,7 +9,7 @@
 
 ## Release packaging
 
-- **Included:** `aegis.php`, `uninstall.php`, `src/`, `config/`, `patterns/`, `templates/`, `languages/`, `public/`, compiled block/admin/editor assets
+- **Included:** `aegis-dash.php`, `uninstall.php`, `src/`, `config/`, `patterns/`, `templates/`, `languages/`, `public/`, compiled block/admin/editor assets
 - **Excluded:** `.github/`, `docs/`, Node/Composer manifests, `vendor/`, the video editor TypeScript/SCSS sources and admin webpack entry, tests/tools — see root `.distignore`. `assets/admin/src/css/` and `assets/admin/src/js/` ship because the admin screens load them directly.
 - **Parity:** `.gitattributes` `export-ignore` mirrors `.distignore` for `git archive`
 

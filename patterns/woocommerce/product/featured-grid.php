@@ -7,6 +7,10 @@
  * Description: A three-column featured products grid with sale badges, ratings, and Add to Cart buttons.
  * Viewport Width: 1280
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 
 <!-- wp:group {"metadata":{"categories":["product"],"patternName":"featured-grid","name":"Featured Product Grid"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|lg","bottom":"var:preset|spacing|lg"}}},"layout":{"type":"constrained"}} -->
@@ -14,13 +18,13 @@
 	<!-- wp:group {"align":"wide","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|md"}}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 	<div class="wp-block-group alignwide" style="margin-bottom:var(--wp--preset--spacing--md)">
 		<!-- wp:heading {"fontSize":"32"} -->
-		<h2 class="wp-block-heading has-32-font-size"><?php echo esc_html__( 'Featured Products', 'aegis' ); ?></h2>
+		<h2 class="wp-block-heading has-32-font-size"><?php echo esc_html__( 'Featured Products', 'aegis-dash' ); ?></h2>
 		<!-- /wp:heading -->
 
 		<!-- wp:buttons -->
 		<div class="wp-block-buttons">
 			<!-- wp:button {"className":"is-style-ghost","fontSize":"14"} -->
-<div class="wp-block-button is-style-ghost"><a class="wp-block-button__link has-14-font-size has-custom-font-size wp-element-button" href="#"><?php echo esc_html__( 'View All →', 'aegis' ); ?></a></div>
+<div class="wp-block-button is-style-ghost"><a class="wp-block-button__link has-14-font-size has-custom-font-size wp-element-button" href="#"><?php echo esc_html__( 'View All →', 'aegis-dash' ); ?></a></div>
 <!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->
@@ -57,7 +61,7 @@
 
 		<!-- wp:woocommerce/product-collection-no-results -->
 		<!-- wp:paragraph {"align":"center","fontSize":"18"} -->
-		<p class="aligncenter has-text-align-center has-18-font-size aligncenter"><?php echo esc_html__( 'No featured products found. Mark products as featured in WooCommerce to display them here.', 'aegis' ); ?></p>
+		<p class="aligncenter has-text-align-center has-18-font-size aligncenter"><?php echo esc_html__( 'No featured products found. Mark products as featured in WooCommerce to display them here.', 'aegis-dash' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- /wp:woocommerce/product-collection-no-results -->
 	</div>

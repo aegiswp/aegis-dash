@@ -4,6 +4,10 @@ The Aegis plugin registers block patterns from `patterns/` when loaded. Always-o
 
 ## Pattern Directories
 
+![The block inserter's Patterns tab showing pattern categories added by the Aegis plugin, with previews of commerce patterns.](../screenshots/plugin-patterns.png)
+
+*Patterns added by the plugin in the block inserter.*
+
 | Directory | Patterns | When registered |
 |-----------|----------|-----------------|
 | `patterns/slider/` | Slider demonstration patterns | Slider block implied on |
@@ -32,6 +36,29 @@ The theme does **not** ship copies of those WooCommerce patterns. The exception 
 
 Generic commerce marketing patterns without WooCommerce blocks (trust badges, category grids with core blocks) stay in the theme.
 
+### Bookshop Patterns
+
+Added in 1.0.2. They register with the other WooCommerce patterns (WooCommerce active). Slugs follow the first category plus the file's `Slug` header.
+
+| Pattern | Slug | Use |
+|---------|------|-----|
+| Book Buy Box | `product-book-buy` | Single product buy box for a book |
+| Related Novels | `product-book-related` | Related products under a book |
+| Bookshop Catalog (Shop) | `product-archive-live` | Live product grid |
+| Selected Works (Shop) | `product-works-live` | Live product grid |
+| Author’s Desk (Shop) | `product-desk-live` | Live product grid |
+| Journal Edition (Shop) | `product-journal-live` | Live product grid |
+| Journal Shop Sidebar | `sidebar-journal-shop` | Shop sidebar |
+| Catalog Store Header | `header-store-catalog` | Store header with search, customer account, and mini cart |
+| Bookshop Store Header | `header-store-bookshop` | Store header with search, customer account, and mini cart |
+| Author Shop Page | `pages-author-store` | Full page |
+| Book Product Page | `pages-book-store` | Full page |
+| Journal Shop Page | `pages-journal-store` | Full page |
+| Coastline Essay, Shop | `pages-essay-store` | Full page |
+| Bookshop, Shop | `pages-bookshop-store` | Full page |
+| Archival Checkout, Shop | `pages-checkout-store` | Full page |
+| Bindery Confirmation, Shop | `pages-confirmation-store` | Full page |
+
 ## CommercePatternRegistrar
 
 `src/Patterns/CommercePatternRegistrar.php` (`config/woocommerce-patterns.php`):
@@ -54,6 +81,8 @@ Marketing and premium layout patterns live in **Aegis Pro**. See [Pro Patterns](
 Do not duplicate Pro pattern slugs in the theme or free plugin.
 
 Contact form+map layouts (`form-map`, `form-map-overlay`) live in this plugin and register only when the Map block is enabled. Do not copy them into the theme.
+
+The contact patterns (`aegis/form-map`, `aegis/form-map-overlay`, `aegis/modal-contact`) hold a static HTML form that only shows the layout. Keep them free of add-on code. While the Aegis Forms add-on is active, it registers its own versions under the same names, with a working Form block; when it is deactivated these files are used again.
 
 Modal starters live **only** in this plugin (`patterns/modal/`, names `aegis/modal-*`). They register when **Aegis → Blocks → Modal** is enabled. Do not ship or draft them under the theme `patterns/modal/` folder.
 

@@ -42,6 +42,8 @@ final class FileRegistrar {
 				'title'       => 'Title',
 				'categories'  => 'Categories',
 				'description' => 'Description',
+				'keywords'    => 'Keywords',
+				'viewport'    => 'Viewport Width',
 			)
 		);
 
@@ -63,6 +65,16 @@ final class FileRegistrar {
 		$description = trim( (string) ( $headers['description'] ?? '' ) );
 		if ( '' !== $description ) {
 			$properties['description'] = $description;
+		}
+
+		$keywords = trim( (string) ( $headers['keywords'] ?? '' ) );
+		if ( '' !== $keywords ) {
+			$properties['keywords'] = array_map( 'trim', explode( ',', $keywords ) );
+		}
+
+		$viewport = (int) ( $headers['viewport'] ?? 0 );
+		if ( $viewport > 0 ) {
+			$properties['viewportWidth'] = $viewport;
 		}
 
 		register_block_pattern( $name, $properties );

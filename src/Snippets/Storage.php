@@ -16,16 +16,15 @@ use function file_get_contents;
 use function file_put_contents;
 use function is_array;
 use function is_string;
-use function is_writable;
-use function mkdir;
 use function realpath;
 use function rtrim;
 use function sanitize_file_name;
 use function sanitize_text_field;
 use function str_contains;
 use function str_starts_with;
-use function unlink;
+use function wp_delete_file;
 use function wp_generate_uuid4;
+use function wp_is_writable;
 use function wp_json_encode;
 use function wp_mkdir_p;
 use function wp_normalize_path;
@@ -43,6 +42,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Storage {
 
 	public const MANIFEST = 'manifest.json';
+
+	/**
+	 * First line of every stored PHP snippet file.
+	 *
+	 * The snippets folder is only protected by an .htaccess file, which servers such as
+	 * nginx ignore. With this line a snippet requested directly by URL stops at once
+	 * instead of running outside WordPress. It is added on save and hidden in the editor.
+	 */
+	public const PHP_GUARD = "<?php defined( 'ABSPATH' ) || exit; ?>\n";
 
 	/**
 	 * Snippet manifest cached for the current request.
@@ -81,7 +89,7 @@ final class Storage {
 
 		self::write_protection_files( $dir );
 
-		return is_dir( $dir ) && is_writable( $dir );
+		return is_dir( $dir ) && wp_is_writable( $dir );
 	}
 
 	/**
@@ -253,6 +261,10 @@ final class Storage {
 			return false;
 		}
 
+		if ( 'php' === self::extension_for_type( $type ) ) {
+			$content = self::with_php_guard( $content );
+		}
+
 		return false !== file_put_contents( $path, $content );
 	}
 
@@ -274,7 +286,64 @@ final class Storage {
 			return '';
 		}
 
-		return (string) file_get_contents( $path );
+		$body = (string) file_get_contents( $path );
+
+		// The exit guard is storage detail: the editor and exports show only the snippet itself.
+		return str_starts_with( $body, self::PHP_GUARD ) ? substr( $body, strlen( self::PHP_GUARD ) ) : $body;
+	}
+
+	/**
+	 * Prepend the exit guard to PHP code unless it is already there.
+	 *
+	 * A leading `declare( strict_types=1 )` has to stay the first statement, so such code is
+	 * left as it is.
+	 *
+	 * @param string $content Snippet code.
+	 */
+	private static function with_php_guard( string $content ): string {
+		if ( str_starts_with( $content, self::PHP_GUARD ) || preg_match( '/^\s*(?:<\?php\s+)?declare\s*\(/i', $content ) ) {
+			return $content;
+		}
+
+		return self::PHP_GUARD . $content;
+	}
+
+	/**
+	 * Add the exit guard to PHP snippet files saved by earlier versions.
+	 *
+	 * @return int Number of files changed.
+	 */
+	public static function guard_existing_php_files(): int {
+		$dir = self::get_dir();
+
+		if ( ! is_dir( $dir ) ) {
+			return 0;
+		}
+
+		$changed = 0;
+
+		foreach ( self::get_snippets() as $snippet ) {
+			$file = (string) ( $snippet['file'] ?? '' );
+
+			if ( '' === $file || ! str_ends_with( $file, '.php' ) ) {
+				continue;
+			}
+
+			$path = self::resolve_snippet_path( $file );
+
+			if ( null === $path || ! wp_is_writable( $path ) ) {
+				continue;
+			}
+
+			$body    = (string) file_get_contents( $path );
+			$guarded = self::with_php_guard( $body );
+
+			if ( $guarded !== $body && false !== file_put_contents( $path, $guarded ) ) {
+				++$changed;
+			}
+		}
+
+		return $changed;
 	}
 
 	/**
@@ -294,6 +363,7 @@ final class Storage {
 			}
 
 			$snippet['content'] = self::read_snippet_file( $snippet );
+			unset( $snippet['revisions'] );
 			$items[]            = $snippet;
 		}
 
@@ -334,6 +404,10 @@ final class Storage {
 
 			$type = Locations::normalize_type( (string) ( $row['type'] ?? Locations::TYPE_CONTENT ) );
 			$row['type'] = $type;
+
+			if ( 'php' === self::extension_for_type( $type ) && ! Settings::user_can_manage_php() ) {
+				continue;
+			}
 			$row['id']   = $id;
 
 			if ( self::save_snippet( $row ) && self::write_snippet_file( $id, $type, $content ) ) {
@@ -362,7 +436,7 @@ final class Storage {
 				$path = $file !== '' ? self::resolve_snippet_path( $file ) : null;
 
 				if ( $path !== null && file_exists( $path ) ) {
-					unlink( $path );
+					wp_delete_file( $path );
 				}
 				continue;
 			}

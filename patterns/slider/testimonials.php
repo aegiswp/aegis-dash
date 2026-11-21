@@ -12,17 +12,21 @@
 
 declare(strict_types=1);
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
-<!-- wp:aegis/slider {"perPage":1,"autoplay":true,"interval":8000,"showArrows":false,"showDots":true,"loop":true,"lightboxEnabled":false,"align":"wide","metadata":{"name":"Testimonials"}} -->
+<!-- wp:aegis/slider {"perPage":1,"autoplay":false,"interval":8000,"showArrows":false,"showDots":true,"loop":true,"lightboxEnabled":false,"align":"wide","metadata":{"name":"Testimonials"}} -->
 <!-- wp:aegis/slide {"metadata":{"name":"Sarah Johnson"}} -->
-	<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|70","left":"var:preset|spacing|50","right":"var:preset|spacing|50"},"blockGap":"var:preset|spacing|xs"}},"layout":{"type":"constrained","contentSize":"700px","justifyContent":"center"}} -->
-	<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--50)">
+	<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xll","left":"var:preset|spacing|lg","right":"var:preset|spacing|lg"},"blockGap":"var:preset|spacing|xs"}},"layout":{"type":"constrained","contentSize":"700px","justifyContent":"center"}} -->
+	<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--xl);padding-right:var(--wp--preset--spacing--lg);padding-bottom:var(--wp--preset--spacing--xll);padding-left:var(--wp--preset--spacing--lg)">
 		<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"20px","lineHeight":"1"}}} -->
 		<p class="has-text-align-center" style="font-size:20px;line-height:1">★★★★★</p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"1.125rem","fontStyle":"italic","lineHeight":"1.6"}}} -->
-		<p class="has-text-align-center" style="font-size:1.125rem;font-style:italic;line-height:1.6"><?php echo esc_html__( '"This theme has completely transformed how we build websites. The block-based approach is intuitive and the results are stunning. Highly recommended for any serious web project."', 'aegis' ); ?></p>
+		<p class="has-text-align-center" style="font-size:1.125rem;font-style:italic;line-height:1.6"><?php echo esc_html__( '"This theme has completely transformed how we build websites. The block-based approach is intuitive and the results are stunning. Highly recommended for any serious web project."', 'aegis-dash' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:group {"style":{"spacing":{"blockGap":"8px","margin":{"top":"var:preset|spacing|md"}}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center","verticalAlignment":"center"}} -->
@@ -34,11 +38,11 @@ declare(strict_types=1);
 			<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"left"}} -->
 			<div class="wp-block-group">
 				<!-- wp:paragraph {"className":"is-style-heading","fontSize":"16"} -->
-				<p class="is-style-heading has-16-font-size"><?php echo esc_html__( 'Sarah Johnson', 'aegis' ); ?></p>
+				<p class="is-style-heading has-16-font-size"><?php echo esc_html__( 'Sarah Johnson', 'aegis-dash' ); ?></p>
 				<!-- /wp:paragraph -->
 
 				<!-- wp:paragraph {"textColor":"neutral-500","fontSize":"14"} -->
-				<p class="has-neutral-500-color has-text-color has-14-font-size"><?php echo esc_html__( 'CEO, TechStart Inc.', 'aegis' ); ?></p>
+				<p class="has-neutral-500-color has-text-color has-14-font-size"><?php echo esc_html__( 'CEO, TechStart Inc.', 'aegis-dash' ); ?></p>
 				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->
@@ -49,14 +53,14 @@ declare(strict_types=1);
 <!-- /wp:aegis/slide -->
 
 <!-- wp:aegis/slide {"metadata":{"name":"Michael Chen"}} -->
-	<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|70","left":"var:preset|spacing|50","right":"var:preset|spacing|50"},"blockGap":"var:preset|spacing|xs"}},"layout":{"type":"constrained","contentSize":"700px","justifyContent":"center"}} -->
-	<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--50)">
+	<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xll","left":"var:preset|spacing|lg","right":"var:preset|spacing|lg"},"blockGap":"var:preset|spacing|xs"}},"layout":{"type":"constrained","contentSize":"700px","justifyContent":"center"}} -->
+	<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--xl);padding-right:var(--wp--preset--spacing--lg);padding-bottom:var(--wp--preset--spacing--xll);padding-left:var(--wp--preset--spacing--lg)">
 		<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"20px","lineHeight":"1"}}} -->
 		<p class="has-text-align-center" style="font-size:20px;line-height:1">★★★★★</p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"1.125rem","fontStyle":"italic","lineHeight":"1.6"}}} -->
-		<p class="has-text-align-center" style="font-size:1.125rem;font-style:italic;line-height:1.6"><?php echo esc_html__( '"The performance optimizations are incredible. Our page load times dropped by 40% after switching to this theme. The accessibility features are also top-notch."', 'aegis' ); ?></p>
+		<p class="has-text-align-center" style="font-size:1.125rem;font-style:italic;line-height:1.6"><?php echo esc_html__( '"The performance optimizations are incredible. Our page load times dropped by 40% after switching to this theme. The accessibility features are also top-notch."', 'aegis-dash' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:group {"style":{"spacing":{"blockGap":"8px","margin":{"top":"var:preset|spacing|md"}}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center","verticalAlignment":"center"}} -->
@@ -68,11 +72,11 @@ declare(strict_types=1);
 			<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"left"}} -->
 			<div class="wp-block-group">
 				<!-- wp:paragraph {"className":"is-style-heading","fontSize":"16"} -->
-				<p class="is-style-heading has-16-font-size"><?php echo esc_html__( 'Michael Chen', 'aegis' ); ?></p>
+				<p class="is-style-heading has-16-font-size"><?php echo esc_html__( 'Michael Chen', 'aegis-dash' ); ?></p>
 				<!-- /wp:paragraph -->
 
 				<!-- wp:paragraph {"textColor":"neutral-500","fontSize":"14"} -->
-				<p class="has-neutral-500-color has-text-color has-14-font-size"><?php echo esc_html__( 'Lead Developer, WebCraft', 'aegis' ); ?></p>
+				<p class="has-neutral-500-color has-text-color has-14-font-size"><?php echo esc_html__( 'Lead Developer, WebCraft', 'aegis-dash' ); ?></p>
 				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->
@@ -83,14 +87,14 @@ declare(strict_types=1);
 <!-- /wp:aegis/slide -->
 
 <!-- wp:aegis/slide {"metadata":{"name":"Emily Rodriguez"}} -->
-	<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|70","left":"var:preset|spacing|50","right":"var:preset|spacing|50"},"blockGap":"var:preset|spacing|xs"}},"layout":{"type":"constrained","contentSize":"700px","justifyContent":"center"}} -->
-	<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--50)">
+	<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xll","left":"var:preset|spacing|lg","right":"var:preset|spacing|lg"},"blockGap":"var:preset|spacing|xs"}},"layout":{"type":"constrained","contentSize":"700px","justifyContent":"center"}} -->
+	<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--xl);padding-right:var(--wp--preset--spacing--lg);padding-bottom:var(--wp--preset--spacing--xll);padding-left:var(--wp--preset--spacing--lg)">
 		<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"20px","lineHeight":"1"}}} -->
 		<p class="has-text-align-center" style="font-size:20px;line-height:1">★★★★★</p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"1.125rem","fontStyle":"italic","lineHeight":"1.6"}}} -->
-		<p class="has-text-align-center" style="font-size:1.125rem;font-style:italic;line-height:1.6"><?php echo esc_html__( '"Finally, a theme that takes accessibility seriously. Our clients love how inclusive their websites have become. The support team is also fantastic."', 'aegis' ); ?></p>
+		<p class="has-text-align-center" style="font-size:1.125rem;font-style:italic;line-height:1.6"><?php echo esc_html__( '"Finally, a theme that takes accessibility seriously. Our clients love how inclusive their websites have become. The support team is also fantastic."', 'aegis-dash' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:group {"style":{"spacing":{"blockGap":"8px","margin":{"top":"var:preset|spacing|md"}}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center","verticalAlignment":"center"}} -->
@@ -102,11 +106,11 @@ declare(strict_types=1);
 			<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"left"}} -->
 			<div class="wp-block-group">
 				<!-- wp:paragraph {"className":"is-style-heading","fontSize":"16"} -->
-				<p class="is-style-heading has-16-font-size"><?php echo esc_html__( 'Emily Rodriguez', 'aegis' ); ?></p>
+				<p class="is-style-heading has-16-font-size"><?php echo esc_html__( 'Emily Rodriguez', 'aegis-dash' ); ?></p>
 				<!-- /wp:paragraph -->
 
 				<!-- wp:paragraph {"textColor":"neutral-500","fontSize":"14"} -->
-				<p class="has-neutral-500-color has-text-color has-14-font-size"><?php echo esc_html__( 'UX Designer, AccessibleWeb', 'aegis' ); ?></p>
+				<p class="has-neutral-500-color has-text-color has-14-font-size"><?php echo esc_html__( 'UX Designer, AccessibleWeb', 'aegis-dash' ); ?></p>
 				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->

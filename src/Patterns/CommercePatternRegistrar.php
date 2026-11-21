@@ -17,7 +17,12 @@ use RecursiveIteratorIterator;
 use function add_action;
 use function class_exists;
 use function defined;
+use function get_stylesheet;
+use function get_stylesheet_directory;
+use function get_template;
 use function is_readable;
+use function str_ends_with;
+use function wp_normalize_path;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -57,6 +62,11 @@ final class CommercePatternRegistrar {
 			return;
 		}
 
+		// Register on every request: templates render these slugs on the front
+		// end. The parent theme leaves `header-default` to this overlay while
+		// WooCommerce is active; a child theme that ships `header/default.php`
+		// keeps its own pattern (see register_directory()). Registration only
+		// reads each file's header; content loads when a pattern is rendered.
 		if ( self::is_woocommerce_active() ) {
 			self::register_directory( \Aegis\Plugin\DIR . 'patterns/woocommerce/' );
 		}
@@ -91,6 +101,16 @@ final class CommercePatternRegistrar {
 			}
 
 			$path = $file->getPathname();
+
+			// Child themes that define header/default keep that slug; do not
+			// overwrite it with the plugin commerce header-default.
+			if (
+				get_stylesheet() !== get_template()
+				&& is_readable( get_stylesheet_directory() . '/patterns/header/default.php' )
+				&& str_ends_with( wp_normalize_path( $path ), '/header/default.php' )
+			) {
+				continue;
+			}
 
 			if ( is_readable( $path ) ) {
 				Pattern::register_from_file( $path );

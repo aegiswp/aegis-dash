@@ -12,7 +12,7 @@ Marquee is a **framework** variation of `core/group`, not a custom block. It is 
 | Registered by | Aegis framework (theme vendor) |
 | Toggles | Aegis plugin **Blocks → Marquee** |
 
-The theme does not register a separate `aegis/marquee` block. Do not confuse this with the **Slider** block’s `type: marquee` option (Splide AutoScroll) — that is `aegis/slider`. See [Slider and Slide Blocks](../../../../themes/aegis/docs/blocks/slider.md).
+The theme does not register a separate `aegis/marquee` block. Do not confuse this with the **Slider** block’s `type: marquee` option (Splide AutoScroll) — that is `aegis/slider`. See [Slider and Slide Blocks](slider.md).
 
 When the plugin is inactive, the framework treats Marquee as enabled.
 
@@ -42,6 +42,10 @@ Enabling any Marquee extra also turns the parent variation on (same prefix rule 
 Existing Pro sites keep Responsive Speed enabled via a one-time migration (`aegis_marquee_pro_toggles_v1`). New installs leave it off. It is not in the generic v3 legacy snapshot (same pattern as Map Pro extras).
 
 ## Usage
+
+![A Marquee in the editor showing a row of logos scrolling horizontally, with the speed and direction settings in the sidebar.](../screenshots/marquee-editor.png)
+
+*The Marquee variation and its settings.*
 
 1. Enable Marquee extras you need at **Aegis → Blocks → Marquee**.
 2. In the editor, insert **Marquee** (Group variation) or set a Group’s layout orientation to marquee.

@@ -6,6 +6,10 @@
  * Template Types: page-my-account
  * Inserter: false
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->
@@ -17,7 +21,7 @@
 	<!-- wp:woocommerce/breadcrumbs /-->
 
 	<!-- wp:heading {"textAlign":"center","level":1,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|md"}}},"fontSize":"36"} -->
-	<h1 class="wp-block-heading has-text-align-center has-36-font-size" style="margin-bottom:var(--wp--preset--spacing--md)"><?php echo esc_html__( 'My Account', 'aegis' ); ?></h1>
+	<h1 class="wp-block-heading has-text-align-center has-36-font-size" style="margin-bottom:var(--wp--preset--spacing--md)"><?php echo esc_html__( 'My Account', 'aegis-dash' ); ?></h1>
 	<!-- /wp:heading -->
 
 	<!-- wp:group {"align":"wide","className":"woocommerce-account-wrapper","layout":{"type":"constrained"}} -->

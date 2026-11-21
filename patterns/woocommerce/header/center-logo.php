@@ -8,6 +8,10 @@
  * Viewport Width: 1280
  * Block Types: core/template-part/header
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 <!-- wp:group {"metadata":{"categories":["header"],"patternName":"center-logo","name":"Center Logo"},"align":"full","className":"is-style-default","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"right":"var:preset|spacing|xs","left":"var:preset|spacing|xs"}},"position":{"all":""},"overflow":{"all":"visible"},"display":{"mobile":""},"top":{"all":""},"right":{"all":""},"bottom":{"all":""},"left":{"all":""},"zIndex":{"all":"99"},"width":{"all":"100%"}},"layout":{"type":"constrained","orientation":"horizontal"}} -->
 <div class="wp-block-group alignfull is-style-default"

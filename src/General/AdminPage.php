@@ -78,7 +78,7 @@ final class AdminPage {
 	 */
 	public function register_admin_tab( array $tabs ): array {
 		$tabs['general-settings'] = array(
-			'label' => __( 'Settings', 'aegis' ),
+			'label' => __( 'Settings', 'aegis-dash' ),
 			'url'   => admin_url( 'admin.php?page=aegis-general-settings' ),
 		);
 
@@ -93,8 +93,8 @@ final class AdminPage {
 	public function register_menu(): void {
 		$this->hook_suffix = (string) add_submenu_page(
 			'aegis-dashboard',
-			__( 'Settings', 'aegis' ),
-			__( 'Settings', 'aegis' ),
+			__( 'Settings', 'aegis-dash' ),
+			__( 'Settings', 'aegis-dash' ),
 			'manage_options',
 			'aegis-general-settings',
 			array( $this, 'render' )
@@ -106,7 +106,7 @@ final class AdminPage {
 				static function (): void {
 					global $title;
 					// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- sets the admin page title core prints.
-					$title = __( 'Settings', 'aegis' );
+					$title = __( 'Settings', 'aegis-dash' );
 				}
 			);
 		}

@@ -9,9 +9,11 @@
 declare( strict_types=1 );
 
 use Aegis\Plugin\Blocks\Registrar;
+use Aegis\Plugin\Blocks\ThemeBlocksRegistrar;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 Registrar::init();
+ThemeBlocksRegistrar::init();

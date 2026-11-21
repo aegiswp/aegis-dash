@@ -7,6 +7,7 @@
 ## Admin
 
 - [[dashboard-overview|Dashboard Overview]]
+- [[deactivation-feedback|Deactivation Feedback]]
 
 ## Blocks
 
@@ -30,7 +31,6 @@
 - [[injection-preview|Injection Preview]]
 - [[hook-patterns|Hook Patterns]]
 - [[seo-schema-delegation|SEO Schema Delegation]]
-- [[svg-upload|SVG Upload]]
 - [[general-settings|General Settings]]
 - [[performance|Performance]]
 - [[woocommerce-checkout|WooCommerce Checkout]]
@@ -41,8 +41,6 @@
 - [[building-assets|Building Assets]]
 - [[file-structure|File Structure]]
 - [[architecture|Architecture]]
-- [Contributing](../CONTRIBUTING.md)
-- [GitHub Workflows](../.github/WORKFLOWS.md)
 
 ## Reference
 
@@ -54,7 +52,5 @@
 
 ## External
 
-- [Plugin Wiki](https://github.com/aegiswp/plugin/wiki)
-- [Pro Wiki](https://github.com/aegiswp/pro/wiki)
 - [Theme docs](../../../themes/aegis/docs/home.md)
 - [Pro docs](../../aegis-pro/docs/home.md)

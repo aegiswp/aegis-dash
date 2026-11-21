@@ -62,7 +62,7 @@ final class AdminPage {
 	 */
 	public function register_admin_tab( array $tabs ): array {
 		$tabs['hook-patterns'] = array(
-			'label' => __( 'Hooks', 'aegis' ),
+			'label' => __( 'Hooks', 'aegis-dash' ),
 			'url'   => admin_url( 'admin.php?page=aegis-hook-patterns' ),
 		);
 
@@ -77,8 +77,8 @@ final class AdminPage {
 	public function register_menu(): void {
 		add_submenu_page(
 			'aegis-dashboard',
-			__( 'Hooks', 'aegis' ),
-			__( 'Hooks', 'aegis' ),
+			__( 'Hooks', 'aegis-dash' ),
+			__( 'Hooks', 'aegis-dash' ),
 			'manage_options',
 			'aegis-hook-patterns',
 			array( $this, 'render' )
@@ -96,7 +96,7 @@ final class AdminPage {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['page'] ) ) : '';
 
-		if ( ! str_starts_with( $page, 'aegis-' ) ) {
+		if ( $page !== 'aegis-hook-patterns' ) {
 			return;
 		}
 
@@ -124,10 +124,15 @@ final class AdminPage {
 			'aegisHooksList',
 			array(
 				'nonce'         => wp_create_nonce( 'aegis_manage_hook' ),
-				'confirmDelete' => __( 'Move this hook pattern to Trash?', 'aegis' ),
-				'copied'        => __( 'Copied', 'aegis' ),
-				'copyHook'      => __( 'Copy hook name', 'aegis' ),
-				'disabledLabel' => __( 'Disabled', 'aegis' ),
+				'confirmDelete' => __( 'Move this hook pattern to Trash?', 'aegis-dash' ),
+				'copied'        => __( 'Copied', 'aegis-dash' ),
+				'copyHook'      => __( 'Copy hook name', 'aegis-dash' ),
+				'disabledLabel' => __( 'Disabled', 'aegis-dash' ),
+				'enabled'       => __( 'Hook pattern enabled.', 'aegis-dash' ),
+				'disabled'      => __( 'Hook pattern disabled.', 'aegis-dash' ),
+				'toggleError'   => __( 'Could not change the hook pattern. Please try again.', 'aegis-dash' ),
+				'deleted'       => __( 'Hook pattern moved to Trash.', 'aegis-dash' ),
+				'deleteError'   => __( 'Could not move the hook pattern to Trash.', 'aegis-dash' ),
 			)
 		);
 	}
@@ -148,7 +153,7 @@ final class AdminPage {
 		$template = dirname( __DIR__, 2 ) . '/templates/hooks-admin-page.php';
 
 		?>
-		<div class="wrap aegis-admin-page">
+		<div class="wrap aegis-admin-page aegis-ui-page">
 			<?php do_action( 'aegis_admin_before_hooks_page' ); ?>
 			<?php
 			if ( file_exists( $template ) ) {
@@ -166,7 +171,7 @@ final class AdminPage {
 	 */
 	public function ajax_toggle(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis-dash' ) ) );
 		}
 
 		check_ajax_referer( 'aegis_manage_hook', 'nonce' );
@@ -175,11 +180,11 @@ final class AdminPage {
 		$enabled = ! empty( $_POST['enabled'] );
 
 		if ( $post_id < 1 || ! current_user_can( 'edit_post', $post_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to edit this hook pattern.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to edit this hook pattern.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! InstanceRepository::set_enabled( $post_id, $enabled ) ) {
-			wp_send_json_error( array( 'message' => __( 'Could not update the hook pattern.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Could not update the hook pattern.', 'aegis-dash' ) ) );
 		}
 
 		wp_send_json_success( array( 'enabled' => $enabled ) );
@@ -192,7 +197,7 @@ final class AdminPage {
 	 */
 	public function ajax_delete(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis-dash' ) ) );
 		}
 
 		check_ajax_referer( 'aegis_manage_hook', 'nonce' );
@@ -200,11 +205,11 @@ final class AdminPage {
 		$post_id = absint( $_POST['post_id'] ?? 0 );
 
 		if ( $post_id < 1 || ! current_user_can( 'delete_post', $post_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to delete this hook pattern.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to delete this hook pattern.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! InstanceRepository::delete_instance( $post_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'Could not delete the hook pattern.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Could not delete the hook pattern.', 'aegis-dash' ) ) );
 		}
 
 		wp_send_json_success();

@@ -6,13 +6,21 @@ Feature flags (triggers, layouts, Pro behaviors) stay at **Aegis → Blocks → 
 
 ## What You See
 
-- Count of `aegis/modal` blocks in posts, pages, templates, template parts, and synced patterns
-- Table of instances: title, host, click-to-copy **ID** and **Shortcode**, trigger, status, **Enable/Disable**, **Edit**, **Delete**
-- **Add New** — draft page with a blank Modal block (enables Button Trigger if it was off)
-- Pattern starters — Contact, Newsletter, Video, Cookie consent
-- Capabilities summary linking to **Blocks → Modal**
+![Aegis → Modals listing the modals used on the site, with Name, Location, Trigger, Status, and Last Modified columns and the Add Modal button.](../screenshots/modals.png)
 
-Status **Disabled** means the instance toggle is off (the modal is not rendered on the front end). **Trigger off** means the matching Blocks flag is disabled (for example an exit-intent modal while Exit Intent is off). Otherwise status is the host post status (Draft, Published, …).
+*Aegis → Modals lists every modal on the site.*
+
+The screen uses the shared Aegis admin layout:
+
+- **Search modals** at the top left filters the list as you type (title, location, ID, shortcode, trigger).
+- **Tools** at the top right has **Export** and **Import**. They download or load **every Aegis setting** as a `.json` file, the same as on the settings screens; they don't export modals.
+- **Add Modal** opens the starter chooser (see below).
+- When no Modal trigger is on at **Aegis → Blocks → Modal**, a **Modal features are off** notice links there.
+- With no modals yet, the screen shows **No modals yet** with its own **Add Modal** button.
+- **Modals on this site** lists every `aegis/modal` block in posts, pages, templates, template parts, and synced patterns: **Name** and author, **Location** with click-to-copy **ID** and **Shortcode**, **Trigger**, **Status**, **Last Modified**, and at the end of the row a switch to enable or disable it, **Edit**, and **Delete**. Click **Name**, **Status**, or **Last Modified** to sort. On narrow screens the table scrolls sideways.
+- Switching a modal on or off and **Delete** each show a notice at the top of the screen, green when it worked and red when it failed, including when the change fails.
+
+Status **Disabled** (grey) means the modal's switch is off (the modal is not rendered on the front end). **Trigger off** (amber) means the matching Blocks flag is disabled (for example an exit-intent modal while Exit Intent is off). Otherwise status is the host post status: **Published** in green, any other status (Draft, Pending, …) in amber.
 
 **Location** shows the host title and type, then:
 
@@ -25,12 +33,22 @@ Do not put the shortcode on the same host that already contains the Modal block 
 
 ## Creating Modals
 
-1. Open **Aegis → Modals**.
-2. Click **Add New** or a pattern card. Aegis creates a **draft page** and opens the editor.
-3. Edit the Modal block. Either publish the host page / move the block into a template, **or** leave the host as a draft and place `[aegis_modal id="…"]` elsewhere.
-4. Enable extra triggers and layouts at **Aegis → Blocks → Modal** if you add them later. Creating a starter already turns on the extras that pattern needs (Animations for contact/video/newsletter/cookie, Off-Canvas for cookie consent, and Exit Intent / Time Delay / Show Once when Pro is active).
+![The Add Modal dialog on Aegis → Modals with the starters Blank Modal, Contact, Newsletter, Video, and Cookie Consent.](../screenshots/modal-starters.png)
 
-Newsletter (exit intent) and Cookie consent (time delay) are Pro triggers. The draft is still created without Pro; enable the matching flag after installing Pro.
+*Create a modal from a starter.*
+
+1. Open **Aegis → Modals**.
+2. Click **Add Modal**, then pick **Blank Modal** or a pattern in the dialog. Aegis creates a **draft page** and opens the editor. **Blank Modal** turns on Button Trigger if it was off.
+3. Edit the Modal block. Either publish the host page / move the block into a template, **or** leave the host as a draft and place `[aegis_modal id="…"]` elsewhere.
+4. Enable extra triggers and layouts at **Aegis → Blocks → Modal** if you add them later. Creating a starter already turns on the extras that pattern needs (Animations for contact/video/newsletter/cookie, Off-Canvas for cookie consent, and Exit Intent / Time Delay / Show Once when Aegis Pro is licensed).
+
+Newsletter (exit intent) and Cookie Consent (time delay) are Pro triggers; without Pro their cards carry a **Pro** label. The draft is still created without Pro; enable the matching flag after installing Pro.
+
+The **Video** starter needs the Aegis Video add-on. Without it the card stays visible but greyed out, marked **Needs Aegis Video**, and cannot be picked.
+
+## Choosing a Type, Trigger, and Animation
+
+In the block editor, the Modal block's **Modal Type**, **Trigger Type**, and **Animation** settings are pictures rather than drop-downs. Each option has a small diagram: a popup in the middle of the page, an off-canvas panel at the side, a bottom sheet, or a full-screen layout; a button, text link, icon, image, scroll position, exit intent, or timer for the trigger; and the fade, slide, or zoom for the animation. Only the types and triggers turned on at **Aegis → Blocks → Modal** are offered.
 
 ## Shortcode
 

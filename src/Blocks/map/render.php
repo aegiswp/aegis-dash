@@ -158,11 +158,11 @@ if ( $use_google ) :
 	?>
 <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
 
-	<div class="aegis-map__facade" role="img" aria-label="<?php echo esc_attr( $address ? $address : __( 'Interactive map', 'aegis' ) ); ?>">
+	<div class="aegis-map__facade">
 		<img
 			class="aegis-map__static"
 			src="<?php echo esc_url( $static_url ); ?>"
-			alt="<?php echo esc_attr( $address ? $address : __( 'Map preview', 'aegis' ) ); ?>"
+			alt="<?php echo esc_attr( $address ? $address : __( 'Map preview', 'aegis-dash' ) ); ?>"
 			loading="lazy"
 			width="640"
 			height="<?php echo esc_attr( (string) max( 200, intval( $height ) ) ); ?>"
@@ -170,12 +170,12 @@ if ( $use_google ) :
 		<button
 			type="button"
 			class="aegis-map__activate"
-			aria-label="<?php esc_attr_e( 'Load interactive map', 'aegis' ); ?>"
+			aria-label="<?php esc_attr_e( 'Load interactive map', 'aegis-dash' ); ?>"
 		>
 			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false">
 				<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z" fill="currentColor"/>
 			</svg>
-			<span><?php esc_html_e( 'Click to load map', 'aegis' ); ?></span>
+			<span><?php esc_html_e( 'Click to load map', 'aegis-dash' ); ?></span>
 		</button>
 	</div>
 
@@ -216,7 +216,7 @@ elseif ( $use_osm ) :
 <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
 	<iframe
 		class="aegis-map__embed"
-		title="<?php echo esc_attr( $address ? $address : __( 'OpenStreetMap', 'aegis' ) ); ?>"
+		title="<?php echo esc_attr( $address ? $address : __( 'OpenStreetMap', 'aegis-dash' ) ); ?>"
 		src="<?php echo esc_url( $osm_url ); ?>"
 		style="width: 100%; height: <?php echo esc_attr( $height ); ?>; border: none; border-radius: var(--aegis-map-radius, 4px);"
 		loading="lazy"
@@ -237,8 +237,8 @@ else :
 			echo wp_kses(
 				sprintf(
 					/* translators: %s: link to Connectors → Google Maps */
-					__( 'This map needs a Google Maps API key. Configure it in %s.', 'aegis' ),
-					'<a href="' . esc_url( admin_url( 'admin.php?page=aegis-connectors#maps' ) ) . '">' . esc_html__( 'Aegis → Connectors → Google Maps', 'aegis' ) . '</a>'
+					__( 'This map needs a Google Maps API key. Configure it in %s.', 'aegis-dash' ),
+					'<a href="' . esc_url( admin_url( 'admin.php?page=aegis-connectors#maps' ) ) . '">' . esc_html__( 'Aegis → Connectors → Google Maps', 'aegis-dash' ) . '</a>'
 				),
 				array(
 					'a' => array(
@@ -248,7 +248,7 @@ else :
 			);
 			?>
 		<?php else : ?>
-			<?php esc_html_e( 'This map is unavailable because Google Maps is not configured.', 'aegis' ); ?>
+			<?php esc_html_e( 'This map is unavailable because Google Maps is not configured.', 'aegis-dash' ); ?>
 		<?php endif; ?>
 	</p>
 </div>

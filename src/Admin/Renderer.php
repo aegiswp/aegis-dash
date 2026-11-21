@@ -118,18 +118,14 @@ class Renderer {
 		$current_label = $chrome['label'];
 		$description   = $chrome['description'];
 
-		$docs_url      = 'https://developer.wordpress.org/themes/';
-		$github_url    = 'https://github.com/aegiswp/theme';
-		$changelog_url = 'https://github.com/aegiswp/theme/releases';
-		$support_url   = 'https://www.facebook.com/groups/aegiswp';
-		$donate_url    = 'https://paypal.me/aedonation';
+		$docs_url = $this->docs_url_for_page( $page );
 		?>
 		<div class="aegis-top-bar">
 			<div class="aegis-top-bar-inner">
 				<div class="aegis-top-bar-left">
 					<a class="aegis-top-bar-brand" href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-dashboard' ) ); ?>">
 						<?php self::render_brand_icon( 20 ); ?>
-						<span class="aegis-top-bar-product"><?php esc_html_e( 'Aegis', 'aegis' ); ?></span>
+						<span class="aegis-top-bar-product"><?php esc_html_e( 'Aegis', 'aegis-dash' ); ?></span>
 						<span class="aegis-top-bar-version"><?php echo esc_html( \Aegis\Plugin\VERSION ); ?></span>
 					</a>
 					<?php if ( $current_label !== '' ) : ?>
@@ -137,13 +133,14 @@ class Renderer {
 						<span class="aegis-top-bar-screen"><?php echo esc_html( $current_label ); ?></span>
 					<?php endif; ?>
 					<?php if ( $pro_active ) : ?>
-						<span class="aegis-top-bar-badge"><?php esc_html_e( 'Pro', 'aegis' ); ?></span>
+						<span class="aegis-top-bar-badge"><?php esc_html_e( 'Pro', 'aegis-dash' ); ?></span>
 					<?php endif; ?>
 				</div>
 				<div class="aegis-top-bar-right">
 					<?php if ( ! $pro_active ) : ?>
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-license' ) ); ?>" class="aegis-top-bar-link">
-							<?php esc_html_e( 'Get Pro', 'aegis' ); ?>
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-license' ) ); ?>" class="aegis-top-bar-link aegis-top-bar-link--pro">
+							<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
+							<span><?php esc_html_e( 'Get Pro', 'aegis-dash' ); ?></span>
 						</a>
 					<?php endif; ?>
 					<?php
@@ -152,39 +149,14 @@ class Renderer {
 						?>
 						<a href="<?php echo esc_url( $settings_url ); ?>" class="aegis-top-bar-link">
 							<span class="dashicons dashicons-admin-settings" aria-hidden="true"></span>
-							<span><?php esc_html_e( 'Settings', 'aegis' ); ?></span>
+							<span><?php esc_html_e( 'Settings', 'aegis-dash' ); ?></span>
 						</a>
 					<?php endif; ?>
-					<details class="aegis-top-bar-resources">
-						<summary>
-							<span class="dashicons dashicons-book" aria-hidden="true"></span>
-							<span><?php esc_html_e( 'Resources', 'aegis' ); ?></span>
-						</summary>
-						<div class="aegis-top-bar-resources-menu">
-							<a href="<?php echo esc_url( $docs_url ); ?>" target="_blank" rel="noopener noreferrer">
-								<span class="dashicons dashicons-book"></span>
-								<?php esc_html_e( 'Documentation', 'aegis' ); ?>
-							</a>
-							<a href="<?php echo esc_url( $support_url ); ?>" target="_blank" rel="noopener noreferrer">
-								<span class="dashicons dashicons-groups"></span>
-								<?php esc_html_e( 'Support Group', 'aegis' ); ?>
-							</a>
-							<a href="<?php echo esc_url( $changelog_url ); ?>" target="_blank" rel="noopener noreferrer">
-								<span class="dashicons dashicons-backup"></span>
-								<?php esc_html_e( 'Changelog', 'aegis' ); ?>
-							</a>
-							<a href="<?php echo esc_url( $github_url ); ?>" target="_blank" rel="noopener noreferrer">
-								<span class="dashicons dashicons-editor-code"></span>
-								<?php esc_html_e( 'GitHub', 'aegis' ); ?>
-							</a>
-							<?php if ( ! $pro_active ) : ?>
-								<a href="<?php echo esc_url( $donate_url ); ?>" target="_blank" rel="noopener noreferrer">
-									<span class="dashicons dashicons-heart"></span>
-									<?php esc_html_e( 'Donate', 'aegis' ); ?>
-								</a>
-							<?php endif; ?>
-						</div>
-					</details>
+					<a href="<?php echo esc_url( $docs_url ); ?>" class="aegis-top-bar-link" target="_blank" rel="noopener noreferrer">
+						<span class="dashicons dashicons-book" aria-hidden="true"></span>
+						<span><?php esc_html_e( 'Documentation', 'aegis-dash' ); ?></span>
+						<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'aegis-dash' ); ?></span>
+					</a>
 				</div>
 			</div>
 			<?php if ( $description !== '' ) : ?>
@@ -207,7 +179,7 @@ class Renderer {
 			'aegis_admin_tabs',
 			array(
 				'dashboard' => array(
-					'label' => __( 'Dashboard', 'aegis' ),
+					'label' => __( 'Dashboard', 'aegis-dash' ),
 					'url'   => admin_url( 'admin.php?page=aegis-dashboard' ),
 				),
 			)
@@ -244,23 +216,25 @@ class Renderer {
 		$is_editing = $page === 'aegis-snippets' && isset( $_GET['edit'] );
 
 		if ( $is_editing ) {
-			$label       = __( 'Edit Snippet', 'aegis' );
-			$description = __( 'Write the code, choose a type, and pick where it should run.', 'aegis' );
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$is_new_snippet = isset( $_GET['edit'] ) && sanitize_key( wp_unslash( (string) $_GET['edit'] ) ) === 'new';
+			$label          = $is_new_snippet ? __( 'Add Snippet', 'aegis-dash' ) : __( 'Edit Snippet', 'aegis-dash' );
+			$description = __( 'Write the code, choose a type, and pick where it should run.', 'aegis-dash' );
 		} elseif ( $page === 'aegis-snippets' && $subtab === 'settings' ) {
-			$description = __( 'Control PHP snippets, Safe Mode, frontend previews, and custom injection locations.', 'aegis' );
+			$description = __( 'Control PHP snippets, Safe Mode, frontend previews, and custom injection locations.', 'aegis-dash' );
 		} elseif ( $page === 'aegis-hook-patterns' ) {
 			$description = sprintf(
 				'%s <a href="%s">%s</a>',
-				esc_html__( 'Inject block layouts at theme and WordPress hooks.', 'aegis' ),
+				esc_html__( 'Inject block layouts at theme and WordPress hooks.', 'aegis-dash' ),
 				esc_url( admin_url( 'admin.php?page=aegis-snippets' ) ),
-				esc_html__( 'Use a code snippet instead', 'aegis' )
+				esc_html__( 'Use a code snippet instead', 'aegis-dash' )
 			);
 		} elseif ( $page === 'aegis-visibility-presets' ) {
 			$description = sprintf(
 				'%s <a href="%s">%s</a>',
-				esc_html__( 'Save reusable visibility rule sets for the block editor.', 'aegis' ),
+				esc_html__( 'Save reusable visibility rule sets for the block editor.', 'aegis-dash' ),
 				esc_url( admin_url( 'admin.php?page=aegis-settings' ) ),
-				esc_html__( 'Manage condition types', 'aegis' )
+				esc_html__( 'Manage condition types', 'aegis-dash' )
 			);
 		}
 
@@ -293,7 +267,60 @@ class Renderer {
 			'aegis-visibility-presets'  => admin_url( 'admin.php?page=aegis-settings' ),
 		);
 
-		return $urls[ $page ] ?? '';
+		/**
+		 * Filters the TopBar "Settings" link for an Aegis admin page.
+		 *
+		 * @param string $url  Settings URL, or empty for none.
+		 * @param string $page Admin page slug.
+		 */
+		return (string) apply_filters( 'aegis_admin_settings_url', $urls[ $page ] ?? '', $page );
+	}
+
+	/**
+	 * TopBar "Documentation" link. Aegis docs by default; a screen can point at its own.
+	 *
+	 * @param string $page Admin page slug.
+	 */
+	private function docs_url_for_page( string $page ): string {
+		/**
+		 * Filters the TopBar "Documentation" link for an Aegis admin page.
+		 *
+		 * @param string $url  Documentation URL.
+		 * @param string $page Admin page slug.
+		 */
+		$base = 'https://www.atmostfear-entertainment.com/docs/';
+
+		// Aegis Dash screens open the matching Aegis Dash doc.
+		$dash_docs = array(
+			'aegis-dashboard'          => 'dashboard-overview',
+			'aegis-blocks'             => 'block-variations',
+			'aegis-modals'             => 'modals',
+			'aegis-hook-patterns'      => 'hook-patterns',
+			'aegis-snippets'           => 'code-snippets',
+			'aegis-visibility-presets' => 'visibility-presets',
+			'aegis-settings'           => 'conditional-logic',
+			'aegis-integrations'       => 'integrations-dashboard',
+			'aegis-connectors'         => 'connectors',
+			'aegis-performance'        => 'performance',
+			'aegis-general-settings'   => 'general-settings',
+		);
+
+		// Add-on screens open their own Doc Set.
+		$addon_sets = array(
+			'aegis-ads'     => 'aegis/plugin/ads/',
+			'aegis-docs'    => 'aegis/plugin/docs/',
+			'aegis-license' => 'aegis/plugin/pro/',
+		);
+
+		if ( isset( $dash_docs[ $page ] ) ) {
+			$url = $base . 'aegis/plugin/aegis-dash/' . $dash_docs[ $page ] . '/';
+		} elseif ( isset( $addon_sets[ $page ] ) ) {
+			$url = $base . $addon_sets[ $page ];
+		} else {
+			$url = $base . 'aegis/plugin/aegis-dash/';
+		}
+
+		return (string) apply_filters( 'aegis_admin_docs_url', $url, $page );
 	}
 
 	/**
@@ -382,22 +409,30 @@ class Renderer {
 	 */
 	private function get_admin_page_description( string $tab_key ): string {
 		$descriptions = array(
-			'dashboard'         => __( 'Overview of your Aegis setup, quick actions, and system status.', 'aegis' ),
-			'blocks'            => __( 'Enable or disable blocks enhancements provided by the framework.', 'aegis' ),
-			'modals'            => __( 'Modals on this site. Feature flags stay on Blocks → Modal.', 'aegis' ),
-			'hook-patterns'      => __( 'Inject block layouts at theme and WordPress hooks.', 'aegis' ),
-			'snippets'           => __( 'Add CSS, JavaScript, HTML, or PHP at injection locations across your site.', 'aegis' ),
-			'visibility-presets' => __( 'Save reusable visibility rule sets for the block editor.', 'aegis' ),
-			'conditional-logic' => __( 'Enable or disable conditional logic features for the block editor.', 'aegis' ),
-			'integrations'      => __( 'Enable or disable third-party plugin integrations.', 'aegis' ),
-			'connectors'        => __( 'Connect BunnyCDN, Google Maps, and analytics providers.', 'aegis' ),
-			'performance'       => __( 'Site-wide frontend optimizations. WordPress already lazy-loads images and may prefetch in-viewport links.', 'aegis' ),
-			'general-settings'  => __( 'Configure general theme settings and features.', 'aegis' ),
-			'license'           => __( 'Activate your license key to unlock Pro features and receive automatic updates.', 'aegis' ),
-			'video-analytics'   => __( 'View video performance metrics, audience retention, and engagement data.', 'aegis' ),
+			'dashboard'         => __( 'Overview of your Aegis setup, quick actions, and system status.', 'aegis-dash' ),
+			'blocks'            => __( 'Enable or disable blocks enhancements provided by the framework.', 'aegis-dash' ),
+			'modals'            => __( 'Modals on this site. Feature flags stay on Blocks → Modal.', 'aegis-dash' ),
+			'hook-patterns'      => __( 'Inject block layouts at theme and WordPress hooks.', 'aegis-dash' ),
+			'snippets'           => __( 'Add CSS, JavaScript, HTML, or PHP at injection locations across your site.', 'aegis-dash' ),
+			'visibility-presets' => __( 'Save reusable visibility rule sets for the block editor.', 'aegis-dash' ),
+			'conditional-logic' => __( 'Enable or disable conditional logic features for the block editor.', 'aegis-dash' ),
+			'integrations'      => __( 'Enable or disable third-party plugin integrations.', 'aegis-dash' ),
+			'connectors'        => __( 'Connect BunnyCDN, Google Maps, and analytics providers.', 'aegis-dash' ),
+			'performance'       => __( 'Site-wide frontend optimizations. WordPress already lazy-loads images and may prefetch in-viewport links.', 'aegis-dash' ),
+			'general-settings'  => __( 'Configure general theme settings and features.', 'aegis-dash' ),
+			'license'           => ( function_exists( 'aegis_pro_is_licensed' ) && aegis_pro_is_licensed() )
+				? __( 'Your license key is active. Manage it here, or deactivate it to move it to another site.', 'aegis-dash' )
+				: __( 'Activate your license key to unlock Pro features and receive automatic updates.', 'aegis-dash' ),
+			'video-analytics'   => __( 'View video performance metrics, audience retention, and engagement data.', 'aegis-dash' ),
 		);
 
-		return $descriptions[ $tab_key ] ?? '';
+		/**
+		 * Filters the SubBar description for an Aegis admin tab.
+		 *
+		 * @param string $description Description.
+		 * @param string $tab_key     Tab key from aegis_admin_tabs.
+		 */
+		return (string) apply_filters( 'aegis_admin_page_description', $descriptions[ $tab_key ] ?? '', $tab_key );
 	}
 
 	/**
@@ -409,7 +444,7 @@ class Renderer {
 	public function render_page_tabs_legacy( string $active_tab = 'dashboard' ): void {
 		$tabs = array(
 			'dashboard' => array(
-				'label' => __( 'Dashboard', 'aegis' ),
+				'label' => __( 'Dashboard', 'aegis-dash' ),
 				'url'   => admin_url( 'admin.php?page=aegis-dashboard' ),
 			),
 		);
@@ -468,42 +503,42 @@ class Renderer {
 		$pro_locked    = $is_pro && ! $this->is_aegis_pro_active();
 		$is_disabled   = ! $plugin_active || $pro_locked || $force_disabled;
 		$checked       = ! $is_disabled && ( $options[ $group ][ $key ] ?? $defaults[ $group ][ $key ] );
-		$classes       = 'aegis-toggle-card aegis-toggle-subcard';
+		$classes       = 'aegis-ui-setting';
 
 		if ( $pro_locked ) {
-			$classes .= ' aegis-pro-feature';
+			$classes .= ' is-pro';
 		}
 
 		if ( $is_disabled ) {
-			$classes .= ' aegis-toggle-disabled';
+			$classes .= ' is-disabled';
 		}
 		?>
 		<div class="<?php echo esc_attr( $classes ); ?>">
-			<div class="aegis-toggle-info">
-				<div class="aegis-toggle-icon">
+			<div class="aegis-ui-setting-main">
+				<div class="aegis-ui-setting-icon">
 					<span class="dashicons dashicons-<?php echo esc_attr( $icon ); ?>"></span>
 				</div>
-				<div class="aegis-toggle-text">
+				<div class="aegis-ui-setting-text">
 					<h3>
 						<?php echo esc_html( $label ); ?>
 						<?php if ( $plugin_check !== '' && ! $plugin_active ) : ?>
-							<span class="aegis-plugin-status <?php echo esc_attr( $plugin_status['class'] ); ?>">
+							<span class="aegis-ui-pill aegis-ui-pill--<?php echo $plugin_status['class'] === 'active' ? 'ok' : 'warn'; ?>">
 								<?php echo esc_html( $plugin_status['label'] ); ?>
 							</span>
 						<?php endif; ?>
 						<?php if ( $pro_locked ) : ?>
 							<span class="aegis-pro-badge">
 								<span class="dashicons dashicons-star-filled"></span>
-								<?php esc_html_e( 'Pro Feature', 'aegis' ); ?>
+								<?php esc_html_e( 'Pro Feature', 'aegis-dash' ); ?>
 							</span>
 						<?php endif; ?>
 					</h3>
 					<p><?php echo esc_html( $desc ); ?></p>
 				</div>
 			</div>
-			<label class="aegis-toggle">
+			<label class="aegis-ui-switch">
 				<input type="checkbox" aria-label="<?php echo esc_attr( $label ); ?>" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $checked ); ?> <?php disabled( $is_disabled ); ?>>
-				<span class="aegis-toggle-slider"></span>
+				<span></span>
 			</label>
 		</div>
 		<?php
@@ -525,19 +560,19 @@ class Renderer {
 		$defaults = $this->get_blocks_defaults_for_option( $option_name );
 		$checked  = $options[ $key ] ?? $defaults[ $key ];
 		?>
-		<div class="aegis-toggle-card">
-			<div class="aegis-toggle-info">
-				<div class="aegis-toggle-icon">
+		<div class="aegis-ui-setting">
+			<div class="aegis-ui-setting-main">
+				<div class="aegis-ui-setting-icon">
 					<span class="dashicons dashicons-<?php echo esc_attr( $icon ); ?>"></span>
 				</div>
-				<div class="aegis-toggle-text">
+				<div class="aegis-ui-setting-text">
 					<h3><?php echo esc_html( $label ); ?></h3>
 					<p><?php echo esc_html( $desc ); ?></p>
 				</div>
 			</div>
-			<label class="aegis-toggle">
+			<label class="aegis-ui-switch">
 				<input type="checkbox" aria-label="<?php echo esc_attr( $label ); ?>" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $checked ); ?>>
-				<span class="aegis-toggle-slider"></span>
+				<span></span>
 			</label>
 		</div>
 		<?php
@@ -559,19 +594,19 @@ class Renderer {
 		$defaults = $this->get_blocks_defaults_for_option( $option_name );
 		$checked  = $options[ $key ] ?? $defaults[ $key ];
 		?>
-		<div class="aegis-toggle-card aegis-toggle-main">
-			<div class="aegis-toggle-info">
-				<div class="aegis-toggle-icon">
+		<div class="aegis-ui-setting">
+			<div class="aegis-ui-setting-main">
+				<div class="aegis-ui-setting-icon">
 					<span class="dashicons dashicons-<?php echo esc_attr( $icon ); ?>"></span>
 				</div>
-				<div class="aegis-toggle-text">
+				<div class="aegis-ui-setting-text">
 					<h3><?php echo esc_html( $label ); ?></h3>
 					<p><?php echo esc_html( $desc ); ?></p>
 				</div>
 			</div>
-			<label class="aegis-toggle">
+			<label class="aegis-ui-switch">
 				<input type="checkbox" aria-label="<?php echo esc_attr( $label ); ?>" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $checked ); ?> class="aegis-block-main-toggle">
-				<span class="aegis-toggle-slider"></span>
+				<span></span>
 			</label>
 		</div>
 		<?php
@@ -593,39 +628,40 @@ class Renderer {
 	public function render_block_feature_toggle( string $key, string $label, string $desc, array $options, string $icon = 'admin-generic', bool $is_pro = false, bool $force_disabled = false, string $option_name = SettingsRepository::BLOCKS_OPTION ): void {
 		$name        = $option_name . "[{$key}]";
 		$defaults    = $this->get_blocks_defaults_for_option( $option_name );
-		$checked     = $options[ $key ] ?? $defaults[ $key ] ?? false;
 		$has_pro     = $this->is_aegis_pro_active();
+		// A Pro toggle stays off while Aegis Pro is missing, whatever an older save holds.
+		$checked     = ( $is_pro && ! $has_pro ) ? false : ( $options[ $key ] ?? $defaults[ $key ] ?? false );
 		$is_disabled = ( $is_pro && ! $has_pro ) || $force_disabled;
 
-		$classes = 'aegis-toggle-card aegis-toggle-subcard';
+		$classes = 'aegis-ui-setting';
 		if ( $is_pro && ! $has_pro ) {
-			$classes .= ' aegis-pro-feature';
+			$classes .= ' is-pro';
 		}
 		if ( $is_disabled ) {
-			$classes .= ' aegis-toggle-disabled';
+			$classes .= ' is-disabled';
 		}
 		?>
 		<div class="<?php echo esc_attr( $classes ); ?>">
-			<div class="aegis-toggle-info">
-				<div class="aegis-toggle-icon">
+			<div class="aegis-ui-setting-main">
+				<div class="aegis-ui-setting-icon">
 					<span class="dashicons dashicons-<?php echo esc_attr( $icon ); ?>"></span>
 				</div>
-				<div class="aegis-toggle-text">
+				<div class="aegis-ui-setting-text">
 					<h3>
 						<?php echo esc_html( $label ); ?>
 						<?php if ( $is_pro && ! $has_pro ) : ?>
 							<span class="aegis-pro-badge">
 								<span class="dashicons dashicons-star-filled"></span>
-								<?php echo $has_pro ? esc_html__( 'Pro', 'aegis' ) : esc_html__( 'Pro Feature', 'aegis' ); ?>
+								<?php echo $has_pro ? esc_html__( 'Pro', 'aegis-dash' ) : esc_html__( 'Pro Feature', 'aegis-dash' ); ?>
 							</span>
 						<?php endif; ?>
 					</h3>
 					<p><?php echo esc_html( $desc ); ?></p>
 				</div>
 			</div>
-			<label class="aegis-toggle">
+			<label class="aegis-ui-switch">
 				<input type="checkbox" aria-label="<?php echo esc_attr( $label ); ?>" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $checked ); ?> <?php disabled( $is_disabled ); ?>>
-				<span class="aegis-toggle-slider"></span>
+				<span></span>
 			</label>
 		</div>
 		<?php
@@ -637,7 +673,8 @@ class Renderer {
 	 * @return bool
 	 */
 	public function is_aegis_pro_active(): bool {
-		return defined( 'AEGIS_PRO_VERSION' ) || class_exists( 'Aegis_Pro' ) || class_exists( 'AegisPro\\Plugin' );
+		// Pro features follow the licence, not the plugin: one key, entered in Aegis Pro, unlocks them everywhere.
+		return function_exists( 'aegis_pro_is_licensed' ) ? aegis_pro_is_licensed() : defined( 'AEGIS_PRO_VERSION' );
 	}
 
 	/**
@@ -665,16 +702,16 @@ class Renderer {
 		$is_installed  = $plugin_check === '' || $plugin_status['class'] === 'active';
 		$is_enabled    = $is_installed && $checked;
 		?>
-		<div class="aegis-toggle-card <?php echo ! $is_installed ? 'aegis-toggle-disabled' : ''; ?>">
-			<div class="aegis-toggle-info">
-				<div class="aegis-toggle-icon">
+		<div class="aegis-ui-setting <?php echo ! $is_installed ? 'is-disabled' : ''; ?>">
+			<div class="aegis-ui-setting-main">
+				<div class="aegis-ui-setting-icon">
 					<?php $this->render_ui_icon( $icon, $brand ); ?>
 				</div>
-				<div class="aegis-toggle-text">
+				<div class="aegis-ui-setting-text">
 					<h3>
 						<?php echo esc_html( $label ); ?>
 						<?php if ( $plugin_check ) : ?>
-							<span class="aegis-plugin-status <?php echo esc_attr( $plugin_status['class'] ); ?>">
+							<span class="aegis-ui-pill aegis-ui-pill--<?php echo $plugin_status['class'] === 'active' ? 'ok' : 'warn'; ?>">
 								<?php echo esc_html( $plugin_status['label'] ); ?>
 							</span>
 						<?php endif; ?>
@@ -682,9 +719,9 @@ class Renderer {
 					<p><?php echo esc_html( $desc ); ?></p>
 				</div>
 			</div>
-			<label class="aegis-toggle">
+			<label class="aegis-ui-switch">
 				<input type="checkbox" aria-label="<?php echo esc_attr( $label ); ?>" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $is_enabled ); ?> <?php disabled( ! $is_installed ); ?>>
-				<span class="aegis-toggle-slider"></span>
+				<span></span>
 			</label>
 		</div>
 		<?php
@@ -692,138 +729,93 @@ class Renderer {
 
 		if ( in_array( $key, $seo_plugins, true ) && $is_installed ) :
 			$plugin_label = $label;
-			$pro_active   = $this->is_aegis_pro_active();
 			$seo_locked   = ! $is_enabled;
-			$sitemap_lock = $seo_locked || ! $pro_active;
 			?>
-		<div class="aegis-toggle-suboptions">
-			<div class="aegis-toggle-card aegis-toggle-subcard <?php echo $sitemap_lock ? ( ! $pro_active ? 'aegis-pro-feature aegis-toggle-disabled' : 'aegis-toggle-disabled' ) : ''; ?>">
-				<div class="aegis-toggle-info">
-					<div class="aegis-toggle-icon">
-						<span class="dashicons dashicons-video-alt3"></span>
-					</div>
-					<div class="aegis-toggle-text">
-						<h3>
-							<?php esc_html_e( 'Video Sitemap', 'aegis' ); ?>
-							<?php if ( ! $pro_active ) : ?>
-							<span class="aegis-pro-badge">
-								<span class="dashicons dashicons-star-filled"></span>
-								<?php esc_html_e( 'Pro', 'aegis' ); ?>
-							</span>
-							<?php endif; ?>
-						</h3>
-						<p>
-							<?php
-							printf(
-								/* translators: %s: SEO plugin name */
-								esc_html__( 'Let %s handle Video Sitemap instead of the Blocks → Video extra. When enabled, that extra is disabled; Aegis still adds videos to this plugin\'s sitemap.', 'aegis' ),
-								esc_html( $plugin_label )
-							);
-							?>
-						</p>
-					</div>
-				</div>
-				<label class="aegis-toggle">
-					<input type="checkbox" name="<?php echo esc_attr( $option_name . '[seo_video_sitemap]' ); ?>" value="1" <?php checked( $is_enabled && $pro_active && ! empty( $options['seo_video_sitemap'] ) ); ?> <?php disabled( $sitemap_lock ); ?>>
-					<span class="aegis-toggle-slider"></span>
-				</label>
-			</div>
-
-			<div class="aegis-toggle-card aegis-toggle-subcard<?php echo $seo_locked ? ' aegis-toggle-disabled' : ''; ?>">
-				<div class="aegis-toggle-info">
-					<div class="aegis-toggle-icon">
+		<div class="aegis-ui-nested">
+			<div class="aegis-ui-setting <?php echo $seo_locked ? ' is-disabled' : ''; ?>">
+				<div class="aegis-ui-setting-main">
+					<div class="aegis-ui-setting-icon">
 						<span class="dashicons dashicons-editor-help"></span>
 					</div>
-					<div class="aegis-toggle-text">
-						<h3><?php esc_html_e( 'FAQ Schema', 'aegis' ); ?></h3>
+					<div class="aegis-ui-setting-text">
+						<h3><?php esc_html_e( 'FAQ Schema', 'aegis-dash' ); ?></h3>
 						<p>
 							<?php
 							printf(
 								/* translators: %s: SEO plugin name */
-								esc_html__( 'Let %s handle FAQ Schema for Accordion List. When enabled, built-in FAQPage markup is suppressed.', 'aegis' ),
+								esc_html__( 'Let %s handle FAQ Schema for Accordion List. When enabled, built-in FAQPage markup is suppressed.', 'aegis-dash' ),
 								esc_html( $plugin_label )
 							);
 							?>
 						</p>
 					</div>
 				</div>
-				<label class="aegis-toggle">
+				<label class="aegis-ui-switch">
 					<input type="checkbox" name="<?php echo esc_attr( $option_name . '[seo_faq_schema]' ); ?>" value="1" <?php checked( $is_enabled && ! empty( $options['seo_faq_schema'] ) ); ?> <?php disabled( $seo_locked ); ?>>
-					<span class="aegis-toggle-slider"></span>
+					<span></span>
 				</label>
 			</div>
 
-			<div class="aegis-toggle-card aegis-toggle-subcard<?php echo $seo_locked ? ' aegis-toggle-disabled' : ''; ?>">
-				<div class="aegis-toggle-info">
-					<div class="aegis-toggle-icon">
+			<div class="aegis-ui-setting <?php echo $seo_locked ? ' is-disabled' : ''; ?>">
+				<div class="aegis-ui-setting-main">
+					<div class="aegis-ui-setting-icon">
 						<span class="dashicons dashicons-calendar-alt"></span>
 					</div>
-					<div class="aegis-toggle-text">
-						<h3><?php esc_html_e( 'Event Schema', 'aegis' ); ?></h3>
+					<div class="aegis-ui-setting-text">
+						<h3><?php esc_html_e( 'Event Schema', 'aegis-dash' ); ?></h3>
 						<p>
 							<?php
 							printf(
 								/* translators: %s: SEO plugin name */
-								esc_html__( 'Let %s handle Event Schema for the Countdown block. When enabled, built-in Event markup is suppressed.', 'aegis' ),
+								esc_html__( 'Let %s handle Event Schema for the Countdown block. When enabled, built-in Event markup is suppressed.', 'aegis-dash' ),
 								esc_html( $plugin_label )
 							);
 							?>
 						</p>
 					</div>
 				</div>
-				<label class="aegis-toggle">
+				<label class="aegis-ui-switch">
 					<input type="checkbox" name="<?php echo esc_attr( $option_name . '[seo_event_schema]' ); ?>" value="1" <?php checked( $is_enabled && ! empty( $options['seo_event_schema'] ) ); ?> <?php disabled( $seo_locked ); ?>>
-					<span class="aegis-toggle-slider"></span>
+					<span></span>
 				</label>
 			</div>
 
-			<div class="aegis-toggle-card aegis-toggle-subcard<?php echo $seo_locked ? ' aegis-toggle-disabled' : ''; ?>">
-				<div class="aegis-toggle-info">
-					<div class="aegis-toggle-icon">
+			<div class="aegis-ui-setting <?php echo $seo_locked ? ' is-disabled' : ''; ?>">
+				<div class="aegis-ui-setting-main">
+					<div class="aegis-ui-setting-icon">
 						<span class="dashicons dashicons-location"></span>
 					</div>
-					<div class="aegis-toggle-text">
-						<h3><?php esc_html_e( 'Local Business Schema', 'aegis' ); ?></h3>
+					<div class="aegis-ui-setting-text">
+						<h3><?php esc_html_e( 'Local Business Schema', 'aegis-dash' ); ?></h3>
 						<p>
 							<?php
 							printf(
 								/* translators: %s: SEO plugin name */
-								esc_html__( 'Let %s handle Local Business Schema for the Map block. When enabled, built-in LocalBusiness markup is suppressed.', 'aegis' ),
+								esc_html__( 'Let %s handle Local Business Schema for the Map block. When enabled, built-in LocalBusiness markup is suppressed.', 'aegis-dash' ),
 								esc_html( $plugin_label )
 							);
 							?>
 						</p>
 					</div>
 				</div>
-				<label class="aegis-toggle">
+				<label class="aegis-ui-switch">
 					<input type="checkbox" name="<?php echo esc_attr( $option_name . '[seo_local_schema]' ); ?>" value="1" <?php checked( $is_enabled && ! empty( $options['seo_local_schema'] ) ); ?> <?php disabled( $seo_locked ); ?>>
-					<span class="aegis-toggle-slider"></span>
+					<span></span>
 				</label>
 			</div>
 
-			<div class="aegis-toggle-card aegis-toggle-subcard<?php echo $seo_locked ? ' aegis-toggle-disabled' : ''; ?>">
-				<div class="aegis-toggle-info">
-					<div class="aegis-toggle-icon">
-						<span class="dashicons dashicons-format-video"></span>
-					</div>
-					<div class="aegis-toggle-text">
-						<h3><?php esc_html_e( 'Video Schema', 'aegis' ); ?></h3>
-						<p>
-							<?php
-							printf(
-								/* translators: %s: SEO plugin name */
-								esc_html__( 'Let %s handle Video Schema for the Video block. When enabled, built-in VideoObject markup is suppressed.', 'aegis' ),
-								esc_html( $plugin_label )
-							);
-							?>
-						</p>
-					</div>
-				</div>
-				<label class="aegis-toggle">
-					<input type="checkbox" name="<?php echo esc_attr( $option_name . '[seo_video_schema]' ); ?>" value="1" <?php checked( $is_enabled && ! empty( $options['seo_video_schema'] ) ); ?> <?php disabled( $seo_locked ); ?>>
-					<span class="aegis-toggle-slider"></span>
-				</label>
-			</div>
+			<?php
+			/**
+			 * Extra rows for this SEO plugin. Aegis Video adds Video Sitemap and Video Schema here.
+			 *
+			 * @param string $key          Integration key (rank_math, yoast_seo, aioseo, seopress).
+			 * @param string $plugin_label SEO plugin name.
+			 * @param array  $options      Integration settings.
+			 * @param string $option_name  Option the inputs save to.
+			 * @param bool   $is_enabled   Whether the SEO integration is on.
+			 */
+			do_action( 'aegis_seo_integration_rows', $key, $plugin_label, $options, $option_name, $is_enabled );
+			?>
 		</div>
 		<?php endif; ?>
 		<?php
@@ -838,123 +830,123 @@ class Renderer {
 			$cap_pattern_options = get_option( 'aegis_pattern_control', array() );
 			$cap_keep_patterns   = ! $cap_locked && ( $cap_pattern_options['coauthors_keep_patterns'] ?? false );
 			?>
-		<div class="aegis-toggle-suboptions">
+		<div class="aegis-ui-nested">
 			<?php
 			$cap_schema_key = 'cap_author_schema';
 			?>
-			<div class="aegis-toggle-card aegis-toggle-subcard aegis-toggle-skip-bulk <?php echo $cap_schema_locked ? 'aegis-toggle-disabled' : ''; ?>">
-				<div class="aegis-toggle-info">
-					<div class="aegis-toggle-icon">
+			<div class="aegis-ui-setting  is-skip-bulk <?php echo $cap_schema_locked ? 'is-disabled' : ''; ?>">
+				<div class="aegis-ui-setting-main">
+					<div class="aegis-ui-setting-icon">
 						<span class="dashicons dashicons-admin-site-alt3"></span>
 					</div>
-					<div class="aegis-toggle-text">
+					<div class="aegis-ui-setting-text">
 						<h3>
-							<?php esc_html_e( 'Author Schema', 'aegis' ); ?>
+							<?php esc_html_e( 'Author Schema', 'aegis-dash' ); ?>
 							<?php if ( ! $is_installed ) : ?>
-							<span class="aegis-plugin-status <?php echo esc_attr( $plugin_status['class'] ); ?>">
+							<span class="aegis-ui-pill aegis-ui-pill--<?php echo $plugin_status['class'] === 'active' ? 'ok' : 'warn'; ?>">
 								<?php echo esc_html( $plugin_status['label'] ); ?>
 							</span>
 							<?php endif; ?>
 						</h3>
-						<p><?php esc_html_e( 'Output JSON-LD Person schema for each co-author on singular Co-Authors Plus content. Leave this off if Yoast, Rank Math, or another SEO plugin already outputs author schema. Enable All does not turn this extra on.', 'aegis' ); ?></p>
+						<p><?php esc_html_e( 'Output JSON-LD Person schema for each co-author on singular Co-Authors Plus content. Leave this off if Yoast, Rank Math, or another SEO plugin already outputs author schema. Enable all does not turn this extra on.', 'aegis-dash' ); ?></p>
 					</div>
 				</div>
-				<label class="aegis-toggle">
+				<label class="aegis-ui-switch">
 					<input type="checkbox" name="<?php echo esc_attr( $option_name . "[{$cap_schema_key}]" ); ?>" value="1" <?php checked( $cap_schema_checked ); ?> <?php disabled( $cap_schema_locked ); ?>>
-					<span class="aegis-toggle-slider"></span>
+					<span></span>
 				</label>
 			</div>
 
 			<?php
 			$cap_social_key = 'cap_social_links';
 			?>
-			<div class="aegis-toggle-card aegis-toggle-subcard <?php echo $cap_locked ? ( $pro_active ? 'aegis-toggle-disabled' : 'aegis-pro-feature aegis-toggle-disabled' ) : ''; ?>">
-				<div class="aegis-toggle-info">
-					<div class="aegis-toggle-icon">
+			<div class="aegis-ui-setting  <?php echo $cap_locked ? ( $pro_active ? 'is-disabled' : 'is-pro is-disabled' ) : ''; ?>">
+				<div class="aegis-ui-setting-main">
+					<div class="aegis-ui-setting-icon">
 						<span class="dashicons dashicons-share"></span>
 					</div>
-					<div class="aegis-toggle-text">
+					<div class="aegis-ui-setting-text">
 						<h3>
-							<?php esc_html_e( 'Social Links', 'aegis' ); ?>
+							<?php esc_html_e( 'Social Links', 'aegis-dash' ); ?>
 							<?php if ( ! $is_installed ) : ?>
-							<span class="aegis-plugin-status <?php echo esc_attr( $plugin_status['class'] ); ?>">
+							<span class="aegis-ui-pill aegis-ui-pill--<?php echo $plugin_status['class'] === 'active' ? 'ok' : 'warn'; ?>">
 								<?php echo esc_html( $plugin_status['label'] ); ?>
 							</span>
 							<?php endif; ?>
 							<?php if ( ! $pro_active ) : ?>
 							<span class="aegis-pro-badge">
 								<span class="dashicons dashicons-star-filled"></span>
-								<?php esc_html_e( 'Pro', 'aegis' ); ?>
+								<?php esc_html_e( 'Pro', 'aegis-dash' ); ?>
 							</span>
 							<?php endif; ?>
 						</h3>
-						<p><?php esc_html_e( 'Display social media links for each co-author (Facebook, LinkedIn, GitHub, Instagram, Bluesky, Website). Guest authors and WordPress users both have profile fields.', 'aegis' ); ?></p>
+						<p><?php esc_html_e( 'Display social media links for each co-author (Facebook, LinkedIn, GitHub, Instagram, Bluesky, Website). Guest authors and WordPress users both have profile fields.', 'aegis-dash' ); ?></p>
 					</div>
 				</div>
-				<label class="aegis-toggle">
+				<label class="aegis-ui-switch">
 					<input type="checkbox" name="<?php echo esc_attr( $option_name . "[{$cap_social_key}]" ); ?>" value="1" <?php checked( $cap_social_checked ); ?> <?php disabled( $cap_locked ); ?>>
-					<span class="aegis-toggle-slider"></span>
+					<span></span>
 				</label>
 			</div>
 
 			<?php
 			$cap_roles_key = 'cap_role_badges';
 			?>
-			<div class="aegis-toggle-card aegis-toggle-subcard <?php echo $cap_locked ? ( $pro_active ? 'aegis-toggle-disabled' : 'aegis-pro-feature aegis-toggle-disabled' ) : ''; ?>">
-				<div class="aegis-toggle-info">
-					<div class="aegis-toggle-icon">
+			<div class="aegis-ui-setting  <?php echo $cap_locked ? ( $pro_active ? 'is-disabled' : 'is-pro is-disabled' ) : ''; ?>">
+				<div class="aegis-ui-setting-main">
+					<div class="aegis-ui-setting-icon">
 						<span class="dashicons dashicons-nametag"></span>
 					</div>
-					<div class="aegis-toggle-text">
+					<div class="aegis-ui-setting-text">
 						<h3>
-							<?php esc_html_e( 'Role Badges', 'aegis' ); ?>
+							<?php esc_html_e( 'Role Badges', 'aegis-dash' ); ?>
 							<?php if ( ! $is_installed ) : ?>
-							<span class="aegis-plugin-status <?php echo esc_attr( $plugin_status['class'] ); ?>">
+							<span class="aegis-ui-pill aegis-ui-pill--<?php echo $plugin_status['class'] === 'active' ? 'ok' : 'warn'; ?>">
 								<?php echo esc_html( $plugin_status['label'] ); ?>
 							</span>
 							<?php endif; ?>
 							<?php if ( ! $pro_active ) : ?>
 							<span class="aegis-pro-badge">
 								<span class="dashicons dashicons-star-filled"></span>
-								<?php esc_html_e( 'Pro', 'aegis' ); ?>
+								<?php esc_html_e( 'Pro', 'aegis-dash' ); ?>
 							</span>
 							<?php endif; ?>
 						</h3>
-						<p><?php esc_html_e( 'Show contribution role badges below author names (e.g., Researcher, Editor, Photographer). Guest authors and WordPress users both have a role field.', 'aegis' ); ?></p>
+						<p><?php esc_html_e( 'Show contribution role badges below author names (e.g., Researcher, Editor, Photographer). Guest authors and WordPress users both have a role field.', 'aegis-dash' ); ?></p>
 					</div>
 				</div>
-				<label class="aegis-toggle">
+				<label class="aegis-ui-switch">
 					<input type="checkbox" name="<?php echo esc_attr( $option_name . "[{$cap_roles_key}]" ); ?>" value="1" <?php checked( $cap_roles_checked ); ?> <?php disabled( $cap_locked ); ?>>
-					<span class="aegis-toggle-slider"></span>
+					<span></span>
 				</label>
 			</div>
 
-			<div class="aegis-toggle-card aegis-toggle-subcard <?php echo $cap_locked ? ( $pro_active ? 'aegis-toggle-disabled' : 'aegis-pro-feature aegis-toggle-disabled' ) : ''; ?>">
-				<div class="aegis-toggle-info">
-					<div class="aegis-toggle-icon">
+			<div class="aegis-ui-setting  <?php echo $cap_locked ? ( $pro_active ? 'is-disabled' : 'is-pro is-disabled' ) : ''; ?>">
+				<div class="aegis-ui-setting-main">
+					<div class="aegis-ui-setting-icon">
 						<span class="dashicons dashicons-layout"></span>
 					</div>
-					<div class="aegis-toggle-text">
+					<div class="aegis-ui-setting-text">
 						<h3>
-							<?php esc_html_e( 'Co-Authors Plus Patterns', 'aegis' ); ?>
+							<?php esc_html_e( 'Co-Authors Plus Patterns', 'aegis-dash' ); ?>
 							<?php if ( ! $is_installed ) : ?>
-							<span class="aegis-plugin-status <?php echo esc_attr( $plugin_status['class'] ); ?>">
+							<span class="aegis-ui-pill aegis-ui-pill--<?php echo $plugin_status['class'] === 'active' ? 'ok' : 'warn'; ?>">
 								<?php echo esc_html( $plugin_status['label'] ); ?>
 							</span>
 							<?php endif; ?>
 							<?php if ( ! $pro_active ) : ?>
 							<span class="aegis-pro-badge">
 								<span class="dashicons dashicons-star-filled"></span>
-								<?php esc_html_e( 'Pro', 'aegis' ); ?>
+								<?php esc_html_e( 'Pro', 'aegis-dash' ); ?>
 							</span>
 							<?php endif; ?>
 						</h3>
-						<p><?php esc_html_e( 'Remove default Co-Authors Plus block patterns from the editor.', 'aegis' ); ?></p>
+						<p><?php esc_html_e( 'Remove default Co-Authors Plus block patterns from the editor.', 'aegis-dash' ); ?></p>
 					</div>
 				</div>
-				<label class="aegis-toggle">
+				<label class="aegis-ui-switch">
 					<input type="checkbox" name="aegis_pattern_control[coauthors_keep_patterns]" value="1" <?php checked( $cap_keep_patterns ); ?> <?php disabled( $cap_locked ); ?>>
-					<span class="aegis-toggle-slider"></span>
+					<span></span>
 				</label>
 			</div>
 		</div>
@@ -977,14 +969,14 @@ class Renderer {
 				array(
 					'key'   => 'woocommerce_keep_patterns',
 					'icon'  => 'layout',
-					'title' => __( 'WooCommerce Patterns', 'aegis' ),
-					'desc'  => __( 'Keep WooCommerce\'s own block patterns in the inserter alongside Aegis patterns.', 'aegis' ),
+					'title' => __( 'WooCommerce Patterns', 'aegis-dash' ),
+					'desc'  => __( 'Keep WooCommerce\'s own block patterns in the inserter alongside Aegis patterns.', 'aegis-dash' ),
 				),
 				array(
 					'key'   => 'woocommerce_keep_templates',
 					'icon'  => 'media-default',
-					'title' => __( 'WooCommerce Templates', 'aegis' ),
-					'desc'  => __( 'Remove default WooCommerce block templates from the editor.', 'aegis' ),
+					'title' => __( 'WooCommerce Templates', 'aegis-dash' ),
+					'desc'  => __( 'Remove default WooCommerce block templates from the editor.', 'aegis-dash' ),
 				),
 			);
 		} elseif ( $integration_key === 'learndash' ) {
@@ -992,8 +984,8 @@ class Renderer {
 				array(
 					'key'   => 'learndash_keep_patterns',
 					'icon'  => 'layout',
-					'title' => __( 'LearnDash Patterns', 'aegis' ),
-					'desc'  => __( 'Remove default LearnDash block patterns from the editor.', 'aegis' ),
+					'title' => __( 'LearnDash Patterns', 'aegis-dash' ),
+					'desc'  => __( 'Remove default LearnDash block patterns from the editor.', 'aegis-dash' ),
 				),
 			);
 		} elseif ( $integration_key === 'lifter_lms' ) {
@@ -1001,8 +993,8 @@ class Renderer {
 				array(
 					'key'   => 'lifterlms_keep_patterns',
 					'icon'  => 'layout',
-					'title' => __( 'LifterLMS Patterns', 'aegis' ),
-					'desc'  => __( 'Remove default LifterLMS block patterns from the editor.', 'aegis' ),
+					'title' => __( 'LifterLMS Patterns', 'aegis-dash' ),
+					'desc'  => __( 'Remove default LifterLMS block patterns from the editor.', 'aegis-dash' ),
 				),
 			);
 		} elseif ( $integration_key === 'sensei_lms' ) {
@@ -1010,8 +1002,8 @@ class Renderer {
 				array(
 					'key'   => 'sensei_keep_patterns',
 					'icon'  => 'layout',
-					'title' => __( 'Sensei LMS Patterns', 'aegis' ),
-					'desc'  => __( 'Remove default Sensei LMS block patterns from the editor.', 'aegis' ),
+					'title' => __( 'Sensei LMS Patterns', 'aegis-dash' ),
+					'desc'  => __( 'Remove default Sensei LMS block patterns from the editor.', 'aegis-dash' ),
 				),
 			);
 		} elseif ( $integration_key === 'fluent_forms' ) {
@@ -1019,8 +1011,8 @@ class Renderer {
 				array(
 					'key'   => 'fluentforms_keep_patterns',
 					'icon'  => 'layout',
-					'title' => __( 'Fluent Forms Patterns', 'aegis' ),
-					'desc'  => __( 'Remove default Fluent Forms block patterns from the editor.', 'aegis' ),
+					'title' => __( 'Fluent Forms Patterns', 'aegis-dash' ),
+					'desc'  => __( 'Remove default Fluent Forms block patterns from the editor.', 'aegis-dash' ),
 				),
 			);
 		} elseif ( $integration_key === 'fluent_booking' ) {
@@ -1028,8 +1020,8 @@ class Renderer {
 				array(
 					'key'   => 'fluentbooking_keep_patterns',
 					'icon'  => 'layout',
-					'title' => __( 'Fluent Booking Patterns', 'aegis' ),
-					'desc'  => __( 'Remove default Fluent Booking block patterns from the editor.', 'aegis' ),
+					'title' => __( 'Fluent Booking Patterns', 'aegis-dash' ),
+					'desc'  => __( 'Remove default Fluent Booking block patterns from the editor.', 'aegis-dash' ),
 				),
 			);
 		}
@@ -1046,42 +1038,42 @@ class Renderer {
 		foreach ( $cards as $card ) :
 			$is_disabled = ! $has_pro || ! $plugin_active || ! $parent_on;
 			$checked     = ! $is_disabled && ! empty( $pattern_options[ $card['key'] ] );
-			$classes     = 'aegis-toggle-card aegis-toggle-subcard';
+			$classes     = 'aegis-ui-setting';
 
 			if ( ! $has_pro ) {
-				$classes .= ' aegis-pro-feature';
+				$classes .= ' is-pro';
 			}
 
 			if ( $is_disabled ) {
-				$classes .= ' aegis-toggle-disabled';
+				$classes .= ' is-disabled';
 			}
 			?>
 		<div class="<?php echo esc_attr( $classes ); ?>">
-			<div class="aegis-toggle-info">
-				<div class="aegis-toggle-icon">
+			<div class="aegis-ui-setting-main">
+				<div class="aegis-ui-setting-icon">
 					<span class="dashicons dashicons-<?php echo esc_attr( $card['icon'] ); ?>"></span>
 				</div>
-				<div class="aegis-toggle-text">
+				<div class="aegis-ui-setting-text">
 					<h3>
 						<?php echo esc_html( $card['title'] ); ?>
 						<?php if ( ! $plugin_active ) : ?>
-						<span class="aegis-plugin-status <?php echo esc_attr( $plugin_status['class'] ); ?>">
+						<span class="aegis-ui-pill aegis-ui-pill--<?php echo $plugin_status['class'] === 'active' ? 'ok' : 'warn'; ?>">
 							<?php echo esc_html( $plugin_status['label'] ); ?>
 						</span>
 						<?php endif; ?>
 						<?php if ( ! $has_pro ) : ?>
 						<span class="aegis-pro-badge">
 							<span class="dashicons dashicons-star-filled"></span>
-							<?php esc_html_e( 'Pro', 'aegis' ); ?>
+							<?php esc_html_e( 'Pro', 'aegis-dash' ); ?>
 						</span>
 						<?php endif; ?>
 					</h3>
 					<p><?php echo esc_html( $card['desc'] ); ?></p>
 				</div>
 			</div>
-			<label class="aegis-toggle">
+			<label class="aegis-ui-switch">
 				<input type="checkbox" name="<?php echo esc_attr( 'aegis_pattern_control[' . $card['key'] . ']' ); ?>" value="1" <?php checked( $checked ); ?> <?php disabled( $is_disabled ); ?>>
-				<span class="aegis-toggle-slider"></span>
+				<span></span>
 			</label>
 		</div>
 			<?php
@@ -1108,7 +1100,7 @@ class Renderer {
 
 		return array(
 			'class' => 'not-installed',
-			'label' => __( 'Not Installed', 'aegis' ),
+			'label' => __( 'Not Installed', 'aegis-dash' ),
 		);
 	}
 
@@ -1152,26 +1144,36 @@ class Renderer {
 	 */
 	public function render_toolbar( string $group = '' ): void {
 		?>
-		<div class="wp-filter aegis-toolbar">
-			<div class="aegis-toolbar-left filter-items">
-				<?php if ( $group ) : ?>
-				<button type="button" class="button aegis-reset-settings" data-group="<?php echo esc_attr( $group ); ?>">
-					<?php esc_html_e( 'Reset Defaults', 'aegis' ); ?>
-				</button>
-				<?php endif; ?>
-				<button type="button" class="button aegis-export-btn">
-					<?php esc_html_e( 'Export', 'aegis' ); ?>
-				</button>
-				<button type="button" class="button aegis-import-btn">
-					<?php esc_html_e( 'Import', 'aegis' ); ?>
-				</button>
-				<input type="file" id="aegis-import-file" accept=".json" hidden>
+		<div class="aegis-ui-toolbar">
+			<div class="aegis-ui-scope aegis-ui-scope--search">
+				<label class="screen-reader-text" for="aegis-search-settings"><?php esc_html_e( 'Search settings', 'aegis-dash' ); ?></label>
+				<span class="dashicons dashicons-search" aria-hidden="true"></span>
+				<input type="search" id="aegis-search-settings" class="aegis-ui-input aegis-search-input" placeholder="<?php esc_attr_e( 'Search settings', 'aegis-dash' ); ?>">
 			</div>
-			<div class="aegis-toolbar-right search-form">
-				<p class="search-box">
-					<label for="aegis-search-settings"><?php esc_html_e( 'Search settings', 'aegis' ); ?></label>
-					<input type="search" id="aegis-search-settings" class="aegis-search-input">
-				</p>
+			<div class="aegis-ui-toolbar-actions">
+				<div class="aegis-ui-menu-wrap">
+					<button type="button" class="button aegis-ui-btn" data-ui-menu aria-haspopup="true" aria-expanded="false">
+						<span class="dashicons dashicons-admin-tools" aria-hidden="true"></span><?php esc_html_e( 'Tools', 'aegis-dash' ); ?><span class="dashicons dashicons-arrow-down-alt2 aegis-ui-caret" aria-hidden="true"></span>
+					</button>
+					<div class="aegis-ui-menu" role="menu" hidden>
+						<button type="button" class="aegis-ui-menu-item aegis-export-btn" role="menuitem">
+							<span class="dashicons dashicons-download" aria-hidden="true"></span>
+							<span><strong><?php esc_html_e( 'Export', 'aegis-dash' ); ?></strong><small><?php esc_html_e( 'Download every Aegis setting as a .json file.', 'aegis-dash' ); ?></small></span>
+						</button>
+						<button type="button" class="aegis-ui-menu-item aegis-import-btn" role="menuitem">
+							<span class="dashicons dashicons-upload" aria-hidden="true"></span>
+							<span><strong><?php esc_html_e( 'Import', 'aegis-dash' ); ?></strong><small><?php esc_html_e( 'Load settings from an Aegis .json file.', 'aegis-dash' ); ?></small></span>
+						</button>
+						<?php if ( $group ) : ?>
+							<hr>
+							<button type="button" class="aegis-ui-menu-item is-danger aegis-reset-settings" role="menuitem" data-group="<?php echo esc_attr( $group ); ?>">
+								<span class="dashicons dashicons-image-rotate" aria-hidden="true"></span>
+								<span><strong><?php esc_html_e( 'Reset Defaults', 'aegis-dash' ); ?></strong><small><?php esc_html_e( 'Put the settings on this screen back to their defaults.', 'aegis-dash' ); ?></small></span>
+							</button>
+						<?php endif; ?>
+					</div>
+				</div>
+				<input type="file" id="aegis-import-file" accept=".json" hidden>
 			</div>
 		</div>
 		<?php
@@ -1208,29 +1210,29 @@ class Renderer {
 			if ( $plugin_label !== '' ) {
 				$description .= ' ' . sprintf(
 					/* translators: %s: plugin name */
-					__( '%s must be installed and active to enable these options.', 'aegis' ),
+					__( '%s must be installed and active to enable these options.', 'aegis-dash' ),
 					$plugin_label
 				);
 			}
 		}
 		?>
-		<div class="aegis-section-header">
-			<div class="aegis-section-title">
+		<div class="aegis-ui-head">
+			<div class="aegis-ui-head-text">
 				<h2>
 					<?php $this->render_ui_icon( $icon, $brand ); ?>
 					<?php echo esc_html( $title ); ?>
 					<?php if ( $plugin_check !== '' ) : ?>
-						<span class="aegis-plugin-status <?php echo esc_attr( $plugin_status['class'] ); ?>">
+						<span class="aegis-ui-pill aegis-ui-pill--<?php echo $plugin_status['class'] === 'active' ? 'ok' : 'warn'; ?>">
 							<?php echo esc_html( $plugin_status['label'] ); ?>
 						</span>
 					<?php endif; ?>
 				</h2>
-				<p class="description"><?php echo esc_html( $description ); ?></p>
+				<p><?php echo esc_html( $description ); ?></p>
 			</div>
 			<?php if ( $show_bulk_actions && $plugin_active ) : ?>
-			<div class="aegis-bulk-actions">
-				<button type="button" class="button aegis-bulk-enable" data-pro-installed="<?php echo esc_attr( $pro_installed ); ?>"><?php esc_html_e( 'Enable All', 'aegis' ); ?></button>
-				<button type="button" class="button aegis-bulk-disable" data-pro-installed="<?php echo esc_attr( $pro_installed ); ?>"><?php esc_html_e( 'Disable All', 'aegis' ); ?></button>
+			<div class="aegis-ui-inline">
+				<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm aegis-bulk-enable" data-pro-installed="<?php echo esc_attr( $pro_installed ); ?>"><?php esc_html_e( 'Enable All', 'aegis-dash' ); ?></button>
+				<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm aegis-bulk-disable" data-pro-installed="<?php echo esc_attr( $pro_installed ); ?>"><?php esc_html_e( 'Disable All', 'aegis-dash' ); ?></button>
 			</div>
 			<?php endif; ?>
 		</div>
@@ -1240,8 +1242,8 @@ class Renderer {
 	/**
 	 * Secondary stacked subheading used to split groups inside one settings tab.
 	 *
-	 * Lighter than the category `.aegis-section-header`; matches Connectors
-	 * → BunnyCDN API / CDN / Stream group headers.
+	 * Lighter than the section head; matches Connectors → BunnyCDN API / CDN /
+	 * Stream group heads (`.aegis-ui-group-head`).
 	 *
 	 * @param string $title       Heading text.
 	 * @param string $description Supporting copy.
@@ -1250,14 +1252,12 @@ class Renderer {
 	 */
 	public function render_stack_header( string $title, string $description, string $icon = '', string $brand = '' ): void {
 		?>
-		<div class="aegis-api-section-header">
-			<div class="aegis-api-config-title">
-				<div class="aegis-api-config-heading">
-					<?php $this->render_ui_icon( $icon, $brand ); ?>
-					<span><?php echo esc_html( $title ); ?></span>
-				</div>
-				<p><?php echo esc_html( $description ); ?></p>
-			</div>
+		<div class="aegis-ui-group-head">
+			<h4>
+				<?php $this->render_ui_icon( $icon, $brand ); ?>
+				<span><?php echo esc_html( $title ); ?></span>
+			</h4>
+			<p><?php echo esc_html( $description ); ?></p>
 		</div>
 		<?php
 	}
@@ -1304,251 +1304,567 @@ class Renderer {
 		$pro_active              = defined( 'AEGIS_PRO_VERSION' );
 		$show_getting_started    = get_user_meta( get_current_user_id(), self::GETTING_STARTED_DISMISSED_META, true ) !== '1';
 		$hook_patterns_available = class_exists( \Aegis\Plugin\Hooks\PatternsManager::class );
+		$addons                  = $this->dashboard_addons( $pro_active );
+
+		// Everything is on one Overview screen: add-ons, Getting started and System are cards here
+		// (and add-ons are also in the admin menu), so there are no tabs to repeat them.
+		$tabs = array(
+			'overview' => array( __( 'Overview', 'aegis-dash' ), 'dashboard' ),
+			'blocks'   => array( __( 'Blocks', 'aegis-dash' ), 'block-default' ),
+			'addons'   => array( __( 'Add-ons', 'aegis-dash' ), 'admin-plugins' ),
+		);
+
+		// The Add-ons tab only exists when at least one add-on is installed.
+		if ( array() === $addons ) {
+			unset( $tabs['addons'] );
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only view switch.
+		$requested = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( (string) $_GET['tab'] ) ) : '';
+		$active    = isset( $tabs[ $requested ] ) ? $requested : 'overview';
+
+		// Panels list the tabs they show on; Overview shows every panel.
+		$panel = static function ( string $tabs_shown ) use ( $active ): string {
+			$keys = explode( ' ', 'overview ' . $tabs_shown );
+
+			return sprintf( ' data-ui-panel="%s"%s', esc_attr( trim( 'overview ' . $tabs_shown ) ), in_array( $active, $keys, true ) ? '' : ' hidden' );
+		};
+
+		$shortcuts = array(
+			array( 'site-editor.php', 'admin-appearance', __( 'Site Editor', 'aegis-dash' ), __( 'Edit your site visually', 'aegis-dash' ) ),
+			array( 'site-editor.php?path=%2Fwp_template', 'screenoptions', __( 'Templates', 'aegis-dash' ), __( 'Manage page templates', 'aegis-dash' ) ),
+			array( 'site-editor.php?path=%2Fpatterns', 'layout', __( 'Patterns', 'aegis-dash' ), __( 'Browse block patterns', 'aegis-dash' ) ),
+			array( 'site-editor.php?path=%2Fwp_global_styles', 'art', __( 'Global Styles', 'aegis-dash' ), __( 'Colors and fonts', 'aegis-dash' ) ),
+		);
+
+		// Getting started: done where Aegis can tell from saved data.
+		$steps = array(
+			array( 'site-editor.php', __( 'Customize your theme in the Site Editor', 'aegis-dash' ), __( 'Templates, headers, footers, and global styles with full block control.', 'aegis-dash' ), false ),
+			array( 'admin.php?page=aegis-settings', __( 'Hide a block by role, device, or schedule', 'aegis-dash' ), __( 'Turn on the conditions you need, then set them on any block.', 'aegis-dash' ), false ),
+			array( 'admin.php?page=aegis-integrations', __( 'Connect your plugins', 'aegis-dash' ), __( 'WooCommerce, LMS, forms, and other plugins.', 'aegis-dash' ), $active_integrations > 0 ),
+			array( 'admin.php?page=aegis-snippets', __( 'Add a code snippet', 'aegis-dash' ), __( 'CSS, JavaScript, HTML, or PHP at theme and integration hook locations.', 'aegis-dash' ), $snippets_count > 0 ),
+		);
+
+		if ( $hook_patterns_available ) {
+			$steps[] = array( 'admin.php?page=aegis-hook-patterns', __( 'Add your first hook pattern', 'aegis-dash' ), __( 'Place a pattern at a theme hook without editing templates.', 'aegis-dash' ), $hook_patterns_count > 0 );
+		}
 		?>
-		<div class="wrap aegis-admin-page">
-			<div class="aegis-settings-wrap">
-				<h1 class="screen-reader-text"><?php esc_html_e( 'Dashboard', 'aegis' ); ?></h1>
+		<div class="wrap aegis-admin-page aegis-ui-page">
+			<div class="aegis-ui-frame aegis-dashboard-frame" data-ui-tabs="<?php echo esc_attr( $active ); ?>">
+				<h1 class="screen-reader-text"><?php esc_html_e( 'Dashboard', 'aegis-dash' ); ?></h1>
 
-				<!-- At-a-Glance Stats -->
-				<div class="aegis-dashboard-stats">
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-blocks' ) ); ?>" class="aegis-stat-card">
-						<div class="aegis-stat-icon aegis-stat-icon--blue">
-							<span class="dashicons dashicons-block-default"></span>
-						</div>
-						<div class="aegis-stat-content">
-							<span class="aegis-stat-value"><?php echo esc_html( (string) $active_blocks ); ?></span>
-							<span class="aegis-stat-label"><?php echo esc_html( _n( 'Active Block', 'Active Blocks', $active_blocks, 'aegis' ) ); ?></span>
-						</div>
-					</a>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-settings' ) ); ?>" class="aegis-stat-card">
-						<div class="aegis-stat-icon aegis-stat-icon--purple">
-							<span class="dashicons dashicons-lock"></span>
-						</div>
-						<div class="aegis-stat-content">
-							<span class="aegis-stat-value"><?php echo esc_html( (string) $active_conditionals ); ?></span>
-							<span class="aegis-stat-label"><?php echo esc_html( _n( 'Conditional', 'Conditionals', $active_conditionals, 'aegis' ) ); ?></span>
-						</div>
-					</a>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-integrations' ) ); ?>" class="aegis-stat-card">
-						<div class="aegis-stat-icon aegis-stat-icon--green">
-							<span class="dashicons dashicons-admin-plugins"></span>
-						</div>
-						<div class="aegis-stat-content">
-							<span class="aegis-stat-value"><?php echo esc_html( (string) $active_integrations ); ?></span>
-							<span class="aegis-stat-label"><?php echo esc_html( _n( 'Integration', 'Integrations', $active_integrations, 'aegis' ) ); ?></span>
-						</div>
-					</a>
-					<?php if ( $hook_patterns_available ) : ?>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-hook-patterns' ) ); ?>" class="aegis-stat-card">
-						<div class="aegis-stat-icon aegis-stat-icon--amber">
-							<span class="dashicons dashicons-editor-code"></span>
-						</div>
-						<div class="aegis-stat-content">
-							<span class="aegis-stat-value"><?php echo esc_html( (string) $hook_patterns_count ); ?></span>
-							<span class="aegis-stat-label"><?php echo esc_html( _n( 'Hook Pattern', 'Hook Patterns', $hook_patterns_count, 'aegis' ) ); ?></span>
-						</div>
-					</a>
-					<?php endif; ?>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-snippets' ) ); ?>" class="aegis-stat-card">
-						<div class="aegis-stat-icon aegis-stat-icon--teal">
-							<span class="dashicons dashicons-editor-code"></span>
-						</div>
-						<div class="aegis-stat-content">
-							<span class="aegis-stat-value"><?php echo esc_html( (string) $snippets_count ); ?></span>
-							<span class="aegis-stat-label"><?php echo esc_html( _n( 'Code Snippet', 'Code Snippets', $snippets_count, 'aegis' ) ); ?></span>
-						</div>
-					</a>
-				</div>
-
-				<!-- Shortcuts: Site Editor destinations plus Aegis tools that are easy to miss. -->
-				<div class="aegis-dashboard-section">
-					<h2><?php esc_html_e( 'Shortcuts', 'aegis' ); ?></h2>
-					<div class="aegis-dashboard-actions">
-						<a href="<?php echo esc_url( admin_url( 'site-editor.php' ) ); ?>" class="aegis-action-card">
-							<div class="aegis-action-card-icon">
-								<span class="dashicons dashicons-admin-appearance"></span>
+				<?php // Same toolbar as the other Aegis screens: Tools menu, then the main action. ?>
+					<div class="aegis-ui-toolbar">
+						<nav class="aegis-ui-tabs" role="tablist">
+							<?php foreach ( $tabs as $tab_key => [ $tab_label, $tab_icon ] ) : ?>
+								<button type="button" role="tab" class="aegis-ui-tab<?php echo $active === $tab_key ? ' is-active' : ''; ?>" data-action="tab" data-tab="<?php echo esc_attr( (string) $tab_key ); ?>" aria-selected="<?php echo $active === $tab_key ? 'true' : 'false'; ?>"><?php echo UI::icon( (string) $tab_icon ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in UI::icon(). ?><?php echo esc_html( (string) $tab_label ); ?></button>
+							<?php endforeach; ?>
+						</nav>
+						<div class="aegis-ui-toolbar-actions">
+							<div class="aegis-ui-menu-wrap">
+								<button type="button" class="button aegis-ui-btn" data-ui-menu aria-haspopup="true" aria-expanded="false">
+									<span class="dashicons dashicons-admin-tools" aria-hidden="true"></span><?php esc_html_e( 'Tools', 'aegis-dash' ); ?><span class="dashicons dashicons-arrow-down-alt2 aegis-ui-caret" aria-hidden="true"></span>
+								</button>
+								<div class="aegis-ui-menu" role="menu" hidden>
+									<button type="button" class="aegis-ui-menu-item aegis-export-btn" role="menuitem">
+										<span class="dashicons dashicons-download" aria-hidden="true"></span>
+										<span><strong><?php esc_html_e( 'Export', 'aegis-dash' ); ?></strong><small><?php esc_html_e( 'Download every Aegis setting as a .json file.', 'aegis-dash' ); ?></small></span>
+									</button>
+									<button type="button" class="aegis-ui-menu-item aegis-import-btn" role="menuitem">
+										<span class="dashicons dashicons-upload" aria-hidden="true"></span>
+										<span><strong><?php esc_html_e( 'Import', 'aegis-dash' ); ?></strong><small><?php esc_html_e( 'Load settings from an Aegis .json file.', 'aegis-dash' ); ?></small></span>
+									</button>
+								</div>
 							</div>
-							<span class="aegis-action-card-title"><?php esc_html_e( 'Site Editor', 'aegis' ); ?></span>
-							<span class="aegis-action-card-desc"><?php esc_html_e( 'Edit your site visually', 'aegis' ); ?></span>
-						</a>
-						<a href="<?php echo esc_url( admin_url( 'site-editor.php?path=%2Fwp_template' ) ); ?>" class="aegis-action-card">
-							<div class="aegis-action-card-icon">
-								<span class="dashicons dashicons-screenoptions"></span>
-							</div>
-							<span class="aegis-action-card-title"><?php esc_html_e( 'Templates', 'aegis' ); ?></span>
-							<span class="aegis-action-card-desc"><?php esc_html_e( 'Manage page templates', 'aegis' ); ?></span>
-						</a>
-						<a href="<?php echo esc_url( admin_url( 'site-editor.php?path=%2Fpatterns' ) ); ?>" class="aegis-action-card">
-							<div class="aegis-action-card-icon">
-								<span class="dashicons dashicons-layout"></span>
-							</div>
-							<span class="aegis-action-card-title"><?php esc_html_e( 'Patterns', 'aegis' ); ?></span>
-							<span class="aegis-action-card-desc"><?php esc_html_e( 'Browse block patterns', 'aegis' ); ?></span>
-						</a>
-						<a href="<?php echo esc_url( admin_url( 'site-editor.php?path=%2Fwp_global_styles' ) ); ?>" class="aegis-action-card">
-							<div class="aegis-action-card-icon">
-								<span class="dashicons dashicons-art"></span>
-							</div>
-							<span class="aegis-action-card-title"><?php esc_html_e( 'Global Styles', 'aegis' ); ?></span>
-							<span class="aegis-action-card-desc"><?php esc_html_e( 'Customize colors & fonts', 'aegis' ); ?></span>
-						</a>
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-snippets' ) ); ?>" class="aegis-action-card">
-							<div class="aegis-action-card-icon">
-								<span class="dashicons dashicons-editor-code"></span>
-							</div>
-							<span class="aegis-action-card-title"><?php esc_html_e( 'Code Snippets', 'aegis' ); ?></span>
-							<span class="aegis-action-card-desc"><?php esc_html_e( 'Custom CSS, JS, HTML, and PHP', 'aegis' ); ?></span>
-						</a>
-						<?php if ( $hook_patterns_available ) : ?>
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-hook-patterns' ) ); ?>" class="aegis-action-card">
-							<div class="aegis-action-card-icon">
-								<span class="dashicons dashicons-admin-links"></span>
-							</div>
-							<span class="aegis-action-card-title"><?php esc_html_e( 'Hook Patterns', 'aegis' ); ?></span>
-							<span class="aegis-action-card-desc"><?php esc_html_e( 'Inject layouts at theme hooks', 'aegis' ); ?></span>
-						</a>
-						<?php endif; ?>
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-performance' ) ); ?>" class="aegis-action-card">
-							<div class="aegis-action-card-icon">
-								<span class="dashicons dashicons-performance"></span>
-							</div>
-							<span class="aegis-action-card-title"><?php esc_html_e( 'Performance', 'aegis' ); ?></span>
-							<span class="aegis-action-card-desc"><?php esc_html_e( 'Frontend scripts, embeds, and Query Loop gates', 'aegis' ); ?></span>
-						</a>
-						<a href="<?php echo esc_url( admin_url( 'post-new.php?post_type=page' ) ); ?>" class="aegis-action-card">
-							<div class="aegis-action-card-icon">
-								<span class="dashicons dashicons-plus-alt2"></span>
-							</div>
-							<span class="aegis-action-card-title"><?php esc_html_e( 'New Page', 'aegis' ); ?></span>
-							<span class="aegis-action-card-desc"><?php esc_html_e( 'Create a new page', 'aegis' ); ?></span>
-						</a>
+							<input type="file" id="aegis-import-file" accept=".json" hidden>
+							<a class="button button-primary aegis-ui-btn" href="<?php echo esc_url( admin_url( 'site-editor.php' ) ); ?>">
+								<?php echo UI::icon( 'admin-appearance' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in UI::icon(). ?>
+								<?php esc_html_e( 'Open Site Editor', 'aegis-dash' ); ?>
+							</a>
+						</div>
 					</div>
-				</div>
 
-				<?php if ( $show_getting_started ) : ?>
-				<div class="aegis-dashboard-section aegis-dashboard-getting-started-section">
-					<div class="aegis-dashboard-getting-started-header">
-						<h2><?php esc_html_e( 'Getting Started', 'aegis' ); ?></h2>
-						<button type="button" class="button-link aegis-dismiss-getting-started">
-							<?php esc_html_e( 'Dismiss', 'aegis' ); ?>
-						</button>
-					</div>
-					<div class="aegis-dashboard-getting-started">
-						<a href="<?php echo esc_url( admin_url( 'site-editor.php' ) ); ?>" class="aegis-license-feature-card">
-							<div class="aegis-license-feature-icon">
-								<span class="dashicons dashicons-admin-customizer"></span>
+					<div class="aegis-ui-canvas">
+					<div class="aegis-blocks-overview" data-ui-panel="blocks"<?php echo 'blocks' === $active ? '' : ' hidden'; ?>>
+						<div class="aegis-blocks-overview-bar">
+							<label class="screen-reader-text" for="aegis-blocks-search"><?php esc_html_e( 'Search blocks', 'aegis-dash' ); ?></label>
+							<input type="search" id="aegis-blocks-search" class="aegis-ui-input" placeholder="<?php esc_attr_e( 'Search blocks', 'aegis-dash' ); ?>" />
+							<div class="aegis-blocks-filters" role="group" aria-label="<?php esc_attr_e( 'Filter blocks', 'aegis-dash' ); ?>">
+								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm is-active" data-filter="all"><?php esc_html_e( 'All', 'aegis-dash' ); ?></button>
+								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-filter="on"><?php esc_html_e( 'On', 'aegis-dash' ); ?></button>
+								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-filter="off"><?php esc_html_e( 'Off', 'aegis-dash' ); ?></button>
+								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-filter="free"><?php esc_html_e( 'Free', 'aegis-dash' ); ?></button>
+								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-filter="freemium"><?php esc_html_e( 'Freemium', 'aegis-dash' ); ?></button>
+								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-filter="pro"><?php esc_html_e( 'Pro', 'aegis-dash' ); ?></button>
 							</div>
-							<h3><?php esc_html_e( 'Customize Your Theme', 'aegis' ); ?></h3>
-							<p><?php esc_html_e( 'Use the Site Editor to customize templates, headers, footers, and global styles with full block control.', 'aegis' ); ?></p>
-						</a>
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-settings' ) ); ?>" class="aegis-license-feature-card">
-							<div class="aegis-license-feature-icon">
-								<span class="dashicons dashicons-visibility"></span>
-							</div>
-							<h3><?php esc_html_e( 'Manage Block Visibility', 'aegis' ); ?></h3>
-							<p><?php esc_html_e( 'Show or hide any block based on user roles, capabilities, devices, schedules, and custom conditions.', 'aegis' ); ?></p>
-						</a>
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-integrations' ) ); ?>" class="aegis-license-feature-card">
-							<div class="aegis-license-feature-icon">
-								<span class="dashicons dashicons-admin-plugins"></span>
-							</div>
-							<h3><?php esc_html_e( 'Extend with Integrations', 'aegis' ); ?></h3>
-							<p><?php esc_html_e( 'Connect WooCommerce, LMS plugins, and other tools to enhance your block-powered site.', 'aegis' ); ?></p>
-						</a>
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-snippets' ) ); ?>" class="aegis-license-feature-card">
-							<div class="aegis-license-feature-icon">
-								<span class="dashicons dashicons-editor-code"></span>
-							</div>
-							<h3><?php esc_html_e( 'Add Code Snippets', 'aegis' ); ?></h3>
-							<p><?php esc_html_e( 'Inject custom CSS, JavaScript, HTML, or PHP at theme and integration hook locations.', 'aegis' ); ?></p>
-						</a>
-					</div>
-				</div>
-				<?php endif; ?>
-
-				<div class="aegis-dashboard-columns aegis-dashboard-footer">
-					<!-- System Info -->
-					<div class="aegis-dashboard-section">
-						<div class="aegis-dashboard-system-card">
-							<div class="aegis-dashboard-system-card-header">
-								<span class="dashicons dashicons-info-outline"></span>
-								<span><?php esc_html_e( 'System Info', 'aegis' ); ?></span>
-							</div>
-							<div class="aegis-system-table">
-								<div class="aegis-system-row">
-									<span class="aegis-system-label"><?php esc_html_e( 'Theme Version', 'aegis' ); ?></span>
-									<span class="aegis-system-value"><?php echo esc_html( $theme->get( 'Version' ) ); ?></span>
-								</div>
-								<div class="aegis-system-row">
-									<span class="aegis-system-label"><?php esc_html_e( 'Aegis Plugin', 'aegis' ); ?></span>
-									<span class="aegis-system-value"><?php echo esc_html( \Aegis\Plugin\VERSION ); ?></span>
-								</div>
-								<div class="aegis-system-row">
-									<span class="aegis-system-label"><?php esc_html_e( 'WordPress', 'aegis' ); ?></span>
-									<span class="aegis-system-value"><?php echo esc_html( get_bloginfo( 'version' ) ); ?></span>
-								</div>
-								<div class="aegis-system-row">
-									<span class="aegis-system-label"><?php esc_html_e( 'PHP', 'aegis' ); ?></span>
-									<span class="aegis-system-value"><?php echo esc_html( PHP_VERSION ); ?></span>
-								</div>
-								<?php if ( $pro_active ) : ?>
-									<div class="aegis-system-row">
-										<span class="aegis-system-label"><?php esc_html_e( 'Aegis Pro', 'aegis' ); ?></span>
-										<span class="aegis-system-value"><?php echo esc_html( AEGIS_PRO_VERSION ); ?></span>
+							<span class="aegis-blocks-bulk">
+								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-bulk="on"><?php esc_html_e( 'Turn All On', 'aegis-dash' ); ?></button>
+								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-bulk="off"><?php esc_html_e( 'Turn All Off', 'aegis-dash' ); ?></button>
+							</span>
+						</div>
+						<p class="aegis-ui-muted aegis-blocks-note"><?php esc_html_e( 'Switch a whole block on or off. Changes save straight away.', 'aegis-dash' ); ?></p>
+						<p class="aegis-ui-muted aegis-blocks-note"><?php esc_html_e( 'Free blocks work for everyone. Freemium blocks have free features plus extra Pro ones. Pro blocks need Aegis Pro. Open Settings for the individual features.', 'aegis-dash' ); ?></p>
+						<div class="aegis-blocks-grid">
+							<?php foreach ( \Aegis\Plugin\Blocks\Catalog::blocks() as $block_key => $block ) : ?>
+								<?php
+								$counts    = \Aegis\Plugin\Blocks\Catalog::counts( (string) $block_key );
+								$tier      = \Aegis\Plugin\Blocks\Catalog::tier( (string) $block_key );
+								$locked    = 'pro' === $tier && ! \Aegis\Plugin\Blocks\Catalog::pro_available();
+								$is_on     = $counts['on'] > 0;
+								if ( $locked ) {
+									$status = __( 'Needs Aegis Pro', 'aegis-dash' );
+								} elseif ( 0 === $counts['on'] ) {
+									$status = __( 'Off', 'aegis-dash' );
+								} elseif ( $counts['on'] === $counts['total'] ) {
+									/* translators: %d: number of features */
+									$status = sprintf( __( 'All %d features on', 'aegis-dash' ), $counts['total'] );
+								} else {
+									/* translators: 1: features on, 2: features available */
+									$status = sprintf( __( '%1$d of %2$d features on', 'aegis-dash' ), $counts['on'], $counts['total'] );
+								}
+								?>
+								<div class="aegis-block-card<?php echo $is_on ? ' is-on' : ''; ?><?php echo $is_on && $counts['on'] < $counts['total'] ? ' is-partial' : ''; ?><?php echo $locked ? ' is-locked' : ''; ?>" data-block="<?php echo esc_attr( (string) $block_key ); ?>" data-on="<?php echo $is_on ? '1' : '0'; ?>" data-tier="<?php echo esc_attr( $tier ); ?>" data-search="<?php echo esc_attr( strtolower( $block['label'] . ' ' . $block['desc'] ) ); ?>">
+									<div class="aegis-block-card-head">
+										<span class="aegis-block-card-icon"><span class="dashicons dashicons-<?php echo esc_attr( $block['icon'] ); ?>"></span></span>
+										<label class="aegis-ui-switch" title="<?php esc_attr_e( 'Turn this block on or off', 'aegis-dash' ); ?>">
+											<input type="checkbox" class="aegis-block-master" value="1" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: block name */ __( 'Turn %s on or off', 'aegis-dash' ), $block['label'] ) ); ?>" <?php checked( $is_on ); ?><?php echo $locked ? ' disabled data-locked="1"' : ''; ?> />
+											<span></span>
+										</label>
 									</div>
-								<?php endif; ?>
-							</div>
+									<h3><?php echo esc_html( $block['label'] ); ?>
+										<?php if ( 'pro' === $tier ) : ?>
+											<span class="aegis-pro-badge"><span class="dashicons dashicons-star-filled"></span><?php esc_html_e( 'Pro', 'aegis-dash' ); ?></span>
+										<?php elseif ( 'freemium' === $tier ) : ?>
+											<span class="aegis-tier-badge"><?php esc_html_e( 'Freemium', 'aegis-dash' ); ?></span>
+										<?php endif; ?>
+									</h3>
+									<p><?php echo esc_html( $block['desc'] ); ?></p>
+									<div class="aegis-block-card-foot">
+										<span class="aegis-block-card-status" aria-live="polite"><?php echo esc_html( $status ); ?></span>
+										<a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-blocks#' . $block['section'] ) ); ?>" class="aegis-block-card-link"><?php esc_html_e( 'Settings', 'aegis-dash' ); ?></a>
+									</div>
+								</div>
+							<?php endforeach; ?>
 						</div>
+						<p class="aegis-blocks-empty aegis-ui-muted" hidden><?php esc_html_e( 'No blocks match.', 'aegis-dash' ); ?></p>
+					</div>
+					<div class="aegis-ui-stats"<?php echo $panel( '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built with esc_attr(). ?>>
+						<?php
+						// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- UI::stat() escapes its arguments.
+						echo UI::stat( __( 'Active blocks', 'aegis-dash' ), (string) $active_blocks, 'block-default', __( 'enabled', 'aegis-dash' ), admin_url( 'admin.php?page=aegis-blocks' ) );
+						echo UI::stat( __( 'Conditionals', 'aegis-dash' ), (string) $active_conditionals, 'visibility', __( 'conditions turned on', 'aegis-dash' ), admin_url( 'admin.php?page=aegis-settings' ) );
+						echo UI::stat( __( 'Integrations', 'aegis-dash' ), (string) $active_integrations, 'admin-plugins', __( 'plugins connected', 'aegis-dash' ), admin_url( 'admin.php?page=aegis-integrations' ) );
+
+						if ( $hook_patterns_available ) {
+							echo UI::stat( __( 'Hook patterns', 'aegis-dash' ), (string) $hook_patterns_count, 'admin-links', __( 'published', 'aegis-dash' ), admin_url( 'admin.php?page=aegis-hook-patterns' ) );
+						}
+
+						echo UI::stat( __( 'Code snippets', 'aegis-dash' ), (string) $snippets_count, 'editor-code', __( 'saved', 'aegis-dash' ), admin_url( 'admin.php?page=aegis-snippets' ) );
+						// phpcs:enable
+						?>
 					</div>
 
-					<!-- Pro Status -->
-					<div class="aegis-dashboard-section">
-						<div class="aegis-dashboard-system-card">
-							<div class="aegis-dashboard-system-card-header">
-								<span class="dashicons dashicons-star-filled"></span>
-								<span><?php esc_html_e( 'Aegis Pro', 'aegis' ); ?></span>
-							</div>
-							<div class="aegis-dashboard-system-card-body">
-								<?php if ( $pro_active ) : ?>
-									<?php
-									if ( class_exists( '\Aegis\Pro\License\Settings' ) ) {
-										$license_key = \Aegis\Pro\License\Settings::get_license_key();
-										$is_valid    = \Aegis\Pro\License\Settings::is_valid();
-										$masked_key  = \Aegis\Pro\License\Settings::get_masked_license_key();
-									} else {
-										$license_key = get_option( 'aegis_pro_license_key', '' );
-										$is_valid    = get_option( 'aegis_pro_license_status', '' ) === 'valid';
-										$masked_key  = $license_key !== '' ? substr( $license_key, 0, 8 ) . '••••••••' : '';
-									}
-									?>
-									<div class="aegis-pro-status aegis-pro-status--<?php echo $is_valid ? 'active' : 'inactive'; ?>">
-										<span class="dashicons dashicons-<?php echo $is_valid ? 'yes-alt' : 'warning'; ?>"></span>
-										<div>
-											<strong><?php echo $is_valid ? esc_html__( 'License Active', 'aegis' ) : esc_html__( 'License Inactive', 'aegis' ); ?></strong>
-											<?php if ( ! empty( $license_key ) ) : ?>
-												<p class="aegis-license-key"><?php echo esc_html( $masked_key ); ?></p>
-											<?php else : ?>
-												<p><?php esc_html_e( 'Enter your license key to activate Pro features.', 'aegis' ); ?></p>
-											<?php endif; ?>
+					<div class="aegis-dashboard-addons" data-ui-panel="addons"<?php echo 'addons' === $active ? '' : ' hidden'; ?>>
+						<?php foreach ( $addons as $addon ) : ?>
+							<section class="aegis-ui-card aegis-dashboard-addon<?php echo '0' === (string) $addon['enabled'] ? ' is-disabled' : ''; ?>">
+								<span class="aegis-ui-icon aegis-ui-icon--lg"><?php echo 'aegis' === (string) $addon['icon'] ? self::get_brand_icon_html( 22, 'aegis-brand-icon' ) : UI::icon( (string) $addon['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in UI::icon() and the brand helper. ?></span>
+								<div>
+									<h3>
+										<?php echo esc_html( (string) $addon['label'] ); ?>
+										<?php echo UI::pill( (string) $addon['status'], (string) $addon['tone'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in UI::pill(). ?>
+									</h3>
+									<p><?php echo esc_html( (string) $addon['summary'] ); ?></p>
+									<?php if ( is_array( $addon['features'] ?? null ) && '1' === (string) $addon['enabled'] && '' !== (string) ( $addon['slug'] ?? '' ) ) : ?>
+										<div class="aegis-addon-features" data-addon="<?php echo esc_attr( (string) $addon['slug'] ); ?>">
+											<label class="aegis-ui-switch">
+												<input type="checkbox" class="aegis-addon-master" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: add-on name. */ __( 'Switch all %s features on or off', 'aegis-dash' ), (string) $addon['label'] ) ); ?>" <?php checked( (int) $addon['features']['on'] > 0 ); ?> />
+												<span></span>
+											</label>
+											<span class="aegis-addon-count"><?php echo esc_html( sprintf( /* translators: 1: features on, 2: features available. */ __( '%1$d of %2$d features on', 'aegis-dash' ), (int) $addon['features']['on'], (int) $addon['features']['total'] ) ); ?></span>
 										</div>
+									<?php endif; ?>
+									<div class="aegis-ui-inline">
+										<?php if ( $addon['url'] !== '' ) : ?>
+											<a class="button button-primary aegis-ui-btn aegis-ui-btn--sm" href="<?php echo esc_url( (string) $addon['url'] ); ?>"><?php echo esc_html( (string) $addon['action'] ); ?></a>
+										<?php endif; ?>
+										<?php if ( $addon['settings_url'] !== '' ) : ?>
+											<a class="button aegis-ui-btn aegis-ui-btn--sm" href="<?php echo esc_url( (string) $addon['settings_url'] ); ?>"><?php esc_html_e( 'Settings', 'aegis-dash' ); ?></a>
+										<?php endif; ?>
 									</div>
-								<?php else : ?>
-									<p class="aegis-dashboard-pro-desc"><?php esc_html_e( 'Unlock advanced features, integrations, and professional tools.', 'aegis' ); ?></p>
-									<div class="aegis-dashboard-pro-actions">
-										<a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-license' ) ); ?>" class="button button-primary">
-											<span class="dashicons dashicons-cart"></span>
-											<?php esc_html_e( 'Get Aegis Pro', 'aegis' ); ?>
-										</a>
-									</div>
-								<?php endif; ?>
+								</div>
+							</section>
+						<?php endforeach; ?>
+					</div>
+
+					<div class="aegis-dashboard-shortcuts"<?php echo $panel( '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built with esc_attr(). ?>>
+						<?php foreach ( $shortcuts as [ $path, $icon, $title, $desc ] ) : ?>
+							<a class="aegis-dashboard-shortcut" href="<?php echo esc_url( admin_url( $path ) ); ?>">
+								<?php echo UI::icon( $icon ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in UI::icon(). ?>
+								<span><strong><?php echo esc_html( $title ); ?></strong><small><?php echo esc_html( $desc ); ?></small></span>
+							</a>
+						<?php endforeach; ?>
+					</div>
+
+					<div class="aegis-ui-grid">
+						<section class="aegis-ui-card"<?php echo $panel( 'system' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built with esc_attr(). ?>>
+							<div class="aegis-ui-card-head">
+								<div><h3><?php echo UI::icon( 'info-outline' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in UI::icon(). ?><?php esc_html_e( 'System', 'aegis-dash' ); ?></h3></div>
+								<button type="button" class="button-link aegis-dashboard-copy-report" data-copied="<?php esc_attr_e( 'System report copied.', 'aegis-dash' ); ?>" data-failed="<?php esc_attr_e( 'Could not copy the report. Select the rows and copy them instead.', 'aegis-dash' ); ?>"><?php esc_html_e( 'Copy Report', 'aegis-dash' ); ?></button>
 							</div>
-						</div>
+								<div class="aegis-ui-card-body" data-report-title="<?php echo esc_attr( sprintf( /* translators: %s: site address. */ __( 'Aegis system report for %s', 'aegis-dash' ), (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ); ?>">
+									<?php foreach ( $this->system_sections( $theme, $pro_active ) as $section_title => $section_rows ) : ?>
+										<?php if ( '' === $section_title ) : ?>
+											<ul class="aegis-ui-list aegis-dashboard-system" data-system-section="">
+												<?php foreach ( $section_rows as [ $label, $value ] ) : ?>
+													<li><span><?php echo esc_html( $label ); ?></span><em><?php echo esc_html( $value ); ?></em></li>
+												<?php endforeach; ?>
+											</ul>
+										<?php else : ?>
+											<details class="aegis-dashboard-system-details">
+												<summary><?php echo esc_html( $section_title ); ?> <small>(<?php echo esc_html( (string) count( $section_rows ) ); ?>)</small></summary>
+												<ul class="aegis-ui-list aegis-dashboard-system" data-system-section="<?php echo esc_attr( $section_title ); ?>">
+													<?php foreach ( $section_rows as [ $label, $value ] ) : ?>
+														<li><span><?php echo esc_html( $label ); ?></span><em><?php echo esc_html( $value ); ?></em></li>
+													<?php endforeach; ?>
+												</ul>
+											</details>
+										<?php endif; ?>
+									<?php endforeach; ?>
+									<p class="description aegis-dashboard-system-note"><?php esc_html_e( 'The report lists versions and settings only. It never includes passwords, license keys or API keys.', 'aegis-dash' ); ?></p>
+							</div>
+						</section>
+
+						<?php if ( $show_getting_started ) : ?>
+							<section class="aegis-ui-card aegis-dashboard-getting-started-section"<?php echo $panel( 'start' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built with esc_attr(). ?>>
+								<div class="aegis-ui-card-head">
+									<div><h3><?php echo UI::icon( 'flag' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in UI::icon(). ?><?php esc_html_e( 'Getting started', 'aegis-dash' ); ?></h3></div>
+									<button type="button" class="button-link aegis-dismiss-getting-started"><?php esc_html_e( 'Dismiss', 'aegis-dash' ); ?></button>
+								</div>
+								<div class="aegis-ui-card-body">
+									<ol class="aegis-ui-steps">
+										<?php foreach ( $steps as $index => [ $path, $title, $desc, $done ] ) : ?>
+											<li<?php echo $done ? ' class="is-done"' : ''; ?>>
+												<span class="aegis-ui-step-dot"><?php echo $done ? UI::icon( 'yes' ) : esc_html( (string) ( $index + 1 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in UI::icon(). ?></span>
+												<span><strong><?php echo esc_html( $title ); ?></strong><small><?php echo esc_html( $desc ); ?></small></span>
+												<a class="aegis-ui-link" href="<?php echo esc_url( admin_url( $path ) ); ?>"><?php $done ? esc_html_e( 'Done', 'aegis-dash' ) : esc_html_e( 'Open', 'aegis-dash' ); ?></a>
+											</li>
+										<?php endforeach; ?>
+									</ol>
+								</div>
+							</section>
+						<?php endif; ?>
 					</div>
 				</div>
-
 			</div>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Sections for the dashboard System card and its copyable support report.
+	 *
+	 * The first section (empty title) is the short summary shown open. The rest are
+	 * collapsed on screen and always included when the report is copied. Only versions
+	 * and non-secret settings are listed: no keys, passwords, salts or e-mail addresses.
+	 *
+	 * @param \WP_Theme $theme      Active theme.
+	 * @param bool      $pro_active Whether Aegis Pro is active.
+	 * @return array<string, list<array{0: string, 1: string}>>
+	 */
+	private function system_sections( \WP_Theme $theme, bool $pro_active ): array {
+		global $wpdb;
+
+		$yes_no = static fn( $value ): string => $value ? __( 'Yes', 'aegis-dash' ) : __( 'No', 'aegis-dash' );
+		$clean  = static fn( $value ): string => trim( (string) preg_replace( '/[\x00-\x1F\x7F]+/', ' ', (string) $value ) );
+
+		$wordpress = get_bloginfo( 'version' );
+
+		if ( function_exists( 'get_preferred_from_update_core' ) ) {
+			$update = get_preferred_from_update_core();
+
+			if ( is_object( $update ) && isset( $update->response, $update->current ) && $update->response === 'upgrade' ) {
+				/* translators: 1: installed WordPress version, 2: available version. */
+				$wordpress = sprintf( __( '%1$s (%2$s available)', 'aegis-dash' ), $wordpress, (string) $update->current );
+			}
+		}
+
+		$is_sqlite = defined( 'DB_ENGINE' ) && DB_ENGINE === 'sqlite';
+		$database  = $is_sqlite
+			? 'SQLite'
+			: ( str_contains( (string) $wpdb->db_server_info(), 'MariaDB' ) ? 'MariaDB ' : 'MySQL ' ) . $wpdb->db_version();
+
+		$overview = array(
+			array( __( 'WordPress', 'aegis-dash' ), $wordpress ),
+			array( __( 'PHP', 'aegis-dash' ), PHP_VERSION ),
+			array( __( 'Database', 'aegis-dash' ), $database ),
+			array( __( 'Theme', 'aegis-dash' ), $theme->get( 'Name' ) . ' ' . $theme->get( 'Version' ) ),
+			array( __( 'Aegis plugin', 'aegis-dash' ), \Aegis\Plugin\VERSION ),
+		);
+
+		if ( $pro_active ) {
+			$overview[] = array( __( 'Aegis Pro', 'aegis-dash' ), (string) AEGIS_PRO_VERSION );
+		}
+
+		// Server.
+		$extensions = array();
+
+		foreach ( array( 'curl', 'gd', 'imagick', 'intl', 'mbstring', 'openssl', 'sodium', 'zip', 'pdo_sqlite', 'mysqli' ) as $extension ) {
+			$extensions[] = $extension . ( extension_loaded( $extension ) ? '' : ' (missing)' );
+		}
+
+		$server_software = isset( $_SERVER['SERVER_SOFTWARE'] ) ? $clean( sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) ) : '';
+		$opcache         = function_exists( 'opcache_get_status' ) && ini_get( 'opcache.enable' );
+
+		$server = array(
+			array( __( 'Web server', 'aegis-dash' ), '' !== $server_software ? $server_software : __( 'Unknown', 'aegis-dash' ) ),
+			array( __( 'PHP interface', 'aegis-dash' ), PHP_SAPI ),
+			array( __( 'Operating system', 'aegis-dash' ), PHP_OS_FAMILY ),
+			array( __( 'Database engine', 'aegis-dash' ), $is_sqlite ? 'SQLite (SQLite Database Integration)' : $database ),
+			array( __( 'PHP memory limit', 'aegis-dash' ), (string) ini_get( 'memory_limit' ) ),
+			array( __( 'Max execution time', 'aegis-dash' ), (string) ini_get( 'max_execution_time' ) ),
+			array( __( 'Max input variables', 'aegis-dash' ), (string) ini_get( 'max_input_vars' ) ),
+			array( __( 'Upload max filesize', 'aegis-dash' ), (string) ini_get( 'upload_max_filesize' ) ),
+			array( __( 'Post max size', 'aegis-dash' ), (string) ini_get( 'post_max_size' ) ),
+			array( __( 'OPcache', 'aegis-dash' ), $yes_no( (bool) $opcache ) ),
+			array( __( 'Xdebug', 'aegis-dash' ), $yes_no( extension_loaded( 'xdebug' ) ) ),
+			array( __( 'PHP extensions', 'aegis-dash' ), implode( ', ', $extensions ) ),
+			array( __( 'HTTPS', 'aegis-dash' ), $yes_no( is_ssl() ) ),
+		);
+
+		// WordPress.
+		$uploads = wp_get_upload_dir();
+		$cron    = defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON;
+
+		$wordpress_rows = array(
+			array( __( 'Site address', 'aegis-dash' ), $clean( home_url() ) ),
+			array( __( 'WordPress address', 'aegis-dash' ), $clean( site_url() ) ),
+			array( __( 'Language', 'aegis-dash' ), get_locale() ),
+			array( __( 'Time zone', 'aegis-dash' ), wp_timezone_string() ),
+			array( __( 'Multisite', 'aegis-dash' ), $yes_no( is_multisite() ) ),
+			array( __( 'Permalinks', 'aegis-dash' ), '' !== (string) get_option( 'permalink_structure' ) ? (string) get_option( 'permalink_structure' ) : __( 'Plain', 'aegis-dash' ) ),
+			array( __( 'WP memory limit', 'aegis-dash' ), defined( 'WP_MEMORY_LIMIT' ) ? (string) WP_MEMORY_LIMIT : '' ),
+			array( 'WP_DEBUG', $yes_no( defined( 'WP_DEBUG' ) && WP_DEBUG ) ),
+			array( 'WP_DEBUG_LOG', $yes_no( defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) ),
+			array( 'SCRIPT_DEBUG', $yes_no( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ),
+			array( 'WP_CACHE', $yes_no( defined( 'WP_CACHE' ) && WP_CACHE ) ),
+			array( __( 'External object cache', 'aegis-dash' ), $yes_no( wp_using_ext_object_cache() ) ),
+			array( __( 'WP-Cron disabled', 'aegis-dash' ), $yes_no( $cron ) ),
+			array( __( 'Uploads folder writable', 'aegis-dash' ), $yes_no( empty( $uploads['error'] ) && wp_is_writable( (string) $uploads['basedir'] ) ) ),
+			array( __( 'Block theme', 'aegis-dash' ), $yes_no( wp_is_block_theme() ) ),
+			array( __( 'Parent theme', 'aegis-dash' ), $theme->parent() ? $theme->parent()->get( 'Name' ) . ' ' . $theme->parent()->get( 'Version' ) : __( 'None', 'aegis-dash' ) ),
+		);
+
+		// Aegis.
+		$blocks_option = get_option( 'aegis_blocks', array() );
+		$blocks_option = is_array( $blocks_option ) ? $blocks_option : array();
+
+		$aegis = array(
+			array( __( 'Plugin version', 'aegis-dash' ), \Aegis\Plugin\VERSION ),
+			array( __( 'Theme version', 'aegis-dash' ), (string) $theme->get( 'Version' ) ),
+			array( __( 'Aegis Pro', 'aegis-dash' ), $pro_active ? (string) AEGIS_PRO_VERSION : ( defined( 'Aegis\\Pro\\VERSION' ) ? __( 'Installed, not licensed', 'aegis-dash' ) : __( 'Not active', 'aegis-dash' ) ) ),
+			array( __( 'Block settings turned on', 'aegis-dash' ), (string) count( array_filter( $blocks_option ) ) . ' / ' . (string) count( $blocks_option ) ),
+			array( __( 'Blocks migration', 'aegis-dash' ), \Aegis\Plugin\Settings\Migration::is_done( 'aegis_theme_blocks_v2' ) ? __( 'Done', 'aegis-dash' ) : __( 'Not run', 'aegis-dash' ) ),
+		);
+
+		// Plugins.
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		$active   = (array) get_option( 'active_plugins', array() );
+		$network  = is_multisite() ? array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) : array();
+		$plugins  = array();
+		$inactive = 0;
+
+		foreach ( get_plugins() as $file => $data ) {
+			$is_network = in_array( $file, $network, true );
+
+			if ( ! in_array( $file, $active, true ) && ! $is_network ) {
+				++$inactive;
+				continue;
+			}
+
+			$plugins[] = array(
+				$clean( $data['Name'] ),
+				$clean( $data['Version'] ) . ( $is_network ? ' (' . __( 'network', 'aegis-dash' ) . ')' : '' ),
+			);
+		}
+
+		$plugins[] = array( __( 'Inactive plugins', 'aegis-dash' ), (string) $inactive );
+
+		$must_use = array();
+
+		foreach ( get_mu_plugins() as $file => $data ) {
+			$must_use[] = array( '' !== $clean( $data['Name'] ) ? $clean( $data['Name'] ) : $file, $clean( $data['Version'] ) );
+		}
+
+		$dropins = array();
+
+		foreach ( get_dropins() as $file => $data ) {
+			$dropins[] = array( $file, '' !== $clean( $data['Name'] ) ? $clean( $data['Name'] ) : '' );
+		}
+
+		$sections = array(
+			''                                      => $overview,
+			__( 'Server', 'aegis-dash' )                 => $server,
+			__( 'WordPress', 'aegis-dash' )              => $wordpress_rows,
+			__( 'Aegis', 'aegis-dash' )                  => $aegis,
+			__( 'Active plugins', 'aegis-dash' )         => $plugins,
+		);
+
+		if ( array() !== $must_use ) {
+			$sections[ __( 'Must-use plugins', 'aegis-dash' ) ] = $must_use;
+		}
+
+		if ( array() !== $dropins ) {
+			$sections[ __( 'Drop-ins', 'aegis-dash' ) ] = $dropins;
+		}
+
+		/**
+		 * Sections of the dashboard System report.
+		 *
+		 * Add-ons can append a section: title => list of [ label, value ] pairs. Keep it to
+		 * versions and non-secret settings, because the report is copied into support requests.
+		 *
+		 * @param array<string, list<array{0: string, 1: string}>> $sections Report sections.
+		 */
+		$sections = (array) apply_filters( 'aegis_system_report_sections', $sections );
+
+		$clean_sections = array();
+
+		foreach ( $sections as $title => $rows ) {
+			if ( ! is_array( $rows ) ) {
+				continue;
+			}
+
+			foreach ( $rows as $row ) {
+				if ( is_array( $row ) && isset( $row[0], $row[1] ) ) {
+					$clean_sections[ (string) $title ][] = array( $clean( $row[0] ), $clean( $row[1] ) );
+				}
+			}
+		}
+
+		return $clean_sections;
+	}
+
+	/**
+	 * Add-on cards for the dashboard: Aegis Pro, then whatever add-ons register
+	 * through `aegis_dashboard_addons`.
+	 *
+	 * @param bool $pro_active Whether Aegis Pro is active.
+	 * @return list<array<string, string>>
+	 */
+	private function dashboard_addons( bool $pro_active ): array {
+		$defaults = array(
+			'label'        => '',
+			'icon'         => 'admin-plugins',
+			'status'       => __( 'Active', 'aegis-dash' ),
+			'tone'         => 'ok',
+			'summary'      => '',
+			'url'          => '',
+			'action'       => __( 'Open', 'aegis-dash' ),
+			'settings_url' => '',
+			'enabled'      => '1',
+		);
+
+		/**
+		 * Add-on cards on the Aegis dashboard.
+		 *
+		 * Each card: label, icon (dashicon slug), status, tone (ok | warn | err | info, or ''),
+		 * summary (one line of live numbers), url and action (the main button), and settings_url.
+		 *
+		 * @param array<string, array<string, string>> $addons Cards keyed by add-on.
+		 */
+		$addons = (array) apply_filters( 'aegis_dashboard_addons', array() );
+		$cards  = array();
+
+		foreach ( $addons as $key => $addon ) {
+			if ( is_array( $addon ) && ! empty( $addon['label'] ) ) {
+				$features = isset( $addon['features']['on'], $addon['features']['total'] ) ? array(
+					'on'    => (int) $addon['features']['on'],
+					'total' => (int) $addon['features']['total'],
+				) : null;
+				unset( $addon['features'] );
+
+				$card             = array_map( 'strval', wp_parse_args( $addon, $defaults ) );
+				$card['features'] = $features;
+				$card['slug']     = is_string( $key ) ? sanitize_key( $key ) : '';
+				$cards[]          = $card;
+			}
+		}
+
+		if ( $pro_active ) {
+			$is_valid = class_exists( '\Aegis\Pro\License\Settings' )
+				? \Aegis\Pro\License\Settings::is_valid()
+				: get_option( 'aegis_pro_license_status', '' ) === 'valid';
+
+			$cards[] = wp_parse_args(
+				array(
+					'label'   => __( 'Aegis Pro', 'aegis-dash' ),
+					'icon'    => 'aegis',
+					'status'  => $is_valid ? __( 'Licensed', 'aegis-dash' ) : __( 'No license', 'aegis-dash' ),
+					'tone'    => $is_valid ? 'ok' : 'warn',
+					'summary' => $is_valid ? __( 'License active: updates and support are on.', 'aegis-dash' ) : __( 'Pro features are on. Add a key to get updates.', 'aegis-dash' ),
+					'url'     => admin_url( 'admin.php?page=aegis-license' ),
+					'action'  => $is_valid ? __( 'Manage license', 'aegis-dash' ) : __( 'Add license key', 'aegis-dash' ),
+				),
+				$defaults
+			);
+			$cards[ count( $cards ) - 1 ]['slug']     = 'pro';
+			$cards[ count( $cards ) - 1 ]['features'] = \Aegis\Plugin\Blocks\Catalog::pro_feature_counts();
+		} elseif ( file_exists( WP_PLUGIN_DIR . '/aegis-pro/aegis-pro.php' ) ) {
+			$cards[] = wp_parse_args(
+				array(
+					'label'   => __( 'Aegis Pro', 'aegis-dash' ),
+					'icon'    => 'aegis',
+					'status'  => __( 'Inactive', 'aegis-dash' ),
+					'tone'    => '',
+					'summary' => __( 'Activate Aegis Pro to unlock advanced features, integrations, and professional tools.', 'aegis-dash' ),
+					'url'     => admin_url( 'plugins.php?plugin_status=inactive' ),
+					'action'  => __( 'Open Plugins', 'aegis-dash' ),
+					'enabled' => '0',
+				),
+				$defaults
+			);
+		}
+
+		// An add-on adds its own card once it is active. Until then it is listed here, greyed out:
+		// "Inactive" when the plugin is installed, "Not installed" when it is not.
+		$known = array(
+			'aegis-ads'   => array( '\Aegis\Ads\Plugin', __( 'Aegis Ads', 'aegis-dash' ), 'megaphone', __( 'Sell and manage advertising: placements, networks, ad blocks, and reports.', 'aegis-dash' ) ),
+			'aegis-audio' => array( '\Aegis\Audio\Plugin', __( 'Aegis Audio', 'aegis-dash' ), 'format-audio', __( 'A custom audio player, podcast feeds, and a sticky player.', 'aegis-dash' ) ),
+			'aegis-docs'  => array( '\Aegis\Docs\Plugin', __( 'Aegis Docs', 'aegis-dash' ), 'book-alt', __( 'A documentation builder with Doc Sets, search, and versions.', 'aegis-dash' ) ),
+			'aegis-forms' => array( '\Aegis\Forms\Plugin', __( 'Aegis Forms', 'aegis-dash' ), 'feedback', __( 'Block-based forms with entries, spam protection, and notifications.', 'aegis-dash' ) ),
+			'aegis-video' => array( '\Aegis\Video\Plugin', __( 'Aegis Video', 'aegis-dash' ), 'video-alt3', __( 'The free custom player, player styles, theater mode, shortcuts, and Video schema. Without it, Video blocks use the browser’s own player.', 'aegis-dash' ) ),
+		);
+
+		foreach ( $known as $slug => [ $class_name, $label, $icon, $summary ] ) {
+			if ( class_exists( $class_name ) ) {
+				continue;
+			}
+
+			// Only add-ons that are installed get a card; one that is not installed is not mentioned here.
+			$installed = file_exists( WP_PLUGIN_DIR . '/' . $slug . '/' . $slug . '.php' );
+
+			if ( ! $installed ) {
+				continue;
+			}
+
+			$cards[] = wp_parse_args(
+				array(
+					'label'   => $label,
+					'icon'    => $icon,
+					'status'  => $installed ? __( 'Inactive', 'aegis-dash' ) : __( 'Not installed', 'aegis-dash' ),
+					'tone'    => '',
+					'summary' => $summary,
+					'url'     => $installed ? admin_url( 'plugins.php?plugin_status=inactive' ) : 'https://www.atmostfear-entertainment.com/aegis/' . substr( $slug, 6 ) . '/',
+					'action'  => $installed ? __( 'Open Plugins', 'aegis-dash' ) : sprintf( /* translators: %s: add-on name */ __( 'Get %s', 'aegis-dash' ), $label ),
+					'enabled' => '0',
+				),
+				$defaults
+			);
+		}
+		return $cards;
 	}
 
 	/**

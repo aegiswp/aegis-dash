@@ -15,8 +15,15 @@ use Aegis\Plugin\Blocks\Settings as BlocksSettings;
 use Aegis\Plugin\General\Settings as GeneralSettings;
 use Aegis\Plugin\Integrations\Settings as IntegrationsSettings;
 use function array_key_exists;
+use function array_keys;
+use function array_fill;
+use function count;
+use function delete_option;
 use function get_option;
+use function implode;
 use function is_array;
+use function is_string;
+use function preg_match_all;
 use function update_option;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -157,12 +164,124 @@ final class Migration {
 	);
 
 	/**
+	 * One-time steps that record themselves in the single `aegis_migrations` option.
+	 *
+	 * Keeping every marker in one autoloaded option means a page load reads them from the
+	 * options cache instead of running one query per marker.
+	 *
+	 * @var array<int, string>
+	 */
+	public const MARKERS = array(
+		'aegis_opt_in_defaults_v3',
+		'aegis_theme_blocks_v2',
+		'aegis_pro_toggles_reset_v1',
+		'aegis_map_pro_toggles_v1',
+		'aegis_marquee_pro_toggles_v1',
+		'aegis_modal_pro_toggles_v1',
+		'aegis_image_compare_toggles_v1',
+		'aegis_emoji_perf_migrated_v1',
+		'aegis_perf_heartbeat_key_v1',
+		'aegis_bunnycdn_migrated_v1',
+		'aegis_bunnycdn_token_key_v2',
+		'aegis_inactive_integrations_cleared_v1',
+		'aegis_matomo_privacy_mode_v1',
+		'aegis_google_maps_migrated_v1',
+		'aegis_snippet_php_guard_v1',
+		'aegis_secrets_encrypted_v1',
+	);
+
+	/**
+	 * Marker state for this request.
+	 *
+	 * @var array<string, bool>|null
+	 */
+	private static ?array $state = null;
+
+	/**
+	 * Whether a one-time step has run.
+	 *
+	 * @param string $marker Marker name.
+	 */
+	public static function is_done( string $marker ): bool {
+		return ! empty( self::state()[ $marker ] );
+	}
+
+	/**
+	 * Record that a one-time step has run.
+	 *
+	 * @param string $marker Marker name.
+	 */
+	public static function mark_done( string $marker ): void {
+		$state            = self::state();
+		$state[ $marker ] = true;
+		self::$state      = $state;
+		update_option( 'aegis_migrations', $state, true );
+	}
+
+	/**
+	 * Read the marker state, folding in markers older versions saved as separate options.
+	 *
+	 * @return array<string, bool>
+	 */
+	private static function state(): array {
+		if ( null !== self::$state ) {
+			return self::$state;
+		}
+
+		$stored = get_option( 'aegis_migrations', false );
+
+		if ( is_array( $stored ) ) {
+			self::$state = $stored;
+
+			return self::$state;
+		}
+
+		global $wpdb;
+
+		$placeholders = implode( ', ', array_fill( 0, count( self::MARKERS ), '%s' ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- One-time fold of the old per-marker options.
+		$found = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name IN ( $placeholders )", self::MARKERS ) );
+		$state = array();
+
+		foreach ( is_array( $found ) ? $found : array() as $name ) {
+			$state[ (string) $name ] = true;
+			delete_option( (string) $name );
+		}
+
+		update_option( 'aegis_migrations', $state, true );
+		self::$state = $state;
+
+		return self::$state;
+	}
+
+	/**
+	 * Whether every known one-time step has already run.
+	 */
+	private static function all_done(): bool {
+		foreach ( self::MARKERS as $marker ) {
+			if ( ! self::is_done( $marker ) ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
 	 * Runs.
 	 *
 	 * @return void
 	 */
 	public function run(): void {
+		if ( self::all_done() ) {
+			return;
+		}
+
 		$this->migrate_opt_in_defaults_v3();
+		$this->migrate_theme_blocks_v1();
+		$this->reset_pro_toggles_v1();
+		$this->guard_php_snippets_v1();
+		$this->encrypt_secrets_v1();
 		$this->migrate_map_pro_toggles_v1();
 		$this->migrate_marquee_pro_toggles_v1();
 		$this->migrate_modal_pro_toggles_v1();
@@ -180,24 +299,222 @@ final class Migration {
 	 * Fresh installs have no Aegis options, so they keep all-off defaults.
 	 */
 	private function migrate_opt_in_defaults_v3(): void {
-		if ( get_option( 'aegis_opt_in_defaults_v3' ) ) {
+		if ( self::is_done( 'aegis_opt_in_defaults_v3' ) ) {
 			return;
 		}
 
 		if ( $this->site_has_existing_aegis_data() ) {
 			$this->snapshot_legacy_enabled( BlocksSettings::OPTION, self::LEGACY_ENABLED_BLOCKS );
 			$this->snapshot_legacy_enabled( IntegrationsSettings::OPTION, self::LEGACY_ENABLED_INTEGRATIONS );
-			$this->snapshot_legacy_enabled( GeneralSettings::OPTION, array( 'svg_upload' ) );
 		}
 
-		update_option( 'aegis_opt_in_defaults_v3', true, false );
+		self::mark_done( 'aegis_opt_in_defaults_v3' );
+	}
+
+	/**
+	 * Block names (without the `aegis/` prefix) mapped to their parent settings key.
+	 *
+	 * @var array<string, string>
+	 */
+	private const THEME_BLOCK_NAMES = array(
+		'countdown'      => 'countdown',
+		'related-posts'  => 'related_posts',
+		'slide'          => 'slider',
+		'slider'         => 'slider',
+		'toggle'         => 'toggle',
+		'toggle-content' => 'toggle',
+	);
+
+	/**
+	 * Free settings keys turned on together with a block that saved content already uses.
+	 *
+	 * These blocks used to be registered by the theme, which switched every block and
+	 * free extra on when this plugin was missing. Pro-flagged extras stay as they are.
+	 *
+	 * @var array<string, array<int, string>>
+	 */
+	private const THEME_BLOCK_KEYS = array(
+		'countdown'     => array(
+			'countdown',
+			'countdown_segments',
+			'countdown_labels',
+			'countdown_separator',
+			'countdown_layout',
+			'countdown_expiry_message',
+			'countdown_timezone',
+			'countdown_schema',
+		),
+		'slider'        => array(
+			'slider',
+			'slider_slide',
+			'slider_fade',
+			'slider_navigation',
+			'slider_pagination',
+			'slider_loop',
+			'slider_keyboard',
+			'slider_responsive',
+		),
+		'toggle'        => array(
+			'toggle',
+			'toggle_pill',
+			'toggle_switch',
+			'toggle_buttons',
+			'toggle_position',
+			'toggle_labels',
+		),
+		'related_posts' => array(
+			'related_posts',
+			'related_posts_taxonomy_source',
+			'related_posts_orderby',
+			'related_posts_fallback',
+			'related_posts_style_variants',
+			'related_posts_excerpt_length',
+			'related_posts_image_ratio',
+		),
+	);
+
+	/**
+	 * Keep blocks that saved content already uses working after they moved from the theme.
+	 *
+	 * With this plugin missing, the theme registered every block. With the plugin active,
+	 * blocks follow the opt-in settings, so a site that installs or updates the plugin
+	 * would lose them. This turns on, for each block found in saved content, its free
+	 * settings. Earlier plugin versions saved these keys as "off" by default even though they
+	 * had no effect on the theme's blocks, so an "off" value is not a choice to keep. Blocks
+	 * that no content uses are left alone. Runs once per site.
+	 */
+	private function migrate_theme_blocks_v1(): void {
+		if ( self::is_done( 'aegis_theme_blocks_v2' ) ) {
+			return;
+		}
+
+		$parents = $this->theme_block_parents_in_content();
+
+		if ( array() !== $parents ) {
+			$saved = get_option( BlocksSettings::OPTION, array() );
+			$saved = is_array( $saved ) ? $saved : array();
+			$next  = $saved;
+
+			foreach ( $parents as $parent ) {
+				foreach ( self::THEME_BLOCK_KEYS[ $parent ] as $key ) {
+					$next[ $key ] = true;
+				}
+			}
+
+			if ( $next !== $saved ) {
+				if ( array() !== $saved ) {
+					update_option( 'aegis_blocks_premigration', $saved, false );
+				}
+
+				update_option( BlocksSettings::OPTION, $next );
+				Repository::flush_cache();
+			}
+		}
+
+		self::mark_done( 'aegis_theme_blocks_v2' );
+	}
+
+	/**
+	 * Turn off stored Pro toggles on sites without Aegis Pro.
+	 *
+	 * Older versions could save Pro toggles as on while the controls were locked. They start
+	 * off now, and the admin turns them on once Aegis Pro is active. Sites that already run
+	 * Pro keep their choices. Runs once per site.
+	 */
+	private function reset_pro_toggles_v1(): void {
+		if ( self::is_done( 'aegis_pro_toggles_reset_v1' ) ) {
+			return;
+		}
+
+		if ( ! defined( 'AEGIS_PRO_VERSION' ) ) {
+			$saved = get_option( BlocksSettings::OPTION, array() );
+			$saved = is_array( $saved ) ? $saved : array();
+			$next  = $saved;
+
+			foreach ( BlocksSettings::PRO_KEYS as $key ) {
+				if ( ! empty( $next[ $key ] ) ) {
+					$next[ $key ] = false;
+				}
+			}
+
+			if ( $next !== $saved ) {
+				if ( false === get_option( 'aegis_blocks_premigration' ) && array() !== $saved ) {
+					update_option( 'aegis_blocks_premigration', $saved, false );
+				}
+
+				update_option( BlocksSettings::OPTION, $next );
+				Repository::flush_cache();
+			}
+		}
+
+		self::mark_done( 'aegis_pro_toggles_reset_v1' );
+	}
+
+	/**
+	 * Add the exit guard to PHP snippet files saved before it existed. Runs once per site.
+	 */
+	private function guard_php_snippets_v1(): void {
+		if ( self::is_done( 'aegis_snippet_php_guard_v1' ) ) {
+			return;
+		}
+
+		\Aegis\Plugin\Snippets\Storage::guard_existing_php_files();
+
+		self::mark_done( 'aegis_snippet_php_guard_v1' );
+	}
+
+	/**
+	 * Encrypt API keys and secrets that earlier versions saved in plain text. Runs once per site.
+	 */
+	private function encrypt_secrets_v1(): void {
+		if ( self::is_done( 'aegis_secrets_encrypted_v1' ) ) {
+			return;
+		}
+
+		\Aegis\Plugin\Integrations\Settings::encrypt_stored_secrets();
+		\Aegis\Plugin\Map\Settings::encrypt_stored_secrets();
+
+		self::mark_done( 'aegis_secrets_encrypted_v1' );
+	}
+
+	/**
+	 * Parent settings keys of the moved blocks that appear in saved content.
+	 *
+	 * Looks at posts, pages, templates, template parts and reusable blocks. The query is
+	 * bounded, so very large sites check a sample (each block is still likely to show up).
+	 *
+	 * @return array<int, string>
+	 */
+	private function theme_block_parents_in_content(): array {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time migration read.
+		$rows = $wpdb->get_col(
+			"SELECT post_content FROM {$wpdb->posts} WHERE post_content LIKE '%wp:aegis/%' AND post_status NOT IN ('trash', 'auto-draft') LIMIT 500"
+		);
+
+		$parents = array();
+
+		foreach ( is_array( $rows ) ? $rows : array() as $content ) {
+			if ( ! is_string( $content ) || ! preg_match_all( '#wp:aegis/([a-z-]+)#', $content, $matches ) ) {
+				continue;
+			}
+
+			foreach ( $matches[1] as $name ) {
+				if ( isset( self::THEME_BLOCK_NAMES[ $name ] ) ) {
+					$parents[ self::THEME_BLOCK_NAMES[ $name ] ] = true;
+				}
+			}
+		}
+
+		return array_keys( $parents );
 	}
 
 	/**
 	 * Enable Pro Map extras that previously ran without admin toggles.
 	 */
 	private function migrate_map_pro_toggles_v1(): void {
-		if ( get_option( 'aegis_map_pro_toggles_v1' ) ) {
+		if ( self::is_done( 'aegis_map_pro_toggles_v1' ) ) {
 			return;
 		}
 
@@ -219,14 +536,14 @@ final class Migration {
 			);
 		}
 
-		update_option( 'aegis_map_pro_toggles_v1', true, false );
+		self::mark_done( 'aegis_map_pro_toggles_v1' );
 	}
 
 	/**
 	 * Enable Pro Marquee extras that previously ran without admin toggles.
 	 */
 	private function migrate_marquee_pro_toggles_v1(): void {
-		if ( get_option( 'aegis_marquee_pro_toggles_v1' ) ) {
+		if ( self::is_done( 'aegis_marquee_pro_toggles_v1' ) ) {
 			return;
 		}
 
@@ -239,14 +556,14 @@ final class Migration {
 			);
 		}
 
-		update_option( 'aegis_marquee_pro_toggles_v1', true, false );
+		self::mark_done( 'aegis_marquee_pro_toggles_v1' );
 	}
 
 	/**
 	 * Enable Pro Modal extras that previously ran without admin toggles.
 	 */
 	private function migrate_modal_pro_toggles_v1(): void {
-		if ( get_option( 'aegis_modal_pro_toggles_v1' ) ) {
+		if ( self::is_done( 'aegis_modal_pro_toggles_v1' ) ) {
 			return;
 		}
 
@@ -264,7 +581,7 @@ final class Migration {
 			);
 		}
 
-		update_option( 'aegis_modal_pro_toggles_v1', true, false );
+		self::mark_done( 'aegis_modal_pro_toggles_v1' );
 	}
 
 	/**
@@ -274,7 +591,7 @@ final class Migration {
 	 * existing sites so the inserter and inspector controls stay available.
 	 */
 	private function migrate_image_compare_toggles_v1(): void {
-		if ( get_option( 'aegis_image_compare_toggles_v1' ) ) {
+		if ( self::is_done( 'aegis_image_compare_toggles_v1' ) ) {
 			return;
 		}
 
@@ -292,7 +609,7 @@ final class Migration {
 			BlocksSettings::flush_cache();
 		}
 
-		update_option( 'aegis_image_compare_toggles_v1', true, false );
+		self::mark_done( 'aegis_image_compare_toggles_v1' );
 	}
 
 	/**
@@ -352,7 +669,7 @@ final class Migration {
 	 * Fresh installs leave the key unset so Blocks\Settings defaults (off) apply.
 	 */
 	private function migrate_legacy_emoji_option(): void {
-		if ( get_option( 'aegis_emoji_perf_migrated_v1' ) ) {
+		if ( self::is_done( 'aegis_emoji_perf_migrated_v1' ) ) {
 			return;
 		}
 
@@ -372,14 +689,14 @@ final class Migration {
 			}
 		}
 
-		update_option( 'aegis_emoji_perf_migrated_v1', true, false );
+		self::mark_done( 'aegis_emoji_perf_migrated_v1' );
 	}
 
 	/**
 	 * Rename perf_reduce_heartbeat to perf_disable_frontend_heartbeat.
 	 */
 	private function migrate_heartbeat_key_v1(): void {
-		if ( get_option( 'aegis_perf_heartbeat_key_v1' ) ) {
+		if ( self::is_done( 'aegis_perf_heartbeat_key_v1' ) ) {
 			return;
 		}
 
@@ -396,14 +713,14 @@ final class Migration {
 			BlocksSettings::flush_cache();
 		}
 
-		update_option( 'aegis_perf_heartbeat_key_v1', true, false );
+		self::mark_done( 'aegis_perf_heartbeat_key_v1' );
 	}
 
 	/**
 	 * Rename Matomo Anonymize IP setting to Privacy Mode.
 	 */
 	private function migrate_matomo_privacy_mode_v1(): void {
-		if ( get_option( 'aegis_matomo_privacy_mode_v1' ) ) {
+		if ( self::is_done( 'aegis_matomo_privacy_mode_v1' ) ) {
 			return;
 		}
 
@@ -418,6 +735,6 @@ final class Migration {
 			update_option( AnalyticsSettings::OPTION, $stored, false );
 		}
 
-		update_option( 'aegis_matomo_privacy_mode_v1', true, false );
+		self::mark_done( 'aegis_matomo_privacy_mode_v1' );
 	}
 }

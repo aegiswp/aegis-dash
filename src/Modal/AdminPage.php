@@ -10,6 +10,10 @@ declare( strict_types=1 );
 
 namespace Aegis\Plugin\Modal;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use Aegis\Plugin\Blocks\Settings as BlocksSettings;
 use WP_Block_Patterns_Registry;
 use function __;
@@ -62,9 +66,6 @@ use function wp_send_json_success;
 use function wp_style_is;
 use function wp_unslash;
 
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
 
 /**
  * Registers and renders the Modals admin page.
@@ -91,7 +92,7 @@ final class AdminPage {
 	 */
 	public function register_admin_tab( array $tabs ): array {
 		$tabs['modals'] = array(
-			'label' => __( 'Modals', 'aegis' ),
+			'label' => __( 'Modals', 'aegis-dash' ),
 			'url'   => admin_url( 'admin.php?page=aegis-modals' ),
 		);
 
@@ -106,8 +107,8 @@ final class AdminPage {
 	public function register_menu(): void {
 		add_submenu_page(
 			'aegis-dashboard',
-			__( 'Modals', 'aegis' ),
-			__( 'Modals', 'aegis' ),
+			__( 'Modals', 'aegis-dash' ),
+			__( 'Modals', 'aegis-dash' ),
 			'manage_options',
 			'aegis-modals',
 			array( $this, 'render' )
@@ -125,7 +126,7 @@ final class AdminPage {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['page'] ) ) : '';
 
-		if ( ! str_starts_with( $page, 'aegis-' ) ) {
+		if ( $page !== 'aegis-modals' ) {
 			return;
 		}
 
@@ -163,12 +164,17 @@ final class AdminPage {
 			'aegisModalsList',
 			array(
 				'nonce'           => wp_create_nonce( 'aegis_manage_modal' ),
-				'confirmDelete'   => __( 'Delete this modal from the page? If the page only contains this modal, the draft will also be moved to Trash.', 'aegis' ),
-				'copied'          => __( 'Copied', 'aegis' ),
-				'copyId'          => __( 'Copy modal ID', 'aegis' ),
-				'copyShortcode'   => __( 'Copy shortcode', 'aegis' ),
-				'disabledLabel'   => __( 'Disabled', 'aegis' ),
-				'triggerOffLabel' => __( 'Trigger off', 'aegis' ),
+				'confirmDelete'   => __( 'Delete this modal from the page? If the page only contains this modal, the draft will also be moved to Trash.', 'aegis-dash' ),
+				'copied'          => __( 'Copied', 'aegis-dash' ),
+				'copyId'          => __( 'Copy modal ID', 'aegis-dash' ),
+				'copyShortcode'   => __( 'Copy shortcode', 'aegis-dash' ),
+				'disabledLabel'   => __( 'Disabled', 'aegis-dash' ),
+				'triggerOffLabel' => __( 'Trigger off', 'aegis-dash' ),
+				'enabled'         => __( 'Modal enabled.', 'aegis-dash' ),
+				'disabled'        => __( 'Modal disabled.', 'aegis-dash' ),
+				'toggleError'     => __( 'Could not change the modal. Please try again.', 'aegis-dash' ),
+				'deleted'         => __( 'Modal deleted.', 'aegis-dash' ),
+				'deleteError'     => __( 'Could not delete the modal.', 'aegis-dash' ),
 			)
 		);
 	}
@@ -228,7 +234,7 @@ final class AdminPage {
 		$template        = dirname( __DIR__, 2 ) . '/templates/modals-admin-page.php';
 
 		?>
-		<div class="wrap aegis-admin-page">
+		<div class="wrap aegis-admin-page aegis-ui-page">
 			<?php do_action( 'aegis_admin_before_modals_page' ); ?>
 			<?php
 			if ( file_exists( $template ) ) {
@@ -246,7 +252,7 @@ final class AdminPage {
 		check_admin_referer( 'aegis_create_modal' );
 
 		if ( ! current_user_can( 'edit_pages' ) ) {
-			wp_die( esc_html__( 'You do not have permission to create pages.', 'aegis' ) );
+			wp_die( esc_html__( 'You do not have permission to create pages.', 'aegis-dash' ) );
 		}
 
 		$starter = isset( $_GET['starter'] ) ? sanitize_key( wp_unslash( (string) $_GET['starter'] ) ) : 'blank';
@@ -256,7 +262,12 @@ final class AdminPage {
 			$this->redirect_error();
 		}
 
-		$config  = $starters[ $starter ];
+		$config = $starters[ $starter ];
+
+		if ( ! empty( $config['requires_video'] ) && ! class_exists( '\Aegis\Video\Plugin' ) ) {
+			$this->redirect_error();
+		}
+
 		$content = $this->starter_content( $starter, $config );
 		$title   = (string) $config['page_title'];
 
@@ -320,7 +331,7 @@ final class AdminPage {
 	 */
 	public function ajax_toggle(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis-dash' ) ) );
 		}
 
 		check_ajax_referer( 'aegis_manage_modal', 'nonce' );
@@ -331,11 +342,11 @@ final class AdminPage {
 		$enabled  = ! empty( $_POST['enabled'] );
 
 		if ( $post_id < 1 || ! current_user_can( 'edit_post', $post_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to edit this modal.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to edit this modal.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! InstanceRepository::set_enabled( $post_id, $modal_id, $index, $enabled ) ) {
-			wp_send_json_error( array( 'message' => __( 'Could not update the modal.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Could not update the modal.', 'aegis-dash' ) ) );
 		}
 
 		wp_send_json_success( array( 'enabled' => $enabled ) );
@@ -348,7 +359,7 @@ final class AdminPage {
 	 */
 	public function ajax_delete(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis-dash' ) ) );
 		}
 
 		check_ajax_referer( 'aegis_manage_modal', 'nonce' );
@@ -358,11 +369,11 @@ final class AdminPage {
 		$index    = absint( $_POST['block_index'] ?? 0 );
 
 		if ( $post_id < 1 || ! current_user_can( 'edit_post', $post_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to delete this modal.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to delete this modal.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! InstanceRepository::delete_instance( $post_id, $modal_id, $index ) ) {
-			wp_send_json_error( array( 'message' => __( 'Could not delete the modal.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Could not delete the modal.', 'aegis-dash' ) ) );
 		}
 
 		wp_send_json_success();
@@ -376,55 +387,56 @@ final class AdminPage {
 	private function starters(): array {
 		return array(
 			'blank'      => array(
-				'label'       => __( 'Blank modal', 'aegis' ),
-				'description' => __( 'Empty modal with a button trigger.', 'aegis' ),
+				'label'       => __( 'Blank Modal', 'aegis-dash' ),
+				'description' => __( 'Empty modal with a button trigger.', 'aegis-dash' ),
 				'icon'        => 'plus-alt2',
 				'pattern'     => null,
 				'feature'     => 'modal_click',
 				'pro'         => false,
-				'page_title'  => __( 'Modal', 'aegis' ),
+				'page_title'  => __( 'Modal', 'aegis-dash' ),
 			),
 			'contact'    => array(
-				'label'       => __( 'Contact', 'aegis' ),
-				'description' => __( 'Form popup opened from a button.', 'aegis' ),
+				'label'       => __( 'Contact', 'aegis-dash' ),
+				'description' => __( 'Form popup opened from a button.', 'aegis-dash' ),
 				'icon'        => 'email',
 				'pattern'     => 'aegis/modal-contact',
 				'feature'     => 'modal_click',
 				'enable'      => array( 'modal_animations' ),
 				'pro'         => false,
-				'page_title'  => __( 'Contact modal', 'aegis' ),
+				'page_title'  => __( 'Contact modal', 'aegis-dash' ),
 			),
 			'newsletter' => array(
-				'label'       => __( 'Newsletter', 'aegis' ),
-				'description' => __( 'Subscribe popup on exit intent.', 'aegis' ),
+				'label'       => __( 'Newsletter', 'aegis-dash' ),
+				'description' => __( 'Subscribe popup on exit intent.', 'aegis-dash' ),
 				'icon'        => 'megaphone',
 				'pattern'     => 'aegis/modal-newsletter',
 				'feature'     => 'modal_exit_intent',
 				'enable'      => array( 'modal_animations' ),
 				'enable_pro'  => array( 'modal_show_once' ),
 				'pro'         => true,
-				'page_title'  => __( 'Newsletter modal', 'aegis' ),
+				'page_title'  => __( 'Newsletter modal', 'aegis-dash' ),
 			),
 			'video'      => array(
-				'label'       => __( 'Video', 'aegis' ),
-				'description' => __( 'Lightbox for an embedded video.', 'aegis' ),
+				'label'       => __( 'Video', 'aegis-dash' ),
+				'description' => __( 'Lightbox for an embedded video.', 'aegis-dash' ),
 				'icon'        => 'video-alt3',
 				'pattern'     => 'aegis/modal-video',
 				'feature'     => 'modal_click',
 				'enable'      => array( 'modal_animations' ),
 				'pro'         => false,
-				'page_title'  => __( 'Video modal', 'aegis' ),
+				'page_title'  => __( 'Video modal', 'aegis-dash' ),
+				'requires_video' => true,
 			),
 			'cookie'     => array(
-				'label'       => __( 'Cookie consent', 'aegis' ),
-				'description' => __( 'Bottom sheet after a short delay.', 'aegis' ),
+				'label'       => __( 'Cookie Consent', 'aegis-dash' ),
+				'description' => __( 'Bottom sheet after a short delay.', 'aegis-dash' ),
 				'icon'        => 'privacy',
 				'pattern'     => 'aegis/modal-cookie-consent',
 				'feature'     => 'modal_time_delay',
 				'enable'      => array( 'modal_offcanvas', 'modal_animations' ),
 				'enable_pro'  => array( 'modal_show_once' ),
 				'pro'         => true,
-				'page_title'  => __( 'Cookie consent', 'aegis' ),
+				'page_title'  => __( 'Cookie consent', 'aegis-dash' ),
 			),
 		);
 	}
@@ -441,7 +453,7 @@ final class AdminPage {
 				array(
 					'modalId'     => 'modal-' . substr( wp_generate_uuid4(), 0, 8 ),
 					'triggerType' => 'button',
-					'modalTitle'  => __( 'New Modal', 'aegis' ),
+					'modalTitle'  => __( 'New Modal', 'aegis-dash' ),
 				)
 			);
 

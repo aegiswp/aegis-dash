@@ -233,12 +233,17 @@ final class Repository {
 	}
 
 	/**
-	 * Checks whether it is SVG upload enabled.
+	 * Whether SVG uploads are enabled.
+	 *
+	 * SVG uploads were removed, so this is always false. Kept so older
+	 * Aegis Pro releases that call it keep working.
+	 *
+	 * @deprecated 1.0.3
 	 *
 	 * @return bool
 	 */
 	public static function is_svg_upload_enabled(): bool {
-		return GeneralSettings::is_svg_upload_enabled();
+		return false;
 	}
 
 	/**

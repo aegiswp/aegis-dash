@@ -9,6 +9,10 @@
  * Block Types: core/post-content
  * Post Types: page
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 
 <!-- wp:group {"metadata":{"categories":["pages"],"patternName":"funnel-thank-you","name":"Funnel Thank You Page"},"align":"full","layout":{"type":"default"}} -->
@@ -22,31 +26,31 @@
 		<div class="wp-block-group">
 			<!-- wp:image {"className":"is-style-icon","iconSet":"wordpress","iconName":"yes","iconSize":"64px"} --><figure class="wp-block-image is-style-icon"><img alt="" /></figure><!-- /wp:image -->
 <!-- wp:heading {"textAlign":"center","level":1,"fontSize":"36"} -->
-			<h1 class="wp-block-heading has-text-align-center has-36-font-size"><?php echo esc_html__( 'Thank You for Your Purchase!', 'aegis' ); ?></h1>
+			<h1 class="wp-block-heading has-text-align-center has-36-font-size"><?php echo esc_html__( 'Thank You for Your Purchase!', 'aegis-dash' ); ?></h1>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"align":"center","textColor":"neutral-600","fontSize":"18"} -->
-			<p class="aligncenter has-text-align-center has-neutral-600-color has-text-color has-18-font-size aligncenter"><?php echo esc_html__( 'Your order has been confirmed and is being processed. You\'ll receive a confirmation email shortly with your order details.', 'aegis' ); ?></p>
+			<p class="aligncenter has-text-align-center has-neutral-600-color has-text-color has-18-font-size aligncenter"><?php echo esc_html__( 'Your order has been confirmed and is being processed. You\'ll receive a confirmation email shortly with your order details.', 'aegis-dash' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:group {"className":"is-style-surface","style":{"spacing":{"padding":{"top":"var:preset|spacing|md","bottom":"var:preset|spacing|md","left":"var:preset|spacing|md","right":"var:preset|spacing|md"},"margin":{"top":"var:preset|spacing|sm"}},"border":{"radius":"12px"}},"backgroundColor":"neutral-50","layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 			<div class="wp-block-group is-style-surface has-neutral-50-background-color has-background" style="border-radius:12px;margin-top:var(--wp--preset--spacing--sm);padding-top:var(--wp--preset--spacing--md);padding-right:var(--wp--preset--spacing--md);padding-bottom:var(--wp--preset--spacing--md);padding-left:var(--wp--preset--spacing--md)">
 				<!-- wp:heading {"textAlign":"center","level":3,"fontSize":"20"} -->
-				<h3 class="wp-block-heading has-text-align-center has-20-font-size"><?php echo esc_html__( 'What Happens Next?', 'aegis' ); ?></h3>
+				<h3 class="wp-block-heading has-text-align-center has-20-font-size"><?php echo esc_html__( 'What Happens Next?', 'aegis-dash' ); ?></h3>
 				<!-- /wp:heading -->
 
 				<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|xs"}},"layout":{"type":"flex","orientation":"vertical"}} -->
 				<div class="wp-block-group">
 					<!-- wp:paragraph {"fontSize":"16"} -->
-					<p class="has-16-font-size"><?php echo esc_html__( '1. Check your email for order confirmation and receipt', 'aegis' ); ?></p>
+					<p class="has-16-font-size"><?php echo esc_html__( '1. Check your email for order confirmation and receipt', 'aegis-dash' ); ?></p>
 					<!-- /wp:paragraph -->
 
 					<!-- wp:paragraph {"fontSize":"16"} -->
-					<p class="has-16-font-size"><?php echo esc_html__( '2. Your order will be prepared and shipped within 24 hours', 'aegis' ); ?></p>
+					<p class="has-16-font-size"><?php echo esc_html__( '2. Your order will be prepared and shipped within 24 hours', 'aegis-dash' ); ?></p>
 					<!-- /wp:paragraph -->
 
 					<!-- wp:paragraph {"fontSize":"16"} -->
-					<p class="has-16-font-size"><?php echo esc_html__( '3. You\'ll receive a tracking number once your order ships', 'aegis' ); ?></p>
+					<p class="has-16-font-size"><?php echo esc_html__( '3. You\'ll receive a tracking number once your order ships', 'aegis-dash' ); ?></p>
 					<!-- /wp:paragraph -->
 				</div>
 				<!-- /wp:group -->
@@ -56,11 +60,11 @@
 			<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|sm"}}},"layout":{"type":"flex","justifyContent":"center"}} -->
 			<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--sm)">
 				<!-- wp:button {"fontSize":"16"} -->
-<div class="wp-block-button"><a class="wp-block-button__link has-16-font-size has-custom-font-size wp-element-button" href="#"><?php echo esc_html__( 'View My Orders', 'aegis' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link has-16-font-size has-custom-font-size wp-element-button" href="#"><?php echo esc_html__( 'View My Orders', 'aegis-dash' ); ?></a></div>
 <!-- /wp:button -->
 
 				<!-- wp:button {"className":"is-style-outline","fontSize":"16"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link has-16-font-size has-custom-font-size wp-element-button" href="#"><?php echo esc_html__( 'Continue Shopping', 'aegis' ); ?></a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link has-16-font-size has-custom-font-size wp-element-button" href="#"><?php echo esc_html__( 'Continue Shopping', 'aegis-dash' ); ?></a></div>
 <!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->
@@ -72,11 +76,11 @@
 	<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|lg","bottom":"var:preset|spacing|lg"}}},"backgroundColor":"neutral-50","layout":{"type":"constrained"}} -->
 	<div class="wp-block-group alignfull has-neutral-50-background-color has-background" style="padding-top:var(--wp--preset--spacing--lg);padding-bottom:var(--wp--preset--spacing--lg)">
 		<!-- wp:heading {"textAlign":"center","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|xs"}}},"fontSize":"28"} -->
-		<h2 class="wp-block-heading has-text-align-center has-28-font-size" style="margin-bottom:var(--wp--preset--spacing--xs)"><?php echo esc_html__( 'You Might Also Like', 'aegis' ); ?></h2>
+		<h2 class="wp-block-heading has-text-align-center has-28-font-size" style="margin-bottom:var(--wp--preset--spacing--xs)"><?php echo esc_html__( 'You Might Also Like', 'aegis-dash' ); ?></h2>
 		<!-- /wp:heading -->
 
 		<!-- wp:paragraph {"align":"center","textColor":"neutral-600","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|md"}}},"fontSize":"16"} -->
-		<p class="aligncenter has-text-align-center has-neutral-600-color has-text-color has-16-font-size aligncenter" style="margin-bottom:var(--wp--preset--spacing--md)"><?php echo esc_html__( 'Customers who bought this also loved these products.', 'aegis' ); ?></p>
+		<p class="aligncenter has-text-align-center has-neutral-600-color has-text-color has-16-font-size aligncenter" style="margin-bottom:var(--wp--preset--spacing--md)"><?php echo esc_html__( 'Customers who bought this also loved these products.', 'aegis-dash' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:woocommerce/product-collection {"queryId":13,"query":{"perPage":4,"pages":0,"offset":0,"postType":"product","order":"desc","orderBy":"popularity","search":"","exclude":[],"inherit":false,"taxQuery":[],"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false},"tagName":"div","displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"queryContextIncludes":["collection"],"align":"wide"} -->
@@ -106,7 +110,7 @@
 	<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|md","bottom":"var:preset|spacing|md"}}},"layout":{"type":"constrained","contentSize":"480px"}} -->
 	<div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--md);padding-bottom:var(--wp--preset--spacing--md)">
 		<!-- wp:heading {"textAlign":"center","level":4,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|xs"}}},"fontSize":"18"} -->
-		<h4 class="wp-block-heading has-text-align-center has-18-font-size" style="margin-bottom:var(--wp--preset--spacing--xs)"><?php echo esc_html__( 'Share Your Purchase', 'aegis' ); ?></h4>
+		<h4 class="wp-block-heading has-text-align-center has-18-font-size" style="margin-bottom:var(--wp--preset--spacing--xs)"><?php echo esc_html__( 'Share Your Purchase', 'aegis-dash' ); ?></h4>
 		<!-- /wp:heading -->
 
 		<!-- wp:social-links {"iconColor":"neutral-500","size":"has-normal-icon-size","className":"is-style-logos-only","style":{"spacing":{"blockGap":{"left":"20px"}}},"layout":{"type":"flex","justifyContent":"center"},"iconColorValue":"#525252"} -->

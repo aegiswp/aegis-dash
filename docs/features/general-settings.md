@@ -4,15 +4,23 @@ Global plugin settings and settings export/import are available at **Aegis → S
 
 ## Settings on This Page
 
+![Aegis → Settings with Search settings and the Tools menu at the top, the Data section as a card of setting rows, and the Save Settings bar.](../screenshots/general-settings.png)
+
+*Aegis → Settings.*
+
 | Setting group | Description |
 |---------------|-------------|
-| Media / SVG uploads | SVG upload enable and sanitization options — see [[svg-upload]] |
+| Data | **Delete data on uninstall**, and **Delete All Aegis Data** now |
 
 Performance toggles (oEmbed, dashicons, heartbeat, XML-RPC/head cleanup, emoji with Pro, embed facades, Query Loop Pro gate, WooCommerce cuts) are **not** on this page. Configure them at **Aegis → Performance** — see [[performance]].
 
 ## Export / Import / Reset
 
-Multiple admin tabs include a toolbar with **Export**, **Import**, and **Reset Defaults**.
+Blocks, Conditionals, Integrations, Connectors, Performance, and Settings have **Export**, **Import**, and **Reset Defaults** under **Tools** at the top right. See [[dashboard-overview#settings-screens]].
+
+![The Tools menu at the top of Aegis → Settings, open to show Export, Import, and Reset defaults.](../screenshots/settings-import.png)
+
+*Export, import, or reset the settings.*
 
 ### Global Export Bundle (AJAX)
 
@@ -23,7 +31,7 @@ The global export (`wp_ajax_aegis_export_settings`) includes these groups:
 | `conditional_logic` | Conditionals feature toggles |
 | `integrations` | Integration toggle states (`aegis_integrations`) |
 | `blocks` | Block feature toggles |
-| `general` | General settings including SVG upload |
+| `general` | General settings (`aegis_settings`) |
 | `analytics` | Connectors analytics providers (`aegis_analytics`) |
 
 **Version:** 1.0.0
@@ -39,11 +47,11 @@ The following are **excluded** from the global export bundle:
 - Pattern control options (`aegis_pattern_control`)
 - Per-location snippet enable flags
 
-Export/import snippets separately through their respective admin pages where available. Configure BunnyCDN credentials at **Aegis → Connectors → BunnyCDN** — see [[connectors#bunnycdn]]. **Reset Defaults** on Connectors clears those BunnyCDN/Maps credentials even though export omits them.
+Export/import snippets separately through their respective admin pages where available. Configure BunnyCDN credentials at **Aegis → Connectors → BunnyCDN** — see [[connectors#bunnycdn]]. **Tools → Reset defaults** on Connectors clears those BunnyCDN/Maps credentials even though export omits them.
 
 ### Reset
 
-Reset actions are scoped per group: `conditionals`, `integrations`, `connectors`, `blocks`, `performance`, `general`. Reset restores **all-off** defaults (features are opt-in). The `integrations` group is used on **Integrations** and also clears `aegis_pattern_control`. **Connectors** uses `connectors`: BunnyCDN/Maps toggles + extras, BunnyCDN/Maps credentials, and `aegis_analytics` (plus local script proxy cleanup). Blocks reset leaves Performance keys unchanged (and still applies Pro gates so `perf_remove_emoji` / `query_loop_performance` cannot remain on without Pro). The `blocks` export payload uses the same gated settings as the admin UI.
+Reset actions are scoped per group: `conditionals`, `integrations`, `connectors`, `blocks`, `performance`, `general`. Reset restores **all-off** defaults (features are opt-in). The `integrations` group is used on **Integrations** and also clears `aegis_pattern_control`. **Connectors** uses `connectors`: BunnyCDN/Maps toggles + extras, BunnyCDN/Maps credentials, and `aegis_analytics` (plus local script proxy cleanup). Blocks reset leaves Performance keys unchanged (and still applies Pro gates so `query_loop_performance` cannot remain on without Pro). The `blocks` export payload uses the same gated settings as the admin UI.
 
 ## Data / Uninstall
 
@@ -58,7 +66,6 @@ Uninstall does **not** delete data unless **Delete data on uninstall** is enable
 
 ## Next Steps
 
-- [[svg-upload]] — SVG upload settings
 - [[performance]] — Site-wide performance toggles
 - [[conditional-logic]] — Conditionals export
 - [[integrations-dashboard]] — Integrations export

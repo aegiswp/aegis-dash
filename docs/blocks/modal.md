@@ -60,6 +60,10 @@ Pro inspector panels and stacking triggers follow these toggles. Exclusive Pro t
 
 ## Usage
 
+![A Modal block in the editor with its trigger button and modal content, and the Modal Settings and Trigger Settings panels in the sidebar, where Modal Type and Trigger Type are shown as pictures.](../screenshots/modal-editor.png)
+
+*Build the modal's content and choose how it opens. Click a picture to choose the type or trigger.*
+
 1. Enable the Modal extras you need at **Aegis → Blocks → Modal**.
 2. Insert **Modal** (or start from **Aegis → Modals**).
 3. Choose a layout and trigger, then add inner blocks as the dialog body.
@@ -68,6 +72,10 @@ Pro inspector panels and stacking triggers follow these toggles. Exclusive Pro t
 Saved attributes are not deleted when an extra is turned off. Render falls back: disabled trigger types use the first enabled click trigger (or none), off-canvas/fullscreen become popup, animations become none, and Pro behaviors are omitted from the frontend data attributes. The editor Select controls show that same fallback without rewriting the saved block.
 
 ## Rendering
+
+![A modal open on the front end over a dimmed page, with a heading, text, a button, and a close icon.](../screenshots/modal-open.png)
+
+*A modal as visitors see it.*
 
 - PHP `render.php` outputs the trigger (when a click extra is on), the hidden dialog, and `data-*` attributes the view script reads.
 - `view.js` opens/closes the dialog, traps focus, clears auto-close timers on close, and honors gated automatic triggers.
@@ -80,7 +88,7 @@ Plugin patterns `aegis/modal-video`, `aegis/modal-contact`, `aegis/modal-newslet
 
 Creating a starter from **Aegis → Modals** turns on the extras that pattern needs:
 
-| Starter | Always enables | Also enables when Pro is active |
+| Starter | Always enables | Also enables when Aegis Pro is licensed |
 |---------|----------------|----------------------------------|
 | Blank / Contact / Video | Button Trigger; Contact and Video also enable Animations | — |
 | Newsletter | Animations | Exit Intent, Show Once |

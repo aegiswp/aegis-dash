@@ -12,7 +12,7 @@
 
 **Please do not open a public GitHub issue for security vulnerabilities.**
 
-1. **GitHub Security Advisory (recommended):** [Report a vulnerability](https://github.com/aegiswp/plugin/security/advisories/new)
+1. **GitHub Security Advisory (recommended):** [Report a vulnerability](https://github.com/aegiswp/aegis-dash/security/advisories/new)
 2. **Email:** `mail@atmostfear-entertainment.com`
 3. **PGP Key:** `https://www.atmostfear-entertainment.com/aegis/security/pgp`
 4. **Include:** description, reproduction steps or PoC, impact, WordPress / PHP / plugin versions
@@ -30,6 +30,6 @@
 
 ## Out of Scope
 
-Third-party plugins, custom site code, modified plugin files, and the separate [theme](https://github.com/aegiswp/theme) / [Pro](https://github.com/aegiswp/pro) repositories (report those upstream).
+Third-party plugins, custom site code, modified plugin files, and the separate [theme](https://github.com/aegiswp/aegis) repository (report those upstream).
 
-For non-security bugs, use the [Bug Report](https://github.com/aegiswp/plugin/issues/new?template=bug_report.yml) template.
+For non-security bugs, use the [Bug Report](https://github.com/aegiswp/aegis-dash/issues/new?template=bug_report.yml) template.

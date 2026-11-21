@@ -6,6 +6,10 @@
  * Template Types: page-cart
  * Inserter: false
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->
@@ -17,7 +21,7 @@
 	<!-- wp:woocommerce/breadcrumbs /-->
 
 	<!-- wp:heading {"textAlign":"center","level":1,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|md"}}},"fontSize":"36"} -->
-	<h1 class="wp-block-heading has-text-align-center has-36-font-size" style="margin-bottom:var(--wp--preset--spacing--md)"><?php echo esc_html__( 'Your Cart', 'aegis' ); ?></h1>
+	<h1 class="wp-block-heading has-text-align-center has-36-font-size" style="margin-bottom:var(--wp--preset--spacing--md)"><?php echo esc_html__( 'Your Cart', 'aegis-dash' ); ?></h1>
 	<!-- /wp:heading -->
 
 	<!-- wp:woocommerce/cart {"align":"wide"} -->
@@ -33,7 +37,7 @@
 				<!-- wp:woocommerce/cart-cross-sells-block -->
 				<div class="wp-block-woocommerce-cart-cross-sells-block">
 					<!-- wp:heading {"fontSize":"20"} -->
-					<h2 class="wp-block-heading has-20-font-size"><?php echo esc_html__( 'You may also like', 'aegis' ); ?></h2>
+					<h2 class="wp-block-heading has-20-font-size"><?php echo esc_html__( 'You may also like', 'aegis-dash' ); ?></h2>
 					<!-- /wp:heading -->
 
 					<!-- wp:woocommerce/cart-cross-sells-products-block -->
@@ -80,17 +84,17 @@
 		<!-- wp:woocommerce/empty-cart-block -->
 		<div class="wp-block-woocommerce-empty-cart-block">
 			<!-- wp:heading {"textAlign":"center","fontSize":"24"} -->
-			<h2 class="wp-block-heading has-text-align-center has-24-font-size"><?php echo esc_html__( 'Your cart is currently empty', 'aegis' ); ?></h2>
+			<h2 class="wp-block-heading has-text-align-center has-24-font-size"><?php echo esc_html__( 'Your cart is currently empty', 'aegis-dash' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"align":"center"} -->
-			<p class="aligncenter has-text-align-center aligncenter"><?php echo esc_html__( 'Looks like you haven\'t added anything to your cart yet.', 'aegis' ); ?></p>
+			<p class="aligncenter has-text-align-center aligncenter"><?php echo esc_html__( 'Looks like you haven\'t added anything to your cart yet.', 'aegis-dash' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 			<div class="wp-block-buttons">
 				<!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#"><?php echo esc_html__( 'Browse Products', 'aegis' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#"><?php echo esc_html__( 'Browse Products', 'aegis-dash' ); ?></a></div>
 <!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->

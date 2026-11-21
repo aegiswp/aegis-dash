@@ -6,6 +6,10 @@
  * Template Types: single-product
  * Inserter: false
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->
 
@@ -51,9 +55,9 @@
 			<div class="wp-block-group has-14-font-size">
 				<!-- wp:woocommerce/product-sku {"isDescendentOfSingleProductTemplate":true} /-->
 
-				<!-- wp:post-terms {"term":"product_cat","prefix":"<?php echo esc_attr__( 'Category: ', 'aegis' ); ?>"} /-->
+				<!-- wp:post-terms {"term":"product_cat","prefix":"<?php echo esc_attr__( 'Category: ', 'aegis-dash' ); ?>"} /-->
 
-				<!-- wp:post-terms {"term":"product_tag","prefix":"<?php echo esc_attr__( 'Tags: ', 'aegis' ); ?>"} /-->
+				<!-- wp:post-terms {"term":"product_tag","prefix":"<?php echo esc_attr__( 'Tags: ', 'aegis-dash' ); ?>"} /-->
 			</div>
 			<!-- /wp:group -->
 
@@ -62,21 +66,21 @@
 				<!-- wp:html -->
 				<div style="display:flex;align-items:center;gap:6px">
 					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-					<span style="font-size:13px;opacity:0.6"><?php echo esc_html__( 'Secure Checkout', 'aegis' ); ?></span>
+					<span style="font-size:13px;opacity:0.6"><?php echo esc_html__( 'Secure Checkout', 'aegis-dash' ); ?></span>
 				</div>
 				<!-- /wp:html -->
 
 				<!-- wp:html -->
 				<div style="display:flex;align-items:center;gap:6px">
 					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.5"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
-					<span style="font-size:13px;opacity:0.6"><?php echo esc_html__( 'Free Shipping', 'aegis' ); ?></span>
+					<span style="font-size:13px;opacity:0.6"><?php echo esc_html__( 'Free Shipping', 'aegis-dash' ); ?></span>
 				</div>
 				<!-- /wp:html -->
 
 				<!-- wp:html -->
 				<div style="display:flex;align-items:center;gap:6px">
 					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-					<span style="font-size:13px;opacity:0.6"><?php echo esc_html__( '30-Day Returns', 'aegis' ); ?></span>
+					<span style="font-size:13px;opacity:0.6"><?php echo esc_html__( '30-Day Returns', 'aegis-dash' ); ?></span>
 				</div>
 				<!-- /wp:html -->
 			</div>
@@ -95,7 +99,7 @@
 	<!-- wp:group {"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|lg"}}},"layout":{"type":"default"}} -->
 	<div class="wp-block-group alignwide" style="margin-top:var(--wp--preset--spacing--lg)">
 		<!-- wp:heading {"fontSize":"24"} -->
-		<h2 class="wp-block-heading has-24-font-size"><?php echo esc_html__( 'Related Products', 'aegis' ); ?></h2>
+		<h2 class="wp-block-heading has-24-font-size"><?php echo esc_html__( 'Related Products', 'aegis-dash' ); ?></h2>
 		<!-- /wp:heading -->
 
 		<!-- wp:woocommerce/related-products {"align":"wide"} -->

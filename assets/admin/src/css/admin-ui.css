@@ -1,0 +1,2012 @@
+/**
+ * Aegis Admin UI — shared app frame and components for every Aegis admin screen.
+ *
+ * Layers: the top bar and lede (Renderer::render_top_bar), one app frame
+ * (toolbar, canvas, optional side panel), and the components inside it.
+ * Colors come from the --aegis-* tokens in admin-shell.css; spacing, radius,
+ * and type come from the --aegis-ui-* tokens defined there.
+ *
+ * Add-ons enqueue the `aegis-admin-ui` handle and keep only their own
+ * content styles (media rows, builders) in their own stylesheets.
+ *
+ * @package Aegis
+ * @since   1.0.3
+ */
+
+/* Page wrapper */
+
+.aegis-ui-page {
+	margin-right: 20px;
+}
+
+/* App frame */
+
+.aegis-ui-frame {
+	--aegis-ui-panel-width: 360px;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-height: calc(100vh - 220px);
+	margin-top: var(--aegis-ui-space-4);
+	background: var(--aegis-surface);
+	border: 1px solid var(--aegis-border);
+	border-radius: var(--aegis-ui-radius-card);
+	box-shadow: var(--aegis-ui-shadow-card);
+	color: var(--aegis-text);
+	font-size: var(--aegis-ui-font-base);
+	/* clip, not hidden: keeps rounded corners without breaking the sticky save bar. */
+	overflow: clip;
+}
+
+.aegis-ui-frame .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	line-height: 1;
+}
+
+.aegis-ui-frame.is-busy .aegis-ui-canvas,
+.aegis-ui-frame.is-busy .aegis-ui-panel {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.aegis-ui-loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--aegis-ui-space-2);
+	padding: 64px var(--aegis-ui-space-4);
+	color: var(--aegis-ui-text-secondary);
+}
+
+.aegis-ui-loading .spinner {
+	float: none;
+	margin: 0;
+}
+
+/* Toolbar: scope picker | tabs | actions */
+
+.aegis-ui-toolbar {
+	/* Above the canvas, so toolbar menus open over it. */
+	position: relative;
+	z-index: 6;
+	display: flex;
+	align-items: stretch;
+	min-height: 56px;
+	border-bottom: 1px solid var(--aegis-border);
+	background: var(--aegis-surface);
+}
+
+.aegis-ui-scope {
+	position: relative;
+	display: flex;
+	flex: none;
+	align-items: center;
+	padding: 0 var(--aegis-ui-space-3);
+	border-right: 1px solid var(--aegis-border);
+}
+
+/* Search field in the toolbar: <div class="aegis-ui-scope aegis-ui-scope--search"> + icon + input. */
+
+.aegis-ui-scope--search {
+	flex: 1 1 auto;
+	max-width: 360px;
+}
+
+.aegis-ui-scope--search .dashicons {
+	position: absolute;
+	top: 50%;
+	left: calc(var(--aegis-ui-space-3) + 8px);
+	color: var(--aegis-text-muted);
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+.aegis-admin-page .aegis-ui-scope--search .aegis-ui-input {
+	min-height: 32px;
+	padding-left: 32px;
+}
+
+.aegis-ui-tabs {
+	display: flex;
+	flex: 0 1 auto;
+	align-items: stretch;
+	min-width: 0;
+	padding: 0 var(--aegis-ui-space-2);
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.aegis-ui-tabs::-webkit-scrollbar {
+	display: none;
+}
+
+.aegis-ui-tab {
+	display: flex;
+	align-items: center;
+	gap: var(--aegis-ui-space-2);
+	margin-bottom: -1px;
+	padding: 0 var(--aegis-ui-space-3);
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: transparent;
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-md);
+	font-weight: 500;
+	white-space: nowrap;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.aegis-ui-tab:hover {
+	color: var(--aegis-text);
+}
+
+.aegis-ui-tab:focus-visible {
+	outline: 2px solid var(--aegis-accent-ring);
+	outline-offset: -2px;
+}
+
+.aegis-ui-tab.is-active {
+	border-bottom-color: var(--aegis-accent);
+	color: var(--aegis-accent);
+}
+
+.aegis-ui-tab .dashicons {
+	opacity: 0.7;
+}
+
+.aegis-ui-tab.is-active .dashicons {
+	opacity: 1;
+}
+
+.aegis-ui-tab .aegis-pro-badge {
+	margin-left: 2px;
+}
+
+/* "More" tab: tabs that do not fit in the row open from here. */
+
+.aegis-ui-tabs-more {
+	flex: none;
+}
+
+.aegis-ui-tabs-more > .aegis-ui-tab {
+	height: 100%;
+}
+
+.aegis-ui-tabs-more > .aegis-ui-menu {
+	top: 100%;
+	right: auto;
+	left: 0;
+	width: 240px;
+}
+
+.aegis-ui-toolbar-actions {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--aegis-ui-space-2);
+	margin-left: auto;
+	padding: 0 var(--aegis-ui-space-3);
+}
+
+/* Menus: a toggle with data-ui-menu, followed by .aegis-ui-menu. admin-ui.js opens and closes them. */
+
+.aegis-ui-menu-wrap {
+	position: relative;
+	display: flex;
+	align-items: stretch;
+}
+
+.aegis-ui-menu {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	z-index: 50;
+	display: grid;
+	width: 320px;
+	padding: 6px;
+	border: 1px solid var(--aegis-border);
+	border-radius: var(--aegis-ui-radius-card);
+	background: var(--aegis-surface);
+	box-shadow: var(--aegis-ui-shadow-float);
+}
+
+.aegis-ui-menu[hidden] {
+	display: none;
+}
+
+.aegis-ui-menu-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	width: 100%;
+	padding: var(--aegis-ui-space-2) 10px;
+	border: 0;
+	border-radius: var(--aegis-ui-radius-tile);
+	background: transparent;
+	color: var(--aegis-text);
+	font: inherit;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.aegis-ui-menu-item:hover,
+.aegis-ui-menu-item:focus-visible,
+.aegis-ui-menu-item.is-current {
+	background: var(--aegis-surface-muted);
+	color: var(--aegis-text);
+	outline: 2px solid transparent;
+}
+
+.aegis-ui-menu-item .dashicons {
+	flex: none;
+	margin-top: 1px;
+	color: var(--aegis-ui-text-secondary);
+}
+
+.aegis-ui-menu-item > span {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.aegis-ui-menu-item strong {
+	font-weight: 500;
+}
+
+.aegis-ui-menu-item small {
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-sm);
+	line-height: 1.4;
+}
+
+.aegis-ui-menu-item.is-danger,
+.aegis-ui-menu-item.is-danger .dashicons {
+	color: var(--aegis-error-text);
+}
+
+.aegis-ui-menu hr {
+	margin: 4px 0;
+	border: 0;
+	border-top: 1px solid var(--aegis-border-subtle);
+}
+
+.aegis-ui-caret {
+	color: var(--aegis-ui-text-secondary);
+}
+
+/* Body: canvas + optional side panel */
+
+.aegis-ui-body {
+	display: grid;
+	flex: 1;
+	grid-template-columns: minmax(0, 1fr);
+	min-height: 0;
+}
+
+.aegis-ui-body.has-panel {
+	grid-template-columns: minmax(0, 1fr) var(--aegis-ui-panel-width);
+}
+
+.aegis-ui-canvas {
+	display: grid;
+	align-content: start;
+	gap: var(--aegis-ui-space-4);
+	min-width: 0;
+	padding: 20px;
+	background: var(--aegis-page);
+}
+
+.aegis-ui-panel {
+	padding: var(--aegis-ui-space-4);
+	border-left: 1px solid var(--aegis-border);
+	background: var(--aegis-surface);
+	overflow-y: auto;
+}
+
+/* Side panel with tabs ("Add items" / "Item settings"). */
+
+.aegis-ui-panel.has-tabs {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	padding: 0;
+}
+
+.aegis-ui-panel-tabs {
+	display: grid;
+	grid-auto-columns: 1fr;
+	grid-auto-flow: column;
+	border-bottom: 1px solid var(--aegis-border);
+}
+
+.aegis-ui-panel-tab {
+	padding: 14px var(--aegis-ui-space-2);
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: transparent;
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-md);
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.aegis-ui-panel-tab:hover {
+	color: var(--aegis-text);
+}
+
+.aegis-ui-panel-tab.is-active {
+	border-bottom-color: var(--aegis-accent);
+	color: var(--aegis-accent);
+}
+
+.aegis-ui-panel-body {
+	flex: 1;
+	padding: var(--aegis-ui-space-4);
+}
+
+.aegis-ui-panel-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--aegis-ui-space-2);
+	padding: var(--aegis-ui-space-6) var(--aegis-ui-space-4);
+	color: var(--aegis-ui-text-secondary);
+	text-align: center;
+}
+
+/* Fields stack without row dividers in the side panel. */
+
+.aegis-ui-panel .aegis-ui-field {
+	padding: 0 0 var(--aegis-ui-space-4);
+	border-bottom: 0;
+}
+
+/* Selected item: head and actions in the side panel. */
+
+.aegis-ui-item-head {
+	display: flex;
+	align-items: center;
+	gap: var(--aegis-ui-space-2);
+	margin-bottom: var(--aegis-ui-space-4);
+	font-size: var(--aegis-ui-font-md);
+}
+
+.aegis-ui-item-head .dashicons {
+	color: var(--aegis-accent);
+}
+
+.aegis-ui-item-head strong {
+	flex: 1;
+}
+
+.aegis-ui-item-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--aegis-ui-space-2);
+	margin: var(--aegis-ui-space-2) 0 0;
+	padding-top: var(--aegis-ui-space-4);
+	border-top: 1px solid var(--aegis-border-subtle);
+}
+
+/* Buttons and switches at the end of a table row. */
+
+.aegis-ui-row-actions {
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--aegis-ui-space-2);
+	white-space: nowrap;
+}
+
+/* Page head inside the canvas */
+
+.aegis-ui-head {
+	display: flex;
+	align-items: center;
+	gap: var(--aegis-ui-space-3);
+}
+
+.aegis-ui-head-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.aegis-ui-head h2 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--aegis-ui-space-2);
+	margin: 0;
+	font-size: var(--aegis-ui-font-lg);
+	line-height: 1.3;
+}
+
+.aegis-ui-head p {
+	margin: 2px 0 0;
+	color: var(--aegis-ui-text-secondary);
+}
+
+/* Icon tile: tinted square that holds a dashicon. */
+
+.aegis-ui-icon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: var(--aegis-ui-radius-tile);
+	background: var(--aegis-accent-soft);
+	color: var(--aegis-accent);
+}
+
+.aegis-ui-icon--lg {
+	width: 40px;
+	height: 40px;
+}
+
+.aegis-ui-icon--sm {
+	width: 28px;
+	height: 28px;
+}
+
+/*
+ * Buttons: WordPress's own .button / .button-primary, corners and colors included,
+ * at the admin's compact size (32px, like Add New on Pages). Every .button on an
+ * Aegis screen (.aegis-admin-page) gets the same size, so kit buttons and plain WordPress buttons match.
+ */
+
+.aegis-admin-page .button:not(.button-link, .wp-color-result, .wp-picker-clear, .wp-picker-default),
+.aegis-ui-frame .aegis-ui-btn,
+.aegis-ui-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 32px;
+	padding: 0 12px;
+	font-weight: 500;
+	line-height: 1;
+}
+
+.aegis-admin-page .button.button-small,
+.aegis-admin-page .button.aegis-ui-btn--sm,
+.aegis-ui-frame .aegis-ui-btn--sm,
+.aegis-ui-btn--sm {
+	min-height: 24px;
+	padding: 0 8px;
+	font-size: var(--aegis-ui-font-sm);
+}
+
+.aegis-ui-btn--danger {
+	border-color: var(--aegis-error-border);
+	color: var(--aegis-error-text);
+}
+
+.aegis-ui-btn--danger:hover,
+.aegis-ui-btn--danger:focus {
+	background: var(--aegis-error-bg);
+	border-color: var(--aegis-error-border);
+	color: var(--aegis-error-text);
+}
+
+.aegis-ui-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--aegis-ui-radius-control);
+	background: transparent;
+	color: var(--aegis-ui-text-secondary);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.aegis-ui-icon-btn:hover,
+.aegis-ui-icon-btn:focus-visible {
+	background: var(--aegis-surface-muted);
+	color: var(--aegis-accent);
+}
+
+/* Inputs */
+
+.aegis-ui-input,
+.aegis-admin-page .aegis-ui-input,
+.aegis-admin-page select.aegis-ui-input,
+.aegis-ui-frame select.aegis-ui-input {
+	width: 100%;
+	max-width: none;
+	min-height: 32px;
+	padding: 4px 8px;
+	border: 1px solid var(--aegis-border);
+	border-radius: var(--aegis-ui-radius-control);
+	background: var(--aegis-surface);
+	color: var(--aegis-text);
+	font-size: var(--aegis-ui-font-base);
+	box-shadow: none;
+}
+
+.aegis-ui-frame select.aegis-ui-input {
+	padding-right: 28px;
+}
+
+.aegis-ui-input:focus {
+	border-color: var(--aegis-accent);
+	outline: 2px solid transparent;
+	box-shadow: 0 0 0 1px var(--aegis-accent-ring);
+}
+
+textarea.aegis-ui-input {
+	min-height: 72px;
+	resize: vertical;
+}
+
+.aegis-ui-input--sm {
+	max-width: 120px;
+}
+
+.aegis-ui-input--md {
+	max-width: 240px;
+}
+
+/* Number with a unit after it ("30 days"). */
+
+.aegis-ui-unit-row {
+	display: flex;
+	align-items: center;
+	gap: var(--aegis-ui-space-2);
+	max-width: 220px;
+}
+
+.aegis-ui-unit-row .aegis-ui-input {
+	flex: none;
+	width: 96px;
+}
+
+.aegis-ui-unit {
+	color: var(--aegis-ui-text-secondary);
+}
+
+/* Checkboxes and checkbox lists. */
+
+.aegis-ui-check {
+	display: flex;
+	align-items: center;
+	gap: var(--aegis-ui-space-2);
+	margin: 6px 0;
+}
+
+.aegis-ui-check[hidden] {
+	display: none;
+}
+
+.aegis-ui-checks {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+	gap: 2px 10px;
+	max-height: 180px;
+	padding: var(--aegis-ui-space-2) 10px;
+	border: 1px solid var(--aegis-border-subtle);
+	border-radius: var(--aegis-ui-radius-control);
+	overflow-y: auto;
+}
+
+.aegis-ui-checks .aegis-ui-check {
+	margin: 2px 0;
+}
+
+/* Segmented control: a few buttons, one active. */
+
+.aegis-ui-segmented {
+	display: inline-flex;
+	flex-wrap: wrap;
+	padding: 3px;
+	border-radius: var(--aegis-ui-radius-control);
+	background: var(--aegis-surface-muted);
+}
+
+.aegis-ui-segmented button {
+	padding: 5px var(--aegis-ui-space-3);
+	border: 0;
+	border-radius: var(--aegis-ui-radius-control);
+	background: transparent;
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-sm);
+	cursor: pointer;
+}
+
+.aegis-ui-segmented button.is-active {
+	background: var(--aegis-surface);
+	box-shadow: var(--aegis-ui-shadow-card);
+	color: var(--aegis-text);
+	font-weight: 500;
+}
+
+.aegis-ui-segmented button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* Filter chips above a list, with an optional search box at the end. */
+
+.aegis-ui-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--aegis-ui-space-2);
+}
+
+.aegis-ui-filter {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px var(--aegis-ui-space-3);
+	border: 1px solid var(--aegis-border);
+	border-radius: var(--aegis-ui-radius-control);
+	background: var(--aegis-surface);
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-sm);
+	cursor: pointer;
+}
+
+.aegis-ui-filter:hover {
+	color: var(--aegis-text);
+}
+
+.aegis-ui-filter.is-active {
+	border-color: var(--aegis-accent);
+	background: var(--aegis-accent-soft);
+	color: var(--aegis-accent);
+	font-weight: 500;
+}
+
+.aegis-ui-filters input[type="search"].aegis-ui-input {
+	width: auto;
+	min-width: 200px;
+	margin-left: auto;
+}
+
+/* Stat tile */
+
+.aegis-ui-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: var(--aegis-ui-space-3);
+}
+
+.aegis-ui-stat {
+	display: grid;
+	gap: 2px;
+	padding: 14px var(--aegis-ui-space-4);
+	border: 1px solid var(--aegis-border);
+	border-radius: var(--aegis-ui-radius-card);
+	background: var(--aegis-surface);
+	color: var(--aegis-text);
+	text-decoration: none;
+}
+
+a.aegis-ui-stat:hover,
+a.aegis-ui-stat:focus-visible {
+	border-color: var(--aegis-accent);
+	color: var(--aegis-text);
+}
+
+.aegis-ui-stat-label {
+	display: flex;
+	align-items: center;
+	gap: var(--aegis-ui-space-2);
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-sm);
+}
+
+.aegis-ui-stat-label .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	color: var(--aegis-accent);
+}
+
+.aegis-ui-stat-value {
+	font-size: var(--aegis-ui-font-xl);
+	font-weight: 600;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+	font-variant-numeric: tabular-nums;
+}
+
+.aegis-ui-stat-meta {
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-sm);
+}
+
+/* Change against the previous period: +12% / -4%. */
+
+.aegis-ui-trend {
+	font-weight: 500;
+}
+
+.aegis-ui-trend.is-up {
+	color: var(--aegis-success-text);
+}
+
+.aegis-ui-trend.is-down {
+	color: var(--aegis-error-text);
+}
+
+/* Cards */
+
+.aegis-ui-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: var(--aegis-ui-space-4);
+}
+
+.aegis-ui-card {
+	position: relative;
+	min-width: 0;
+	border: 1px solid var(--aegis-border);
+	border-radius: var(--aegis-ui-radius-card);
+	background: var(--aegis-surface);
+}
+
+.aegis-ui-card--wide {
+	grid-column: 1 / -1;
+}
+
+.aegis-ui-card-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--aegis-ui-space-3);
+	padding: var(--aegis-ui-space-3) var(--aegis-ui-space-4);
+	border-bottom: 1px solid var(--aegis-border-subtle);
+}
+
+.aegis-ui-card-head > div:first-child {
+	min-width: 0;
+}
+
+.aegis-ui-card-head h3 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--aegis-ui-space-2);
+	margin: 0;
+	font-size: var(--aegis-ui-font-md);
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.aegis-ui-card-head h3 .dashicons {
+	color: var(--aegis-accent);
+}
+
+.aegis-ui-card-head p {
+	margin: 2px 0 0;
+	color: var(--aegis-ui-text-secondary);
+}
+
+.aegis-ui-card-actions {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--aegis-ui-space-2);
+}
+
+.aegis-ui-card-body {
+	min-width: 0;
+	padding: var(--aegis-ui-space-4);
+}
+
+.aegis-ui-card-body--flush {
+	padding: 0;
+}
+
+.aegis-ui-card.is-locked .aegis-ui-card-body,
+.aegis-ui-card-body.is-locked {
+	opacity: 0.45;
+	filter: grayscale(1);
+	pointer-events: none;
+}
+
+.aegis-ui-locked {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: var(--aegis-ui-space-3) var(--aegis-ui-space-4) 0;
+	padding: 10px var(--aegis-ui-space-3);
+	border-radius: var(--aegis-ui-radius-tile);
+	background: var(--aegis-surface-muted);
+	color: var(--aegis-ui-text-secondary);
+}
+
+.aegis-ui-locked span:not(.dashicons) {
+	flex: 1;
+}
+
+.aegis-ui-muted {
+	margin: 0;
+	color: var(--aegis-ui-text-secondary);
+}
+
+/* Feature tiles: icon, title, one line of text. Used for "what Pro adds" lists. */
+
+.aegis-ui-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: var(--aegis-ui-space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.aegis-ui-tiles > li {
+	margin: 0;
+}
+
+.aegis-ui-tile {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--aegis-ui-space-3);
+	margin: 0;
+	padding: var(--aegis-ui-space-3) var(--aegis-ui-space-4);
+	border: 1px solid var(--aegis-border);
+	border-radius: var(--aegis-ui-radius-card);
+	background: var(--aegis-surface);
+}
+
+.aegis-ui-tile strong {
+	display: block;
+	font-weight: 600;
+}
+
+.aegis-ui-tile small {
+	display: block;
+	margin-top: 2px;
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-sm);
+	line-height: 1.5;
+}
+
+.aegis-ui-link {
+	font-weight: 500;
+}
+
+/* Lists */
+
+.aegis-ui-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.aegis-ui-list li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: var(--aegis-ui-space-2) 0;
+	border-bottom: 1px solid var(--aegis-border-subtle);
+}
+
+.aegis-ui-list li:last-child {
+	border-bottom: 0;
+}
+
+.aegis-ui-list li > span {
+	flex: 1;
+	min-width: 0;
+}
+
+.aegis-ui-list li > span.aegis-ui-pill {
+	flex: none;
+}
+
+.aegis-ui-list li small {
+	display: block;
+	margin-top: 2px;
+	color: var(--aegis-ui-text-secondary);
+}
+
+.aegis-ui-list li em {
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-sm);
+	font-style: normal;
+	font-variant-numeric: tabular-nums;
+}
+
+.aegis-ui-inline {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--aegis-ui-space-2);
+	margin: 0;
+}
+
+/* Pills */
+
+.aegis-ui-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	height: 20px;
+	padding: 0 var(--aegis-ui-space-2);
+	border-radius: 999px;
+	background: var(--aegis-surface-muted);
+	color: var(--aegis-ui-text-secondary);
+	font-size: 11.5px;
+	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.aegis-ui-pill::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.aegis-ui-pill--ok {
+	background: var(--aegis-success-bg);
+	color: var(--aegis-success-text);
+}
+
+.aegis-ui-pill--warn {
+	background: var(--aegis-warning-bg);
+	color: var(--aegis-warning-text);
+}
+
+.aegis-ui-pill--err {
+	background: var(--aegis-error-bg);
+	color: var(--aegis-error-text);
+}
+
+.aegis-ui-pill--info {
+	background: var(--aegis-accent-soft);
+	color: var(--aegis-accent);
+}
+
+/* Notices */
+
+.aegis-ui-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: var(--aegis-ui-space-3) 14px;
+	border: 1px solid var(--aegis-info-border);
+	border-radius: var(--aegis-ui-radius-tile);
+	background: var(--aegis-info-bg);
+	color: var(--aegis-info-text);
+}
+
+.aegis-ui-notice > .dashicons {
+	flex: none;
+	margin-top: 1px;
+}
+
+.aegis-ui-notice-body {
+	flex: 1;
+	min-width: 0;
+}
+
+.aegis-ui-notice-body strong {
+	display: block;
+}
+
+.aegis-ui-notice-body p {
+	margin: 2px 0 0;
+}
+
+/* One-line notice: an icon and a paragraph. */
+
+.aegis-ui-notice > p {
+	flex: 1;
+	margin: 0;
+}
+
+.aegis-ui-notice--ok {
+	border-color: var(--aegis-success-border);
+	background: var(--aegis-success-bg);
+	color: var(--aegis-success-text);
+}
+
+.aegis-ui-notice--warn {
+	border-color: var(--aegis-warning-border);
+	background: var(--aegis-warning-bg);
+	color: var(--aegis-warning-text);
+}
+
+.aegis-ui-notice--err {
+	border-color: var(--aegis-error-border);
+	background: var(--aegis-error-bg);
+	color: var(--aegis-error-text);
+}
+
+.aegis-ui-hint {
+	display: flex;
+	gap: 10px;
+	margin: 4px 0 var(--aegis-ui-space-4);
+	color: var(--aegis-ui-text-secondary);
+	line-height: 1.5;
+}
+
+.aegis-ui-hint .dashicons {
+	flex: none;
+	margin-top: 2px;
+}
+
+/* Empty state */
+
+.aegis-ui-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	max-width: 560px;
+	margin: var(--aegis-ui-space-6) auto;
+	padding: var(--aegis-ui-space-6) var(--aegis-ui-space-5);
+	border: 1px dashed var(--aegis-border);
+	border-radius: var(--aegis-ui-radius-card);
+	background: var(--aegis-surface);
+	text-align: center;
+}
+
+.aegis-ui-empty .aegis-ui-icon {
+	width: 56px;
+	height: 56px;
+	margin-bottom: var(--aegis-ui-space-3);
+}
+
+.aegis-ui-empty .aegis-ui-icon .dashicons {
+	width: 28px;
+	height: 28px;
+	font-size: 28px;
+}
+
+.aegis-ui-empty h2 {
+	display: flex;
+	align-items: center;
+	gap: var(--aegis-ui-space-2);
+	margin: 0 0 6px;
+	font-size: var(--aegis-ui-font-lg);
+}
+
+.aegis-ui-empty p {
+	margin: 0 0 var(--aegis-ui-space-4);
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-md);
+	line-height: 1.6;
+}
+
+/* Steps */
+
+.aegis-ui-steps {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.aegis-ui-steps li {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--aegis-ui-space-3);
+	padding: 10px 0;
+	border-bottom: 1px solid var(--aegis-border-subtle);
+}
+
+.aegis-ui-steps li:last-child {
+	border-bottom: 0;
+}
+
+.aegis-ui-steps li > span:nth-child(2) {
+	flex: 1;
+	min-width: 0;
+}
+
+.aegis-ui-steps strong {
+	display: block;
+	font-weight: 500;
+}
+
+.aegis-ui-steps small {
+	display: block;
+	margin-top: 4px;
+	color: var(--aegis-ui-text-secondary);
+	line-height: 1.5;
+}
+
+.aegis-ui-step-dot {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 999px;
+	background: var(--aegis-surface-muted);
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-sm);
+	font-weight: 600;
+}
+
+.aegis-ui-steps li.is-done .aegis-ui-step-dot {
+	background: var(--aegis-success-bg);
+	color: var(--aegis-success-text);
+}
+
+/* Section title inside the canvas. */
+
+.aegis-ui-section-title {
+	display: flex;
+	align-items: center;
+	gap: var(--aegis-ui-space-2);
+	margin: var(--aegis-ui-space-2) 0 0;
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-sm);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.aegis-ui-section-title:first-child {
+	margin-top: 0;
+}
+
+/* Data table */
+
+.aegis-ui-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.aegis-ui-table th,
+.aegis-ui-table td {
+	padding: 9px var(--aegis-ui-space-2);
+	border-bottom: 1px solid var(--aegis-border-subtle);
+	text-align: right;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.aegis-ui-table th:first-child,
+.aegis-ui-table td:first-child {
+	width: 100%;
+	text-align: left;
+	white-space: normal;
+}
+
+.aegis-ui-table th {
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-sm);
+	font-weight: 600;
+}
+
+/* Progress bar: <span class="aegis-ui-progress"><i style="width: 40%"></i></span> */
+
+.aegis-ui-progress {
+	display: block;
+	height: 8px;
+	border-radius: 999px;
+	background: var(--aegis-surface-muted);
+	overflow: hidden;
+}
+
+.aegis-ui-progress i {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--aegis-accent);
+}
+
+/* Settings: rows of label + control, separated by hairlines. */
+
+.aegis-ui-fields {
+	display: flex;
+	flex-direction: column;
+}
+
+.aegis-ui-setting {
+	display: flex;
+	align-items: center;
+	gap: var(--aegis-ui-space-4);
+	padding: var(--aegis-ui-space-3) var(--aegis-ui-space-4);
+	border-bottom: 1px solid var(--aegis-border-subtle);
+}
+
+.aegis-ui-setting:last-child {
+	border-bottom: 0;
+}
+
+.aegis-ui-setting > div {
+	flex: 1;
+	min-width: 0;
+}
+
+.aegis-ui-setting strong {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	font-weight: 600;
+}
+
+.aegis-ui-setting small {
+	display: block;
+	margin-top: 2px;
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-sm);
+	line-height: 1.5;
+}
+
+/* Setting row with an icon tile: .aegis-ui-setting > .aegis-ui-setting-main (icon + text) + control. */
+
+.aegis-ui-setting > .aegis-ui-setting-main {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--aegis-ui-space-3);
+}
+
+.aegis-ui-setting-icon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: var(--aegis-ui-radius-tile);
+	background: var(--aegis-surface-muted);
+	color: var(--aegis-text);
+}
+
+.aegis-ui-setting-icon .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+}
+
+.aegis-ui-setting-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.aegis-ui-setting-text h3,
+.aegis-ui-setting-text label {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	color: var(--aegis-text);
+	font-size: var(--aegis-ui-font-md, 14px);
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.aegis-ui-setting-text p {
+	margin: 2px 0 0;
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-base);
+	line-height: 1.5;
+}
+
+.aegis-ui-setting-text p:empty {
+	display: none;
+}
+
+/* A text, number, or select field at the end of a setting row. */
+
+.aegis-ui-setting > .aegis-ui-setting-control {
+	flex: 0 1 340px;
+	min-width: 0;
+}
+
+/* Single-line fields at WordPress's compact height (like Search Pages); textareas grow. */
+.aegis-admin-page input.aegis-ui-input,
+.aegis-admin-page select.aegis-ui-input,
+.aegis-admin-page .aegis-ui-setting-control :is(input[type="text"], input[type="password"], input[type="url"], input[type="email"], input[type="number"], select) {
+	height: 32px;
+	min-height: 32px;
+	padding-top: 0;
+	padding-bottom: 0;
+}
+
+.aegis-admin-page .aegis-ui-setting-control :is(input[type="text"], input[type="password"], input[type="url"], input[type="email"], input[type="number"], select, textarea) {
+	width: 100%;
+	max-width: none;
+	min-height: 32px;
+	padding: 4px 8px;
+	border: 1px solid var(--aegis-border);
+	border-radius: var(--aegis-ui-radius-control);
+	background: var(--aegis-surface);
+	color: var(--aegis-text);
+}
+
+.aegis-admin-page .aegis-ui-setting-control select {
+	line-height: 1.4;
+	padding-right: 28px;
+}
+
+.aegis-ui-setting-control :is(input, select, textarea):focus {
+	border-color: var(--aegis-accent);
+	outline: 2px solid transparent;
+	box-shadow: 0 0 0 1px var(--aegis-accent-ring);
+}
+
+.aegis-ui-setting-control .description {
+	margin: 4px 0 0;
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-sm);
+}
+
+/* Locked rows: a missing plugin, a parent switch that is off, or a Pro extra without Pro.
+   Only the icon and the control fade, so the text stays readable. */
+
+.aegis-ui-setting.is-disabled .aegis-ui-setting-icon,
+.aegis-ui-setting.is-disabled > .aegis-ui-switch,
+.aegis-ui-setting.is-disabled > .aegis-ui-setting-control {
+	opacity: 0.45;
+}
+
+.aegis-ui-setting.is-pro .aegis-ui-setting-icon {
+	background: var(--aegis-accent-soft);
+	color: var(--aegis-accent);
+}
+
+.aegis-ui-setting--nested {
+	padding-left: var(--aegis-ui-space-6);
+	background: var(--aegis-page);
+}
+
+/* Rows that depend on the switch above them. */
+
+.aegis-ui-nested {
+	border-bottom: 1px solid var(--aegis-border-subtle);
+	background: var(--aegis-page);
+}
+
+.aegis-ui-nested:last-child {
+	border-bottom: 0;
+}
+
+.aegis-ui-nested > .aegis-ui-setting,
+.aegis-ui-nested > .aegis-ui-field {
+	padding-left: var(--aegis-ui-space-6);
+}
+
+.aegis-ui-field {
+	display: grid;
+	gap: 6px;
+	padding: var(--aegis-ui-space-3) var(--aegis-ui-space-4);
+	border-bottom: 1px solid var(--aegis-border-subtle);
+}
+
+.aegis-ui-field:last-child {
+	border-bottom: 0;
+}
+
+.aegis-ui-card-body > .aegis-ui-field {
+	padding-inline: 0;
+}
+
+.aegis-ui-field > span {
+	font-weight: 600;
+}
+
+.aegis-ui-field small {
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-sm);
+	line-height: 1.5;
+}
+
+/* Switch */
+
+.aegis-ui-switch {
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	width: 36px;
+	height: 20px;
+}
+
+.aegis-ui-switch input {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.aegis-ui-switch span {
+	position: absolute;
+	inset: 0;
+	border-radius: 999px;
+	background: var(--aegis-border-strong, #949494);
+	transition: background-color 0.12s ease;
+}
+
+.aegis-ui-switch span::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #fff;
+	transition: left 0.12s ease;
+}
+
+.aegis-ui-switch input:checked + span {
+	background: var(--aegis-accent);
+}
+
+.aegis-ui-switch input:checked + span::after {
+	left: 19px;
+}
+
+.aegis-ui-switch input:focus-visible + span {
+	outline: 2px solid var(--aegis-accent-ring);
+	outline-offset: 2px;
+}
+
+.aegis-ui-switch input:disabled {
+	cursor: not-allowed;
+}
+
+.aegis-ui-switch input:disabled + span {
+	opacity: 0.5;
+}
+
+/*
+ * Save bar: the end of the form, in the page flow like Save Changes on the
+ * WordPress settings screens. It does not float over the content.
+ */
+
+.aegis-ui-savebar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--aegis-ui-space-3);
+	padding: var(--aegis-ui-space-4) 0 0;
+	border-top: 1px solid var(--aegis-border-subtle);
+}
+
+.aegis-ui-savebar--inline {
+	padding-top: var(--aegis-ui-space-3);
+}
+
+.aegis-ui-savebar .aegis-ui-status {
+	order: 1;
+}
+
+.aegis-ui-status {
+	color: var(--aegis-ui-text-secondary);
+}
+
+.aegis-ui-status:empty {
+	display: none;
+}
+
+.aegis-ui-status.is-success {
+	color: var(--aegis-success-text);
+}
+
+.aegis-ui-status.is-error {
+	color: var(--aegis-error-text);
+}
+
+/* Section nav: settings with many sections list them on the left. */
+
+.aegis-ui-split {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 1fr);
+	align-items: start;
+	gap: var(--aegis-ui-space-5);
+}
+
+.aegis-ui-subnav {
+	position: sticky;
+	top: 48px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.aegis-ui-subnav-item {
+	display: flex;
+	align-items: center;
+	gap: var(--aegis-ui-space-2);
+	padding: var(--aegis-ui-space-2) var(--aegis-ui-space-3);
+	border: 0;
+	border-radius: var(--aegis-ui-radius-control);
+	background: transparent;
+	color: var(--aegis-ui-text-secondary);
+	font: inherit;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.aegis-ui-subnav-item:focus {
+	box-shadow: none;
+}
+
+.aegis-ui-subnav-item:focus-visible {
+	outline: 2px solid var(--aegis-accent);
+	outline-offset: -2px;
+}
+
+.aegis-ui-subnav-item .dashicons {
+	flex: none;
+	color: inherit;
+}
+
+.aegis-ui-subnav-item:hover {
+	background: var(--aegis-surface-muted);
+	color: var(--aegis-text);
+}
+
+.aegis-ui-subnav-item.is-active {
+	background: var(--aegis-accent-soft);
+	color: var(--aegis-accent);
+	font-weight: 500;
+}
+
+.aegis-ui-subnav-item .aegis-pro-badge {
+	margin-left: auto;
+}
+
+/* Search marks in a section list: sections with and without matches. */
+
+.aegis-ui-subnav-item.has-results {
+	color: var(--aegis-text);
+	font-weight: 600;
+}
+
+.aegis-ui-subnav-item.no-results {
+	opacity: 0.5;
+}
+
+/* Section panels switched by a section list: one is shown at a time. */
+
+.aegis-ui-sections {
+	display: flex;
+	flex-direction: column;
+	gap: var(--aegis-ui-space-4);
+	min-width: 0;
+}
+
+.aegis-ui-section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--aegis-ui-space-4);
+	min-width: 0;
+}
+
+.aegis-ui-sections > .aegis-ui-section:not(.is-active) {
+	display: none;
+}
+
+/* Head of a group of rows inside a card (Connectors → BunnyCDN CDN, Integrations stacks). */
+
+.aegis-ui-group-head {
+	padding: var(--aegis-ui-space-3) var(--aegis-ui-space-4);
+	border-top: 1px solid var(--aegis-border-subtle);
+	border-bottom: 1px solid var(--aegis-border-subtle);
+	background: var(--aegis-surface-muted);
+}
+
+.aegis-ui-group-head:first-child {
+	border-top: 0;
+}
+
+.aegis-ui-group-head h4 {
+	display: flex;
+	align-items: center;
+	gap: var(--aegis-ui-space-2);
+	margin: 0;
+	font-size: var(--aegis-ui-font-md, 14px);
+	font-weight: 600;
+}
+
+.aegis-ui-group-head h4 .dashicons,
+.aegis-ui-group-head h4 .aegis-plugin-icon {
+	color: var(--aegis-accent);
+}
+
+.aegis-ui-group-head p {
+	margin: 2px 0 0;
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-sm);
+}
+
+/* Panels of a frame drawn in PHP (data-ui-tabs): hidden ones stay hidden whatever their layout. */
+
+[data-ui-panel][hidden] {
+	display: none;
+}
+
+/* A plain column of blocks with the canvas gap. */
+
+.aegis-ui-stack {
+	display: flex;
+	flex-direction: column;
+	gap: var(--aegis-ui-space-4);
+	min-width: 0;
+}
+
+/* A locked card of setting rows (for example a Pro connector without Aegis Pro). */
+
+.aegis-ui-card.is-locked .aegis-ui-setting-icon,
+.aegis-ui-card.is-locked .aegis-ui-setting-control {
+	opacity: 0.45;
+}
+
+/* A notice placed straight inside a card (for example a save result above the card buttons). */
+
+.aegis-ui-card > .aegis-ui-notice {
+	margin: var(--aegis-ui-space-3) var(--aegis-ui-space-4);
+}
+
+/* Buttons at the bottom of a card. */
+
+.aegis-ui-card-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--aegis-ui-space-2);
+	padding: var(--aegis-ui-space-3) var(--aegis-ui-space-4);
+	border-top: 1px solid var(--aegis-border-subtle);
+}
+
+.aegis-ui-card-foot .aegis-ui-locked {
+	margin: 0;
+}
+
+/*
+ * Alert: one notification style for everything that tells you something at the top of the page
+ * (the green "Settings saved" notice, the Safe Mode warning). A bordered box with an icon, a bold
+ * title, optional text and action, and a close button. Variants: success (default), error, warning.
+ */
+.aegis-ui-alert,
+.aegis-ui-toast {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	box-sizing: border-box;
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border: 1px solid var(--aegis-success-border);
+	border-radius: 6px;
+	background: var(--aegis-success-bg);
+	color: var(--aegis-success-text);
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.aegis-ui-alert--error,
+.aegis-ui-toast[data-type="error"] {
+	border-color: var(--aegis-error-border);
+	background: var(--aegis-error-bg);
+	color: var(--aegis-error-text);
+}
+
+.aegis-ui-alert--warning,
+.aegis-ui-toast[data-type="warning"] {
+	border-color: var(--aegis-warning-border, #f0c36d);
+	background: var(--aegis-warning-bg, #fcf9e8);
+	color: var(--aegis-warning-text, #4f3500);
+}
+
+/* Save notice: sticky so it stays in view under the admin bar while you scroll. */
+.aegis-ui-toast {
+	position: sticky;
+	top: calc(var(--wp-admin--admin-bar--height, 32px) + 8px);
+	z-index: 100000;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Alerts printed by PHP above the page frame line up with the panels (the .wrap margins). */
+#wpbody-content > .aegis-ui-alert {
+	margin: 12px 20px 0 2px;
+}
+
+.aegis-ui-alert-icon,
+.aegis-ui-toast .dashicons {
+	flex-shrink: 0;
+	color: inherit;
+}
+
+.aegis-ui-alert-body,
+.aegis-ui-toast-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.aegis-ui-alert-body strong,
+.aegis-ui-toast-text strong {
+	display: block;
+	margin-bottom: 2px;
+	font-weight: 600;
+}
+
+.aegis-ui-toast-text strong {
+	margin-bottom: 0;
+}
+
+.aegis-ui-alert-action {
+	flex-shrink: 0;
+}
+
+.aegis-ui-alert-close,
+.aegis-ui-toast-close {
+	flex-shrink: 0;
+	display: inline-flex;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.aegis-ui-alert-close .dashicons,
+.aegis-ui-toast-close .dashicons {
+	color: inherit;
+}
+
+.aegis-ui-alert-close:hover,
+.aegis-ui-alert-close:focus,
+.aegis-ui-toast-close:hover,
+.aegis-ui-toast-close:focus {
+	opacity: 0.7;
+}
+
+.aegis-ui-alert[hidden] {
+	display: none;
+}
+
+/* Side-panel palette */
+
+.aegis-ui-palette-title {
+	margin: 4px 0 10px;
+	color: var(--aegis-ui-text-secondary);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.aegis-ui-palette {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--aegis-ui-space-2);
+	margin-bottom: var(--aegis-ui-space-5);
+}
+
+.aegis-ui-palette-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--aegis-ui-space-2);
+	min-height: 88px;
+	padding: var(--aegis-ui-space-3) 6px;
+	border: 1px solid var(--aegis-border);
+	border-radius: var(--aegis-ui-radius-tile);
+	background: var(--aegis-surface);
+	color: var(--aegis-text);
+	font-size: var(--aegis-ui-font-sm);
+	line-height: 1.3;
+	text-align: center;
+	cursor: pointer;
+}
+
+.aegis-ui-palette-item:hover,
+.aegis-ui-palette-item:focus-visible {
+	border-color: var(--aegis-accent);
+	box-shadow: var(--aegis-ui-shadow-card);
+	color: var(--aegis-accent);
+	outline: 2px solid transparent;
+}
+
+.aegis-ui-palette-item .dashicons {
+	width: 22px;
+	height: 22px;
+	font-size: 22px;
+}
+
+.aegis-ui-palette-item[hidden] {
+	display: none;
+}
+
+.aegis-ui-palette-item:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.aegis-ui-palette--list {
+	grid-template-columns: 1fr;
+}
+
+.aegis-ui-palette--list .aegis-ui-palette-item {
+	flex-direction: row;
+	justify-content: flex-start;
+	min-height: 0;
+	padding: 10px var(--aegis-ui-space-3);
+	text-align: left;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+	.aegis-ui-body.has-panel {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.aegis-ui-panel {
+		border-top: 1px solid var(--aegis-border);
+		border-left: 0;
+	}
+
+	.aegis-ui-split {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.aegis-ui-subnav {
+		position: static;
+		flex-direction: row;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.aegis-ui-subnav-item {
+		flex: none;
+	}
+}
+
+@media (max-width: 782px) {
+	.aegis-ui-setting:has(> .aegis-ui-setting-control) {
+		flex-wrap: wrap;
+	}
+
+	.aegis-ui-setting > .aegis-ui-setting-control {
+		flex: 1 1 100%;
+	}
+
+	.aegis-ui-page {
+		margin-right: 10px;
+	}
+
+	.aegis-ui-toolbar {
+		flex-wrap: wrap;
+		min-height: 0;
+	}
+
+	.aegis-ui-scope {
+		width: 100%;
+		padding: var(--aegis-ui-space-2) var(--aegis-ui-space-3);
+		border-right: 0;
+		border-bottom: 1px solid var(--aegis-border);
+	}
+
+	/* Tabs scroll; "More" stays on the same row. */
+	.aegis-ui-tabs {
+		flex: 1 1 0;
+		min-height: 48px;
+	}
+
+	.aegis-ui-stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.aegis-ui-toolbar-actions {
+		width: 100%;
+		justify-content: flex-start;
+		padding: var(--aegis-ui-space-2) var(--aegis-ui-space-3) var(--aegis-ui-space-3);
+		border-top: 1px solid var(--aegis-border);
+	}
+
+	.aegis-ui-canvas {
+		padding: var(--aegis-ui-space-4);
+	}
+
+	.aegis-ui-palette {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.aegis-ui-card-head {
+		flex-wrap: wrap;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.aegis-ui-switch span,
+	.aegis-ui-switch span::after {
+		transition: none;
+	}
+}
+
+/* Dashboard System report */
+
+.aegis-dashboard-system li em {
+	text-align: right;
+	overflow-wrap: anywhere;
+}
+
+.aegis-dashboard-system-details {
+	margin-top: var(--aegis-ui-space-2);
+	border-top: 1px solid var(--aegis-border-subtle);
+}
+
+.aegis-dashboard-system-details > summary {
+	cursor: pointer;
+	font-weight: 500;
+	padding: var(--aegis-ui-space-2) 0;
+}
+
+.aegis-dashboard-system-details > summary small {
+	color: var(--aegis-ui-text-secondary);
+	font-weight: 400;
+}
+
+.aegis-dashboard-system-note {
+	margin: var(--aegis-ui-space-2) 0 0;
+}
+
+/* Keyboard focus must stay visible on menu items, palette items and shortcuts (the border change alone is easy to miss, and vanishes in forced-colors mode). */
+.aegis-ui-menu-item:focus-visible,
+.aegis-ui-palette-item:focus-visible,
+.aegis-dashboard-shortcut:focus-visible {
+	outline: 2px solid var(--aegis-accent);
+	outline-offset: 2px;
+}
+
+.aegis-ui-table th.aegis-ui-sortable { cursor: pointer; user-select: none; }
+.aegis-ui-table th.aegis-ui-sortable::after { content: " \2195"; opacity: 0.35; }
+.aegis-ui-table th[aria-sort="ascending"]::after { content: " \2191"; opacity: 1; }
+.aegis-ui-table th[aria-sort="descending"]::after { content: " \2193"; opacity: 1; }
+
+/* List tables: a bounded Name column so the columns sit together, left-aligned. */
+.aegis-ui-table.aegis-modals-table th,
+.aegis-ui-table.aegis-modals-table td,
+.aegis-ui-table.aegis-hooks-table th,
+.aegis-ui-table.aegis-hooks-table td,
+.aegis-ui-table.aegis-presets-table th,
+.aegis-ui-table.aegis-presets-table td {
+	text-align: left;
+}
+
+.aegis-ui-table.aegis-modals-table th:first-child,
+.aegis-ui-table.aegis-modals-table td:first-child,
+.aegis-ui-table.aegis-hooks-table th:first-child,
+.aegis-ui-table.aegis-hooks-table td:first-child {
+	width: 26%;
+	min-width: 170px;
+}
+
+.aegis-ui-table.aegis-presets-table th:first-child,
+.aegis-ui-table.aegis-presets-table td:first-child {
+	width: 50%;
+}
+
+.aegis-ui-table.aegis-modals-table th:last-child,
+.aegis-ui-table.aegis-hooks-table th:last-child,
+.aegis-ui-table.aegis-presets-table th:last-child,
+.aegis-ui-table.aegis-modals-table td:last-child,
+.aegis-ui-table.aegis-hooks-table td:last-child,
+.aegis-ui-table.aegis-presets-table td:last-child {
+	text-align: right;
+}

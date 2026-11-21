@@ -22,7 +22,7 @@ $modal_id = ! empty( $attributes['modalId'] ) ? $attributes['modalId'] : 'aegis-
 
 $modal_type           = $attributes['modalType'] ?? 'popup';
 $trigger_type         = $attributes['triggerType'] ?? 'button';
-$trigger_text         = $attributes['triggerText'] ?? __( 'Open Modal', 'aegis' );
+$trigger_text         = $attributes['triggerText'] ?? __( 'Open Modal', 'aegis-dash' );
 $trigger_icon         = $attributes['triggerIcon'] ?? '';
 $trigger_image_url    = $attributes['triggerImageUrl'] ?? '';
 $trigger_image_alt    = $attributes['triggerImageAlt'] ?? '';
@@ -293,7 +293,7 @@ $show_click_trigger = in_array( $trigger_type, $click_triggers, true )
 			<button
 				type="button"
 				class="aegis-modal__close aegis-modal__close--outside"
-				aria-label="<?php esc_attr_e( 'Close modal', 'aegis' ); ?>"
+				aria-label="<?php esc_attr_e( 'Close modal', 'aegis-dash' ); ?>"
 				data-close-modal
 			>
 				<?php echo wp_kses( $close_button_svg, $allowed_svg ); ?>
@@ -306,7 +306,7 @@ $show_click_trigger = in_array( $trigger_type, $click_triggers, true )
 				<button
 					type="button"
 					class="aegis-modal__close aegis-modal__close--inside"
-					aria-label="<?php esc_attr_e( 'Close modal', 'aegis' ); ?>"
+					aria-label="<?php esc_attr_e( 'Close modal', 'aegis-dash' ); ?>"
 					data-close-modal
 				>
 					<?php echo wp_kses( $close_button_svg, $allowed_svg ); ?>
@@ -320,7 +320,7 @@ $show_click_trigger = in_array( $trigger_type, $click_triggers, true )
 					</h2>
 				<?php else : ?>
 					<span id="<?php echo esc_attr( $title_id ); ?>" class="screen-reader-text">
-						<?php esc_html_e( 'Modal dialog', 'aegis' ); ?>
+						<?php esc_html_e( 'Modal dialog', 'aegis-dash' ); ?>
 					</span>
 				<?php endif; ?>
 

@@ -37,11 +37,11 @@ final class SettingsController {
 	 */
 	public function ajax_save_integrations(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
 		}
 
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
@@ -63,7 +63,7 @@ final class SettingsController {
 			\Aegis\Plugin\Settings\Repository::flush_cache();
 		}
 
-		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'aegis' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'aegis-dash' ) ) );
 	}
 
 	/**
@@ -80,15 +80,15 @@ final class SettingsController {
 	 */
 	public function ajax_save_bunnycdn(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! $this->is_aegis_pro_active() ) {
-			wp_send_json_error( array( 'message' => __( 'BunnyCDN API configuration requires Aegis Pro.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'BunnyCDN API configuration requires Aegis Pro.', 'aegis-dash' ) ) );
 		}
 
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
@@ -102,7 +102,7 @@ final class SettingsController {
 			\Aegis\Plugin\Settings\Repository::flush_cache();
 		}
 
-		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'aegis' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'aegis-dash' ) ) );
 	}
 
 	/**
@@ -110,21 +110,21 @@ final class SettingsController {
 	 */
 	public function ajax_test_bunnycdn(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! $this->is_aegis_pro_active() ) {
-			wp_send_json_error( array( 'message' => __( 'BunnyCDN API configuration requires Aegis Pro.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'BunnyCDN API configuration requires Aegis Pro.', 'aegis-dash' ) ) );
 		}
 
 		$settings = Settings::get_bunnycdn_settings();
 
 		if ( empty( $settings['api_key'] ) ) {
-			wp_send_json_error( array( 'message' => __( 'Connection test failed. Verify your API credentials.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Connection test failed. Verify your API credentials.', 'aegis-dash' ) ) );
 		}
 
 		$response = wp_remote_get(
@@ -139,9 +139,9 @@ final class SettingsController {
 		);
 
 		if ( is_wp_error( $response ) || wp_remote_retrieve_response_code( $response ) >= 400 ) {
-			wp_send_json_error( array( 'message' => __( 'Connection test failed. Verify your API credentials.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Connection test failed. Verify your API credentials.', 'aegis-dash' ) ) );
 		}
 
-		wp_send_json_success( array( 'message' => __( 'Connection successful.', 'aegis' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Connection successful.', 'aegis-dash' ) ) );
 	}
 }

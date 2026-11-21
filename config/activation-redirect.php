@@ -18,7 +18,7 @@ const AEGIS_DASHBOARD_REDIRECT_KEY  = 'aegis_redirect_dashboard_';
 add_action(
 	'activated_plugin',
 	static function ( string $plugin ): void {
-		if ( $plugin !== 'aegis/aegis.php' ) {
+		if ( $plugin !== plugin_basename( \Aegis\Plugin\FILE ) ) {
 			return;
 		}
 

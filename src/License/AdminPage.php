@@ -45,7 +45,8 @@ final class AdminPage {
 	 * @return void
 	 */
 	public function init(): void {
-		if ( defined( 'AEGIS_PRO_VERSION' ) ) {
+		// Aegis Pro owns the License screen whenever it is installed, licensed or not.
+		if ( defined( 'Aegis\\Pro\\VERSION' ) ) {
 			return;
 		}
 
@@ -61,7 +62,7 @@ final class AdminPage {
 	 */
 	public function register_admin_tab( array $tabs ): array {
 		$tabs['license'] = array(
-			'label' => __( 'License', 'aegis' ),
+			'label' => __( 'License', 'aegis-dash' ),
 			'url'   => admin_url( 'admin.php?page=aegis-license' ),
 		);
 
@@ -76,8 +77,8 @@ final class AdminPage {
 	public function register_menu(): void {
 		$this->hook_suffix = (string) add_submenu_page(
 			'aegis-dashboard',
-			__( 'License', 'aegis' ),
-			__( 'License', 'aegis' ),
+			__( 'License', 'aegis-dash' ),
+			__( 'License', 'aegis-dash' ),
 			'manage_options',
 			'aegis-license',
 			array( $this, 'render' )
@@ -89,7 +90,7 @@ final class AdminPage {
 				static function (): void {
 					global $title;
 					// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- sets the admin page title core prints.
-					$title = __( 'License', 'aegis' );
+					$title = __( 'License', 'aegis-dash' );
 				}
 			);
 		}
@@ -104,7 +105,7 @@ final class AdminPage {
 		$template = dirname( __DIR__, 2 ) . '/templates/license-admin-page.php';
 
 		?>
-		<div class="wrap aegis-admin-page">
+		<div class="wrap aegis-admin-page aegis-ui-page">
 			<?php do_action( 'aegis_admin_before_license_page' ); ?>
 			<?php
 			if ( file_exists( $template ) ) {

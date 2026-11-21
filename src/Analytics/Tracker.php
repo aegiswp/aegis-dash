@@ -17,6 +17,10 @@ declare( strict_types=1 );
 
 namespace Aegis\Plugin\Analytics;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use Aegis\Plugin\Integrations\WooCommerce as WooCommerceHelper;
 use function absint;
 use function add_action;
@@ -51,9 +55,6 @@ use function wp_json_encode;
 use function wp_parse_url;
 use function wp_unslash;
 
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
 
 /**
  * Prints analytics provider snippets, consent defaults, and the data layer.

@@ -18,6 +18,10 @@ Settings are stored in user meta per administrator.
 
 When logged in as an administrator with **Admin bar shortcuts** on, the frontend toolbar shows the Aegis brand mark as a WordPress `ab-icon` plus a count label:
 
+![The front end with the Aegis injection preview menu open in the admin bar and outlined markers showing where hook locations sit on the page.](../screenshots/injection-preview.png)
+
+*Injection Preview marks the hook locations on the page.*
+
 | Item | Label |
 |------|--------|
 | Parent | **1 Position** / **n Positions** — enabled hook patterns + enabled snippets. Tooltip: **Aegis Position** / **Aegis Positions**. Links to **Aegis → Code Snippets**. |

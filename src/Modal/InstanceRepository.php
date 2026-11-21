@@ -228,13 +228,13 @@ final class InstanceRepository {
 	 */
 	public static function trigger_label( string $trigger ): string {
 		$labels = array(
-			'button'      => __( 'Button', 'aegis' ),
-			'icon'        => __( 'Icon', 'aegis' ),
-			'text'        => __( 'Text', 'aegis' ),
-			'image'       => __( 'Image', 'aegis' ),
-			'scroll'      => __( 'Scroll depth', 'aegis' ),
-			'exit-intent' => __( 'Exit intent', 'aegis' ),
-			'timed'       => __( 'Time delay', 'aegis' ),
+			'button'      => __( 'Button', 'aegis-dash' ),
+			'icon'        => __( 'Icon', 'aegis-dash' ),
+			'text'        => __( 'Text', 'aegis-dash' ),
+			'image'       => __( 'Image', 'aegis-dash' ),
+			'scroll'      => __( 'Scroll depth', 'aegis-dash' ),
+			'exit-intent' => __( 'Exit intent', 'aegis-dash' ),
+			'timed'       => __( 'Time delay', 'aegis-dash' ),
 		);
 
 		return $labels[ $trigger ] ?? $trigger;
@@ -401,24 +401,24 @@ final class InstanceRepository {
 				$view_url     = $post_status === 'publish' ? (string) get_permalink( $post ) : (string) get_preview_post_link( $post );
 
 				if ( '0000-00-00 00:00:00' === (string) $post->post_date ) {
-					$date_display = __( 'Unpublished', 'aegis' );
+					$date_display = __( 'Unpublished', 'aegis-dash' );
 					$date_status  = '';
 				} else {
 					$date_display = sprintf(
 						/* translators: 1: Date, 2: Time. */
-						__( '%1$s at %2$s', 'aegis' ),
-						(string) get_the_time( __( 'Y/m/d', 'aegis' ), $post ),
-						(string) get_the_time( __( 'g:i a', 'aegis' ), $post )
+						__( '%1$s at %2$s', 'aegis-dash' ),
+						(string) get_the_time( __( 'Y/m/d', 'aegis-dash' ), $post ),
+						(string) get_the_time( __( 'g:i a', 'aegis-dash' ), $post )
 					);
 
 					if ( 'publish' === $post_status ) {
-						$date_status = __( 'Published', 'aegis' );
+						$date_status = __( 'Published', 'aegis-dash' );
 					} elseif ( 'future' === $post_status ) {
 						$date_status = ( $published && ( time() - $published ) > 0 )
-							? __( 'Missed schedule', 'aegis' )
-							: __( 'Scheduled', 'aegis' );
+							? __( 'Missed schedule', 'aegis-dash' )
+							: __( 'Scheduled', 'aegis-dash' );
 					} else {
-						$date_status = __( 'Last Modified', 'aegis' );
+						$date_status = __( 'Last Modified', 'aegis-dash' );
 					}
 				}
 

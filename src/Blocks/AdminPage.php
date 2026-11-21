@@ -16,6 +16,15 @@ use function add_filter;
 use function add_submenu_page;
 use function admin_url;
 use function do_action;
+use function strpos;
+use function wp_create_nonce;
+use function wp_localize_script;
+use function wp_enqueue_style;
+use function wp_enqueue_script;
+use function plugins_url;
+use function filemtime;
+use function file_exists;
+use function dirname;
 use function esc_html__;
 use function esc_html_e;
 use function get_option;
@@ -76,7 +85,57 @@ final class AdminPage {
 		add_action( 'admin_menu', array( $this, 'register_menu' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'wp_ajax_aegis_save_blocks', array( $this->controller, 'ajax_save_blocks' ) );
+		add_action( 'wp_ajax_aegis_toggle_block', array( $this->controller, 'ajax_toggle_block' ) );
+		add_action( 'wp_ajax_aegis_toggle_addon', array( $this->controller, 'ajax_toggle_addon' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_dashboard_blocks' ), 20 );
 		add_filter( 'aegis_admin_tabs', array( $this, 'register_admin_tab' ) );
+	}
+
+	/**
+	 * Loads the script and styles for the Blocks tab on the Dashboard.
+	 *
+	 * @param string $hook_suffix Current admin page.
+	 */
+	public function enqueue_dashboard_blocks( string $hook_suffix ): void {
+		if ( false === strpos( $hook_suffix, 'aegis-dashboard' ) ) {
+			return;
+		}
+
+		$dir = dirname( __DIR__, 2 ) . '/assets/admin/';
+		$js  = $dir . 'blocks-overview.js';
+		$css = $dir . 'blocks-overview.css';
+
+		wp_enqueue_style(
+			'aegis-blocks-overview',
+			plugins_url( 'assets/admin/blocks-overview.css', \Aegis\Plugin\FILE ),
+			array(),
+			file_exists( $css ) ? (string) filemtime( $css ) : \Aegis\Plugin\VERSION
+		);
+		wp_enqueue_script(
+			'aegis-blocks-overview',
+			plugins_url( 'assets/admin/blocks-overview.js', \Aegis\Plugin\FILE ),
+			array( 'jquery' ),
+			file_exists( $js ) ? (string) filemtime( $js ) : \Aegis\Plugin\VERSION,
+			true
+		);
+		wp_localize_script(
+			'aegis-blocks-overview',
+			'aegisBlocksOverview',
+			array(
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'nonce'   => wp_create_nonce( 'aegis_settings_nonce' ),
+				'i18n'    => array(
+					'off'     => __( 'Off', 'aegis-dash' ),
+					'needsPro' => __( 'Needs Aegis Pro', 'aegis-dash' ),
+					/* translators: 1: features on, 2: features available */
+					'partial' => __( '%1$d of %2$d features on', 'aegis-dash' ),
+					/* translators: %2$d: features available */
+					'all'     => __( 'All %2$d features on', 'aegis-dash' ),
+					'error'   => __( 'Could not change the block. Try again.', 'aegis-dash' ),
+					'addonError' => __( 'Could not change the add-on. Try again.', 'aegis-dash' ),
+				),
+			)
+		);
 	}
 
 	/**
@@ -87,7 +146,7 @@ final class AdminPage {
 	 */
 	public function register_admin_tab( array $tabs ): array {
 		$tabs['blocks'] = array(
-			'label' => __( 'Blocks', 'aegis' ),
+			'label' => __( 'Blocks', 'aegis-dash' ),
 			'url'   => admin_url( 'admin.php?page=aegis-blocks' ),
 		);
 
@@ -102,8 +161,8 @@ final class AdminPage {
 	public function register_menu(): void {
 		add_submenu_page(
 			'aegis-dashboard',
-			__( 'Blocks', 'aegis' ),
-			__( 'Blocks', 'aegis' ),
+			__( 'Blocks', 'aegis-dash' ),
+			__( 'Blocks', 'aegis-dash' ),
 			'manage_options',
 			'aegis-blocks',
 			array( $this, 'render' )
@@ -138,227 +197,243 @@ final class AdminPage {
 				<div class="wrap aegis-admin-page">
 					<?php do_action( 'aegis_admin_before_blocks_page' ); ?>
 		
-					<div class="aegis-settings-wrap">
-						<h1 class="screen-reader-text"><?php esc_html_e( 'Blocks', 'aegis' ); ?></h1>
+					<div class="aegis-ui-frame">
+						<h1 class="screen-reader-text"><?php esc_html_e( 'Blocks', 'aegis-dash' ); ?></h1>
 		
 						<?php $this->renderer()->render_toolbar( 'blocks' ); ?>
 		
-						<form method="post" action="#" class="aegis-settings-form aegis-blocks-form">
+						<form method="post" action="#" class="aegis-ui-canvas aegis-settings-form aegis-blocks-form">
 							<?php settings_fields( 'aegis_blocks_group' ); ?>
 		
-							<div class="aegis-settings-layout">
-								<nav class="aegis-settings-nav">
-									<a href="#accordion" class="aegis-nav-item active">
+							<div class="aegis-ui-split">
+								<nav class="aegis-ui-subnav">
+									<a href="#accordion" class="aegis-ui-subnav-item is-active">
 										<span class="dashicons dashicons-list-view"></span>
-										<?php esc_html_e( 'Accordion', 'aegis' ); ?>
+										<?php esc_html_e( 'Accordion', 'aegis-dash' ); ?>
 									</a>
-									<a href="#countdown" class="aegis-nav-item">
+									<a href="#code" class="aegis-ui-subnav-item">
+										<span class="dashicons dashicons-editor-code"></span>
+										<?php esc_html_e( 'Code', 'aegis-dash' ); ?>
+									</a>
+									<a href="#countdown" class="aegis-ui-subnav-item">
 										<span class="dashicons dashicons-clock"></span>
-										<?php esc_html_e( 'Countdown', 'aegis' ); ?>
+										<?php esc_html_e( 'Countdown', 'aegis-dash' ); ?>
 									</a>
-									<a href="#counter" class="aegis-nav-item">
+									<a href="#counter" class="aegis-ui-subnav-item">
 										<span class="dashicons dashicons-editor-ol"></span>
-										<?php esc_html_e( 'Counter', 'aegis' ); ?>
+										<?php esc_html_e( 'Counter', 'aegis-dash' ); ?>
 									</a>
-									<a href="#icon" class="aegis-nav-item">
+									<a href="#icon" class="aegis-ui-subnav-item">
 										<span class="dashicons dashicons-star-filled"></span>
-										<?php esc_html_e( 'Icon', 'aegis' ); ?>
+										<?php esc_html_e( 'Icon', 'aegis-dash' ); ?>
 									</a>
-									<a href="#image-compare" class="aegis-nav-item">
+									<a href="#image-compare" class="aegis-ui-subnav-item">
 										<span class="dashicons dashicons-image-flip-horizontal"></span>
-										<?php esc_html_e( 'Compare', 'aegis' ); ?>
+										<?php esc_html_e( 'Compare', 'aegis-dash' ); ?>
 									</a>
-									<a href="#image-lightbox" class="aegis-nav-item">
+									<a href="#image-lightbox" class="aegis-ui-subnav-item">
 										<span class="dashicons dashicons-format-image"></span>
-										<?php esc_html_e( 'Lightbox', 'aegis' ); ?>
+										<?php esc_html_e( 'Lightbox', 'aegis-dash' ); ?>
 									</a>
-									<a href="#map" class="aegis-nav-item">
+									<a href="#map" class="aegis-ui-subnav-item">
 										<span class="dashicons dashicons-location"></span>
-										<?php esc_html_e( 'Map', 'aegis' ); ?>
+										<?php esc_html_e( 'Map', 'aegis-dash' ); ?>
 									</a>
-									<a href="#marquee" class="aegis-nav-item">
+									<a href="#marquee" class="aegis-ui-subnav-item">
 										<span class="dashicons dashicons-minus"></span>
-										<?php esc_html_e( 'Marquee', 'aegis' ); ?>
+										<?php esc_html_e( 'Marquee', 'aegis-dash' ); ?>
 									</a>
-									<a href="#modal" class="aegis-nav-item">
+									<a href="#modal" class="aegis-ui-subnav-item">
 										<span class="dashicons dashicons-editor-expand"></span>
-										<?php esc_html_e( 'Modal', 'aegis' ); ?>
+										<?php esc_html_e( 'Modal', 'aegis-dash' ); ?>
 									</a>
-									<a href="#newsletter" class="aegis-nav-item">
+									<a href="#newsletter" class="aegis-ui-subnav-item">
 										<span class="dashicons dashicons-email-alt"></span>
-										<?php esc_html_e( 'Newsletter', 'aegis' ); ?>
+										<?php esc_html_e( 'Newsletter', 'aegis-dash' ); ?>
 									</a>
-									<a href="#query-loop" class="aegis-nav-item">
+									<a href="#query-loop" class="aegis-ui-subnav-item">
 										<span class="dashicons dashicons-database"></span>
-										<?php esc_html_e( 'Query Loop', 'aegis' ); ?>
+										<?php esc_html_e( 'Query Loop', 'aegis-dash' ); ?>
 									</a>
-									<a href="#related-posts" class="aegis-nav-item">
+									<a href="#related-posts" class="aegis-ui-subnav-item">
 										<span class="dashicons dashicons-admin-links"></span>
-										<?php esc_html_e( 'Related Posts', 'aegis' ); ?>
+										<?php esc_html_e( 'Related Posts', 'aegis-dash' ); ?>
 									</a>
-									<a href="#slider" class="aegis-nav-item">
+									<a href="#slider" class="aegis-ui-subnav-item">
 										<span class="dashicons dashicons-slides"></span>
-										<?php esc_html_e( 'Slider', 'aegis' ); ?>
+										<?php esc_html_e( 'Slider', 'aegis-dash' ); ?>
 									</a>
-									<a href="#svg" class="aegis-nav-item">
+									<a href="#svg" class="aegis-ui-subnav-item">
 										<span class="dashicons dashicons-superhero-alt"></span>
-										<?php esc_html_e( 'SVG', 'aegis' ); ?>
+										<?php esc_html_e( 'SVG', 'aegis-dash' ); ?>
 									</a>
-									<a href="#toggle" class="aegis-nav-item">
+									<a href="#toggle" class="aegis-ui-subnav-item">
 										<span class="dashicons dashicons-arrow-down-alt2"></span>
-										<?php esc_html_e( 'Toggle', 'aegis' ); ?>
+										<?php esc_html_e( 'Toggle', 'aegis-dash' ); ?>
 									</a>
-									<?php
-									/*
-									@todo Uncomment for v1.0.0 release.
-									<a href="#global-styles" class="aegis-nav-item">
+									<a href="#global-styles" class="aegis-ui-subnav-item">
 										<span class="dashicons dashicons-screenoptions"></span>
-										<?php esc_html_e('Utilities', 'aegis'); ?>
-									</a>
-									*/
-									?>
-									<a href="#video-block" class="aegis-nav-item">
-										<span class="dashicons dashicons-video-alt3"></span>
-										<?php esc_html_e( 'Video', 'aegis' ); ?>
+										<?php esc_html_e( 'Utilities', 'aegis-dash' ); ?>
 									</a>
 								</nav>
 		
-								<div class="aegis-settings-content">
+								<div class="aegis-ui-sections">
 									<!-- Accordion Section -->
-									<section id="accordion" class="aegis-settings-section active">
-										<?php $this->renderer()->render_section_header( __( 'Accordion Block', 'aegis' ), __( 'List block variation that transforms lists into semantic accordions.', 'aegis' ), true, 'list-view' ); ?>
-										<div class="aegis-settings-section__content">
-											<div class="aegis-settings-grid aegis-settings-grid--features">
-												<?php $this->renderer()->render_block_feature_toggle( 'accordion_open_first', __( 'Open First Item', 'aegis' ), __( 'Automatically expand the first accordion item on load.', 'aegis' ), $options, 'arrow-down-alt2' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'accordion_open_all', __( 'Open All Items', 'aegis' ), __( 'Expand all accordion items by default.', 'aegis' ), $options, 'editor-expand' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'accordion_icon', __( 'Toggle Icon', 'aegis' ), __( 'Show expand/collapse icon indicator.', 'aegis' ), $options, 'plus-alt' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'accordion_border', __( 'Border Separator', 'aegis' ), __( 'Show border separator between title and content.', 'aegis' ), $options, 'minus' ); ?>
+									<section id="accordion" class="aegis-ui-section is-active">
+										<?php $this->renderer()->render_section_header( __( 'Accordion Block', 'aegis-dash' ), __( 'List block variation that transforms lists into semantic accordions.', 'aegis-dash' ), true, 'list-view' ); ?>
+										<div class="aegis-ui-stack">
+											<div class="aegis-ui-card aegis-ui-fields">
+												<?php $this->renderer()->render_block_feature_toggle( 'accordion_open_first', __( 'Open First Item', 'aegis-dash' ), __( 'Automatically expand the first accordion item on load.', 'aegis-dash' ), $options, 'arrow-down-alt2' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'accordion_open_all', __( 'Open All Items', 'aegis-dash' ), __( 'Expand all accordion items by default.', 'aegis-dash' ), $options, 'editor-expand' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'accordion_icon', __( 'Toggle Icon', 'aegis-dash' ), __( 'Show expand/collapse icon indicator.', 'aegis-dash' ), $options, 'plus-alt' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'accordion_border', __( 'Border Separator', 'aegis-dash' ), __( 'Show border separator between title and content.', 'aegis-dash' ), $options, 'minus' ); ?>
 												<?php
 												$seo_faq = \Aegis\Plugin\Settings\Repository::is_schema_delegated_to_seo( 'faq' );
 												$faq_desc = $seo_faq
 													? $this->seo_delegation_description( 'faq' )
-													: __( 'Add FAQPage structured data markup for SEO.', 'aegis' );
-												$this->renderer()->render_block_feature_toggle( 'accordion_faq_schema', __( 'FAQ Schema', 'aegis' ), $faq_desc, $options, 'editor-help', false, $seo_faq );
+													: __( 'Add FAQPage structured data markup for SEO.', 'aegis-dash' );
+												$this->renderer()->render_block_feature_toggle( 'accordion_faq_schema', __( 'FAQ Schema', 'aegis-dash' ), $faq_desc, $options, 'editor-help', false, $seo_faq );
 												?>
-												<?php $this->renderer()->render_block_feature_toggle( 'accordion_single_open', __( 'Single Open Mode', 'aegis' ), __( 'Close other items when one is opened.', 'aegis' ), $options, 'controls-repeat', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'accordion_single_open', __( 'Single Open Mode', 'aegis-dash' ), __( 'Close other items when one is opened.', 'aegis-dash' ), $options, 'controls-repeat', true ); ?>
 											</div>
 										</div>
 									</section>
 		
+									<!-- Code Section -->
+									<section id="code" class="aegis-ui-section">
+										<?php $this->renderer()->render_section_header( __( 'Code Block', 'aegis-dash' ), __( 'Site-wide defaults for the core Code block. A block\'s own settings in the editor always win.', 'aegis-dash' ), true, 'editor-code' ); ?>
+										<div class="aegis-ui-stack">
+											<div class="aegis-ui-card aegis-ui-fields">
+												<?php $this->renderer()->render_block_feature_toggle( 'code_copy_button', __( 'Copy Button', 'aegis-dash' ), __( 'Show a Copy to Clipboard button on code blocks. Off: no button unless a block turns it on.', 'aegis-dash' ), $options, 'clipboard' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'code_line_numbers', __( 'Line Numbers', 'aegis-dash' ), __( 'Number the lines of code blocks by default.', 'aegis-dash' ), $options, 'editor-ol' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'code_wrap_lines', __( 'Wrap Long Lines', 'aegis-dash' ), __( 'Wrap long lines instead of scrolling sideways. Off: lines scroll horizontally.', 'aegis-dash' ), $options, 'editor-break' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'code_language_label', __( 'Language Label', 'aegis-dash' ), __( 'Show the language in a corner label. Add a class such as language-php to the block.', 'aegis-dash' ), $options, 'tag' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'code_collapse', __( 'Collapse Long Blocks', 'aegis-dash' ), __( 'Cut long code blocks off after 20 lines with a Show more button.', 'aegis-dash' ), $options, 'arrow-down-alt2', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'code_filename', __( 'Filename Bar', 'aegis-dash' ), __( 'Show a filename above the code. Start the block with a comment such as // file: functions.php.', 'aegis-dash' ), $options, 'media-code', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'code_highlight_lines', __( 'Highlight Lines', 'aegis-dash' ), __( 'Mark lines with a background. Add a comment line such as // highlight: 3,7-9 after the filename.', 'aegis-dash' ), $options, 'editor-underline', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'code_download', __( 'Download Button', 'aegis-dash' ), __( 'Add a button that saves the block as a file, named after the filename bar.', 'aegis-dash' ), $options, 'download', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'code_copy_position', __( 'Copy Button Position', 'aegis-dash' ), __( 'Move the copy button with the classes copy-left or copy-bottom on the block.', 'aegis-dash' ), $options, 'move', true ); ?>
+											</div>
+											<?php if ( \Aegis\Plugin\Integrations\CodeBlockPro::is_plugin_active() ) : ?>
+												<p class="aegis-ui-muted"><?php esc_html_e( 'Code Block Pro has its own settings. Manage how Aegis works with it under Integrations.', 'aegis-dash' ); ?> <a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-integrations' ) ); ?>"><?php esc_html_e( 'Open Integrations', 'aegis-dash' ); ?></a></p>
+											<?php endif; ?>
+										</div>
+									</section>
+
 									<!-- Countdown Section -->
-									<section id="countdown" class="aegis-settings-section">
-										<?php $this->renderer()->render_section_header( __( 'Countdown Block', 'aegis' ), __( 'Countdown timer block that counts down to a specific date and time.', 'aegis' ), true, 'clock' ); ?>
-										<div class="aegis-settings-section__content">
-											<div class="aegis-settings-grid aegis-settings-grid--features">
-												<?php $this->renderer()->render_block_feature_toggle( 'countdown_segments', __( 'Segment Toggles', 'aegis' ), __( 'Show or hide individual segments (days, hours, minutes, seconds).', 'aegis' ), $options, 'visibility' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'countdown_labels', __( 'Custom Labels', 'aegis' ), __( 'Customize the text labels below each countdown segment.', 'aegis' ), $options, 'editor-textcolor' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'countdown_separator', __( 'Separator Style', 'aegis' ), __( 'Choose separator between segments: colon, dot, dash, or none.', 'aegis' ), $options, 'minus' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'countdown_layout', __( 'Layout Options', 'aegis' ), __( 'Switch between inline and stacked layout modes.', 'aegis' ), $options, 'layout' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'countdown_expiry_message', __( 'Expiry Message', 'aegis' ), __( 'Display a custom message when the countdown reaches zero.', 'aegis' ), $options, 'warning' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'countdown_timezone', __( 'Timezone Control', 'aegis' ), __( 'Choose between UTC and visitor local timezone.', 'aegis' ), $options, 'admin-site-alt3' ); ?>
+									<section id="countdown" class="aegis-ui-section">
+										<?php $this->renderer()->render_section_header( __( 'Countdown Block', 'aegis-dash' ), __( 'Countdown timer block that counts down to a specific date and time.', 'aegis-dash' ), true, 'clock' ); ?>
+										<div class="aegis-ui-stack">
+											<div class="aegis-ui-card aegis-ui-fields">
+												<?php $this->renderer()->render_block_feature_toggle( 'countdown_segments', __( 'Segment Toggles', 'aegis-dash' ), __( 'Show or hide individual segments (days, hours, minutes, seconds).', 'aegis-dash' ), $options, 'visibility' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'countdown_labels', __( 'Custom Labels', 'aegis-dash' ), __( 'Customize the text labels below each countdown segment.', 'aegis-dash' ), $options, 'editor-textcolor' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'countdown_separator', __( 'Separator Style', 'aegis-dash' ), __( 'Choose separator between segments: colon, dot, dash, or none.', 'aegis-dash' ), $options, 'minus' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'countdown_layout', __( 'Layout Options', 'aegis-dash' ), __( 'Switch between inline and stacked layout modes.', 'aegis-dash' ), $options, 'layout' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'countdown_expiry_message', __( 'Expiry Message', 'aegis-dash' ), __( 'Display a custom message when the countdown reaches zero.', 'aegis-dash' ), $options, 'warning' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'countdown_timezone', __( 'Timezone Control', 'aegis-dash' ), __( 'Choose between UTC and visitor local timezone.', 'aegis-dash' ), $options, 'admin-site-alt3' ); ?>
 												<?php
 												$seo_event = \Aegis\Plugin\Settings\Repository::is_schema_delegated_to_seo( 'event' );
 												$event_desc = $seo_event
 													? $this->seo_delegation_description( 'event' )
-													: __( 'Add Schema.org Event structured data for search engines.', 'aegis' );
-												$this->renderer()->render_block_feature_toggle( 'countdown_schema', __( 'Schema.org Event', 'aegis' ), $event_desc, $options, 'editor-help', false, $seo_event );
+													: __( 'Add Schema.org Event structured data for search engines.', 'aegis-dash' );
+												$this->renderer()->render_block_feature_toggle( 'countdown_schema', __( 'Schema.org Event', 'aegis-dash' ), $event_desc, $options, 'editor-help', false, $seo_event );
 												?>
-												<?php $this->renderer()->render_block_feature_toggle( 'countdown_evergreen', __( 'Evergreen Countdown', 'aegis' ), __( 'Each visitor gets their own countdown starting from their first visit.', 'aegis' ), $options, 'backup', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'countdown_animation', __( 'Animation Styles', 'aegis' ), __( 'Animate digit transitions when values change.', 'aegis' ), $options, 'image-rotate', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'countdown_auto_restart', __( 'Auto-Restart', 'aegis' ), __( 'Automatically restart the countdown after it expires.', 'aegis' ), $options, 'controls-repeat', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'countdown_expiry_actions', __( 'Expiry Actions', 'aegis' ), __( 'Perform actions when the countdown reaches zero (redirect, hide).', 'aegis' ), $options, 'warning', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'countdown_urgency', __( 'Urgency Styling', 'aegis' ), __( 'Change appearance when time is running low.', 'aegis' ), $options, 'bell', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'countdown_evergreen', __( 'Evergreen Countdown', 'aegis-dash' ), __( 'Each visitor gets their own countdown starting from their first visit.', 'aegis-dash' ), $options, 'backup', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'countdown_animation', __( 'Animation Styles', 'aegis-dash' ), __( 'Animate digit transitions when values change.', 'aegis-dash' ), $options, 'image-rotate', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'countdown_auto_restart', __( 'Auto-Restart', 'aegis-dash' ), __( 'Automatically restart the countdown after it expires.', 'aegis-dash' ), $options, 'controls-repeat', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'countdown_expiry_actions', __( 'Expiry Actions', 'aegis-dash' ), __( 'Perform actions when the countdown reaches zero (redirect, hide).', 'aegis-dash' ), $options, 'warning', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'countdown_urgency', __( 'Urgency Styling', 'aegis-dash' ), __( 'Change appearance when time is running low.', 'aegis-dash' ), $options, 'bell', true ); ?>
 											</div>
 										</div>
 									</section>
 		
 									<!-- Counter Section -->
-									<section id="counter" class="aegis-settings-section">
-										<?php $this->renderer()->render_section_header( __( 'Counter Block', 'aegis' ), __( 'Paragraph block variation that animates numbers with counting effects.', 'aegis' ), true, 'editor-ol' ); ?>
-										<div class="aegis-settings-section__content">
-											<div class="aegis-settings-grid aegis-settings-grid--features">
-												<?php $this->renderer()->render_block_feature_toggle( 'counter_prefix', __( 'Prefix Text', 'aegis' ), __( 'Display text before the counter number (e.g. currency symbol).', 'aegis' ), $options, 'editor-textcolor' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'counter_suffix', __( 'Suffix Text', 'aegis' ), __( 'Display text after the counter number (e.g. percentage sign).', 'aegis' ), $options, 'editor-textcolor' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'counter_delay', __( 'Start Delay', 'aegis' ), __( 'Delay before the counting animation begins.', 'aegis' ), $options, 'clock' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'counter_duration', __( 'Custom Duration', 'aegis' ), __( 'Control the speed of the counting animation.', 'aegis' ), $options, 'dashboard' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'counter_intersection', __( 'Scroll Trigger', 'aegis' ), __( 'Start animation when the counter scrolls into view.', 'aegis' ), $options, 'visibility', true ); ?>
+									<section id="counter" class="aegis-ui-section">
+										<?php $this->renderer()->render_section_header( __( 'Counter Block', 'aegis-dash' ), __( 'Paragraph block variation that animates numbers with counting effects.', 'aegis-dash' ), true, 'editor-ol' ); ?>
+										<div class="aegis-ui-stack">
+											<div class="aegis-ui-card aegis-ui-fields">
+												<?php $this->renderer()->render_block_feature_toggle( 'counter_prefix', __( 'Prefix Text', 'aegis-dash' ), __( 'Display text before the counter number (e.g. currency symbol).', 'aegis-dash' ), $options, 'editor-textcolor' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'counter_suffix', __( 'Suffix Text', 'aegis-dash' ), __( 'Display text after the counter number (e.g. percentage sign).', 'aegis-dash' ), $options, 'editor-textcolor' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'counter_delay', __( 'Start Delay', 'aegis-dash' ), __( 'Delay before the counting animation begins.', 'aegis-dash' ), $options, 'clock' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'counter_duration', __( 'Custom Duration', 'aegis-dash' ), __( 'Control the speed of the counting animation.', 'aegis-dash' ), $options, 'dashboard' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'counter_intersection', __( 'Scroll Trigger', 'aegis-dash' ), __( 'Start animation when the counter scrolls into view.', 'aegis-dash' ), $options, 'visibility', true ); ?>
 											</div>
 										</div>
 									</section>
 		
 									<!-- Icon Section -->
-									<section id="icon" class="aegis-settings-section">
-										<?php $this->renderer()->render_section_header( __( 'Icon Block', 'aegis' ), __( 'Enhancements for the WordPress Icon block: Core Icon library collections, gradients, animation, custom SVG, gallery, and responsive sizing.', 'aegis' ), true, 'star-filled' ); ?>
-										<div class="aegis-settings-section__content">
-											<div class="aegis-settings-grid aegis-settings-grid--features">
-												<?php $this->renderer()->render_block_feature_toggle( 'icon_gradient', __( 'Gradient Colors', 'aegis' ), __( 'Apply gradient colors to icons using CSS mask technique.', 'aegis' ), $options, 'art' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'icon_animation', __( 'Animations', 'aegis' ), __( 'Add animation effects to icon elements.', 'aegis' ), $options, 'image-rotate' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'icon_custom_svg', __( 'Custom SVG', 'aegis' ), __( 'Paste custom SVG markup on the Icon block.', 'aegis' ), $options, 'editor-code' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'icon_gallery', __( 'Icon Gallery', 'aegis' ), __( 'Display every icon from the selected library set in a grid.', 'aegis' ), $options, 'format-gallery' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'icon_responsive', __( 'Responsive Sizing', 'aegis' ), __( 'Different icon sizes per breakpoint.', 'aegis' ), $options, 'smartphone' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'icon_rest_api', __( 'REST API Endpoint', 'aegis' ), __( 'Expose Aegis icon sets via REST for the button/tab picker. On WordPress 7.0 this also merges sets into the editor; WordPress 7.1+ registers collections on the Core Icon library.', 'aegis' ), $options, 'rest-api', true ); ?>
+									<section id="icon" class="aegis-ui-section">
+										<?php $this->renderer()->render_section_header( __( 'Icon Block', 'aegis-dash' ), __( 'Enhancements for the WordPress Icon block: Core Icon library collections, gradients, animation, custom SVG, gallery, and responsive sizing.', 'aegis-dash' ), true, 'star-filled' ); ?>
+										<div class="aegis-ui-stack">
+											<div class="aegis-ui-card aegis-ui-fields">
+												<?php $this->renderer()->render_block_feature_toggle( 'icon_gradient', __( 'Gradient Colors', 'aegis-dash' ), __( 'Apply gradient colors to icons using CSS mask technique.', 'aegis-dash' ), $options, 'art' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'icon_animation', __( 'Animations', 'aegis-dash' ), __( 'Add animation effects to icon elements.', 'aegis-dash' ), $options, 'image-rotate' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'icon_custom_svg', __( 'Custom SVG', 'aegis-dash' ), __( 'Paste custom SVG markup on the Icon block.', 'aegis-dash' ), $options, 'editor-code' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'icon_gallery', __( 'Icon Gallery', 'aegis-dash' ), __( 'Display every icon from the selected library set in a grid.', 'aegis-dash' ), $options, 'format-gallery' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'icon_responsive', __( 'Responsive Sizing', 'aegis-dash' ), __( 'Different icon sizes per breakpoint.', 'aegis-dash' ), $options, 'smartphone' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'icon_rest_api', __( 'REST API Endpoint', 'aegis-dash' ), __( 'Expose Aegis icon sets via REST for the button/tab picker. On WordPress 7.0 this also merges sets into the editor; WordPress 7.1+ registers collections on the Core Icon library.', 'aegis-dash' ), $options, 'rest-api', true ); ?>
 											</div>
 										</div>
 									</section>
 		
 									<!-- Compare Section -->
-									<section id="image-compare" class="aegis-settings-section">
-										<?php $this->renderer()->render_section_header( __( 'Compare Block', 'aegis' ), __( 'Pro before/after image slider. Enabling any extra implies the block in the inserter. Saved blocks still render when extras are off.', 'aegis' ), true, 'image-flip-horizontal' ); ?>
-										<div class="aegis-settings-section__content">
-											<div class="aegis-settings-grid aegis-settings-grid--features">
-												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_orientation', __( 'Orientation', 'aegis' ), __( 'Horizontal or vertical slider direction in the inspector.', 'aegis' ), $options, 'image-flip-vertical', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_labels', __( 'Before/After Labels', 'aegis' ), __( 'Show and customize labels on the comparison slider, including show-on-hover.', 'aegis' ), $options, 'editor-textcolor', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_starting_point', __( 'Starting Position', 'aegis' ), __( 'Set where the comparison handle starts (0–100%).', 'aegis' ), $options, 'leftright', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_hover_start', __( 'Slide on Hover', 'aegis' ), __( 'Move the handle when the pointer enters the image.', 'aegis' ), $options, 'universal-access', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_handle', __( 'Circle Handle', 'aegis' ), __( 'Use a circular handle instead of the default line.', 'aegis' ), $options, 'image-filter', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_smoothing', __( 'Smooth Motion', 'aegis' ), __( 'Ease the handle as it moves. Off: library default (smooth, 100ms).', 'aegis' ), $options, 'image-rotate', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_fluid', __( 'Fluid Clip', 'aegis' ), __( 'Clip the after image with CSS clip-path instead of a width crop.', 'aegis' ), $options, 'leftright', true ); ?>
+									<section id="image-compare" class="aegis-ui-section">
+										<?php $this->renderer()->render_section_header( __( 'Compare Block', 'aegis-dash' ), __( 'Pro before/after image slider. Enabling any extra implies the block in the inserter. Saved blocks still render when extras are off.', 'aegis-dash' ), true, 'image-flip-horizontal' ); ?>
+										<div class="aegis-ui-stack">
+											<div class="aegis-ui-card aegis-ui-fields">
+												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_orientation', __( 'Orientation', 'aegis-dash' ), __( 'Horizontal or vertical slider direction in the inspector.', 'aegis-dash' ), $options, 'image-flip-vertical', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_labels', __( 'Before/After Labels', 'aegis-dash' ), __( 'Show and customize labels on the comparison slider, including show-on-hover.', 'aegis-dash' ), $options, 'editor-textcolor', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_starting_point', __( 'Starting Position', 'aegis-dash' ), __( 'Set where the comparison handle starts (0–100%).', 'aegis-dash' ), $options, 'leftright', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_hover_start', __( 'Slide on Hover', 'aegis-dash' ), __( 'Move the handle when the pointer enters the image.', 'aegis-dash' ), $options, 'universal-access', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_handle', __( 'Circle Handle', 'aegis-dash' ), __( 'Use a circular handle instead of the default line.', 'aegis-dash' ), $options, 'image-filter', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_smoothing', __( 'Smooth Motion', 'aegis-dash' ), __( 'Ease the handle as it moves. Off: library default (smooth, 100ms).', 'aegis-dash' ), $options, 'image-rotate', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_fluid', __( 'Fluid Clip', 'aegis-dash' ), __( 'Clip the after image with CSS clip-path instead of a width crop.', 'aegis-dash' ), $options, 'leftright', true ); ?>
 											</div>
 										</div>
 									</section>
 
 									<!-- Lightbox Section -->
-									<section id="image-lightbox" class="aegis-settings-section">
-										<?php $this->renderer()->render_section_header( __( 'Lightbox', 'aegis' ), __( 'Enhances the native WordPress Image lightbox (Expand on click). Enable extras for grouped navigation, pinch/wheel zoom, thumbnail strips, and swipe.', 'aegis' ), true, 'format-image' ); ?>
-										<div class="aegis-settings-section__content">
-											<div class="aegis-settings-grid aegis-settings-grid--features">
-												<?php $this->renderer()->render_block_feature_toggle( 'image_lightbox_gallery_nav', __( 'Gallery Navigation', 'aegis' ), __( 'Navigate between images in the same group with prev/next arrows and keyboard.', 'aegis' ), $options, 'arrow-left-alt2' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'image_lightbox_zoom', __( 'Zoom', 'aegis' ), __( 'Double-click, scroll wheel, and pinch-to-zoom with pan support.', 'aegis' ), $options, 'search' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'image_lightbox_thumbnails', __( 'Thumbnail Strip', 'aegis' ), __( 'Show a thumbnail navigation strip for galleries with 4+ images.', 'aegis' ), $options, 'format-gallery' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'image_lightbox_swipe', __( 'Swipe Gestures', 'aegis' ), __( 'Navigate between images with touch swipe on mobile devices.', 'aegis' ), $options, 'smartphone' ); ?>
+									<section id="image-lightbox" class="aegis-ui-section">
+										<?php $this->renderer()->render_section_header( __( 'Lightbox', 'aegis-dash' ), __( 'Enhances the native WordPress Image lightbox (Expand on click). Enable extras for grouped navigation, pinch/wheel zoom, thumbnail strips, and swipe.', 'aegis-dash' ), true, 'format-image' ); ?>
+										<div class="aegis-ui-stack">
+											<div class="aegis-ui-card aegis-ui-fields">
+												<?php $this->renderer()->render_block_feature_toggle( 'image_lightbox_gallery_nav', __( 'Gallery Navigation', 'aegis-dash' ), __( 'Navigate between images in the same group with prev/next arrows and keyboard.', 'aegis-dash' ), $options, 'arrow-left-alt2' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'image_lightbox_zoom', __( 'Zoom', 'aegis-dash' ), __( 'Double-click, scroll wheel, and pinch-to-zoom with pan support.', 'aegis-dash' ), $options, 'search' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'image_lightbox_thumbnails', __( 'Thumbnail Strip', 'aegis-dash' ), __( 'Show a thumbnail navigation strip for galleries with 4+ images.', 'aegis-dash' ), $options, 'format-gallery' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'image_lightbox_swipe', __( 'Swipe Gestures', 'aegis-dash' ), __( 'Navigate between images with touch swipe on mobile devices.', 'aegis-dash' ), $options, 'smartphone' ); ?>
 											</div>
 										</div>
 									</section>
 		
 									<!-- Map Section -->
-									<section id="map" class="aegis-settings-section">
-										<?php $this->renderer()->render_section_header( __( 'Map Block', 'aegis' ), __( 'Google Maps and OpenStreetMap block with markers, styles, and interactive controls.', 'aegis' ), true, 'location' ); ?>
+									<section id="map" class="aegis-ui-section">
+										<?php $this->renderer()->render_section_header( __( 'Map Block', 'aegis-dash' ), __( 'Google Maps and OpenStreetMap block with markers, styles, and interactive controls.', 'aegis-dash' ), true, 'location' ); ?>
 
 										<div class="aegis-plugin-stack" id="map-google">
-											<?php $this->renderer()->render_stack_header( __( 'Google Maps', 'aegis' ), __( 'Styles, controls, and Pro map features for the Google Maps provider.', 'aegis' ), 'location' ); ?>
-											<div class="aegis-settings-section__content">
-												<div class="aegis-settings-grid aegis-settings-grid--features">
-													<?php $this->renderer()->render_block_feature_toggle( 'map_styles', __( 'Map Style Presets', 'aegis' ), __( 'Silver, Dark, Retro, Night, and Aubergine styles, including the click-to-load preview.', 'aegis' ), $options, 'art' ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_controls', __( 'Map Controls', 'aegis' ), __( 'Zoom, map type, street view, fullscreen, scroll-wheel, and drag controls.', 'aegis' ), $options, 'admin-settings' ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_directions', __( 'Directions', 'aegis' ), __( 'Route directions with travel mode selector.', 'aegis' ), $options, 'randomize', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_store_locator', __( 'Store Locator', 'aegis' ), __( 'Search box and radius circle for nearby locations.', 'aegis' ), $options, 'store', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_geolocation', __( 'Geolocation', 'aegis' ), __( 'Show user current position on the map.', 'aegis' ), $options, 'location', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_heatmap', __( 'Heatmap Layer', 'aegis' ), __( 'Visualize density data on the map.', 'aegis' ), $options, 'chart-area', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_drawing', __( 'Drawing Tools', 'aegis' ), __( 'Polygon, circle, rectangle, and polyline overlays.', 'aegis' ), $options, 'edit', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_kml_geojson', __( 'KML/GeoJSON Import', 'aegis' ), __( 'Load external geographic data layers.', 'aegis' ), $options, 'upload', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_dynamic_markers', __( 'Dynamic CPT Markers', 'aegis' ), __( 'Pull markers from custom post types with lat/lng fields.', 'aegis' ), $options, 'database', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_custom_styles', __( 'Custom Style JSON', 'aegis' ), __( 'Paste a Google Maps style JSON array. Overrides presets, including the click-to-load preview.', 'aegis' ), $options, 'editor-code', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_custom_icons', __( 'Custom Marker Icons', 'aegis' ), __( 'Upload custom marker icons from the media library.', 'aegis' ), $options, 'format-image', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_clustering', __( 'Marker Clustering', 'aegis' ), __( 'Group nearby markers at lower zoom levels.', 'aegis' ), $options, 'networking', true ); ?>
+											<div class="aegis-ui-stack">
+												<div class="aegis-ui-card aegis-ui-fields">
+													<?php $this->renderer()->render_stack_header( __( 'Google Maps', 'aegis-dash' ), __( 'Styles, controls, and Pro map features for the Google Maps provider.', 'aegis-dash' ), 'location' ); ?>
+													<?php $this->renderer()->render_block_feature_toggle( 'map_styles', __( 'Map Style Presets', 'aegis-dash' ), __( 'Silver, Dark, Retro, Night, and Aubergine styles, including the click-to-load preview.', 'aegis-dash' ), $options, 'art' ); ?>
+													<?php $this->renderer()->render_block_feature_toggle( 'map_controls', __( 'Map Controls', 'aegis-dash' ), __( 'Zoom, map type, street view, fullscreen, scroll-wheel, and drag controls.', 'aegis-dash' ), $options, 'admin-settings' ); ?>
+													<?php $this->renderer()->render_block_feature_toggle( 'map_directions', __( 'Directions', 'aegis-dash' ), __( 'Route directions with travel mode selector.', 'aegis-dash' ), $options, 'randomize', true ); ?>
+													<?php $this->renderer()->render_block_feature_toggle( 'map_store_locator', __( 'Store Locator', 'aegis-dash' ), __( 'Search box and radius circle for nearby locations.', 'aegis-dash' ), $options, 'store', true ); ?>
+													<?php $this->renderer()->render_block_feature_toggle( 'map_geolocation', __( 'Geolocation', 'aegis-dash' ), __( 'Show user current position on the map.', 'aegis-dash' ), $options, 'location', true ); ?>
+													<?php $this->renderer()->render_block_feature_toggle( 'map_heatmap', __( 'Heatmap Layer', 'aegis-dash' ), __( 'Visualize density data on the map.', 'aegis-dash' ), $options, 'chart-area', true ); ?>
+													<?php $this->renderer()->render_block_feature_toggle( 'map_drawing', __( 'Drawing Tools', 'aegis-dash' ), __( 'Polygon, circle, rectangle, and polyline overlays.', 'aegis-dash' ), $options, 'edit', true ); ?>
+													<?php $this->renderer()->render_block_feature_toggle( 'map_kml_geojson', __( 'KML/GeoJSON Import', 'aegis-dash' ), __( 'Load external geographic data layers.', 'aegis-dash' ), $options, 'upload', true ); ?>
+													<?php $this->renderer()->render_block_feature_toggle( 'map_dynamic_markers', __( 'Dynamic CPT Markers', 'aegis-dash' ), __( 'Pull markers from custom post types with lat/lng fields.', 'aegis-dash' ), $options, 'database', true ); ?>
+													<?php $this->renderer()->render_block_feature_toggle( 'map_custom_styles', __( 'Custom Style JSON', 'aegis-dash' ), __( 'Paste a Google Maps style JSON array. Overrides presets, including the click-to-load preview.', 'aegis-dash' ), $options, 'editor-code', true ); ?>
+													<?php $this->renderer()->render_block_feature_toggle( 'map_custom_icons', __( 'Custom Marker Icons', 'aegis-dash' ), __( 'Upload custom marker icons from the media library.', 'aegis-dash' ), $options, 'format-image', true ); ?>
+													<?php $this->renderer()->render_block_feature_toggle( 'map_clustering', __( 'Marker Clustering', 'aegis-dash' ), __( 'Group nearby markers at lower zoom levels.', 'aegis-dash' ), $options, 'networking', true ); ?>
 												</div>
-												<div class="aegis-settings-notice">
+												<div class="aegis-ui-notice aegis-ui-notice--info">
 													<p>
-														<strong><?php esc_html_e( 'Google Maps API', 'aegis' ); ?></strong><br>
+														<strong><?php esc_html_e( 'Google Maps API', 'aegis-dash' ); ?></strong><br>
 														<?php
 														printf(
 															/* translators: %s: link to Connectors page */
-															esc_html__( 'Configure your Google Maps API key in %s.', 'aegis' ),
-															'<a href="' . esc_url( admin_url( 'admin.php?page=aegis-connectors#maps' ) ) . '">' . esc_html__( 'Connectors → Google Maps', 'aegis' ) . '</a>'
+															esc_html__( 'Configure your Google Maps API key in %s.', 'aegis-dash' ),
+															'<a href="' . esc_url( admin_url( 'admin.php?page=aegis-connectors#maps' ) ) . '">' . esc_html__( 'Connectors → Google Maps', 'aegis-dash' ) . '</a>'
 														);
 														?>
 													</p>
@@ -367,25 +442,25 @@ final class AdminPage {
 										</div>
 
 										<div class="aegis-plugin-stack" id="map-openstreetmap">
-											<?php $this->renderer()->render_stack_header( __( 'OpenStreetMap', 'aegis' ), __( 'Fallback when a Google Maps block has no API key. You can also set the block provider to OpenStreetMap directly.', 'aegis' ), 'admin-site-alt3' ); ?>
-											<div class="aegis-settings-section__content">
-												<div class="aegis-settings-grid aegis-settings-grid--features">
-													<?php $this->renderer()->render_block_feature_toggle( 'map_osm_fallback', __( 'OpenStreetMap Fallback', 'aegis' ), __( 'Use OpenStreetMap when no Google Maps API key is configured.', 'aegis' ), $options, 'admin-site-alt3' ); ?>
+											<div class="aegis-ui-stack">
+												<div class="aegis-ui-card aegis-ui-fields">
+													<?php $this->renderer()->render_stack_header( __( 'OpenStreetMap', 'aegis-dash' ), __( 'Fallback when a Google Maps block has no API key. You can also set the block provider to OpenStreetMap directly.', 'aegis-dash' ), 'admin-site-alt3' ); ?>
+													<?php $this->renderer()->render_block_feature_toggle( 'map_osm_fallback', __( 'OpenStreetMap Fallback', 'aegis-dash' ), __( 'Use OpenStreetMap when no Google Maps API key is configured.', 'aegis-dash' ), $options, 'admin-site-alt3' ); ?>
 												</div>
 											</div>
 										</div>
 
 										<div class="aegis-plugin-stack" id="map-shared">
-											<?php $this->renderer()->render_stack_header( __( 'Shared', 'aegis' ), __( 'Extras that apply regardless of map provider.', 'aegis' ), 'admin-generic' ); ?>
-											<div class="aegis-settings-section__content">
-												<div class="aegis-settings-grid aegis-settings-grid--features">
-													<?php $this->renderer()->render_block_feature_toggle( 'map_markers', __( 'Multiple Markers', 'aegis' ), __( 'Add multiple markers with title and description info windows.', 'aegis' ), $options, 'location-alt' ); ?>
+											<div class="aegis-ui-stack">
+												<div class="aegis-ui-card aegis-ui-fields">
+													<?php $this->renderer()->render_stack_header( __( 'Shared', 'aegis-dash' ), __( 'Extras that apply regardless of map provider.', 'aegis-dash' ), 'admin-generic' ); ?>
+													<?php $this->renderer()->render_block_feature_toggle( 'map_markers', __( 'Multiple Markers', 'aegis-dash' ), __( 'Add multiple markers with title and description info windows.', 'aegis-dash' ), $options, 'location-alt' ); ?>
 													<?php
 													$seo_local = \Aegis\Plugin\Settings\Repository::is_schema_delegated_to_seo( 'local_business' );
 													$local_desc = $seo_local
 														? $this->seo_delegation_description( 'local_business' )
-														: __( 'Auto-generate LocalBusiness structured data.', 'aegis' );
-													$this->renderer()->render_block_feature_toggle( 'map_schema', __( 'Schema.org Markup', 'aegis' ), $local_desc, $options, 'admin-site-alt3', false, $seo_local );
+														: __( 'Auto-generate LocalBusiness structured data.', 'aegis-dash' );
+													$this->renderer()->render_block_feature_toggle( 'map_schema', __( 'Schema.org Markup', 'aegis-dash' ), $local_desc, $options, 'admin-site-alt3', false, $seo_local );
 													?>
 												</div>
 											</div>
@@ -393,234 +468,174 @@ final class AdminPage {
 									</section>
 		
 									<!-- Marquee Section -->
-									<section id="marquee" class="aegis-settings-section">
-										<?php $this->renderer()->render_section_header( __( 'Marquee Block', 'aegis' ), __( 'Group block variation that creates CSS-powered infinite scrolling banners.', 'aegis' ), true, 'minus' ); ?>
-										<div class="aegis-settings-section__content">
-											<div class="aegis-settings-grid aegis-settings-grid--features">
-												<?php $this->renderer()->render_block_feature_toggle( 'marquee_pause_hover', __( 'Pause on Hover', 'aegis' ), __( 'Pause the scrolling animation on hover and focus. Off: animation keeps running.', 'aegis' ), $options, 'controls-pause' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'marquee_direction', __( 'Direction Control', 'aegis' ), __( 'Set scroll direction (left-to-right or right-to-left). Off: always forwards.', 'aegis' ), $options, 'arrow-right-alt' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'marquee_speed', __( 'Speed Control', 'aegis' ), __( 'Set loop duration in seconds (lower is faster). Off: 60s mobile / 90s desktop.', 'aegis' ), $options, 'dashboard' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'marquee_repeat', __( 'Repeat Items', 'aegis' ), __( 'Control how many times items are cloned for seamless looping. Off: clones twice.', 'aegis' ), $options, 'controls-repeat' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'marquee_responsive_speed', __( 'Responsive Speed', 'aegis' ), __( 'Separate desktop duration from the mobile speed control. Desktop is used from 782px wide.', 'aegis' ), $options, 'smartphone', true ); ?>
+									<section id="marquee" class="aegis-ui-section">
+										<?php $this->renderer()->render_section_header( __( 'Marquee Block', 'aegis-dash' ), __( 'Group block variation that creates CSS-powered infinite scrolling banners.', 'aegis-dash' ), true, 'minus' ); ?>
+										<div class="aegis-ui-stack">
+											<div class="aegis-ui-card aegis-ui-fields">
+												<?php $this->renderer()->render_block_feature_toggle( 'marquee_pause_hover', __( 'Pause on Hover', 'aegis-dash' ), __( 'Pause the scrolling animation on hover and focus. Off: animation keeps running.', 'aegis-dash' ), $options, 'controls-pause' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'marquee_direction', __( 'Direction Control', 'aegis-dash' ), __( 'Set scroll direction (left-to-right or right-to-left). Off: always forwards.', 'aegis-dash' ), $options, 'arrow-right-alt' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'marquee_speed', __( 'Speed Control', 'aegis-dash' ), __( 'Set loop duration in seconds (lower is faster). Off: 60s mobile / 90s desktop.', 'aegis-dash' ), $options, 'dashboard' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'marquee_repeat', __( 'Repeat Items', 'aegis-dash' ), __( 'Control how many times items are cloned for seamless looping. Off: clones twice.', 'aegis-dash' ), $options, 'controls-repeat' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'marquee_responsive_speed', __( 'Responsive Speed', 'aegis-dash' ), __( 'Separate desktop duration from the mobile speed control. Desktop is used from 782px wide.', 'aegis-dash' ), $options, 'smartphone', true ); ?>
 											</div>
 										</div>
 									</section>
 		
 									<!-- Modal Section -->
-									<section id="modal" class="aegis-settings-section">
-										<?php $this->renderer()->render_section_header( __( 'Modal Block', 'aegis' ), __( 'Popup/modal block with various trigger types.', 'aegis' ), true, 'editor-expand' ); ?>
-										<div class="aegis-settings-section__content">
-											<div class="aegis-settings-grid aegis-settings-grid--features">
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_click', __( 'Button Trigger', 'aegis' ), __( 'Open modal on button click.', 'aegis' ), $options, 'button' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_icon', __( 'Icon Trigger', 'aegis' ), __( 'Open modal on icon click.', 'aegis' ), $options, 'admin-customizer' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_text', __( 'Text Trigger', 'aegis' ), __( 'Open modal on text link click.', 'aegis' ), $options, 'editor-textcolor' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_image', __( 'Image Trigger', 'aegis' ), __( 'Open modal on image click.', 'aegis' ), $options, 'format-image' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_offcanvas', __( 'Off-Canvas Modes', 'aegis' ), __( 'Left, right off-canvas and bottom sheet styles.', 'aegis' ), $options, 'align-pull-left' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_fullscreen', __( 'Fullscreen Mode', 'aegis' ), __( 'Full viewport modal style.', 'aegis' ), $options, 'fullscreen-alt' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_animations', __( 'Animations', 'aegis' ), __( 'Fade, slide, and zoom. Off: no enter animation.', 'aegis' ), $options, 'image-rotate' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_exit_intent', __( 'Exit Intent', 'aegis' ), __( 'Open modal when user moves to leave the page.', 'aegis' ), $options, 'migrate', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_scroll_depth', __( 'Scroll Depth', 'aegis' ), __( 'Open modal after scrolling a percentage of the page.', 'aegis' ), $options, 'sort', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_time_delay', __( 'Time Delay', 'aegis' ), __( 'Open modal after a specified time delay.', 'aegis' ), $options, 'clock', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_auto_close', __( 'Auto Close', 'aegis' ), __( 'Automatically close modal after delay.', 'aegis' ), $options, 'dismiss', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_show_once', __( 'Show Once', 'aegis' ), __( 'Remember if user has seen this modal.', 'aegis' ), $options, 'hidden', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_device_visibility', __( 'Device Visibility', 'aegis' ), __( 'Show/hide on specific devices.', 'aegis' ), $options, 'smartphone', true ); ?>
+									<section id="modal" class="aegis-ui-section">
+										<?php $this->renderer()->render_section_header( __( 'Modal Block', 'aegis-dash' ), __( 'Popup/modal block with various trigger types.', 'aegis-dash' ), true, 'editor-expand' ); ?>
+										<div class="aegis-ui-stack">
+											<div class="aegis-ui-card aegis-ui-fields">
+												<?php $this->renderer()->render_block_feature_toggle( 'modal_click', __( 'Button Trigger', 'aegis-dash' ), __( 'Open modal on button click.', 'aegis-dash' ), $options, 'button' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'modal_icon', __( 'Icon Trigger', 'aegis-dash' ), __( 'Open modal on icon click.', 'aegis-dash' ), $options, 'admin-customizer' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'modal_text', __( 'Text Trigger', 'aegis-dash' ), __( 'Open modal on text link click.', 'aegis-dash' ), $options, 'editor-textcolor' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'modal_image', __( 'Image Trigger', 'aegis-dash' ), __( 'Open modal on image click.', 'aegis-dash' ), $options, 'format-image' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'modal_offcanvas', __( 'Off-Canvas Modes', 'aegis-dash' ), __( 'Left, right off-canvas and bottom sheet styles.', 'aegis-dash' ), $options, 'align-pull-left' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'modal_fullscreen', __( 'Fullscreen Mode', 'aegis-dash' ), __( 'Full viewport modal style.', 'aegis-dash' ), $options, 'fullscreen-alt' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'modal_animations', __( 'Animations', 'aegis-dash' ), __( 'Fade, slide, and zoom. Off: no enter animation.', 'aegis-dash' ), $options, 'image-rotate' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'modal_exit_intent', __( 'Exit Intent', 'aegis-dash' ), __( 'Open modal when user moves to leave the page.', 'aegis-dash' ), $options, 'migrate', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'modal_scroll_depth', __( 'Scroll Depth', 'aegis-dash' ), __( 'Open modal after scrolling a percentage of the page.', 'aegis-dash' ), $options, 'sort', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'modal_time_delay', __( 'Time Delay', 'aegis-dash' ), __( 'Open modal after a specified time delay.', 'aegis-dash' ), $options, 'clock', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'modal_auto_close', __( 'Auto Close', 'aegis-dash' ), __( 'Automatically close modal after delay.', 'aegis-dash' ), $options, 'dismiss', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'modal_show_once', __( 'Show Once', 'aegis-dash' ), __( 'Remember if user has seen this modal.', 'aegis-dash' ), $options, 'hidden', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'modal_device_visibility', __( 'Device Visibility', 'aegis-dash' ), __( 'Show/hide on specific devices.', 'aegis-dash' ), $options, 'smartphone', true ); ?>
 											</div>
 										</div>
 									</section>
 		
 									<!-- Newsletter Section -->
-									<section id="newsletter" class="aegis-settings-section">
-										<?php $this->renderer()->render_section_header( __( 'Newsletter Block', 'aegis' ), __( 'Search block variation that transforms the search form into a newsletter signup.', 'aegis' ), true, 'email-alt' ); ?>
-										<div class="aegis-settings-section__content">
-											<div class="aegis-settings-grid aegis-settings-grid--features">
-												<?php $this->renderer()->render_block_feature_toggle( 'newsletter_email_validation', __( 'Email Validation', 'aegis' ), __( 'Validate email format on the input field before submission.', 'aegis' ), $options, 'shield' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'newsletter_success_message', __( 'Success Message', 'aegis' ), __( 'Display a confirmation message after successful signup.', 'aegis' ), $options, 'yes-alt' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'newsletter_placeholder', __( 'Custom Placeholder', 'aegis' ), __( 'Set custom placeholder text for the email input field.', 'aegis' ), $options, 'editor-textcolor' ); ?>
+									<section id="newsletter" class="aegis-ui-section">
+										<?php $this->renderer()->render_section_header( __( 'Newsletter Block', 'aegis-dash' ), __( 'Search block variation that transforms the search form into a newsletter signup.', 'aegis-dash' ), true, 'email-alt' ); ?>
+										<div class="aegis-ui-stack">
+											<div class="aegis-ui-card aegis-ui-fields">
+												<?php $this->renderer()->render_block_feature_toggle( 'newsletter_email_validation', __( 'Email Validation', 'aegis-dash' ), __( 'Validate email format on the input field before submission.', 'aegis-dash' ), $options, 'shield' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'newsletter_success_message', __( 'Success Message', 'aegis-dash' ), __( 'Display a confirmation message after successful signup.', 'aegis-dash' ), $options, 'yes-alt' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'newsletter_placeholder', __( 'Custom Placeholder', 'aegis-dash' ), __( 'Set custom placeholder text for the email input field.', 'aegis-dash' ), $options, 'editor-textcolor' ); ?>
 											</div>
 										</div>
 									</section>
 		
 									<!-- Query Loop Section -->
-									<section id="query-loop" class="aegis-settings-section">
-										<?php $this->renderer()->render_section_header( __( 'Query Loop', 'aegis' ), __( 'Advanced query parameters and layout controls for the Query Loop block.', 'aegis' ), true, 'database' ); ?>
-										<div class="aegis-settings-section__content">
-											<div class="aegis-settings-grid aegis-settings-grid--features">
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_post_types', __( 'Multiple Post Types', 'aegis' ), __( 'Query multiple post types in a single loop.', 'aegis' ), $options, 'admin-post' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_taxonomy', __( 'Taxonomy Filtering', 'aegis' ), __( 'Filter by categories, tags, and custom taxonomies.', 'aegis' ), $options, 'tag' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_include_exclude', __( 'Include/Exclude Posts', 'aegis' ), __( 'Manually select posts to include or exclude.', 'aegis' ), $options, 'list-view' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_meta_query', __( 'Custom Field Query', 'aegis' ), __( 'Filter posts by custom field values.', 'aegis' ), $options, 'admin-generic' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_order_meta', __( 'Order by Custom Field', 'aegis' ), __( 'Sort posts by custom field values.', 'aegis' ), $options, 'sort' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_responsive_columns', __( 'Responsive Columns', 'aegis' ), __( 'Different column counts per breakpoint.', 'aegis' ), $options, 'columns' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_gap_controls', __( 'Gap Controls', 'aegis' ), __( 'Custom row and column gap settings.', 'aegis' ), $options, 'editor-expand' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_featured_first', __( 'Featured First Post', 'aegis' ), __( 'Make the first post span multiple columns.', 'aegis' ), $options, 'star-filled' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_equal_height', __( 'Equal Height Cards', 'aegis' ), __( 'Force all cards to have equal height.', 'aegis' ), $options, 'align-full-width' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_no_results', __( 'No Results Template', 'aegis' ), __( 'Custom message when no posts match query.', 'aegis' ), $options, 'warning' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_extended_order', __( 'Extended Ordering', 'aegis' ), __( 'Random, comment count, modified date, etc.', 'aegis' ), $options, 'sort' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_advanced_meta', __( 'Advanced Meta Query', 'aegis' ), __( 'Multiple meta queries with AND/OR relation.', 'aegis' ), $options, 'filter', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_date_query', __( 'Date Query', 'aegis' ), __( 'Filter by date ranges and relative dates.', 'aegis' ), $options, 'calendar-alt', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_parent_child', __( 'Parent/Child Posts', 'aegis' ), __( 'Query child pages of current or specific post.', 'aegis' ), $options, 'networking', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_acf_integration', __( 'Field Picker', 'aegis' ), __( 'Field picker for ACF and Meta Box plugins. Requires the matching Aegis → Integrations toggle.', 'aegis' ), $options, 'admin-plugins', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_ajax_pagination', __( 'AJAX Pagination', 'aegis' ), __( 'Load more, infinite scroll, AJAX page nav.', 'aegis' ), $options, 'update', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_frontend_filters', __( 'Frontend Filters', 'aegis' ), __( 'Taxonomy, search, and sort filters.', 'aegis' ), $options, 'filter', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_masonry_layout', __( 'Masonry Layout', 'aegis' ), __( 'CSS and JS masonry grid with animations.', 'aegis' ), $options, 'grid-view', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_carousel_layout', __( 'Carousel Layout', 'aegis' ), __( 'Slider with navigation, pagination, autoplay.', 'aegis' ), $options, 'slides', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_woocommerce', __( 'Product Query', 'aegis' ), __( 'Product filtering, sorting, and display options. Requires Aegis → Integrations → WooCommerce.', 'aegis' ), $options, 'cart', true ); ?>
+									<section id="query-loop" class="aegis-ui-section">
+										<?php $this->renderer()->render_section_header( __( 'Query Loop', 'aegis-dash' ), __( 'Advanced query parameters and layout controls for the Query Loop block.', 'aegis-dash' ), true, 'database' ); ?>
+										<div class="aegis-ui-stack">
+											<div class="aegis-ui-card aegis-ui-fields">
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_post_types', __( 'Multiple Post Types', 'aegis-dash' ), __( 'Query multiple post types in a single loop.', 'aegis-dash' ), $options, 'admin-post' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_taxonomy', __( 'Taxonomy Filtering', 'aegis-dash' ), __( 'Filter by categories, tags, and custom taxonomies.', 'aegis-dash' ), $options, 'tag' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_include_exclude', __( 'Include/Exclude Posts', 'aegis-dash' ), __( 'Manually select posts to include or exclude.', 'aegis-dash' ), $options, 'list-view' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_meta_query', __( 'Custom Field Query', 'aegis-dash' ), __( 'Filter posts by custom field values.', 'aegis-dash' ), $options, 'admin-generic' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_order_meta', __( 'Order by Custom Field', 'aegis-dash' ), __( 'Sort posts by custom field values.', 'aegis-dash' ), $options, 'sort' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_responsive_columns', __( 'Responsive Columns', 'aegis-dash' ), __( 'Different column counts per breakpoint.', 'aegis-dash' ), $options, 'columns' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_gap_controls', __( 'Gap Controls', 'aegis-dash' ), __( 'Custom row and column gap settings.', 'aegis-dash' ), $options, 'editor-expand' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_featured_first', __( 'Featured First Post', 'aegis-dash' ), __( 'Make the first post span multiple columns.', 'aegis-dash' ), $options, 'star-filled' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_equal_height', __( 'Equal Height Cards', 'aegis-dash' ), __( 'Force all cards to have equal height.', 'aegis-dash' ), $options, 'align-full-width' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_no_results', __( 'No Results Template', 'aegis-dash' ), __( 'Custom message when no posts match query.', 'aegis-dash' ), $options, 'warning' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_extended_order', __( 'Extended Ordering', 'aegis-dash' ), __( 'Random, comment count, modified date, etc.', 'aegis-dash' ), $options, 'sort' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_advanced_meta', __( 'Advanced Meta Query', 'aegis-dash' ), __( 'Multiple meta queries with AND/OR relation.', 'aegis-dash' ), $options, 'filter', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_date_query', __( 'Date Query', 'aegis-dash' ), __( 'Filter by date ranges and relative dates.', 'aegis-dash' ), $options, 'calendar-alt', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_parent_child', __( 'Parent/Child Posts', 'aegis-dash' ), __( 'Query child pages of current or specific post.', 'aegis-dash' ), $options, 'networking', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_acf_integration', __( 'Field Picker', 'aegis-dash' ), __( 'Field picker for ACF and Meta Box plugins. Requires the matching Aegis → Integrations toggle.', 'aegis-dash' ), $options, 'admin-plugins', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_ajax_pagination', __( 'AJAX Pagination', 'aegis-dash' ), __( 'Load more, infinite scroll, AJAX page nav.', 'aegis-dash' ), $options, 'update', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_frontend_filters', __( 'Frontend Filters', 'aegis-dash' ), __( 'Taxonomy, search, and sort filters.', 'aegis-dash' ), $options, 'filter', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_masonry_layout', __( 'Masonry Layout', 'aegis-dash' ), __( 'CSS and JS masonry grid with animations.', 'aegis-dash' ), $options, 'grid-view', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_carousel_layout', __( 'Carousel Layout', 'aegis-dash' ), __( 'Slider with navigation, pagination, autoplay.', 'aegis-dash' ), $options, 'slides', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_woocommerce', __( 'Product Query', 'aegis-dash' ), __( 'Product filtering, sorting, and display options. Requires Aegis → Integrations → WooCommerce.', 'aegis-dash' ), $options, 'cart', true ); ?>
 											</div>
 										</div>
 									</section>
 
 									<!-- Related Posts Section -->
-									<section id="related-posts" class="aegis-settings-section">
-										<?php $this->renderer()->render_section_header( __( 'Related Posts Block', 'aegis' ), __( 'Display posts related to the current content by shared taxonomy terms.', 'aegis' ), true, 'admin-links' ); ?>
-										<div class="aegis-settings-section__content">
-											<div class="aegis-settings-grid aegis-settings-grid--features">
-												<?php $this->renderer()->render_block_feature_toggle( 'related_posts_taxonomy_source', __( 'Related By', 'aegis' ), __( 'Choose category, tag, author, or auto-detect from the current post.', 'aegis' ), $options, 'tag' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'related_posts_orderby', __( 'Order By', 'aegis' ), __( 'Order related posts by date, title, or randomly.', 'aegis' ), $options, 'sort' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'related_posts_fallback', __( 'Fallback Behavior', 'aegis' ), __( 'Show latest posts or hide block when no related matches found.', 'aegis' ), $options, 'backup' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'related_posts_style_variants', __( 'Style Variants', 'aegis' ), __( 'Grid, list, cards, and minimal layout options.', 'aegis' ), $options, 'layout' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'related_posts_excerpt_length', __( 'Excerpt Length', 'aegis' ), __( 'Custom excerpt word count for related post summaries.', 'aegis' ), $options, 'editor-textcolor' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'related_posts_image_ratio', __( 'Image Aspect Ratio', 'aegis' ), __( 'Custom featured image aspect ratio for related posts.', 'aegis' ), $options, 'image-crop' ); ?>
+									<section id="related-posts" class="aegis-ui-section">
+										<?php $this->renderer()->render_section_header( __( 'Related Posts Block', 'aegis-dash' ), __( 'Display posts related to the current content by shared taxonomy terms.', 'aegis-dash' ), true, 'admin-links' ); ?>
+										<div class="aegis-ui-stack">
+											<div class="aegis-ui-card aegis-ui-fields">
+												<?php $this->renderer()->render_block_feature_toggle( 'related_posts_taxonomy_source', __( 'Related By', 'aegis-dash' ), __( 'Choose category, tag, author, or auto-detect from the current post.', 'aegis-dash' ), $options, 'tag' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'related_posts_orderby', __( 'Order By', 'aegis-dash' ), __( 'Order related posts by date, title, or randomly.', 'aegis-dash' ), $options, 'sort' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'related_posts_fallback', __( 'Fallback Behavior', 'aegis-dash' ), __( 'Show latest posts or hide block when no related matches found.', 'aegis-dash' ), $options, 'backup' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'related_posts_style_variants', __( 'Style Variants', 'aegis-dash' ), __( 'Grid, list, cards, and minimal layout options.', 'aegis-dash' ), $options, 'layout' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'related_posts_excerpt_length', __( 'Excerpt Length', 'aegis-dash' ), __( 'Custom excerpt word count for related post summaries.', 'aegis-dash' ), $options, 'editor-textcolor' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'related_posts_image_ratio', __( 'Image Aspect Ratio', 'aegis-dash' ), __( 'Custom featured image aspect ratio for related posts.', 'aegis-dash' ), $options, 'image-crop' ); ?>
 											</div>
 										</div>
 									</section>
 		
 									<!-- Slider Section -->
-									<section id="slider" class="aegis-settings-section">
-										<?php $this->renderer()->render_section_header( __( 'Slider Block', 'aegis' ), __( 'Slider/carousel block with multiple navigation options.', 'aegis' ), true, 'slides' ); ?>
-										<div class="aegis-settings-section__content">
-											<div class="aegis-settings-grid aegis-settings-grid--features">
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_slide', __( 'Slide Effect', 'aegis' ), __( 'Basic slide transition between slides.', 'aegis' ), $options, 'slides' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_fade', __( 'Fade Effect', 'aegis' ), __( 'Fade transition between slides.', 'aegis' ), $options, 'visibility' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_navigation', __( 'Navigation Arrows', 'aegis' ), __( 'Show previous/next navigation arrows.', 'aegis' ), $options, 'arrow-left-alt2' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_pagination', __( 'Pagination Dots', 'aegis' ), __( 'Show pagination dots below the slider.', 'aegis' ), $options, 'marker' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_loop', __( 'Infinite Loop', 'aegis' ), __( 'Loop slides infinitely.', 'aegis' ), $options, 'controls-repeat' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_keyboard', __( 'Keyboard Navigation', 'aegis' ), __( 'Navigate slides with arrow keys.', 'aegis' ), $options, 'laptop' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_responsive', __( 'Responsive Slides', 'aegis' ), __( 'Different slides per view on devices.', 'aegis' ), $options, 'smartphone' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_autoplay', __( 'Autoplay', 'aegis' ), __( 'Auto-advance slides with configurable delay.', 'aegis' ), $options, 'controls-play', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_effects', __( 'Advanced Effects', 'aegis' ), __( 'Cube, coverflow, flip, cards, creative effects.', 'aegis' ), $options, 'image-rotate', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_thumbnails', __( 'Thumbnail Navigation', 'aegis' ), __( 'Thumbnail strip for slide navigation.', 'aegis' ), $options, 'format-gallery', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_lightbox', __( 'Lightbox Mode', 'aegis' ), __( 'Open slides in fullscreen lightbox.', 'aegis' ), $options, 'fullscreen-alt', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_mousewheel', __( 'Mousewheel Control', 'aegis' ), __( 'Navigate slides with mouse scroll.', 'aegis' ), $options, 'arrow-down-alt', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_aspect_ratio', __( 'Aspect Ratio Lock', 'aegis' ), __( 'Lock to specific aspect ratios.', 'aegis' ), $options, 'image-crop', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_lazy_load', __( 'Lazy Loading', 'aegis' ), __( 'Performance optimization for images.', 'aegis' ), $options, 'performance', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_arrow_styles', __( 'Custom Arrow Styles', 'aegis' ), __( 'Minimal, rounded, square arrow styles.', 'aegis' ), $options, 'admin-customizer', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_dot_styles', __( 'Custom Dot Styles', 'aegis' ), __( 'Line, dash, fraction pagination styles.', 'aegis' ), $options, 'ellipsis', true ); ?>
+									<section id="slider" class="aegis-ui-section">
+										<?php $this->renderer()->render_section_header( __( 'Slider Block', 'aegis-dash' ), __( 'Slider/carousel block with multiple navigation options.', 'aegis-dash' ), true, 'slides' ); ?>
+										<div class="aegis-ui-stack">
+											<div class="aegis-ui-card aegis-ui-fields">
+												<?php $this->renderer()->render_block_feature_toggle( 'slider_slide', __( 'Slide Effect', 'aegis-dash' ), __( 'Basic slide transition between slides.', 'aegis-dash' ), $options, 'slides' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'slider_fade', __( 'Fade Effect', 'aegis-dash' ), __( 'Fade transition between slides.', 'aegis-dash' ), $options, 'visibility' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'slider_navigation', __( 'Navigation Arrows', 'aegis-dash' ), __( 'Show previous/next navigation arrows.', 'aegis-dash' ), $options, 'arrow-left-alt2' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'slider_pagination', __( 'Pagination Dots', 'aegis-dash' ), __( 'Show pagination dots below the slider.', 'aegis-dash' ), $options, 'marker' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'slider_loop', __( 'Infinite Loop', 'aegis-dash' ), __( 'Loop slides infinitely.', 'aegis-dash' ), $options, 'controls-repeat' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'slider_keyboard', __( 'Keyboard Navigation', 'aegis-dash' ), __( 'Navigate slides with arrow keys.', 'aegis-dash' ), $options, 'laptop' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'slider_responsive', __( 'Responsive Slides', 'aegis-dash' ), __( 'Different slides per view on devices.', 'aegis-dash' ), $options, 'smartphone' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'slider_autoplay', __( 'Autoplay', 'aegis-dash' ), __( 'Auto-advance slides with configurable delay.', 'aegis-dash' ), $options, 'controls-play', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'slider_effects', __( 'Advanced Effects', 'aegis-dash' ), __( 'Cube, coverflow, flip, cards, creative effects.', 'aegis-dash' ), $options, 'image-rotate', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'slider_thumbnails', __( 'Thumbnail Navigation', 'aegis-dash' ), __( 'Thumbnail strip for slide navigation.', 'aegis-dash' ), $options, 'format-gallery', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'slider_lightbox', __( 'Lightbox Mode', 'aegis-dash' ), __( 'Open slides in fullscreen lightbox.', 'aegis-dash' ), $options, 'fullscreen-alt', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'slider_mousewheel', __( 'Mousewheel Control', 'aegis-dash' ), __( 'Navigate slides with mouse scroll.', 'aegis-dash' ), $options, 'arrow-down-alt', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'slider_aspect_ratio', __( 'Aspect Ratio Lock', 'aegis-dash' ), __( 'Lock to specific aspect ratios.', 'aegis-dash' ), $options, 'image-crop', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'slider_lazy_load', __( 'Lazy Loading', 'aegis-dash' ), __( 'Performance optimization for images.', 'aegis-dash' ), $options, 'performance', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'slider_arrow_styles', __( 'Custom Arrow Styles', 'aegis-dash' ), __( 'Minimal, rounded, square arrow styles.', 'aegis-dash' ), $options, 'admin-customizer', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'slider_dot_styles', __( 'Custom Dot Styles', 'aegis-dash' ), __( 'Line, dash, fraction pagination styles.', 'aegis-dash' ), $options, 'ellipsis', true ); ?>
 											</div>
 										</div>
 									</section>
 		
 									<!-- SVG Section -->
-									<section id="svg" class="aegis-settings-section">
-										<?php $this->renderer()->render_section_header( __( 'SVG', 'aegis' ), __( 'Image block variation for inline SVG logos and illustrations. Not the Icon block. Media Library SVG uploads are at Aegis → Settings.', 'aegis' ), true, 'superhero-alt' ); ?>
-										<div class="aegis-settings-section__content">
-											<div class="aegis-settings-grid aegis-settings-grid--features">
-												<?php $this->renderer()->render_block_feature_toggle( 'svg_markup', __( 'Paste Markup', 'aegis' ), __( 'Insert the SVG Image variation and paste inline SVG for logos and illustrations. Not the Icon block.', 'aegis' ), $options, 'editor-code' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'svg_mask', __( 'Mask Mode', 'aegis' ), __( 'Render the pasted SVG as a CSS mask so it follows the text color.', 'aegis' ), $options, 'art' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'svg_onclick', __( 'Onclick Action', 'aegis' ), __( 'Keep the Image onclick handler on the inlined SVG after the img tag is removed.', 'aegis' ), $options, 'admin-links' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'svg_inline', __( 'Inline SVG in Text', 'aegis' ), __( 'Rich-text format: insert inline SVG into paragraphs. Converts CSS-masked images to real SVG on the front end.', 'aegis' ), $options, 'editor-italic' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'svg_inline_file', __( 'Inline SVG Files', 'aegis' ), __( 'Replace Image, Button, Site Logo, and Featured Image tags that point at .svg files with inline SVG markup.', 'aegis' ), $options, 'media-default' ); ?>
+									<section id="svg" class="aegis-ui-section">
+										<?php $this->renderer()->render_section_header( __( 'SVG', 'aegis-dash' ), __( 'Image block variation for inline SVG logos and illustrations. Not the Icon block.', 'aegis-dash' ), true, 'superhero-alt' ); ?>
+										<div class="aegis-ui-stack">
+											<div class="aegis-ui-card aegis-ui-fields">
+												<?php $this->renderer()->render_block_feature_toggle( 'svg_markup', __( 'Paste Markup', 'aegis-dash' ), __( 'Insert the SVG Image variation and paste inline SVG for logos and illustrations. Not the Icon block.', 'aegis-dash' ), $options, 'editor-code' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'svg_mask', __( 'Mask Mode', 'aegis-dash' ), __( 'Render the pasted SVG as a CSS mask so it follows the text color.', 'aegis-dash' ), $options, 'art' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'svg_onclick', __( 'Onclick Action', 'aegis-dash' ), __( 'Keep the Image onclick handler on the inlined SVG after the img tag is removed.', 'aegis-dash' ), $options, 'admin-links' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'svg_inline', __( 'Inline SVG in Text', 'aegis-dash' ), __( 'Rich-text format: insert inline SVG into paragraphs. Converts CSS-masked images to real SVG on the front end.', 'aegis-dash' ), $options, 'editor-italic' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'svg_inline_file', __( 'Inline SVG Files', 'aegis-dash' ), __( 'Replace Image, Button, Site Logo, and Featured Image tags that point at .svg files with inline SVG markup.', 'aegis-dash' ), $options, 'media-default' ); ?>
 											</div>
 										</div>
 									</section>
 		
 									<!-- Toggle Section -->
-									<section id="toggle" class="aegis-settings-section">
-										<?php $this->renderer()->render_section_header( __( 'Toggle Block', 'aegis' ), __( 'Content switcher with two labeled views (not an accordion). Use Accordion List for FAQ sections.', 'aegis' ), true, 'image-flip-horizontal' ); ?>
-										<div class="aegis-settings-section__content">
-											<div class="aegis-settings-grid aegis-settings-grid--features">
-												<?php $this->renderer()->render_block_feature_toggle( 'toggle_pill', __( 'Pill Style', 'aegis' ), __( 'Rounded pill switcher between the two views.', 'aegis' ), $options, 'button' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'toggle_switch', __( 'Switch Style', 'aegis' ), __( 'On/off switch between the two views.', 'aegis' ), $options, 'controls-repeat' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'toggle_buttons', __( 'Button Style', 'aegis' ), __( 'Separate buttons for each view.', 'aegis' ), $options, 'button' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'toggle_position', __( 'Position Control', 'aegis' ), __( 'Align the switcher left, center, or right.', 'aegis' ), $options, 'align-center' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'toggle_labels', __( 'Custom Labels', 'aegis' ), __( 'Edit the primary and secondary switcher labels.', 'aegis' ), $options, 'editor-textcolor' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'toggle_url_sync', __( 'URL Sync', 'aegis' ), __( 'Sync the active view with a URL parameter.', 'aegis' ), $options, 'admin-links', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'toggle_persist', __( 'State Persistence', 'aegis' ), __( 'Remember the visitor’s last view.', 'aegis' ), $options, 'database', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'toggle_animations', __( 'Animations', 'aegis' ), __( 'Fade, slide, scale, or flip when switching views.', 'aegis' ), $options, 'image-rotate', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'toggle_nested', __( 'Nested Toggles', 'aegis' ), __( 'Allow a Toggle switcher inside Toggle Content.', 'aegis' ), $options, 'networking', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'toggle_conditional', __( 'Conditional Visibility', 'aegis' ), __( 'Show or hide other elements based on the active view.', 'aegis' ), $options, 'hidden', true ); ?>
+									<section id="toggle" class="aegis-ui-section">
+										<?php $this->renderer()->render_section_header( __( 'Toggle Block', 'aegis-dash' ), __( 'Content switcher with two labeled views (not an accordion). Use Accordion List for FAQ sections.', 'aegis-dash' ), true, 'image-flip-horizontal' ); ?>
+										<div class="aegis-ui-stack">
+											<div class="aegis-ui-card aegis-ui-fields">
+												<?php $this->renderer()->render_block_feature_toggle( 'toggle_pill', __( 'Pill Style', 'aegis-dash' ), __( 'Rounded pill switcher between the two views.', 'aegis-dash' ), $options, 'button' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'toggle_switch', __( 'Switch Style', 'aegis-dash' ), __( 'On/off switch between the two views.', 'aegis-dash' ), $options, 'controls-repeat' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'toggle_buttons', __( 'Button Style', 'aegis-dash' ), __( 'Separate buttons for each view.', 'aegis-dash' ), $options, 'button' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'toggle_position', __( 'Position Control', 'aegis-dash' ), __( 'Align the switcher left, center, or right.', 'aegis-dash' ), $options, 'align-center' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'toggle_labels', __( 'Custom Labels', 'aegis-dash' ), __( 'Edit the primary and secondary switcher labels.', 'aegis-dash' ), $options, 'editor-textcolor' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'toggle_url_sync', __( 'URL Sync', 'aegis-dash' ), __( 'Sync the active view with a URL parameter.', 'aegis-dash' ), $options, 'admin-links', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'toggle_persist', __( 'State Persistence', 'aegis-dash' ), __( 'Remember the visitor’s last view.', 'aegis-dash' ), $options, 'database', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'toggle_animations', __( 'Animations', 'aegis-dash' ), __( 'Fade, slide, scale, or flip when switching views.', 'aegis-dash' ), $options, 'image-rotate', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'toggle_nested', __( 'Nested Toggles', 'aegis-dash' ), __( 'Allow a Toggle switcher inside Toggle Content.', 'aegis-dash' ), $options, 'networking', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'toggle_conditional', __( 'Conditional Visibility', 'aegis-dash' ), __( 'Show or hide other elements based on the active view.', 'aegis-dash' ), $options, 'hidden', true ); ?>
 											</div>
 										</div>
 									</section>
 		
-									<?php
-									/*
-									@todo Uncomment for v1.0.0 release.
 									<!-- Utilities Section -->
-									<section id="global-styles" class="aegis-settings-section">
-										<?php $this->renderer()->render_section_header(__('Utilities', 'aegis'), __('Utility CSS classes for consistent styling across blocks.', 'aegis'), true, 'screenoptions'); ?>
-										<div class="aegis-settings-section__content">
-											<div class="aegis-settings-grid aegis-settings-grid--features">
-												<?php $this->renderer()->render_block_feature_toggle('global_styles_spacing', __('Spacing Classes', 'aegis'), __('Padding, margin, and gap utilities.', 'aegis'), $options, 'editor-expand'); ?>
-												<?php $this->renderer()->render_block_feature_toggle('global_styles_typography', __('Typography Classes', 'aegis'), __('Font size, weight, and text utilities.', 'aegis'), $options, 'editor-textcolor'); ?>
-												<?php $this->renderer()->render_block_feature_toggle('global_styles_layout', __('Layout Classes', 'aegis'), __('Flexbox, grid, and display utilities.', 'aegis'), $options, 'layout'); ?>
-												<?php $this->renderer()->render_block_feature_toggle('global_styles_effects', __('Effects Classes', 'aegis'), __('Shadows, borders, and opacity utilities.', 'aegis'), $options, 'admin-appearance'); ?>
-												<?php $this->renderer()->render_block_feature_toggle('global_styles_create', __('Create Custom Classes', 'aegis'), __('Create reusable CSS classes with visual editor.', 'aegis'), $options, 'plus-alt', true); ?>
-												<?php $this->renderer()->render_block_feature_toggle('global_styles_library', __('Class Library', 'aegis'), __('Manage and organize custom global classes.', 'aegis'), $options, 'portfolio', true); ?>
-												<?php $this->renderer()->render_block_feature_toggle('global_styles_transfer', __('Transfer Local to Global', 'aegis'), __('Convert block styles to reusable classes.', 'aegis'), $options, 'migrate', true); ?>
-												<?php $this->renderer()->render_block_feature_toggle('global_styles_export', __('Import/Export', 'aegis'), __('Export and import class libraries.', 'aegis'), $options, 'download', true); ?>
-											</div>
-										</div>
-									</section>
-									*/
-									?>
-		
-									<!-- Video Section -->
-									<section class="aegis-settings-section" id="video-block">
-										<?php $this->renderer()->render_section_header( __( 'Video Block', 'aegis' ), __( 'Enhanced video player with modern controls and features.', 'aegis' ), true, 'video-alt3' ); ?>
-										<div class="aegis-settings-section__content">
-											<div class="aegis-settings-grid aegis-settings-grid--features">
-												<?php $this->renderer()->render_block_feature_toggle( 'video_custom_player', __( 'Custom Player', 'aegis' ), __( 'Modern player with custom controls.', 'aegis' ), $options, 'controls-play' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'video_theater_mode', __( 'Theater Mode', 'aegis' ), __( 'Requires Custom Player. Expand video to viewport width.', 'aegis' ), $options, 'fullscreen-alt' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'video_keyboard_shortcuts', __( 'Keyboard Shortcuts', 'aegis' ), __( 'Requires Custom Player. Space, arrows, M, F keyboard controls.', 'aegis' ), $options, 'editor-textcolor' ); ?>
-												<?php
-												$seo_video = \Aegis\Plugin\Settings\Repository::is_schema_delegated_to_seo( 'video' );
-												$video_schema_desc = $seo_video
-													? $this->seo_delegation_description( 'video' )
-													: __( 'VideoObject SEO schema for search engines.', 'aegis' );
-												$this->renderer()->render_block_feature_toggle( 'video_schema_markup', __( 'Schema Markup', 'aegis' ), $video_schema_desc, $options, 'admin-site-alt3', false, $seo_video );
-												?>
-												<?php $this->renderer()->render_block_feature_toggle( 'video_ambient_light', __( 'Ambient Light', 'aegis' ), __( 'Glow effect behind video based on colors.', 'aegis' ), $options, 'lightbulb', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'video_thumbnail_preview', __( 'Thumbnail Preview', 'aegis' ), __( 'Show preview when hovering progress bar.', 'aegis' ), $options, 'format-image', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'video_touch_gestures', __( 'Touch Gestures', 'aegis' ), __( 'Double-tap seek, swipe volume controls.', 'aegis' ), $options, 'smartphone', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'video_playlists', __( 'Playlists', 'aegis' ), __( 'Multi-video playlists with autoplay.', 'aegis' ), $options, 'playlist-video', true ); ?>
-												<?php
-												$seo_handles_sitemap = \Aegis\Plugin\Settings\Repository::is_video_sitemap_delegated_to_seo();
-												$active_seo = \Aegis\Plugin\Seo\Manager::get_active_slug();
-												if ( $seo_handles_sitemap ) {
-													$sitemap_desc = $this->seo_delegation_description( 'video_sitemap' );
-												} elseif ( $active_seo === null ) {
-													$sitemap_desc = __( 'Adds videos to Rank Math, Yoast, AIOSEO, or SEOPress sitemaps. Enable an SEO plugin at Aegis → Integrations first.', 'aegis' );
-												} else {
-													$sitemap_desc = __( 'Include core/video blocks in the active SEO plugin sitemap.', 'aegis' );
-												}
-												$this->renderer()->render_block_feature_toggle( 'video_sitemap', __( 'Video Sitemap', 'aegis' ), $sitemap_desc, $options, 'networking', true, $seo_handles_sitemap );
-												?>
-												<?php $this->renderer()->render_block_feature_toggle( 'video_sticky_player', __( 'Sticky Player', 'aegis' ), __( 'Floating video when scrolling past.', 'aegis' ), $options, 'sticky', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'video_focus_mode', __( 'Focus Mode', 'aegis' ), __( 'Dim background when video plays.', 'aegis' ), $options, 'visibility', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'video_save_progress', __( 'Save Progress', 'aegis' ), __( 'Remember playback position.', 'aegis' ), $options, 'backup', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'video_chapters', __( 'Chapters', 'aegis' ), __( 'Video chapters with navigation.', 'aegis' ), $options, 'editor-ol', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'video_email_capture', __( 'Email Capture', 'aegis' ), __( 'Collect emails during playback.', 'aegis' ), $options, 'email', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'video_analytics', __( 'Analytics', 'aegis' ), __( 'Track video engagement metrics.', 'aegis' ), $options, 'chart-bar', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'video_multi_audio', __( 'Multi-Audio', 'aegis' ), __( 'Multiple audio track support.', 'aegis' ), $options, 'format-audio', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'video_privacy', __( 'Privacy Controls', 'aegis' ), __( 'Private videos, watermarks, expiring URLs.', 'aegis' ), $options, 'lock', true ); ?>
-											</div>
-											<div class="aegis-settings-notice">
-												<p>
-													<strong><?php esc_html_e( 'BunnyCDN Integration', 'aegis' ); ?></strong><br>
-													<?php
-													printf(
-														/* translators: %s: link to Connectors page */
-														esc_html__( 'Configure BunnyCDN features for cloud video hosting in %s.', 'aegis' ),
-														'<a href="' . esc_url( admin_url( 'admin.php?page=aegis-connectors#bunnycdn' ) ) . '">' . esc_html__( 'Connectors → BunnyCDN', 'aegis' ) . '</a>'
-													);
-													?>
-												</p>
+									<section id="global-styles" class="aegis-ui-section">
+										<?php $this->renderer()->render_section_header( __( 'Block Utilities', 'aegis-dash' ), __( 'Utility CSS classes for consistent styling across blocks.', 'aegis-dash' ), true, 'screenoptions' ); ?>
+										<div class="aegis-ui-stack">
+											<div class="aegis-ui-card aegis-ui-fields">
+												<?php $this->renderer()->render_block_feature_toggle( 'global_styles_spacing', __( 'Spacing Classes', 'aegis-dash' ), __( 'Padding, margin, and gap utilities.', 'aegis-dash' ), $options, 'editor-expand' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'global_styles_typography', __( 'Typography Classes', 'aegis-dash' ), __( 'Font size, weight, and text utilities.', 'aegis-dash' ), $options, 'editor-textcolor' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'global_styles_layout', __( 'Layout Classes', 'aegis-dash' ), __( 'Flexbox, grid, and display utilities.', 'aegis-dash' ), $options, 'layout' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'global_styles_effects', __( 'Effects Classes', 'aegis-dash' ), __( 'Shadows, borders, and opacity utilities.', 'aegis-dash' ), $options, 'admin-appearance' ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'global_styles_create', __( 'Create Custom Classes', 'aegis-dash' ), __( 'Create reusable CSS classes with visual editor.', 'aegis-dash' ), $options, 'plus-alt', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'global_styles_library', __( 'Class Library', 'aegis-dash' ), __( 'Manage and organize custom global classes.', 'aegis-dash' ), $options, 'portfolio', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'global_styles_transfer', __( 'Transfer Local to Global', 'aegis-dash' ), __( 'Convert block styles to reusable classes.', 'aegis-dash' ), $options, 'migrate', true ); ?>
+												<?php $this->renderer()->render_block_feature_toggle( 'global_styles_export', __( 'Import/Export', 'aegis-dash' ), __( 'Export and import class libraries.', 'aegis-dash' ), $options, 'download', true ); ?>
 											</div>
 										</div>
 									</section>
 		
-									<div class="aegis-settings-footer">
-										<?php submit_button( __( 'Save Settings', 'aegis' ), 'primary', 'submit', false ); ?>
+									<div class="aegis-ui-savebar">
+										<?php submit_button( __( 'Save Settings', 'aegis-dash' ), 'primary', 'submit', false ); ?>
 									</div>
 								</div>
 							</div>
@@ -638,19 +653,19 @@ final class AdminPage {
 	private function seo_delegation_description( string $type ): string {
 		$slug        = \Aegis\Plugin\Seo\Manager::get_active_slug();
 		$integration = $slug !== null ? \Aegis\Plugin\Integrations\Registry::get( $slug ) : null;
-		$plugin_name = $integration['label'] ?? esc_html__( 'your SEO plugin', 'aegis' );
+		$plugin_name = $integration['label'] ?? esc_html__( 'your SEO plugin', 'aegis-dash' );
 
 		$messages = array(
 			/* translators: %s: SEO plugin name */
-			'faq'            => __( '%s handles FAQ Schema. Disable in Integrations to use built-in schema.', 'aegis' ),
+			'faq'            => __( '%s handles FAQ Schema. Disable in Integrations to use built-in schema.', 'aegis-dash' ),
 			/* translators: %s: SEO plugin name */
-			'event'          => __( '%s handles Event Schema. Disable in Integrations to use built-in schema.', 'aegis' ),
+			'event'          => __( '%s handles Event Schema. Disable in Integrations to use built-in schema.', 'aegis-dash' ),
 			/* translators: %s: SEO plugin name */
-			'local_business' => __( '%s handles Local Business Schema. Disable in Integrations to use built-in schema.', 'aegis' ),
+			'local_business' => __( '%s handles Local Business Schema. Disable in Integrations to use built-in schema.', 'aegis-dash' ),
 			/* translators: %s: SEO plugin name */
-			'video'          => __( '%s handles Video Schema. Disable in Integrations to use built-in schema.', 'aegis' ),
+			'video'          => __( '%s handles Video Schema. Disable in Integrations to use built-in schema.', 'aegis-dash' ),
 			/* translators: %s: SEO plugin name */
-			'video_sitemap'  => __( 'Video sitemap is handled by %s. Disable Video Sitemap in Integrations to control it from this extra.', 'aegis' ),
+			'video_sitemap'  => __( 'Video sitemap is handled by %s. Disable Video Sitemap in Integrations to control it from this extra.', 'aegis-dash' ),
 		);
 
 		return sprintf( $messages[ $type ] ?? $messages['faq'], $plugin_name );

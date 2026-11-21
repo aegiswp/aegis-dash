@@ -152,6 +152,12 @@
 	}
 
 	function lintOptionForType( type ) {
+		// Content snippets mix HTML, text, and PHP tags. The HTML linter reads `<?php` as a broken tag and flags
+		// perfectly good code, so it stays off for them; PHP snippets are syntax-checked on the server instead.
+		if ( type === 'content' ) {
+			return false;
+		}
+
 		if ( type === 'php' ) {
 			return {
 				getAnnotations: phpLintAsync,

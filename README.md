@@ -1,16 +1,16 @@
 # Aegis Plugin
 
-Welcome to the Aegis companion plugin development repository.
+Welcome to the Aegis Dash plugin development repository.
 
-**Canonical repository:** [github.com/aegiswp/plugin](https://github.com/aegiswp/plugin)
+**Canonical repository:** [github.com/aegiswp/aegis-dash](https://github.com/aegiswp/aegis-dash)
 
 This directory is the local install path in WordPress Studio; the GitHub repo is the source of truth.
 
 ## Status
 
-[![CI](https://github.com/aegiswp/plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/aegiswp/plugin/actions/workflows/ci.yml)
-[![Spelling](https://github.com/aegiswp/plugin/actions/workflows/spelling.yml/badge.svg)](https://github.com/aegiswp/plugin/actions/workflows/spelling.yml)
-[![Release](https://github.com/aegiswp/plugin/actions/workflows/release.yml/badge.svg)](https://github.com/aegiswp/plugin/actions/workflows/release.yml)
+[![CI](https://github.com/aegiswp/aegis-dash/actions/workflows/ci.yml/badge.svg)](https://github.com/aegiswp/aegis-dash/actions/workflows/ci.yml)
+[![Spelling](https://github.com/aegiswp/aegis-dash/actions/workflows/spelling.yml/badge.svg)](https://github.com/aegiswp/aegis-dash/actions/workflows/spelling.yml)
+[![Release](https://github.com/aegiswp/aegis-dash/actions/workflows/release.yml/badge.svg)](https://github.com/aegiswp/aegis-dash/actions/workflows/release.yml)
 
 ##### Table of Contents
 
@@ -46,30 +46,30 @@ This directory is the local install path in WordPress Studio; the GitHub repo is
 
 ## Introduction
 
-Aegis is the **companion plugin** for the [Aegis block theme](https://github.com/aegiswp/theme). It adds Map and Modal blocks, a unified admin dashboard, third-party integrations, display conditionals, code snippets, a Hooks location catalog, and privacy-friendly analytics.
+Aegis Dash is the **dashboard and block toolkit** for the [Aegis block theme](https://github.com/aegiswp/aegis). It adds Map and Modal blocks, a unified admin dashboard, third-party integrations, display conditionals, code snippets, a Hooks location catalog, and privacy-friendly analytics.
 
 The plugin **requires the Aegis theme**. It will not bootstrap on other themes — activate the theme before the plugin.
 
-For WordPress.org-style packaging notes and external-service disclosures, see [readme.txt](readme.txt). Full feature docs live in [docs/](docs/home.md) and the [Plugin Wiki](https://github.com/aegiswp/plugin/wiki).
+For WordPress.org-style packaging notes and external-service disclosures, see [readme.txt](readme.txt). Full feature docs live at [atmostfear-entertainment.com/docs/aegis-dash](https://www.atmostfear-entertainment.com/docs/aegis/plugin/aegis-dash/).
 
 ## What it includes
 
 ### Block ownership
 
-The Aegis stack splits registration across three layers. This plugin does **not** re-register theme blocks for use on other themes.
+The Aegis stack splits registration across three layers. The plugin loads only with the Aegis theme (or a child theme), so its blocks are not registered on other themes.
 
-#### Theme (`aegiswp/theme`)
+#### Aegis blocks (moved from the theme; registered by this plugin since 1.1.0)
 
 | Block | Name | Notes |
 |-------|------|-------|
-| Countdown | `aegis/countdown` | Theme-owned; extras gated at **Aegis → Blocks → Countdown** |
-| Slider | `aegis/slider` | Theme-owned; pair with `aegis/slide` |
+| Countdown | `aegis/countdown` | Plugin-owned; extras gated at **Aegis → Blocks → Countdown** |
+| Slider | `aegis/slider` | Plugin-owned; pair with `aegis/slide` |
 | Slide | `aegis/slide` | Child of Slider |
-| Toggle | `aegis/toggle` | Theme-owned disclosure |
+| Toggle | `aegis/toggle` | Plugin-owned disclosure |
 | Toggle Content | `aegis/toggle-content` | Toggle panel content |
-| Related Posts | `aegis/related-posts` | Theme-owned; extras at **Aegis → Blocks → Related Posts** |
+| Related Posts | `aegis/related-posts` | Plugin-owned; extras at **Aegis → Blocks → Related Posts** |
 
-Theme docs: [Custom blocks](../../themes/aegis/docs/blocks/custom-blocks.md)
+Attribute reference: [Custom blocks](../../themes/aegis/docs/blocks/custom-blocks.md)
 
 #### Plugin (this repository)
 
@@ -161,7 +161,7 @@ In-admin links between Aegis screens load via AJAX (`aegis_load_admin_page`) and
 | **Integrations** | Integrations | `aegis-integrations` | Third-party toggles by category (off by default). Export / Import / Reset |
 | **Connectors** | Connectors | `aegis-connectors` | Google Maps keys, analytics providers, BunnyCDN credentials. Reset clears Connectors-owned data only |
 | **Performance** | Performance | `aegis-performance` | Site-wide frontend optimizations and Query Loop Pro gating. Export / Import / Reset |
-| **Settings** | Settings | `aegis-general-settings` | Global export / import / reset, SVG upload, delete-data-on-uninstall |
+| **Settings** | Settings | `aegis-general-settings` | Global export / import / reset, delete-data-on-uninstall |
 | **License** | License | `aegis-license` | Get Pro upsell when Pro is inactive; license activation when Pro is active |
 
 See [Dashboard overview](docs/admin/dashboard-overview.md) · [General settings](docs/features/general-settings.md)
@@ -287,7 +287,6 @@ See [Plugin patterns](docs/features/plugin-patterns.md).
 
 The free plugin is complete for Map/Modal, integrations toggles, snippets, conditionals, Hooks catalog, analytics, and SEO delegation. **[Aegis Pro](https://github.com/aegiswp/pro)** adds hook pattern CPT rendering, BunnyCDN Stream video, advanced query conditions, visibility presets, pattern control, and Pro blocks (tabs, image-compare). Pro is not distributed on WordPress.org.
 
-- [Pro Wiki](https://github.com/aegiswp/pro/wiki) · [Pro docs](../aegis-pro/docs/home.md)
 
 ## Getting started
 
@@ -296,7 +295,7 @@ The free plugin is complete for Map/Modal, integrations toggles, snippets, condi
 | Requirement | Minimum |
 |-------------|---------|
 | **Aegis theme** | Required (activate first) |
-| WordPress | 7.0+ (tested up to 7.1.3) |
+| WordPress | 7.0+ (tested up to 7.1.4) |
 | PHP | 8.1+ |
 | Node.js / npm | 22.13+ / 10+ (build only; see `.nvmrc`) |
 | Composer | 2+ (PHPCS / lint only; no production `vendor/` in release zips) |
@@ -304,8 +303,8 @@ The free plugin is complete for Map/Modal, integrations toggles, snippets, condi
 
 ### Installation
 
-1. Install and activate the [Aegis theme](https://github.com/aegiswp/theme).
-2. Upload this plugin to `/wp-content/plugins/aegis/` (or install a release zip).
+1. Install and activate the [Aegis theme](https://github.com/aegiswp/aegis).
+2. Upload this plugin to `/wp-content/plugins/aegis-dash/` (or install a release zip).
 3. Activate **Aegis** under **Plugins**.
 4. Open **Aegis** in the admin — features are **off by default**; enable only what you need.
 
@@ -322,7 +321,7 @@ See [.github/WORKFLOWS.md](.github/WORKFLOWS.md) · [BUILD.md](BUILD.md)
 ## Local development
 
 ```bash
-cd wp-content/plugins/aegis
+cd wp-content/plugins/aegis-dash
 npm ci
 composer install
 npm run build
@@ -335,7 +334,7 @@ composer lint
 | `npm run build` | Admin + video editor assets |
 | `npm run build:admin` / `build:editor` | Individual asset builds |
 | `npm run lint` | ESLint (video editor) and package.json lint |
-| `npm run translate` / `translate:studio` | Regenerate `languages/aegis.pot` |
+| `npm run translate` / `translate:studio` | Regenerate `languages/aegis-dash.pot` |
 | `composer lint` | PHPCS (WordPress Coding Standards) |
 
 Text domain: `aegis`. PHP namespace: `Aegis\Plugin\`.
@@ -354,17 +353,15 @@ Thank you for contributing. Please read [CONTRIBUTING.md](CONTRIBUTING.md) befor
 
 Related repositories:
 
-- Theme: [aegiswp/theme](https://github.com/aegiswp/theme)
+- Theme: [aegiswp/aegis](https://github.com/aegiswp/aegis)
 - Pro: [aegiswp/pro](https://github.com/aegiswp/pro)
 
 ## Resources
 
 | Resource | Link |
 |----------|------|
-| Plugin Wiki | https://github.com/aegiswp/plugin/wiki |
-| Plugin docs | [docs/home.md](docs/home.md) |
-| Theme docs | [../themes/aegis/docs/home.md](../../themes/aegis/docs/home.md) |
-| Pro Wiki / docs | https://github.com/aegiswp/pro/wiki · [../aegis-pro/docs/home.md](../aegis-pro/docs/home.md) |
+| Plugin docs | https://www.atmostfear-entertainment.com/docs/aegis/plugin/aegis-dash/ |
+| Theme docs | https://www.atmostfear-entertainment.com/docs/aegis/theme/aegis-theme/ |
 | WordPress.org-style readme | [readme.txt](readme.txt) |
 | Changelog | [CHANGELOG.md](CHANGELOG.md) |
 

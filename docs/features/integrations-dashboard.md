@@ -4,11 +4,15 @@ Manage third-party plugin compatibility from **Aegis → Integrations** (`admin.
 
 Plugins are grouped by category in the sidebar (alphabetical). Each plugin’s enable toggle, extras, and block-condition switches sit in that category as a flat settings list (same row layout as **Blocks**). Stack headers and toggle rows use brand SVG marks when available (WooCommerce, Easy Digital Downloads, AffiliateWP, ACF, bbPress, Fluent Forms/Booking, Rank Math, Sensei LMS); otherwise dashicons. Stacked plugins in a category are listed alphabetically. Integrations are **off by default** on new installs, and a toggle can only be turned on when that plugin is installed and active. A one-time migration writes leftover stored ons to off when that plugin is not active, so installing the plugin later does not turn the integration on by itself. Admin notices remind you when a supported plugin is installed but its integration is disabled.
 
-**Enable All** on a category turns on installed plugins first, then their extras. **Disable All** turns the plugins off and locks extras again. Extras stay disabled unless the plugin is active **and** the parent integration is on. **Author Schema** under Co-Authors Plus is skipped by Enable All (so Yoast/Rank Math author markup is not duplicated by accident). Disable All still turns it off.
+**Enable All** on a category turns on installed plugins first, then their extras. **Disable All** turns the plugins off and locks extras again. Extras stay disabled unless the plugin is active **and** the parent integration is on. **Author Schema** under Co-Authors Plus is skipped by **Enable All** (so Yoast/Rank Math author markup is not duplicated by accident). **Disable All** still turns it off.
 
 Service credentials (BunnyCDN, Google Maps, analytics providers) live at **Aegis → Connectors**. See [[connectors]].
 
 ## Integration Sections
+
+![Aegis → Integrations with the sidebar of plugin categories and a section showing each detected plugin with its toggles.](../screenshots/integrations-sections.png)
+
+*Aegis → Integrations.*
 
 | Section | Anchor | Plugins |
 |---------|--------|---------|
@@ -23,9 +27,11 @@ Service credentials (BunnyCDN, Google Maps, analytics providers) live at **Aegis
 
 Plugin hashes (`#woocommerce`, `#wp-fusion`, and so on) still open the matching category.
 
-> **TI WooCommerce Wishlist:** Not listed as an integration toggle. The theme provides the **Wishlist** FSE template (`page-wishlist.html`); the companion plugin registers the `template-page-wishlist` block pattern when WooCommerce and [TI WooCommerce Wishlist](https://wordpress.org/plugins/ti-woocommerce-wishlist/) are active. See [[plugin-patterns#dependency-matrix|Pattern dependency matrix]] and [Theme WooCommerce Integration](../../../../themes/aegis/docs/features/woocommerce-integration.md#wishlist-ti-woocommerce-wishlist).
+> [!NOTE]
+> **TI WooCommerce Wishlist.** Not listed as an integration toggle. The theme provides the **Wishlist** FSE template (`page-wishlist.html`); the companion plugin registers the `template-page-wishlist` block pattern when WooCommerce and [TI WooCommerce Wishlist](https://wordpress.org/plugins/ti-woocommerce-wishlist/) are active. See [[plugin-patterns#dependency-matrix|Pattern dependency matrix]] and [Theme WooCommerce Integration](../../../../themes/aegis/docs/features/woocommerce-integration.md#wishlist-ti-woocommerce-wishlist).
 
-> **WooCommerce block patterns:** Registered from `patterns/woocommerce/` by `CommercePatternRegistrar` when WooCommerce is active — not from theme `patterns/`. See [[plugin-patterns]].
+> [!NOTE]
+> **WooCommerce block patterns.** Registered from `patterns/woocommerce/` by `CommercePatternRegistrar` when WooCommerce is active — not from theme `patterns/`. See [[plugin-patterns]].
 
 **FluentCRM** is on **CRM** with WP Fusion (`#fluent-crm` still opens that category). The FluentCRM toggle has no extras of its own. With **Aegis Pro**, it gates `core/video` FluentCRM automation (funnels, tags, and lists on play / milestone / complete). The shared video tracker loads from the FluentCRM module when that extra is on a rendered video — LearnDash does not need to be enabled. Events run only for logged-in FluentCRM contacts. Funnel, tag, and list IDs are read from the saved block on a **published post** (not the request body) and started with FluentCRM `FunnelProcessor`. The extra must live in post content so REST can find it — template-part-only videos are skipped. Contacts already in a funnel are skipped unless that funnel allows `run_multiple`. See [Video Stack — LMS and FluentCRM](../../../aegis-pro/docs/features/video-stack.md#lms-and-fluentcrm).
 
@@ -88,11 +94,19 @@ See [[seo-schema-delegation]] and [Video Stack](../../../aegis-pro/docs/features
 
 When an SEO plugin integration is enabled, you can delegate FAQ, Event, Local Business, and Video schema to that plugin instead of built-in block markup. See [[seo-schema-delegation]].
 
+![The SEO section of Aegis → Integrations with schema delegation toggles for the active SEO plugin.](../screenshots/integrations-seo.png)
+
+*Let your SEO plugin own the schema.*
+
 Video sitemap delegation requires **Aegis Pro**.
 
 ## Pattern Control (Pro)
 
-Several integrations include **Pro** sub-toggles to hide third-party block patterns (WooCommerce, LearnDash, LifterLMS, Sensei, Fluent Forms, Fluent Booking, Co-Authors Plus). Pro [Pattern Control](../../../aegis-pro/docs/features/pattern-control.md) reads the WooCommerce/LMS/forms options; Co-Authors Plus Patterns are applied from Pro `CoAuthorsPlus`. **Reset Defaults** on **Integrations** clears `aegis_integrations` and `aegis_pattern_control`. **Reset Defaults** on **Connectors** only resets Connectors-owned toggles (BunnyCDN, Maps), their credentials, and `aegis_analytics` — it does not wipe other Integrations toggles or pattern control. The global settings export does not include `aegis_pattern_control`.
+Several integrations include **Pro** sub-toggles to hide third-party block patterns (WooCommerce, LearnDash, LifterLMS, Sensei, Fluent Forms, Fluent Booking, Co-Authors Plus). Pro [Pattern Control](../../../aegis-pro/docs/features/pattern-control.md) reads the WooCommerce/LMS/forms options; Co-Authors Plus Patterns are applied from Pro `CoAuthorsPlus`. **Tools → Reset defaults** on **Integrations** clears `aegis_integrations` and `aegis_pattern_control`. **Tools → Reset defaults** on **Connectors** only resets Connectors-owned toggles (BunnyCDN, Maps), their credentials, and `aegis_analytics` — it does not wipe other Integrations toggles or pattern control. The global settings export does not include `aegis_pattern_control`.
+
+![The E-commerce section of Aegis → Integrations with the pattern control toggles for WooCommerce patterns and templates.](../screenshots/pattern-control.png)
+
+*Pattern Control (Aegis Pro).*
 
 ## Framework Styling
 

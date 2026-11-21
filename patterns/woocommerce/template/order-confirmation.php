@@ -6,6 +6,10 @@
  * Template Types: order-confirmation
  * Inserter: false
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->
@@ -23,11 +27,11 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"textAlign":"center","level":1,"fontSize":"36"} -->
-			<h1 class="wp-block-heading has-text-align-center has-36-font-size"><?php echo esc_html__( 'Thank You for Your Order', 'aegis' ); ?></h1>
+			<h1 class="wp-block-heading has-text-align-center has-36-font-size"><?php echo esc_html__( 'Thank You for Your Order', 'aegis-dash' ); ?></h1>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"align":"center","textColor":"neutral-600","fontSize":"18"} -->
-			<p class="aligncenter has-text-align-center has-neutral-600-color has-text-color has-18-font-size aligncenter"><?php echo esc_html__( 'Your order has been received and is being processed. You will receive a confirmation email shortly.', 'aegis' ); ?></p>
+			<p class="aligncenter has-text-align-center has-neutral-600-color has-text-color has-18-font-size aligncenter"><?php echo esc_html__( 'Your order has been received and is being processed. You will receive a confirmation email shortly.', 'aegis-dash' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -43,7 +47,7 @@
 		<!-- wp:woocommerce/order-confirmation-totals-wrapper {"align":"wide"} -->
 		<div class="wp-block-woocommerce-order-confirmation-totals-wrapper alignwide">
 			<!-- wp:heading {"level":2,"fontSize":"24"} -->
-			<h2 class="wp-block-heading has-24-font-size"><?php echo esc_html__( 'Order Details', 'aegis' ); ?></h2>
+			<h2 class="wp-block-heading has-24-font-size"><?php echo esc_html__( 'Order Details', 'aegis-dash' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:woocommerce/order-confirmation-totals /-->
@@ -53,7 +57,7 @@
 		<!-- wp:woocommerce/order-confirmation-downloads-wrapper -->
 		<div class="wp-block-woocommerce-order-confirmation-downloads-wrapper">
 			<!-- wp:heading {"level":2,"fontSize":"24"} -->
-			<h2 class="wp-block-heading has-24-font-size"><?php echo esc_html__( 'Downloads', 'aegis' ); ?></h2>
+			<h2 class="wp-block-heading has-24-font-size"><?php echo esc_html__( 'Downloads', 'aegis-dash' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:woocommerce/order-confirmation-downloads /-->
@@ -67,7 +71,7 @@
 				<!-- wp:woocommerce/order-confirmation-shipping-wrapper -->
 				<div class="wp-block-woocommerce-order-confirmation-shipping-wrapper">
 					<!-- wp:heading {"level":2,"fontSize":"24"} -->
-					<h2 class="wp-block-heading has-24-font-size"><?php echo esc_html__( 'Shipping Address', 'aegis' ); ?></h2>
+					<h2 class="wp-block-heading has-24-font-size"><?php echo esc_html__( 'Shipping Address', 'aegis-dash' ); ?></h2>
 					<!-- /wp:heading -->
 
 					<!-- wp:woocommerce/order-confirmation-shipping-address /-->
@@ -81,7 +85,7 @@
 				<!-- wp:woocommerce/order-confirmation-billing-wrapper -->
 				<div class="wp-block-woocommerce-order-confirmation-billing-wrapper">
 					<!-- wp:heading {"level":2,"fontSize":"24"} -->
-					<h2 class="wp-block-heading has-24-font-size"><?php echo esc_html__( 'Billing Address', 'aegis' ); ?></h2>
+					<h2 class="wp-block-heading has-24-font-size"><?php echo esc_html__( 'Billing Address', 'aegis-dash' ); ?></h2>
 					<!-- /wp:heading -->
 
 					<!-- wp:woocommerce/order-confirmation-billing-address /-->
@@ -99,7 +103,7 @@
 	<!-- wp:group {"align":"wide","className":"is-style-surface","style":{"spacing":{"padding":{"top":"var:preset|spacing|lg","bottom":"var:preset|spacing|lg"},"margin":{"top":"var:preset|spacing|md"}}},"backgroundColor":"neutral-50","layout":{"type":"constrained","contentSize":"800px"}} -->
 	<div class="wp-block-group alignwide is-style-surface has-neutral-50-background-color has-background" style="margin-top:var(--wp--preset--spacing--md);padding-top:var(--wp--preset--spacing--lg);padding-bottom:var(--wp--preset--spacing--lg)">
 		<!-- wp:heading {"textAlign":"center","level":2,"fontSize":"24"} -->
-		<h2 class="wp-block-heading has-text-align-center has-24-font-size"><?php echo esc_html__( 'You May Also Like', 'aegis' ); ?></h2>
+		<h2 class="wp-block-heading has-text-align-center has-24-font-size"><?php echo esc_html__( 'You May Also Like', 'aegis-dash' ); ?></h2>
 		<!-- /wp:heading -->
 
 		<!-- wp:woocommerce/product-collection {"queryId":2,"query":{"perPage":3,"pages":0,"offset":0,"postType":"product","order":"desc","orderBy":"popularity","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false},"tagName":"div","displayLayout":{"type":"flex","columns":3,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"queryContextIncludes":["collection"],"align":"wide"} -->
@@ -123,7 +127,7 @@
 		<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 		<div class="wp-block-buttons">
 			<!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#"><?php echo esc_html__( 'Continue Shopping', 'aegis' ); ?></a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#"><?php echo esc_html__( 'Continue Shopping', 'aegis-dash' ); ?></a></div>
 <!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->

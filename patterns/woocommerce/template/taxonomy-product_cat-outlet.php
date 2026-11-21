@@ -6,6 +6,10 @@
  * Template Types: taxonomy-product_cat-outlet
  * Inserter: false
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->
 
@@ -44,7 +48,7 @@
 		<!-- /wp:query-pagination -->
 		<!-- wp:woocommerce/product-collection-no-results -->
 		<!-- wp:paragraph -->
-		<p><?php echo esc_html__( 'No products found.', 'aegis' ); ?></p>
+		<p><?php echo esc_html__( 'No products found.', 'aegis-dash' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- /wp:woocommerce/product-collection-no-results -->
 	</div>

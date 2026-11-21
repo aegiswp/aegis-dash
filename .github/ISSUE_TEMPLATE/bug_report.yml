@@ -7,8 +7,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Thank you for helping improve the Aegis plugin.**
-        Theme-only bugs belong in [aegiswp/theme](https://github.com/aegiswp/theme). Pro-only bugs belong in [aegiswp/pro](https://github.com/aegiswp/pro).
+        **Thank you for helping improve the Aegis Dash plugin.**
+        Theme-only bugs belong in [aegiswp/aegis](https://github.com/aegiswp/aegis).
 
   - type: textarea
     id: description

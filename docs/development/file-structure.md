@@ -6,7 +6,6 @@ Directory layout of the Aegis companion plugin repository.
 
 ```
 aegis/
-├── .github/                 # CI, release, issue/PR templates (excluded from release zip)
 ├── assets/                  # Admin CSS/JS sources + build/, video editor, WooCommerce multi-step
 ├── config/                  # Bootstrap PHP configs (updater, license, blocks, patterns, integrations, …)
 ├── docs/                    # Plugin documentation (excluded from release zip)
@@ -23,15 +22,15 @@ aegis/
 ├── phpcs.xml
 ├── package.json
 ├── .distignore              # Release zip excludes (paired with .gitattributes export-ignore)
-├── AGENTS.md                # Instructions for AI coding agents (not shipped)
 ├── BUILD.md                 # Build commands for theme, plugin, and Pro (not shipped)
 ├── CHANGELOG.md             # Release history (not shipped)
 ├── CONTRIBUTING.md
+├── DESIGN.md                # Admin design system: tokens and components (not shipped)
 ├── README.md                # Repository overview (not shipped)
 └── readme.txt
 ```
 
-Runtime PHP uses `src/autoload.php` — there is no production Composer `vendor/` in free-plugin release zips. See [[building-assets]] and `.github/WORKFLOWS.md`.
+Runtime PHP uses `src/autoload.php` — there is no production Composer `vendor/` in free-plugin release zips. See [[building-assets]].
 ## patterns/
 
 | Directory | When registered |
@@ -51,7 +50,7 @@ Commerce patterns use theme slug convention (`template-page-cart`, etc.) via `\A
 
 | Module | Role |
 |--------|------|
-| `Admin/` | Menu, tabs, renderer, AJAX page loader, `GitHubUpdater` (updates from GitHub releases) |
+| `Admin/` | Menu, tabs, renderer, AJAX page loader, updater (plugin updates) |
 | `Analytics/` | Tracker, Connectors panel |
 | `Blocks/` | Map and Modal registration, `aegis_blocks` settings (all block toggles + Performance keys), `VideoSchema` |
 | `Connectors/` | Connectors admin page (BunnyCDN section; enqueues `assets/js/bunnycdn-settings.js`) |
@@ -74,7 +73,7 @@ Commerce patterns use theme slug convention (`template-page-cart`, etc.) via `\A
 
 `config/updater.php` loads **before** the theme gate, so updates work without the Aegis theme. The rest load from `aegis.php` after the theme gate passes — see [[architecture]] for the full list. Notable:
 
-- `config/license.php` — free License / Get Pro page (skipped when Pro is active)
+- `config/license.php` — free License / Get Pro page (skipped when Aegis Pro is installed)
 - `config/patterns.php` — always-on demo patterns
 - `config/woocommerce.php` — `MultiStepCheckout` when `WooCommerce::is_enabled()`
 - `config/woocommerce-patterns.php` — `CommercePatternRegistrar::init()`

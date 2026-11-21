@@ -45,6 +45,10 @@ Pro does not add Newsletter extras. Aegis Pro’s contact hero pattern reuses `i
 
 ## Usage
 
+![A Newsletter signup form on the front end with an email field and Subscribe button inside a call-to-action section.](../screenshots/newsletter.png)
+
+*The Newsletter variation on the front end.*
+
 1. Enable the Newsletter extras you need at **Aegis → Blocks → Newsletter**.
 2. In the editor, insert **Newsletter** (Search variation) or apply the Newsletter style to a Search block.
 3. Set placeholder and button text on the Search block (placeholder is used on the frontend only when Custom Placeholder is on).

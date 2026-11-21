@@ -7,6 +7,10 @@
  * Description: A contact form with map overlay background.
  * Viewport Width: 1280
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 
 <!-- wp:group {"metadata":{"categories":["contact"],"patternName":"form-map-overlay","name":"Contact Form Map Overlay"},"align":"full","style":{"spacing":{"blockGap":"0","padding":{"bottom":"var:preset|spacing|xl"},"margin":{"top":"0","bottom":"0"}}},"backgroundColor":"neutral-50","layout":{"type":"default"}} -->
@@ -15,23 +19,23 @@
 	<!-- wp:group {"align":"full","style":{"spacing":{"margin":{"top":"-300px"},"padding":{"bottom":"var:preset|spacing|lg"}}},"layout":{"type":"constrained","orientation":"horizontal"}} -->
 	<div class="wp-block-group alignfull" style="margin-top:-300px;padding-bottom:var(--wp--preset--spacing--lg)"><!-- wp:group {"className":"is-style-surface","style":{"spacing":{"padding":{"top":"var:preset|spacing|lg","right":"var:preset|spacing|lg","bottom":"var:preset|spacing|lg","left":"var:preset|spacing|lg"},"margin":{"top":"0","bottom":"0"}},"width":{"all":"100%"}},"backgroundColor":"neutral-0","layout":{"type":"default"},"shadowPreset":"xxl"} -->
 		<div class="wp-block-group is-style-surface has-neutral-0-background-color has-background  has-shadow has-xxl-shadow" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--lg);padding-right:var(--wp--preset--spacing--lg);padding-bottom:var(--wp--preset--spacing--lg);padding-left:var(--wp--preset--spacing--lg)"><!-- wp:paragraph {"align":"center","className":"is-style-sub-heading"} -->
-			<p class="aligncenter has-text-align-center is-style-sub-heading aligncenter"><?php echo esc_html__( 'Get in Touch', 'aegis' ); ?></p>
+			<p class="aligncenter has-text-align-center is-style-sub-heading aligncenter"><?php echo esc_html__( 'Get in Touch', 'aegis-dash' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"textAlign":"center","style":{"spacing":{"margin":{"top":"var:preset|spacing|xxs","bottom":"var:preset|spacing|sm"}}}} -->
-			<h2 class="wp-block-heading has-text-align-center" style="margin-top:var(--wp--preset--spacing--xxs);margin-bottom:var(--wp--preset--spacing--sm)"><?php echo esc_html__( 'Contact Us', 'aegis' ); ?></h2>
+			<h2 class="wp-block-heading has-text-align-center" style="margin-top:var(--wp--preset--spacing--xxs);margin-bottom:var(--wp--preset--spacing--sm)"><?php echo esc_html__( 'Contact Us', 'aegis-dash' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:html -->
 			<form action="#" method="POST">
-				<label for="name"><?php echo esc_html__( 'Name', 'aegis' ); ?></label>
+				<label for="name"><?php echo esc_html__( 'Name', 'aegis-dash' ); ?></label>
 				<input type="text" id="name" name="name" required>
-				<label for="email"><?php echo esc_html__( 'Email', 'aegis' ); ?></label>
+				<label for="email"><?php echo esc_html__( 'Email', 'aegis-dash' ); ?></label>
 				<input type="email" id="email" name="email" required>
-				<label for="message"><?php echo esc_html__( 'Message', 'aegis' ); ?></label>
+				<label for="message"><?php echo esc_html__( 'Message', 'aegis-dash' ); ?></label>
 				<textarea id="message" name="message" rows="6" required></textarea>
 				<div class="wp-block-buttons is-layout-flex">
-					<div class="wp-block-button has-custom-width wp-block-button__width-100"><a class="wp-block-button__link wp-element-button" href="#"><?php echo esc_html__( 'Send', 'aegis' ); ?></a></div>
+					<div class="wp-block-button has-custom-width wp-block-button__width-100"><a class="wp-block-button__link wp-element-button" href="#"><?php echo esc_html__( 'Send', 'aegis-dash' ); ?></a></div>
 				</div>
 			</form>
 			<!-- /wp:html -->

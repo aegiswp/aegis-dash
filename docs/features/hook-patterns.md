@@ -4,21 +4,32 @@
 
 ## What You See
 
-**Patterns** (default tab):
+![Aegis → Hooks listing hook patterns with their enabled switch, hook name, Always or Conditional label, and edit and delete actions.](../screenshots/hook-patterns.png)
 
-- Full-width table of instances: title, location (click-to-copy hook name), priority, **Always / Conditional**, status, **Enable/Disable**, **Edit**, **Delete**
-- **Add New** — opens the hook pattern editor (Pro). Without Pro it links to **Aegis → License** (Get Pro upsell); the lock banner explains Pro (no in-button Pro badge)
-- Quiet link to **Code Snippets** for PHP/CSS/HTML
+*Aegis → Hooks.*
 
-**Locations** (`&tab=locations`): collapsed catalog of attach points; click a name to copy it. Enabling locations for snippets is on **Code Snippets → Settings**.
+The screen uses the shared Aegis admin layout:
 
-Status **Disabled** means the instance toggle is off. Otherwise status is the post status (Draft, Published, …).
+- **Search hook patterns** at the top left filters the list as you type.
+- **Tools** at the top right has **Export** and **Import**. They download or load **every Aegis setting** as a `.json` file, the same as on the settings screens; they don't export hook patterns.
+- **Add Hook Pattern** opens the hook pattern editor (Pro). Without Pro it links to **Aegis → License** (Get Pro screen), and a notice at the top explains that hook patterns need Aegis Pro, with a link to **Code Snippets** for PHP, CSS, or HTML.
+- With no hook patterns yet, the screen shows **No hook patterns yet** with its own **Add Hook Pattern** button.
+- **Hook patterns on this site** lists each pattern: **Name** and author, **Location** (click the hook name to copy it), **Priority**, **Conditions** (**Always** or **Conditional**), **Status**, **Last Modified**, and at the end of the row a switch to enable or disable it, **Edit**, and **Delete**. Click **Name**, **Status**, or **Last Modified** to sort. On narrow screens the table scrolls sideways.
+- Switching a pattern on or off and **Delete** each show a notice at the top of the screen, green when it worked and red when it failed, including when the change fails.
+
+Enabling locations for snippets is on **Code Snippets → Settings**.
+
+Status **Disabled** (grey) means the pattern's switch is off. Otherwise status is the post status: **Published** in green, and any other status (Draft, Pending, Scheduled, Private) in amber, because only published patterns are shown on the site.
 
 **Conditions** **Always** means the pattern has no visibility rules. **Conditional** (or a rule count) means `_aegis_conditions` is active; click it to edit rules in the pattern editor. Which condition types are available is toggled at **Aegis → Conditionals** (including **Page Type**, **User Status**, **User Role**, **User Capability**, **Specific Users**, **Schedule**, and Accessibility) and **Aegis → Integrations** (including WP Fusion tag, list, and CRM logged-in when those extras are on). Saved rules for a disabled extra are ignored. Viewport and accessibility classes wrap the pattern output. Smart Logic on the pattern is evaluated on the front end with the same extras gating as posts. User Capability is a typed slug such as `edit_posts` (**is** / **is not**); object caps like `edit_post` will not match. Schedule extras (Date & Time, weekdays, daily range, timezone) use the dedicated extras UI, not Smart Logic. Naive start/end datetimes are interpreted in the IANA schedule timezone when that extra is on, otherwise the site timezone; non-IANA saved zones stay in the dropdown labeled invalid and evaluate as the site timezone. Daily ranges whose end is before start wrap overnight.
 
 **Delete** moves the hook pattern to Trash. Enable/Disable sets `_aegis_enabled` without changing publish status.
 
 ## Hook Pattern CPT (Pro Required)
+
+![A hook pattern open in the block editor with its content in the canvas and the Hooks panel (Hook Name, Priority, and Enable this pattern) in the sidebar.](../screenshots/hook-pattern-editor.png)
+
+*A hook pattern with its location and conditions (Aegis Pro).*
 
 - Custom post type: `aegis_hook_pattern`
 - New: `post-new.php?post_type=aegis_hook_pattern`
@@ -72,7 +83,7 @@ Catalog labels: **Before map block**, **After map block**.
 
 ## Video Block Hooks
 
-When the BunnyCDN connector is on (**Aegis → Connectors → BunnyCDN**, setting `bunny_cdn`), `IntegrationInjector` wraps the rendered `core/video` block (`render_block_core/video`, priority 99, so it runs after BunnyCDN and other video filters):
+These come from the **Aegis Video** add-on, which adds them to the catalog through the `aegis_integration_locations` filter. When the BunnyCDN connector is on (**Aegis → Connectors → BunnyCDN**, setting `bunny_cdn`), Aegis Video wraps the rendered `core/video` block (`render_block_core/video`, priority 99, so it runs after BunnyCDN and other video filters):
 
 - `aegis_before_video_block`
 - `aegis_after_video_block`

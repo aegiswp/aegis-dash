@@ -4,11 +4,11 @@
  *
  * Offers Aegis plugin updates from the latest GitHub release through WordPress
  * core's native update flow. The plugin declares
- * `Update URI: https://github.com/aegiswp/plugin` in aegis.php, so core skips
+ * `Update URI: https://github.com/aegiswp/aegis-dash` in aegis-dash.php, so core skips
  * WordPress.org for it and asks the `update_plugins_github.com` filter instead.
  * Core then compares versions and shows the usual "update now" links, Dashboard →
  * Updates entry, and the auto-update toggle; the update itself installs the
- * release's aegis.zip asset. The "View details" popup reads `plugins_api`, which
+ * release's aegis-dash.zip asset. The "View details" popup reads `plugins_api`, which
  * is answered from the cached release so GitHub never has to load in a frame.
  *
  * @package Aegis
@@ -52,28 +52,28 @@ class GitHubUpdater {
 	 *
 	 * @var string
 	 */
-	public const PLUGIN_FILE = 'aegis/aegis.php';
+	public const PLUGIN_FILE = 'aegis-dash/aegis-dash.php';
 
 	/**
 	 * Plugin slug used by core's "View details" popup.
 	 *
 	 * @var string
 	 */
-	public const PLUGIN_SLUG = 'aegis';
+	public const PLUGIN_SLUG = 'aegis-dash';
 
 	/**
 	 * GitHub repository in owner/name form.
 	 *
 	 * @var string
 	 */
-	public const REPOSITORY = 'aegiswp/plugin';
+	public const REPOSITORY = 'aegiswp/aegis-dash';
 
 	/**
-	 * Release asset installed on update. Its top-level folder must be "aegis/".
+	 * Release asset installed on update. Its top-level folder must be "aegis-dash/".
 	 *
 	 * @var string
 	 */
-	public const ASSET_NAME = 'aegis.zip';
+	public const ASSET_NAME = 'aegis-dash.zip';
 
 	/**
 	 * Site transient caching the latest release.
@@ -159,11 +159,11 @@ class GitHubUpdater {
 		$info->author   = '<a href="https://www.atmostfear-entertainment.com/">Atmostfear Entertainment</a>';
 		$info->homepage = 'https://github.com/' . self::REPOSITORY;
 
-		// Answer even without a release, so core never shows an unrelated WordPress.org plugin named "aegis".
+		// Answer even without a release, so core never shows an unrelated WordPress.org plugin named "aegis-dash".
 		if ( null === $release ) {
 			$info->version  = VERSION;
 			$info->sections = array(
-				'changelog' => '<p>' . esc_html__( 'Release notes are not available right now.', 'aegis' ) . '</p>',
+				'changelog' => '<p>' . esc_html__( 'Release notes are not available right now.', 'aegis-dash' ) . '</p>',
 			);
 
 			return $info;

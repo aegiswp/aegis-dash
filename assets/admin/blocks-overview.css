@@ -1,0 +1,186 @@
+/* Blocks overview */
+.aegis-blocks-overview-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 16px;
+}
+
+.aegis-blocks-overview-bar input[type="search"] {
+	flex: 1 1 220px;
+	max-width: 320px;
+}
+
+.aegis-blocks-filters {
+	display: inline-flex;
+	gap: 6px;
+}
+
+.aegis-blocks-filters .button.is-active {
+	border-color: var(--aegis-accent, #3858e9);
+	color: var(--aegis-accent, #3858e9);
+	box-shadow: 0 0 0 1px var(--aegis-accent, #3858e9);
+}
+
+.aegis-blocks-bulk {
+	display: inline-flex;
+	gap: 6px;
+	margin-left: auto;
+}
+
+.aegis-blocks-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 12px;
+}
+
+.aegis-block-card {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 14px;
+	border: 1px solid var(--aegis-border-subtle, #dcdcde);
+	border-radius: 8px;
+	background: var(--aegis-surface, #fff);
+}
+
+.aegis-block-card[hidden] {
+	display: none;
+}
+
+.aegis-block-card.is-on {
+	border-color: var(--aegis-accent, #3858e9);
+}
+
+.aegis-block-card-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.aegis-block-card-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	background: var(--aegis-surface-muted, #f0f0f1);
+	color: var(--aegis-text-muted, #646970);
+}
+
+.aegis-block-card.is-on .aegis-block-card-icon {
+	background: var(--aegis-accent, #3858e9);
+	color: var(--aegis-on-accent, #fff);
+}
+
+.aegis-block-card h3 {
+	margin: 4px 0 0;
+	font-size: 14px;
+	line-height: 1.3;
+}
+
+.aegis-block-card p {
+	flex: 1 1 auto;
+	margin: 0;
+	color: var(--aegis-text-muted, #646970);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.aegis-block-card-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-top: 6px;
+	font-size: 12px;
+}
+
+.aegis-block-card-status {
+	color: var(--aegis-text-muted, #646970);
+}
+
+.aegis-block-card.is-partial .aegis-block-card-status {
+	color: var(--aegis-accent, #3858e9);
+}
+
+.aegis-blocks-empty {
+	margin: 16px 0 0;
+}
+
+/* Dashboard: add-on cards that are not installed or not active */
+.aegis-dashboard-addon.is-disabled {
+	opacity: 0.65;
+}
+
+.aegis-dashboard-addon.is-disabled .aegis-ui-icon {
+	filter: grayscale(1);
+}
+
+.aegis-dashboard-addon.is-disabled:hover,
+.aegis-dashboard-addon.is-disabled:focus-within {
+	opacity: 1;
+}
+
+.aegis-blocks-overview.is-busy {
+	cursor: progress;
+}
+.aegis-blocks-overview.is-busy .aegis-block-card {
+	opacity: 0.8;
+}
+
+/* Spacing, tier badges, locked cards */
+.aegis-blocks-overview-bar {
+	margin-bottom: 14px;
+}
+
+.aegis-blocks-note {
+	margin: 0 0 6px;
+}
+
+.aegis-blocks-note:last-of-type {
+	margin-bottom: 20px;
+}
+
+.aegis-tier-badge {
+	display: inline-block;
+	margin-left: 4px;
+	padding: 1px 8px;
+	border: 1px solid var(--aegis-border-subtle, #c3c4c7);
+	border-radius: 999px;
+	color: var(--aegis-text-muted, #646970);
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	line-height: 1.6;
+	text-transform: uppercase;
+	vertical-align: middle;
+}
+
+.aegis-block-card.is-locked {
+	opacity: 0.75;
+}
+
+.aegis-block-card.is-locked .aegis-ui-switch {
+	cursor: not-allowed;
+}
+
+/* Add-on cards: master switch and feature count */
+.aegis-addon-features {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 8px 0 10px;
+}
+
+.aegis-addon-count {
+	font-size: 12px;
+	color: var(--aegis-text-secondary, #5e5e5e);
+}
+
+.aegis-addon-features.is-busy {
+	opacity: 0.6;
+	cursor: progress;
+}

@@ -6,6 +6,10 @@
  * Template Types: page-checkout
  * Inserter: false
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->
@@ -17,7 +21,7 @@
 	<!-- wp:woocommerce/breadcrumbs /-->
 
 	<!-- wp:heading {"textAlign":"center","level":1,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|md"}}},"fontSize":"36"} -->
-	<h1 class="wp-block-heading has-text-align-center has-36-font-size" style="margin-bottom:var(--wp--preset--spacing--md)"><?php echo esc_html__( 'Checkout', 'aegis' ); ?></h1>
+	<h1 class="wp-block-heading has-text-align-center has-36-font-size" style="margin-bottom:var(--wp--preset--spacing--md)"><?php echo esc_html__( 'Checkout', 'aegis-dash' ); ?></h1>
 	<!-- /wp:heading -->
 
 	<!-- wp:woocommerce/checkout {"align":"wide"} -->
@@ -67,7 +71,7 @@
 	<!-- wp:group {"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|md"}}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center"}} -->
 	<div class="wp-block-group alignwide" style="margin-top:var(--wp--preset--spacing--md)">
 		<!-- wp:paragraph {"align":"center","textColor":"neutral-600","fontSize":"14"} -->
-		<p class="aligncenter has-text-align-center has-neutral-600-color has-text-color has-14-font-size aligncenter">🔒 <?php echo esc_html__( 'Secure checkout powered by industry-standard encryption', 'aegis' ); ?></p>
+		<p class="aligncenter has-text-align-center has-neutral-600-color has-text-color has-14-font-size aligncenter">🔒 <?php echo esc_html__( 'Secure checkout powered by industry-standard encryption', 'aegis-dash' ); ?></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

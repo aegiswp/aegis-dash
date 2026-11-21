@@ -44,7 +44,6 @@ final class IntegrationInjector {
 		$this->register_bbpress();
 		$this->register_coauthors();
 		$this->register_map_block();
-		$this->register_video_block();
 	}
 
 	/**
@@ -550,33 +549,6 @@ final class IntegrationInjector {
 						return $before . $content . $after;
 					},
 					4
-				);
-			}
-		);
-	}
-
-	/**
-	 * Wrap core/video after BunnyCDN (and other video filters) so snippets
-	 * attach to the final player markup when Connectors → BunnyCDN is on.
-	 */
-	private function register_video_block(): void {
-		Repository::boot_if_enabled(
-			'bunny_cdn',
-			static function (): void {
-				add_filter(
-					'render_block_core/video',
-					static function ( string $content ): string {
-						ob_start();
-						do_action( 'aegis_before_video_block' );
-						$before = (string) ob_get_clean();
-
-						ob_start();
-						do_action( 'aegis_after_video_block' );
-						$after = (string) ob_get_clean();
-
-						return $before . $content . $after;
-					},
-					99
 				);
 			}
 		);

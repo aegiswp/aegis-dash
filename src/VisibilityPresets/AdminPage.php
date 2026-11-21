@@ -46,7 +46,7 @@ final class AdminPage {
 	 */
 	public function register_admin_tab( array $tabs ): array {
 		$tabs['visibility-presets'] = array(
-			'label' => __( 'Presets', 'aegis' ),
+			'label' => __( 'Presets', 'aegis-dash' ),
 			'url'   => admin_url( 'admin.php?page=aegis-visibility-presets' ),
 		);
 
@@ -61,8 +61,8 @@ final class AdminPage {
 	public function register_menu(): void {
 		add_submenu_page(
 			'aegis-dashboard',
-			__( 'Visibility Presets', 'aegis' ),
-			__( 'Presets', 'aegis' ),
+			__( 'Visibility Presets', 'aegis-dash' ),
+			__( 'Presets', 'aegis-dash' ),
 			'manage_options',
 			'aegis-visibility-presets',
 			array( $this, 'render' )
@@ -86,7 +86,7 @@ final class AdminPage {
 		$template = dirname( __DIR__, 2 ) . '/templates/visibility-presets-admin-page.php';
 
 		?>
-		<div class="wrap aegis-admin-page">
+		<div class="wrap aegis-admin-page aegis-ui-page">
 			<?php do_action( 'aegis_admin_before_visibility_presets_page' ); ?>
 			<?php
 			if ( file_exists( $template ) ) {

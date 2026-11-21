@@ -48,23 +48,38 @@
 		markCopied();
 	} );
 
-	$( document ).on(
-		'click',
-		'.aegis-snippet-locations .aegis-hooks-group-header',
-		function () {
-			$( this ).closest( '.aegis-hooks-group' ).toggleClass( 'is-collapsed' );
+	// Settings → Available locations: Enable all / Disable all.
+	$( document ).on( 'click', '.aegis-snippet-locations-all', function ( e ) {
+		e.preventDefault();
+		$( this )
+			.closest( '.aegis-snippet-locations' )
+			.find( 'input[type="checkbox"][name="enabled_locations[]"]' )
+			.prop( 'checked', String( $( this ).data( 'checked' ) ) === '1' );
+	} );
+
+	/**
+	 * Status label for a snippet row (Aegis admin kit pill).
+	 *
+	 * @param {boolean} enabled Whether the snippet runs.
+	 * @return {string} HTML.
+	 */
+	function statusMarkup( enabled ) {
+		var i18n = ( window.aegisSnippetsList && window.aegisSnippetsList.i18n ) || {};
+
+		return enabled
+			? '<span class="aegis-ui-pill aegis-ui-pill--ok">' + $( '<div>' ).text( i18n.activeLabel || 'Active' ).html() + '</span>'
+			: '<span class="aegis-ui-pill">' + $( '<div>' ).text( i18n.disabledLabel || 'Disabled' ).html() + '</span>';
+	}
+
+	function notify( message, type ) {
+		var page = document.querySelector( '.aegis-snippets-page' );
+
+		if ( window.aegisUI && page && message ) {
+			window.aegisUI.toast( page, message, type );
+		} else if ( message && type === 'error' ) {
+			window.alert( message ); // eslint-disable-line no-alert
 		}
-	);
-
-	$( document ).on( 'click', '.aegis-snippet-locations .aegis-bulk-enable', function ( e ) {
-		e.preventDefault();
-		$( this ).closest( '.aegis-snippet-locations' ).find( '.aegis-hooks-row--toggle .aegis-toggle input[type="checkbox"]' ).prop( 'checked', true );
-	} );
-
-	$( document ).on( 'click', '.aegis-snippet-locations .aegis-bulk-disable', function ( e ) {
-		e.preventDefault();
-		$( this ).closest( '.aegis-snippet-locations' ).find( '.aegis-hooks-row--toggle .aegis-toggle input[type="checkbox"]' ).prop( 'checked', false );
-	} );
+	}
 
 	$( document ).on( 'change', '.aegis-snippet-status-toggle', function () {
 		var $toggle = $( this );
@@ -84,31 +99,34 @@
 			.prop( 'checked', enabled );
 
 		$( '.aegis-snippet-item[data-snippet-id="' + id + '"]' )
+			.removeClass( 'has-error' )
 			.find( '.aegis-snippets-status' )
-			.html(
-				enabled
-					? '<span class="aegis-status-enabled">' + ( i18n.publishedLabel || 'Published' ) + '</span>'
-					: '<span class="aegis-status-disabled">' + ( i18n.disabledLabel || 'Disabled' ) + '</span>'
-			);
+			.html( statusMarkup( enabled ) );
 
 		$.post( window.ajaxurl, {
 			action: 'aegis_toggle_snippet',
 			nonce: config.nonce,
 			id: id,
 			enabled: enabled ? 1 : 0,
-		} ).fail( function () {
+		} ).done( function ( response ) {
+			if ( ! response || ! response.success ) {
+				revert();
+				return;
+			}
+			notify( enabled ? i18n.enabled : i18n.disabled, 'success' );
+		} ).fail( revert ).always( filterSnippetRows );
+
+		function revert() {
 			$( '.aegis-snippet-item[data-snippet-id="' + id + '"]' )
 				.attr( 'data-snippet-enabled', enabled ? '0' : '1' )
 				.find( '.aegis-snippet-status-toggle' )
 				.prop( 'checked', ! enabled )
 				.end()
 				.find( '.aegis-snippets-status' )
-				.html(
-					! enabled
-						? '<span class="aegis-status-enabled">' + ( i18n.publishedLabel || 'Published' ) + '</span>'
-						: '<span class="aegis-status-disabled">' + ( i18n.disabledLabel || 'Disabled' ) + '</span>'
-				);
-		} ).always( filterSnippetRows );
+				.html( statusMarkup( ! enabled ) );
+			notify( i18n.toggleError, 'error' );
+			filterSnippetRows();
+		}
 	} );
 
 	function storageKey( name ) {
@@ -189,8 +207,8 @@
 	}
 
 	$( document ).on( 'click', '.aegis-snippet-type-filter', function () {
-		$( '.aegis-snippet-type-filter' ).removeClass( 'is-active current' ).attr( 'aria-pressed', 'false' );
-		$( this ).addClass( 'is-active current' ).attr( 'aria-pressed', 'true' );
+		$( '.aegis-snippet-type-filter' ).removeClass( 'is-active' ).attr( 'aria-pressed', 'false' );
+		$( this ).addClass( 'is-active' ).attr( 'aria-pressed', 'true' );
 		filterSnippetRows();
 	} );
 
@@ -212,7 +230,8 @@
 	} );
 
 	$( document ).on( 'click', '.aegis-snippets-folder-header', function () {
-		$( this ).closest( '.aegis-snippets-folder' ).toggleClass( 'is-collapsed' );
+		var collapsed = $( this ).closest( '.aegis-snippets-folder' ).toggleClass( 'is-collapsed' ).hasClass( 'is-collapsed' );
+		$( this ).attr( 'aria-expanded', collapsed ? 'false' : 'true' );
 	} );
 
 	$( document ).on( 'click', '.aegis-snippet-delete', function ( e ) {
@@ -250,7 +269,7 @@
 					window.location.href = dest;
 				}
 			} ).fail( function () {
-				window.alert( ( config.i18n && config.i18n.importFailed ) || 'Could not import snippets.' );
+				notify( ( config.i18n && config.i18n.importFailed ) || 'Could not import snippets.', 'error' );
 			} );
 		};
 		reader.readAsText( file );
@@ -398,8 +417,8 @@
 	}
 
 	function syncTypeTabs() {
-		$( '.aegis-snippet-type-tabs .nav-tab' ).removeClass( 'nav-tab-active' );
-		$( 'input[name="snippet_type"]:checked' ).closest( '.nav-tab' ).addClass( 'nav-tab-active' );
+		$( '.aegis-snippet-type-tabs .aegis-ui-tab' ).removeClass( 'is-active' );
+		$( 'input[name="snippet_type"]:checked' ).closest( '.aegis-ui-tab' ).addClass( 'is-active' );
 	}
 
 	$( document ).on( 'change', 'input[name="snippet_type"]', function () {
@@ -420,7 +439,8 @@
 
 	$( document ).on( 'click', '.aegis-snippet-shortcode-copy-button', copyShortcode );
 
-	$( function () {
+	// Restores the list view and filters, and syncs the editor's type tabs.
+	function initScreen() {
 		if ( document.querySelector( '.aegis-snippet-editor' ) ) {
 			syncTypeTabs();
 			toggleShortcodeRow();
@@ -439,5 +459,239 @@
 			sortSnippetRows();
 			filterSnippetRows();
 		}
-	} );
+	}
+
+	$( initScreen );
 }( jQuery ) );
+
+/**
+ * Snippet editor extras: type description, library, fullscreen, priority presets,
+ * description counter, revisions, Ctrl/Cmd+S, and an unsaved-changes warning.
+ */
+( function ( $ ) {
+	'use strict';
+
+	var extras = window.aegisSnippetEditorExtras;
+	var $form = $( '.aegis-snippet-editor' );
+
+	if ( ! extras || ! $form.length ) {
+		return;
+	}
+
+	var i18n = extras.i18n || {};
+	var dirty = false;
+	var submitting = false;
+
+	function cm() {
+		var node = document.querySelector( '.aegis-snippet-code-panel .CodeMirror' );
+		return node && node.CodeMirror ? node.CodeMirror : null;
+	}
+
+	function currentType() {
+		return $( 'input[name="snippet_type"]:checked' ).val() || 'content';
+	}
+
+	function setCode( value ) {
+		var editor = cm();
+
+		if ( editor ) {
+			editor.setValue( value );
+		} else {
+			$( '#snippet_content' ).val( value );
+		}
+	}
+
+	function getCode() {
+		var editor = cm();
+		return editor ? editor.getValue() : String( $( '#snippet_content' ).val() || '' );
+	}
+
+	// Type description line and template choices follow the selected type.
+	function syncType() {
+		var type = currentType();
+		$( '#aegis-snippet-type-desc' ).text( ( extras.typeDescriptions || {} )[ type ] || '' );
+	}
+
+	$( document ).on( 'change', 'input[name="snippet_type"]', syncType );
+	syncType();
+
+	// Library dialog: snippets from the Aegis docs, filtered by search.
+	function isStarterOrEmpty() {
+		var current = getCode().replace( /\r\n/g, '\n' ).trim();
+		var starters = ( window.aegisSnippetEditor && window.aegisSnippetEditor.starters ) || {};
+
+		return current === '' || Object.keys( starters ).some( function ( key ) {
+			return String( starters[ key ] ).replace( /\r\n/g, '\n' ).trim() === current;
+		} );
+	}
+
+	function renderTemplates( query ) {
+		var $list = $( '#aegis-snippet-templates-list' ).empty();
+		var needle = String( query || '' ).toLowerCase();
+		var groups = {};
+
+		( extras.templates || [] ).forEach( function ( item, index ) {
+			var haystack = ( item.label + ' ' + item.desc + ' ' + item.group ).toLowerCase();
+
+			if ( needle && haystack.indexOf( needle ) === -1 ) {
+				return;
+			}
+
+			( groups[ item.group ] = groups[ item.group ] || [] ).push( { item: item, index: index } );
+		} );
+
+		Object.keys( groups ).forEach( function ( group ) {
+			$list.append( $( '<h4>' ).text( group ) );
+			groups[ group ].forEach( function ( entry ) {
+				$list.append(
+					$( '<button type="button" class="aegis-snippet-template-item">' )
+						.attr( 'data-index', entry.index )
+						.append( $( '<strong>' ).text( entry.item.label ) )
+						.append( $( '<span>' ).text( entry.item.desc ) )
+				);
+			} );
+		} );
+
+		if ( ! $list.children().length ) {
+			$list.append( $( '<p class="aegis-ui-muted">' ).text( 'No snippets match.' ) );
+		}
+	}
+
+	$( document ).on( 'click', '#aegis-snippet-templates-open', function () {
+		var dialog = document.getElementById( 'aegis-snippet-templates' );
+
+		if ( ! dialog ) {
+			return;
+		}
+
+		$( '#aegis-snippet-templates-search' ).val( '' );
+		renderTemplates( '' );
+		dialog.showModal();
+	} );
+
+	$( document ).on( 'input', '#aegis-snippet-templates-search', function () {
+		renderTemplates( $( this ).val() );
+	} );
+
+	$( document ).on( 'click', '.aegis-snippet-templates-close', function () {
+		document.getElementById( 'aegis-snippet-templates' ).close();
+	} );
+
+	$( document ).on( 'click', '.aegis-snippet-template-item', function () {
+		var item = ( extras.templates || [] )[ parseInt( $( this ).attr( 'data-index' ), 10 ) ];
+
+		if ( ! item ) {
+			return;
+		}
+
+		if ( ! isStarterOrEmpty() && ! window.confirm( i18n.overwrite || 'Replace the current code with this snippet?' ) ) { // eslint-disable-line no-alert
+			return;
+		}
+
+		var $radio = $( 'input[name="snippet_type"][value="' + item.type + '"]' );
+
+		if ( $radio.length && ! $radio.is( ':checked' ) ) {
+			$radio.prop( 'checked', true ).trigger( 'change' );
+		}
+
+		setCode( item.code );
+
+		if ( ! $.trim( $( '#snippet_title' ).val() ) ) {
+			$( '#snippet_title' ).val( item.label );
+		}
+
+		dirty = true;
+		document.getElementById( 'aegis-snippet-templates' ).close();
+	} );
+
+	// Fullscreen editor.
+	$( document ).on( 'click', '#aegis-snippet-fullscreen', function () {
+		var on = ! $( '.aegis-snippet-code-panel' ).hasClass( 'is-fullscreen' );
+
+		$( '.aegis-snippet-code-panel' ).toggleClass( 'is-fullscreen', on );
+		$( 'body' ).toggleClass( 'aegis-snippet-fullscreen-open', on );
+		$( this ).attr( 'aria-pressed', on ? 'true' : 'false' ).text( on ? ( i18n.exitFullscreen || 'Exit Fullscreen' ) : ( i18n.fullscreen || 'Fullscreen' ) );
+
+		var editor = cm();
+
+		if ( editor ) {
+			editor.refresh();
+		}
+	} );
+
+	$( document ).on( 'keydown', function ( event ) {
+		if ( event.key === 'Escape' && $( '.aegis-snippet-code-panel' ).hasClass( 'is-fullscreen' ) ) {
+			$( '#aegis-snippet-fullscreen' ).trigger( 'click' );
+		}
+
+		if ( ( event.ctrlKey || event.metaKey ) && String( event.key ).toLowerCase() === 's' ) {
+			event.preventDefault();
+			submitting = true;
+			var editor = cm();
+
+			if ( editor ) {
+				editor.save();
+			}
+
+			var form = $form.get( 0 );
+
+			if ( form.requestSubmit ) {
+				form.requestSubmit();
+			} else {
+				$form.trigger( 'submit' );
+			}
+		}
+	} );
+
+	// Priority presets.
+	$( document ).on( 'click', '.aegis-snippet-priority-presets button', function () {
+		$( '#snippet_priority' ).val( $( this ).data( 'priority' ) ).trigger( 'input' );
+	} );
+
+	// Description counter.
+	function noteCount() {
+		var $note = $( '#snippet_note' );
+		var max = parseInt( $note.attr( 'maxlength' ), 10 ) || 240;
+		$( '#aegis-snippet-note-count' ).text( $note.val().length + ' / ' + max );
+	}
+
+	$( document ).on( 'input', '#snippet_note', noteCount );
+	noteCount();
+
+	// Revisions: load an earlier version into the editor.
+	$( document ).on( 'click', '.aegis-snippet-revision-restore', function () {
+		var code = ( extras.revisions || [] )[ parseInt( $( this ).data( 'index' ), 10 ) ];
+
+		if ( typeof code !== 'string' ) {
+			return;
+		}
+
+		if ( window.confirm( i18n.restore || 'Replace the current code with this earlier version?' ) ) { // eslint-disable-line no-alert
+			setCode( code );
+			dirty = true;
+		}
+	} );
+
+	// Unsaved changes.
+	$form.on( 'input change', ':input', function () {
+		dirty = true;
+	} );
+
+	$( document ).on( 'keyup', '.aegis-snippet-code-panel .CodeMirror', function () {
+		dirty = true;
+	} );
+
+	$form.on( 'submit', function () {
+		submitting = true;
+	} );
+
+	$( window ).on( 'beforeunload', function ( event ) {
+		if ( dirty && ! submitting ) {
+			event.preventDefault();
+			event.returnValue = i18n.leave || 'You have unsaved changes. Leave this page?';
+			return event.returnValue;
+		}
+
+		return undefined;
+	} );
+} )( jQuery );

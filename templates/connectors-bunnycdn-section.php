@@ -18,285 +18,275 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 ?>
-							<section id="bunnycdn" class="aegis-settings-section active">
-								<?php $renderer->render_section_header( __( 'BunnyCDN', 'aegis' ), __( 'Stream hosting and CDN credentials for the Video block.', 'aegis' ), false, 'cloud', '', 'bunnycdn' ); ?>
+							<section id="bunnycdn" class="aegis-ui-section is-active">
+								<?php $renderer->render_section_header( __( 'BunnyCDN', 'aegis-dash' ), __( 'Stream hosting and CDN credentials for the Video block.', 'aegis-dash' ), false, 'cloud', '', 'bunnycdn' ); ?>
 
 								<?php
 								$has_pro   = $renderer->is_aegis_pro_active();
 								$parent_on = ! empty( $options['bunny_cdn'] );
 								$extras    = array(
 									'bunny_cdn_stream_library'   => array(
-										'label' => __( 'Stream Library', 'aegis' ),
-										'desc'  => __( 'Browse and select videos from your BunnyCDN Stream library in the block editor.', 'aegis' ),
+										'label' => __( 'Stream Library', 'aegis-dash' ),
+										'desc'  => __( 'Browse and select videos from your BunnyCDN Stream library in the block editor.', 'aegis-dash' ),
 										'icon'  => 'video-alt3',
 									),
 									'bunny_cdn_direct_upload'    => array(
-										'label' => __( 'Direct Upload', 'aegis' ),
-										'desc'  => __( 'Upload videos directly to BunnyCDN Stream from the block editor.', 'aegis' ),
+										'label' => __( 'Direct Upload', 'aegis-dash' ),
+										'desc'  => __( 'Upload videos directly to BunnyCDN Stream from the block editor.', 'aegis-dash' ),
 										'icon'  => 'upload',
 									),
 									'bunny_cdn_hls_streaming'    => array(
-										'label' => __( 'HLS Streaming', 'aegis' ),
-										'desc'  => __( 'Adaptive bitrate HLS playback with quality switching. When off, the Stream iframe embed is used.', 'aegis' ),
+										'label' => __( 'HLS Streaming', 'aegis-dash' ),
+										'desc'  => __( 'Adaptive bitrate HLS playback with quality switching. When off, the Stream iframe embed is used.', 'aegis-dash' ),
 										'icon'  => 'controls-play',
 									),
 									'bunny_cdn_ai_transcription' => array(
-										'label' => __( 'AI Transcription', 'aegis' ),
-										'desc'  => __( 'Automatic video transcription and captions powered by BunnyCDN Transcribe AI.', 'aegis' ),
+										'label' => __( 'AI Transcription', 'aegis-dash' ),
+										'desc'  => __( 'Automatic video transcription and captions powered by BunnyCDN Transcribe AI.', 'aegis-dash' ),
 										'icon'  => 'text',
 									),
 									'bunny_cdn_video_thumbnails' => array(
-										'label' => __( 'Video Thumbnails', 'aegis' ),
-										'desc'  => __( 'Use BunnyCDN-generated poster thumbnails on Stream video players.', 'aegis' ),
+										'label' => __( 'Video Thumbnails', 'aegis-dash' ),
+										'desc'  => __( 'Use BunnyCDN-generated poster thumbnails on Stream video players.', 'aegis-dash' ),
 										'icon'  => 'format-image',
 									),
 								);
 								?>
 
-								<div class="aegis-settings-grid">
-									<?php $renderer->render_integration_toggle( 'bunny_cdn', __( 'BunnyCDN', 'aegis' ), __( 'Enable BunnyCDN Stream integration for the Video block.', 'aegis' ), $options, '', 'cloud', Settings::OPTION, 'bunnycdn' ); ?>
+								<div class="aegis-ui-card aegis-ui-fields">
+									<?php $renderer->render_integration_toggle( 'bunny_cdn', __( 'BunnyCDN', 'aegis-dash' ), __( 'Enable BunnyCDN Stream integration for the Video block.', 'aegis-dash' ), $options, '', 'cloud', Settings::OPTION, 'bunnycdn' ); ?>
 
 									<?php
 									foreach ( $extras as $extra_key => $extra_meta ) :
 										$extra_locked  = ! $has_pro || ! $parent_on;
 										$extra_checked = ! $extra_locked && ! empty( $options[ $extra_key ] );
-										$card_class    = 'aegis-toggle-card aegis-toggle-subcard';
+										$card_class    = 'aegis-ui-setting';
 										if ( $extra_locked ) {
-											$card_class .= ! $has_pro ? ' aegis-pro-feature aegis-toggle-disabled' : ' aegis-toggle-disabled';
+											$card_class .= ! $has_pro ? ' is-pro is-disabled' : ' is-disabled';
 										}
 										?>
 									<div class="<?php echo esc_attr( $card_class ); ?>">
-										<div class="aegis-toggle-info">
-											<div class="aegis-toggle-icon">
+										<div class="aegis-ui-setting-main">
+											<div class="aegis-ui-setting-icon">
 												<span class="dashicons dashicons-<?php echo esc_attr( $extra_meta['icon'] ); ?>"></span>
 											</div>
-											<div class="aegis-toggle-text">
+											<div class="aegis-ui-setting-text">
 												<h3>
 													<?php echo esc_html( $extra_meta['label'] ); ?>
 													<?php if ( ! $has_pro ) : ?>
 													<span class="aegis-pro-badge">
 														<span class="dashicons dashicons-star-filled"></span>
-														<?php esc_html_e( 'Pro', 'aegis' ); ?>
+														<?php esc_html_e( 'Pro', 'aegis-dash' ); ?>
 													</span>
 													<?php endif; ?>
 												</h3>
 												<p><?php echo esc_html( $extra_meta['desc'] ); ?></p>
 											</div>
 										</div>
-										<label class="aegis-toggle">
+										<label class="aegis-ui-switch">
 											<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION . "[{$extra_key}]" ); ?>" value="1" <?php checked( $extra_checked ); ?> <?php disabled( $extra_locked ); ?>>
-											<span class="aegis-toggle-slider"></span>
+											<span></span>
 										</label>
 									</div>
 									<?php endforeach; ?>
 								</div>
 
 								<!-- BunnyCDN API Configuration -->
-								<div class="aegis-api-config <?php echo ! $has_pro ? 'aegis-pro-feature aegis-api-config-disabled' : ''; ?>">
-									<div class="aegis-api-config-header">
-										<div class="aegis-api-config-title">
-											<div class="aegis-api-config-heading">
-												<span class="dashicons dashicons-admin-network"></span>
-												<span><?php esc_html_e( 'BunnyCDN API', 'aegis' ); ?></span>
-											</div>
-											<p><?php esc_html_e( 'Account credentials used to authenticate with BunnyCDN.', 'aegis' ); ?></p>
+								<div class="aegis-ui-card <?php echo ! $has_pro ? 'is-pro is-locked' : ''; ?>">
+									<div class="aegis-ui-card-head">
+										<div>
+											<h3><span class="dashicons dashicons-admin-network"></span>
+												<span><?php esc_html_e( 'BunnyCDN API', 'aegis-dash' ); ?></span></h3>
+											<p><?php esc_html_e( 'Account credentials used to authenticate with BunnyCDN.', 'aegis-dash' ); ?></p>
 										</div>
 										<?php if ( ! $has_pro ) : ?>
 										<span class="aegis-pro-badge">
 											<span class="dashicons dashicons-lock"></span>
-											<?php esc_html_e( 'Pro', 'aegis' ); ?>
+											<?php esc_html_e( 'Pro', 'aegis-dash' ); ?>
 										</span>
 										<?php endif; ?>
 									</div>
 
-									<div class="aegis-api-config-body">
+									<div class="aegis-ui-fields">
 									<!-- Account API Key -->
-									<div class="aegis-api-field-row">
-										<div class="aegis-api-field-info">
-											<div class="aegis-api-field-icon">
+									<div class="aegis-ui-setting">
+										<div class="aegis-ui-setting-main">
+											<div class="aegis-ui-setting-icon">
 												<span class="dashicons dashicons-admin-network"></span>
 											</div>
-											<div class="aegis-api-field-text">
-												<label><?php esc_html_e( 'Account API Key', 'aegis' ); ?></label>
-												<p><?php esc_html_e( 'Found in your BunnyCDN dashboard under Account → API.', 'aegis' ); ?></p>
+											<div class="aegis-ui-setting-text">
+												<label><?php esc_html_e( 'Account API Key', 'aegis-dash' ); ?></label>
+												<p><?php esc_html_e( 'Found in your BunnyCDN dashboard under Account → API.', 'aegis-dash' ); ?></p>
 											</div>
 										</div>
-										<div class="aegis-api-field-input">
+										<div class="aegis-ui-setting-control">
 											<input type="password" 
 												name="<?php echo esc_attr( Settings::BUNNYCDN_OPTION . '[api_key]' ); ?>" 
 												value="<?php echo esc_attr( Secrets::mask( $bunnycdn_settings['api_key'] ) ); ?>" 
 												class="aegis-bunnycdn-field"
-												placeholder="<?php esc_attr_e( 'Enter API Key', 'aegis' ); ?>"
+												placeholder="<?php esc_attr_e( 'Enter API Key', 'aegis-dash' ); ?>"
 												<?php disabled( ! $has_pro ); ?>>
 										</div>
 									</div>
 									</div>
 
-									<div class="aegis-api-section-header">
-										<div class="aegis-api-config-title">
-											<div class="aegis-api-config-heading">
-												<span class="dashicons dashicons-performance"></span>
-												<span><?php esc_html_e( 'CDN Settings', 'aegis' ); ?></span>
-											</div>
-											<p><?php esc_html_e( 'Pull zone name, public hostname, and private URL token key.', 'aegis' ); ?></p>
-										</div>
+									<div class="aegis-ui-group-head">
+										<h4><span class="dashicons dashicons-performance"></span>
+												<span><?php esc_html_e( 'CDN Settings', 'aegis-dash' ); ?></span></h4>
+										<p><?php esc_html_e( 'Pull zone name, public hostname, and private URL token key.', 'aegis-dash' ); ?></p>
 									</div>
 
-									<div class="aegis-api-config-body">
+									<div class="aegis-ui-fields">
 									<!-- Pull Zone -->
-									<div class="aegis-api-field-row">
-										<div class="aegis-api-field-info">
-											<div class="aegis-api-field-icon">
+									<div class="aegis-ui-setting">
+										<div class="aegis-ui-setting-main">
+											<div class="aegis-ui-setting-icon">
 												<span class="dashicons dashicons-networking"></span>
 											</div>
-											<div class="aegis-api-field-text">
-												<label><?php esc_html_e( 'Pull Zone Name', 'aegis' ); ?></label>
-												<p><?php esc_html_e( 'The name of your CDN pull zone.', 'aegis' ); ?></p>
+											<div class="aegis-ui-setting-text">
+												<label><?php esc_html_e( 'Pull Zone Name', 'aegis-dash' ); ?></label>
+												<p><?php esc_html_e( 'The name of your CDN pull zone.', 'aegis-dash' ); ?></p>
 											</div>
 										</div>
-										<div class="aegis-api-field-input">
+										<div class="aegis-ui-setting-control">
 											<input type="text" 
 												name="<?php echo esc_attr( Settings::BUNNYCDN_OPTION . '[cdn_pullzone]' ); ?>" 
 												value="<?php echo esc_attr( $bunnycdn_settings['cdn_pullzone'] ); ?>" 
 												class="aegis-bunnycdn-field"
-												placeholder="<?php esc_attr_e( 'my-pullzone', 'aegis' ); ?>"
+												placeholder="<?php esc_attr_e( 'my-pullzone', 'aegis-dash' ); ?>"
 												<?php disabled( ! $has_pro ); ?>>
 										</div>
 									</div>
 
 									<!-- CDN Hostname -->
-									<div class="aegis-api-field-row">
-										<div class="aegis-api-field-info">
-											<div class="aegis-api-field-icon">
+									<div class="aegis-ui-setting">
+										<div class="aegis-ui-setting-main">
+											<div class="aegis-ui-setting-icon">
 												<span class="dashicons dashicons-admin-site-alt3"></span>
 											</div>
-											<div class="aegis-api-field-text">
-												<label><?php esc_html_e( 'CDN Hostname', 'aegis' ); ?></label>
-												<p><?php esc_html_e( 'Your CDN hostname or custom domain.', 'aegis' ); ?></p>
+											<div class="aegis-ui-setting-text">
+												<label><?php esc_html_e( 'CDN Hostname', 'aegis-dash' ); ?></label>
+												<p><?php esc_html_e( 'Your CDN hostname or custom domain.', 'aegis-dash' ); ?></p>
 											</div>
 										</div>
-										<div class="aegis-api-field-input">
+										<div class="aegis-ui-setting-control">
 											<input type="text" 
 												name="<?php echo esc_attr( Settings::BUNNYCDN_OPTION . '[cdn_hostname]' ); ?>" 
 												value="<?php echo esc_attr( $bunnycdn_settings['cdn_hostname'] ); ?>" 
 												class="aegis-bunnycdn-field"
-												placeholder="<?php esc_attr_e( 'cdn.example.com', 'aegis' ); ?>"
+												placeholder="<?php esc_attr_e( 'cdn.example.com', 'aegis-dash' ); ?>"
 												<?php disabled( ! $has_pro ); ?>>
 										</div>
 									</div>
 
 									<!-- CDN Token Authentication Key -->
-									<div class="aegis-api-field-row">
-										<div class="aegis-api-field-info">
-											<div class="aegis-api-field-icon">
+									<div class="aegis-ui-setting">
+										<div class="aegis-ui-setting-main">
+											<div class="aegis-ui-setting-icon">
 												<span class="dashicons dashicons-lock"></span>
 											</div>
-											<div class="aegis-api-field-text">
-												<label><?php esc_html_e( 'Token Authentication Key', 'aegis' ); ?></label>
-												<p><?php esc_html_e( 'Pull zone URL token authentication key for private Stream playback. Found under CDN → Pull Zone → Security.', 'aegis' ); ?></p>
+											<div class="aegis-ui-setting-text">
+												<label><?php esc_html_e( 'Token Authentication Key', 'aegis-dash' ); ?></label>
+												<p><?php esc_html_e( 'Pull zone URL token authentication key for private Stream playback. Found under CDN → Pull Zone → Security.', 'aegis-dash' ); ?></p>
 											</div>
 										</div>
-										<div class="aegis-api-field-input">
+										<div class="aegis-ui-setting-control">
 											<input type="password" 
 												name="<?php echo esc_attr( Settings::BUNNYCDN_OPTION . '[cdn_token_auth_key]' ); ?>" 
 												value="<?php echo esc_attr( Secrets::mask( $bunnycdn_settings['cdn_token_auth_key'] ?? '' ) ); ?>" 
 												class="aegis-bunnycdn-field"
-												placeholder="<?php esc_attr_e( 'Enter Token Auth Key', 'aegis' ); ?>"
+												placeholder="<?php esc_attr_e( 'Enter Token Auth Key', 'aegis-dash' ); ?>"
 												<?php disabled( ! $has_pro ); ?>>
 										</div>
 									</div>
 									</div>
 
-									<div class="aegis-api-section-header">
-										<div class="aegis-api-config-title">
-											<div class="aegis-api-config-heading">
-												<span class="dashicons dashicons-video-alt3"></span>
-												<span><?php esc_html_e( 'Stream Settings', 'aegis' ); ?></span>
-											</div>
-											<p><?php esc_html_e( 'Stream library ID, API key, and webhook secret.', 'aegis' ); ?></p>
-										</div>
+									<div class="aegis-ui-group-head">
+										<h4><span class="dashicons dashicons-video-alt3"></span>
+												<span><?php esc_html_e( 'Stream Settings', 'aegis-dash' ); ?></span></h4>
+										<p><?php esc_html_e( 'Stream library ID, API key, and webhook secret.', 'aegis-dash' ); ?></p>
 									</div>
 
-									<div class="aegis-api-config-body">
+									<div class="aegis-ui-fields">
 									<!-- Stream Library ID -->
-									<div class="aegis-api-field-row">
-										<div class="aegis-api-field-info">
-											<div class="aegis-api-field-icon">
+									<div class="aegis-ui-setting">
+										<div class="aegis-ui-setting-main">
+											<div class="aegis-ui-setting-icon">
 												<span class="dashicons dashicons-id"></span>
 											</div>
-											<div class="aegis-api-field-text">
-												<label><?php esc_html_e( 'Stream Library ID', 'aegis' ); ?></label>
-												<p><?php esc_html_e( 'Found in Stream → Library → API.', 'aegis' ); ?></p>
+											<div class="aegis-ui-setting-text">
+												<label><?php esc_html_e( 'Stream Library ID', 'aegis-dash' ); ?></label>
+												<p><?php esc_html_e( 'Found in Stream → Library → API.', 'aegis-dash' ); ?></p>
 											</div>
 										</div>
-										<div class="aegis-api-field-input">
+										<div class="aegis-ui-setting-control">
 											<input type="text" 
 												name="<?php echo esc_attr( Settings::BUNNYCDN_OPTION . '[stream_library_id]' ); ?>" 
 												value="<?php echo esc_attr( $bunnycdn_settings['stream_library_id'] ); ?>" 
 												class="aegis-bunnycdn-field"
-												placeholder="<?php esc_attr_e( '12345', 'aegis' ); ?>"
+												placeholder="<?php esc_attr_e( '12345', 'aegis-dash' ); ?>"
 												<?php disabled( ! $has_pro ); ?>>
 										</div>
 									</div>
 
 									<!-- Stream API Key -->
-									<div class="aegis-api-field-row">
-										<div class="aegis-api-field-info">
-											<div class="aegis-api-field-icon">
+									<div class="aegis-ui-setting">
+										<div class="aegis-ui-setting-main">
+											<div class="aegis-ui-setting-icon">
 												<span class="dashicons dashicons-admin-network"></span>
 											</div>
-											<div class="aegis-api-field-text">
-												<label><?php esc_html_e( 'Stream API Key', 'aegis' ); ?></label>
-												<p><?php esc_html_e( 'Stream library API key (AccessKey) for upload and library requests. Found in Stream → Library → API.', 'aegis' ); ?></p>
+											<div class="aegis-ui-setting-text">
+												<label><?php esc_html_e( 'Stream API Key', 'aegis-dash' ); ?></label>
+												<p><?php esc_html_e( 'Stream library API key (AccessKey) for upload and library requests. Found in Stream → Library → API.', 'aegis-dash' ); ?></p>
 											</div>
 										</div>
-										<div class="aegis-api-field-input">
+										<div class="aegis-ui-setting-control">
 											<input type="password" 
 												name="<?php echo esc_attr( Settings::BUNNYCDN_OPTION . '[stream_api_key]' ); ?>" 
 												value="<?php echo esc_attr( Secrets::mask( $bunnycdn_settings['stream_api_key'] ) ); ?>" 
 												class="aegis-bunnycdn-field"
-												placeholder="<?php esc_attr_e( 'Enter Stream API Key', 'aegis' ); ?>"
+												placeholder="<?php esc_attr_e( 'Enter Stream API Key', 'aegis-dash' ); ?>"
 												<?php disabled( ! $has_pro ); ?>>
 										</div>
 									</div>
 
 									<!-- Webhook Secret -->
-									<div class="aegis-api-field-row">
-										<div class="aegis-api-field-info">
-											<div class="aegis-api-field-icon">
+									<div class="aegis-ui-setting">
+										<div class="aegis-ui-setting-main">
+											<div class="aegis-ui-setting-icon">
 												<span class="dashicons dashicons-shield"></span>
 											</div>
-											<div class="aegis-api-field-text">
-												<label><?php esc_html_e( 'Webhook Signing Secret', 'aegis' ); ?></label>
-												<p><?php esc_html_e( 'Your Stream library Read-Only API key. Used to verify BunnyCDN HMAC webhook signatures (X-BunnyStream-Signature). Required for secure webhooks.', 'aegis' ); ?></p>
+											<div class="aegis-ui-setting-text">
+												<label><?php esc_html_e( 'Webhook Signing Secret', 'aegis-dash' ); ?></label>
+												<p><?php esc_html_e( 'Your Stream library Read-Only API key. Used to verify BunnyCDN HMAC webhook signatures (X-BunnyStream-Signature). Required for secure webhooks.', 'aegis-dash' ); ?></p>
 											</div>
 										</div>
-										<div class="aegis-api-field-input">
+										<div class="aegis-ui-setting-control">
 											<input type="password" 
 												name="<?php echo esc_attr( Settings::BUNNYCDN_OPTION . '[webhook_secret]' ); ?>" 
 												value="<?php echo esc_attr( Secrets::mask( $bunnycdn_settings['webhook_secret'] ?? '' ) ); ?>" 
 												class="aegis-bunnycdn-field"
-												placeholder="<?php esc_attr_e( 'Enter Read-Only API Key', 'aegis' ); ?>"
+												placeholder="<?php esc_attr_e( 'Enter Read-Only API Key', 'aegis-dash' ); ?>"
 												<?php disabled( ! $has_pro ); ?>>
 										</div>
 									</div>
 
 									<!-- Actions -->
-									<div class="aegis-api-config-footer">
+									<div class="aegis-ui-card-foot">
 										<?php if ( $has_pro ) : ?>
 											<?php $has_api_key = ( $bunnycdn_settings['api_key'] ?? '' ) !== ''; ?>
 										<button type="button" class="button button-primary aegis-save-bunnycdn" <?php disabled( ! $has_api_key ); ?>>
 											<span class="dashicons dashicons-saved"></span>
-											<span class="aegis-button-label"><?php esc_html_e( 'Save API Settings', 'aegis' ); ?></span>
+											<span class="aegis-button-label"><?php esc_html_e( 'Save API Settings', 'aegis-dash' ); ?></span>
 										</button>
 										<button type="button" class="button aegis-test-bunnycdn" <?php disabled( ! $has_api_key ); ?>>
 											<span class="dashicons dashicons-yes-alt"></span>
-											<span class="aegis-button-label"><?php esc_html_e( 'Test Connection', 'aegis' ); ?></span>
+											<span class="aegis-button-label"><?php esc_html_e( 'Test Connection', 'aegis-dash' ); ?></span>
 										</button>
 										<?php else : ?>
-										<div class="aegis-api-pro-notice">
+										<div class="aegis-ui-locked">
 											<span class="dashicons dashicons-lock"></span>
-											<?php esc_html_e( 'BunnyCDN API configuration requires Aegis Pro.', 'aegis' ); ?>
+											<?php esc_html_e( 'BunnyCDN API configuration requires Aegis Pro.', 'aegis-dash' ); ?>
 										</div>
 										<?php endif; ?>
 									</div>

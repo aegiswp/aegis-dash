@@ -1,124 +1,32 @@
 /**
  * Modals admin page.
  *
+ * The frame, notices, empty state, table, and tiles come from the shared Aegis
+ * admin kit (admin-ui.css). This file styles the table columns, the copy buttons,
+ * and the Add modal chooser dialog.
+ *
  * @package Aegis\Admin
  */
 
-.aegis-modals-page .aegis-hooks-info {
-	margin-bottom: 24px;
+/* Table */
+
+.aegis-modals-table-scroll {
+	overflow-x: auto;
 }
 
-.aegis-modals-empty {
-	text-align: center;
-	padding: 32px 24px 8px;
+.aegis-modals-table {
+	min-width: 760px;
 }
 
-.aegis-modals-empty h2 {
-	margin: 0 0 8px;
-	font-size: 18px;
+.aegis-modals-table td {
+	vertical-align: top;
 }
 
-.aegis-modals-empty p {
-	margin: 0;
-	color: var(--aegis-text-muted, #707070);
-}
-
-.aegis-modals-empty-action {
-	margin-top: 16px !important;
-}
-
-.aegis-modals-chooser {
-	width: min(1080px, calc(100vw - 48px));
-	max-width: calc(100vw - 48px);
-	max-height: calc(100vh - 64px);
-	margin: auto;
-	padding: 0;
-	border: 1px solid var(--aegis-border, #c3c4c7);
-	border-radius: 8px;
-	background: var(--aegis-surface, #fff);
-	color: var(--aegis-text, #1e1e1e);
-	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-}
-
-.aegis-modals-chooser[open] {
-	display: flex;
-	flex-direction: column;
-}
-
-.aegis-modals-chooser::backdrop {
-	background: rgba(0, 0, 0, 0.55);
-}
-
-.aegis-modals-chooser-header {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 12px;
-	padding: 14px 16px 14px 20px;
-	color: var(--aegis-lede-heading, #f0f0f1);
-	background: var(--aegis-lede-bg, #2c3338);
-}
-
-.aegis-modals-chooser-header h2 {
-	margin: 0;
-	font-size: 15px;
-	font-weight: 600;
-	color: inherit;
-}
-
-.aegis-modals-chooser-close {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 32px;
-	height: 32px;
-	padding: 0;
-	border: 0;
-	border-radius: 4px;
-	background: transparent;
-	color: var(--aegis-lede-fg, #c3c4c7);
-	cursor: pointer;
-}
-
-.aegis-modals-chooser-close:hover,
-.aegis-modals-chooser-close:focus {
-	color: #fff;
-	background: rgba(255, 255, 255, 0.08);
-}
-
-.aegis-modals-chooser-close .dashicons {
-	width: 20px;
-	height: 20px;
-	font-size: 20px;
-}
-
-.aegis-modals-chooser-body {
-	padding: 20px 24px 24px;
-	overflow: auto;
-}
-
-.aegis-modals-chooser-intro {
-	margin: 0 0 16px;
-	color: var(--aegis-text-muted, #707070);
-}
-
-.aegis-modals-starters {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-	gap: 12px;
-}
-
-.aegis-modals-starter {
-	text-decoration: none;
-	color: inherit;
-	margin: 0;
-}
-
-.aegis-modals-starter h3 {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	flex-wrap: wrap;
+.aegis-modals-table th:nth-child(2),
+.aegis-modals-table td.aegis-modals-location {
+	min-width: 220px;
+	text-align: left;
+	white-space: normal;
 }
 
 .aegis-modals-placement {
@@ -133,51 +41,113 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
+	max-width: 100%;
 	padding: 0;
 	border: 0;
 	background: none;
-	cursor: pointer;
-	font-size: 11px;
+	color: var(--aegis-ui-text-secondary);
+	font-size: var(--aegis-ui-font-sm);
 	line-height: 1.4;
-	color: var(--aegis-text-muted, #707070);
-	max-width: 100%;
 	text-align: left;
+	cursor: pointer;
 }
 
 .aegis-modals-copy-kind {
 	flex-shrink: 0;
 	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 0.02em;
 }
 
 .aegis-modals-copy code {
-	font-size: inherit;
-	background: none;
 	padding: 0;
+	background: none;
 	color: inherit;
+	font-size: inherit;
 	word-break: break-all;
 }
 
 .aegis-modals-copy .dashicons {
-	font-size: 14px;
+	flex-shrink: 0;
 	width: 14px;
 	height: 14px;
-	flex-shrink: 0;
+	font-size: 14px;
 }
 
 .aegis-modals-copy:hover,
 .aegis-modals-copy:focus-visible {
-	color: var(--aegis-text, #1e1e1e);
+	color: var(--aegis-text);
 }
 
 .aegis-modals-copy.is-copied {
-	color: var(--aegis-accent, #3858e9);
+	color: var(--aegis-accent);
 }
 
-.aegis-modals-meta {
-	display: block;
-	margin-top: 2px;
-	font-size: 12px;
-	color: var(--aegis-text-muted, #707070);
+/* Add modal chooser */
+
+.aegis-modals-chooser {
+	width: min(960px, calc(100vw - 32px));
+	max-width: calc(100vw - 32px);
+	max-height: calc(100vh - 64px);
+	margin: auto;
+	padding: 0;
+	border: 1px solid var(--aegis-border);
+	border-radius: var(--aegis-ui-radius-card);
+	background: var(--aegis-surface);
+	color: var(--aegis-text);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.aegis-modals-chooser[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+.aegis-modals-chooser::backdrop {
+	background: rgba(0, 0, 0, 0.45);
+}
+
+.aegis-modals-chooser > .aegis-ui-card-body {
+	overflow-y: auto;
+}
+
+.aegis-modals-starters {
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.aegis-modals-starters > li {
+	display: flex;
+}
+
+.aegis-modals-starter {
+	flex: 1;
+	color: inherit;
+	text-decoration: none;
+	transition: border-color 0.15s ease;
+}
+
+.aegis-modals-starter:hover,
+.aegis-modals-starter:focus-visible {
+	border-color: var(--aegis-accent);
+	color: inherit;
+}
+
+.aegis-modals-starter:focus-visible {
+	outline: 2px solid var(--aegis-accent);
+	outline-offset: 1px;
+}
+
+.aegis-modals-starter strong {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.aegis-modals-starter.is-locked .aegis-ui-icon {
+	opacity: 0.5;
+}
+
+.aegis-modals-starter.is-unavailable {
+	opacity: 0.55;
+	cursor: not-allowed;
+	pointer-events: none;
 }

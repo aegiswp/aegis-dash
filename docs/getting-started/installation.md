@@ -18,20 +18,24 @@ The plugin is a companion to the theme — it will show an admin notice and refu
 
 ## Installation Methods
 
-The plugin is distributed through [GitHub releases](https://github.com/aegiswp/plugin/releases), not WordPress.org. Version 1.0.0 is released on October 19, 2026, alongside Aegis theme 1.0.1. Each release has an `aegis.zip` asset that contains the ready-to-install `aegis` plugin folder.
+The plugin is distributed as a release package, not through WordPress.org. The current version is 1.0.2 (October 24, 2026), released alongside Aegis theme 1.0.2. Each release has an `aegis.zip` asset that contains the ready-to-install `aegis` plugin folder.
 
 ### From the Theme's Companion Notice
 
 When the Aegis theme is active and the plugin is not, the theme shows a notice on **Appearance → Themes**:
 
-1. Click **Install Aegis Plugin**. WordPress downloads `aegis.zip` from the latest GitHub release and installs it.
+![The notice from the Aegis theme recommending the companion plugin, with the Activate Aegis Plugin button (Install and Activate when the plugin is not installed yet). Numbered callouts: 1 Installs and activates the free Aegis plugin.](../screenshots/companion-notice.png)
+
+*Install the plugin straight from the theme's notice.*
+
+1. Click **Install Aegis Plugin**. WordPress downloads `aegis.zip` from the latest release and installs it.
 2. Click **Activate Aegis Plugin**.
 
 If the plugin is already installed but inactive, the notice offers **Activate Aegis Plugin** directly. The notice also links to the releases page as a manual fallback.
 
 ### WordPress Admin Upload
 
-1. Download `aegis.zip` from the latest [GitHub release](https://github.com/aegiswp/plugin/releases/latest). Use the `aegis.zip` asset, not GitHub's "Source code" archives, which unpack to a different folder name.
+1. Download `aegis.zip` from the latest release. Use the `aegis.zip` package, not a source code archive, which unpacks to a different folder name.
 2. Log in to WordPress admin.
 3. Navigate to **Plugins → Add New → Upload Plugin**.
 4. Choose `aegis.zip` and click **Install Now**.
@@ -44,9 +48,9 @@ If the plugin is already installed but inactive, the notice offers **Activate Ae
 
 ## Updates
 
-The plugin updates through the normal WordPress update screens (**Dashboard → Updates** and **Plugins**), including automatic updates if you enable them. The `Update URI` header (`https://github.com/aegiswp/plugin`) stops WordPress.org from offering updates for the `aegis` slug, and `Aegis\Plugin\Admin\GitHubUpdater` supplies them instead:
+The plugin updates through the normal WordPress update screens (**Dashboard → Updates** and **Plugins**), including automatic updates if you enable them. The plugin's `Update URI` header stops WordPress.org from offering updates for the `aegis` slug, and the plugin's own updater supplies them instead:
 
-- It checks the latest GitHub release, skipping drafts and prereleases, and caches the result for 6 hours (30 minutes after a failed request). **Check again** on **Dashboard → Updates** skips the cache.
+- It checks the latest release, skipping drafts and prereleases, and caches the result for 6 hours (30 minutes after a failed request). **Check again** on **Dashboard → Updates** skips the cache.
 - It offers an update only when the release tag is a newer version and the release has an `aegis.zip` asset.
 - **View details** shows the release name, notes, and date.
 - The cache is cleared after any update.
@@ -65,6 +69,10 @@ add_filter( 'aegis_plugin_update_repository', static function (): string {
 
 All features are **off by default** on a fresh install. Enable only what you need:
 
+![The Getting Started panel on Aegis → Dashboard, with the Dismiss link.](../screenshots/dashboard-getting-started.png)
+
+*Activation takes you to the Aegis dashboard.*
+
 1. Open **Aegis → Dashboard** in the admin menu.
 2. Enable block features at **Aegis → Blocks**.
 3. Enable integrations at **Aegis → Integrations** (forums under **Community → bbPress**; SEO plugins under **SEO**; bylines under **Content → Co-Authors Plus**).
@@ -78,4 +86,4 @@ Existing sites keep previously implicit-on features enabled. Uninstall does not 
 - [Theme Installation](../../../../themes/aegis/docs/getting-started/installation.md)
 - [Pro Installation](../../../aegis-pro/docs/getting-started/installation.md)
 
-For contributors: [CONTRIBUTING.md](../../CONTRIBUTING.md) · [Building Assets](../development/building-assets.md) · [.github/WORKFLOWS.md](../../.github/WORKFLOWS.md).
+For contributors: [Building Assets](../development/building-assets.md).

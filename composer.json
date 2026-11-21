@@ -1,13 +1,13 @@
 {
-	"name": "aegiswp/plugin",
+	"name": "aegiswp/aegis-dash",
 	"version": "1.0.0",
 	"description": "Aegis — companion WordPress plugin for the Aegis block theme",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
-	"homepage": "https://github.com/aegiswp/plugin",
+	"homepage": "https://github.com/aegiswp/aegis-dash",
 	"support": {
-		"issues": "https://github.com/aegiswp/plugin/issues",
-		"source": "https://github.com/aegiswp/plugin"
+		"issues": "https://github.com/aegiswp/aegis-dash/issues",
+		"source": "https://github.com/aegiswp/aegis-dash"
 	},
 	"keywords": [
 		"wordpress",

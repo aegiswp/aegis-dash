@@ -6,9 +6,13 @@ Sidebar and section headers use brand SVG marks (BunnyCDN, Google Maps, GA4, GTM
 
 ## Sections
 
+![Aegis → Connectors with the sidebar listing BunnyCDN, Google Maps, Google Analytics, Tag Manager, Clarity, Plausible, Fathom, Matomo, Meta Pixel, and Privacy.](../screenshots/connectors.png)
+
+*Aegis → Connectors and its sections.*
+
 | Section | Anchor | Purpose |
 |---------|--------|---------|
-| BunnyCDN | `#bunnycdn` | Stream hosting, CDN credentials, and Pro video extras |
+| BunnyCDN | `#bunnycdn` | Stream hosting, CDN credentials, and Pro video extras. Appears when the Aegis Video add-on is active. |
 | Google Maps | `#maps` | Browser and server API keys for the Map block |
 | Google Analytics | `#ga4` | GA4 measurement ID, IP anonymization |
 | Tag Manager | `#gtm` | GTM container ID, Data Layer (Pro) |
@@ -21,11 +25,15 @@ Sidebar and section headers use brand SVG marks (BunnyCDN, Google Maps, GA4, GTM
 
 Option keys are unchanged: `aegis_integrations` (toggles), `aegis_bunnycdn`, `aegis_google_maps`, `aegis_analytics`.
 
-Export and import on this screen use the global settings bundle (including `analytics`). **Reset Defaults** uses the `connectors` group: it turns off BunnyCDN / Google Maps toggles (and BunnyCDN extras), clears `aegis_bunnycdn` and `aegis_google_maps` credentials, clears `aegis_analytics`, and removes locally proxied analytics scripts. Other Integrations dashboard toggles and `aegis_pattern_control` are left unchanged.
+Export and import on this screen use the global settings bundle (including `analytics`). **Tools → Reset defaults** uses the `connectors` group: it turns off BunnyCDN / Google Maps toggles (and BunnyCDN extras), clears `aegis_bunnycdn` and `aegis_google_maps` credentials, clears `aegis_analytics`, and removes locally proxied analytics scripts. Other Integrations dashboard toggles and `aegis_pattern_control` are left unchanged.
 
 ## BunnyCDN
 
-The parent **BunnyCDN** toggle is available in the free plugin. API fields and Pro extras require **Aegis Pro**. Helper: `Integrations\BunnyCDN` (`is_plugin_active()`, `is_enabled()`, `is_extra_enabled()`). Theme Stream player CSS loads when the parent toggle is on.
+The BunnyCDN section is drawn by the **Aegis Video** add-on (hooks `aegis_connectors_nav_items` and `aegis_connectors_sections`). The settings are still stored by this plugin in the options below, where Aegis Pro reads them. Without Aegis Video the section is not shown, the BunnyCDN keys read as off, and the screen opens on the first remaining connector. The parent **BunnyCDN** toggle needs only Aegis Video; API fields and Pro extras require **Aegis Pro**. Helper: `Integrations\BunnyCDN` (`is_plugin_active()`, `is_enabled()`, `is_extra_enabled()`). Theme Stream player CSS loads when the parent toggle is on.
+
+![The BunnyCDN section of Aegis → Connectors with the parent toggle, the API fields, and the Pro extras listed below.](../screenshots/connectors-bunnycdn.png)
+
+*BunnyCDN settings.*
 
 ### Pro extras (parent-gated)
 
@@ -105,6 +113,10 @@ Footer **Save Settings** on Connectors posts provider fields via `aegis_save_ana
 ### Privacy and Consent Mode
 
 All of these live on the **Privacy** tab (`#privacy`), not on the GA4 or Tag Manager tabs:
+
+![The Privacy section of Aegis → Connectors with Require Consent, Do Not Track, Global Privacy Control, and Consent Mode v2 options.](../screenshots/connectors-privacy.png)
+
+*Privacy options for analytics.*
 
 | Setting | Behavior |
 |---------|----------|

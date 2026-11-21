@@ -16,6 +16,10 @@ Shop, cart, checkout, product, and header patterns that contain `wp:woocommerce/
 
 The theme provides `page-checkout-multi-step.html` template with:
 
+![The WooCommerce multi-step checkout with Shipping, Payment, and Review step indicators, the current step's fields, and the order summary. Numbered callouts: 1 Step indicators: Shipping, Payment, and Review; 2 Fields for the current step; 3 Order summary.](../screenshots/checkout.png)
+
+*The multi-step checkout.*
+
 - Shipping, Payment, and Review steps
 - Progress indicator
 - Form validation per step

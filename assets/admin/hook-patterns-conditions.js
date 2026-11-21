@@ -43,14 +43,14 @@
 	}
 
 	function timezoneSelectOptions( current ) {
-		var opts = [ { value: '', label: __( 'Site timezone', 'aegis' ) } ].concat( timezones );
+		var opts = [ { value: '', label: __( 'Site timezone', 'aegis-dash' ) } ].concat( timezones );
 		var value = String( current || '' );
 		if ( value !== '' && ! isListedTimezone( value ) ) {
 			opts.splice( 1, 0, {
 				value: value,
 				label: sprintf(
 					/* translators: %s: saved timezone string that is not IANA */
-					__( '%s (invalid, using site timezone)', 'aegis' ),
+					__( '%s (invalid, using site timezone)', 'aegis-dash' ),
 					value
 				),
 			} );
@@ -59,9 +59,9 @@
 	}
 
 	function timezoneHelp( current ) {
-		var base = __( 'Applies to Date & Time, daily range, and weekdays. Leave empty to use the site timezone.', 'aegis' );
+		var base = __( 'Applies to Date & Time, daily range, and weekdays. Leave empty to use the site timezone.', 'aegis-dash' );
 		if ( String( current || '' ) !== '' && ! isListedTimezone( current ) ) {
-			return base + ' ' + __( 'The saved value is not an IANA timezone, so the site timezone is used.', 'aegis' );
+			return base + ' ' + __( 'The saved value is not an IANA timezone, so the site timezone is used.', 'aegis-dash' );
 		}
 		return base;
 	}
@@ -392,9 +392,9 @@
 		parent.appendChild(
 			el( 'div', { className: 'aegis-cond-field aegis-dt-picker' }, [
 				el( 'label', null, label ),
-				el( 'div', { className: 'aegis-dt-label' }, __( 'Time', 'aegis' ) ),
+				el( 'div', { className: 'aegis-dt-label' }, __( 'Time', 'aegis-dash' ) ),
 				timeRow,
-				el( 'div', { className: 'aegis-dt-label' }, __( 'Date', 'aegis' ) ),
+				el( 'div', { className: 'aegis-dt-label' }, __( 'Date', 'aegis-dash' ) ),
 				dateRow,
 			] )
 		);
@@ -534,8 +534,8 @@
 	];
 
 	var isIsNotOperators = [
-		{ value: 'is', label: __( 'Is', 'aegis' ) },
-		{ value: 'isNot', label: __( 'Is Not', 'aegis' ) },
+		{ value: 'is', label: __( 'Is', 'aegis-dash' ) },
+		{ value: 'isNot', label: __( 'Is Not', 'aegis-dash' ) },
 	];
 
 	// -------------------------------------------------------------------------
@@ -558,69 +558,69 @@
 
 	// --- User Status ---
 	if ( isEnabled( 'user', 'user_status' ) ) {
-	container.appendChild( buildSection( 'user-status', __( 'User Status', 'aegis' ), function ( body ) {
-		addSelect( body, __( 'Show to', 'aegis' ), 'userStatus', [
-			{ value: '', label: __( 'All Users', 'aegis' ) },
-			{ value: 'logged-in', label: __( 'Logged In Only', 'aegis' ) },
-			{ value: 'logged-out', label: __( 'Logged Out Only', 'aegis' ) },
+	container.appendChild( buildSection( 'user-status', __( 'User Status', 'aegis-dash' ), function ( body ) {
+		addSelect( body, __( 'Show to', 'aegis-dash' ), 'userStatus', [
+			{ value: '', label: __( 'All Users', 'aegis-dash' ) },
+			{ value: 'logged-in', label: __( 'Logged In Only', 'aegis-dash' ) },
+			{ value: 'logged-out', label: __( 'Logged Out Only', 'aegis-dash' ) },
 		] );
 	}, { keys: [ 'userStatus' ] } ) );
 	}
 
 	// --- User Role ---
 	if ( isEnabled( 'user', 'user_role' ) ) {
-	container.appendChild( buildSection( 'user-role', __( 'User Role', 'aegis' ), function ( body ) {
-		var roleOpts = [ { value: '', label: __( 'Any Role', 'aegis' ) } ].concat( roles );
+	container.appendChild( buildSection( 'user-role', __( 'User Role', 'aegis-dash' ), function ( body ) {
+		var roleOpts = [ { value: '', label: __( 'Any Role', 'aegis-dash' ) } ].concat( roles );
 		buildRuleList( body, 'userRoleRules', 'userRoleLogic', 'userRoleRelation', [
-			{ key: 'role', type: 'select', label: __( 'Role', 'aegis' ), options: roleOpts },
-			{ key: 'operator', type: 'select', label: __( 'Operator', 'aegis' ), options: isIsNotOperators },
+			{ key: 'role', type: 'select', label: __( 'Role', 'aegis-dash' ), options: roleOpts },
+			{ key: 'operator', type: 'select', label: __( 'Operator', 'aegis-dash' ), options: isIsNotOperators },
 		], { role: '', operator: 'is' } );
 	}, { keys: [ 'userRoleRules' ] } ) );
 	}
 
 	// --- User Capability ---
 	if ( isEnabled( 'user', 'user_capability' ) ) {
-	container.appendChild( buildSection( 'user-capability', __( 'User Capability', 'aegis' ), function ( body ) {
-		body.appendChild( el( 'p', { className: 'description' }, __( 'Use a primitive capability slug such as edit_posts. Object caps like edit_post need a post ID and will not match.', 'aegis' ) ) );
+	container.appendChild( buildSection( 'user-capability', __( 'User Capability', 'aegis-dash' ), function ( body ) {
+		body.appendChild( el( 'p', { className: 'description' }, __( 'Use a primitive capability slug such as edit_posts. Object caps like edit_post need a post ID and will not match.', 'aegis-dash' ) ) );
 		buildRuleList( body, 'userCapabilityRules', 'userCapabilityLogic', 'userCapabilityRelation', [
-			{ key: 'capability', type: 'text', label: __( 'Capability', 'aegis' ), placeholder: 'edit_posts', normalize: 'capability' },
-			{ key: 'operator', type: 'select', label: __( 'Operator', 'aegis' ), options: isIsNotOperators },
+			{ key: 'capability', type: 'text', label: __( 'Capability', 'aegis-dash' ), placeholder: 'edit_posts', normalize: 'capability' },
+			{ key: 'operator', type: 'select', label: __( 'Operator', 'aegis-dash' ), options: isIsNotOperators },
 		], { capability: '', operator: 'is' } );
 	}, { keys: [ 'userCapabilityRules' ] } ) );
 	}
 
 	// --- Schedule ---
 	if ( isEnabled( 'schedule', 'date_time' ) || isEnabled( 'schedule', 'time_range' ) || isEnabled( 'schedule', 'timezone' ) ) {
-	container.appendChild( buildSection( 'schedule', __( 'Date & Time', 'aegis' ), function ( body ) {
+	container.appendChild( buildSection( 'schedule', __( 'Date & Time', 'aegis-dash' ), function ( body ) {
 		if ( isEnabled( 'schedule', 'date_time' ) ) {
 			body.appendChild( el( 'p', { className: 'description' }, isEnabled( 'schedule', 'timezone' )
-				? __( 'Interpreted in the schedule timezone, or the site timezone if Timezone is empty.', 'aegis' )
-				: __( 'Interpreted in the site timezone.', 'aegis' ) ) );
-			addDateTimePicker( body, __( 'Start', 'aegis' ), 'scheduleStart' );
-			addDateTimePicker( body, __( 'End', 'aegis' ), 'scheduleEnd' );
+				? __( 'Interpreted in the schedule timezone, or the site timezone if Timezone is empty.', 'aegis-dash' )
+				: __( 'Interpreted in the site timezone.', 'aegis-dash' ) ) );
+			addDateTimePicker( body, __( 'Start', 'aegis-dash' ), 'scheduleStart' );
+			addDateTimePicker( body, __( 'End', 'aegis-dash' ), 'scheduleEnd' );
 		}
 		if ( isEnabled( 'schedule', 'time_range' ) ) {
-			body.appendChild( el( 'p', { className: 'description' }, __( 'If end is before start, the window wraps overnight.', 'aegis' ) ) );
-			addInput( body, __( 'Daily Start Time', 'aegis' ), 'scheduleTimeStart', 'time' );
-			addInput( body, __( 'Daily End Time', 'aegis' ), 'scheduleTimeEnd', 'time' );
+			body.appendChild( el( 'p', { className: 'description' }, __( 'If end is before start, the window wraps overnight.', 'aegis-dash' ) ) );
+			addInput( body, __( 'Daily Start Time', 'aegis-dash' ), 'scheduleTimeStart', 'time' );
+			addInput( body, __( 'Daily End Time', 'aegis-dash' ), 'scheduleTimeEnd', 'time' );
 		}
 		if ( isEnabled( 'schedule', 'timezone' ) ) {
-			addSelect( body, __( 'Timezone', 'aegis' ), 'scheduleTimezone', timezoneSelectOptions( get( 'scheduleTimezone', '' ) ), '' );
+			addSelect( body, __( 'Timezone', 'aegis-dash' ), 'scheduleTimezone', timezoneSelectOptions( get( 'scheduleTimezone', '' ) ), '' );
 			body.appendChild( el( 'p', { className: 'description' }, timezoneHelp( get( 'scheduleTimezone', '' ) ) ) );
 		}
 	}, { keys: [ 'scheduleStart', 'scheduleEnd', 'scheduleTimeStart', 'scheduleTimeEnd', 'scheduleTimezone' ] } ) );
 	}
 
 	if ( isEnabled( 'schedule', 'days_of_week' ) ) {
-	container.appendChild( buildSection( 'weekdays', __( 'Days of Week', 'aegis' ), function ( body ) {
+	container.appendChild( buildSection( 'weekdays', __( 'Days of Week', 'aegis-dash' ), function ( body ) {
 		var weekdayOptions = [
-			{ value: 0, label: __( 'Sunday', 'aegis' ) },
-			{ value: 1, label: __( 'Monday', 'aegis' ) },
-			{ value: 2, label: __( 'Tuesday', 'aegis' ) },
-			{ value: 3, label: __( 'Wednesday', 'aegis' ) },
-			{ value: 4, label: __( 'Thursday', 'aegis' ) },
-			{ value: 5, label: __( 'Friday', 'aegis' ) },
-			{ value: 6, label: __( 'Saturday', 'aegis' ) },
+			{ value: 0, label: __( 'Sunday', 'aegis-dash' ) },
+			{ value: 1, label: __( 'Monday', 'aegis-dash' ) },
+			{ value: 2, label: __( 'Tuesday', 'aegis-dash' ) },
+			{ value: 3, label: __( 'Wednesday', 'aegis-dash' ) },
+			{ value: 4, label: __( 'Thursday', 'aegis-dash' ) },
+			{ value: 5, label: __( 'Friday', 'aegis-dash' ) },
+			{ value: 6, label: __( 'Saturday', 'aegis-dash' ) },
 		];
 		var selected = ( get( 'scheduleDays', [] ) || [] ).map( Number );
 		weekdayOptions.forEach( function ( day ) {
@@ -719,7 +719,7 @@
 				{ value: 'dark', label: 'Dark' },
 				{ value: 'light', label: 'Light' },
 			] );
-			body.appendChild( el( 'p', { className: 'description' }, __( 'Hides the pattern when the Aegis dark/light toggle or the site default matches that scheme.', 'aegis' ) ) );
+			body.appendChild( el( 'p', { className: 'description' }, __( 'Hides the pattern when the Aegis dark/light toggle or the site default matches that scheme.', 'aegis-dash' ) ) );
 		}
 		if ( isEnabled( 'accessibility', 'high_contrast' ) ) {
 			addCheckbox( body, 'Hide when high contrast preferred', 'highContrast' );
@@ -757,22 +757,22 @@
 
 	// --- ACF Field ---
 	if ( isEnabled( 'pro_conditions', 'acf_field' ) ) {
-	container.appendChild( buildSection( 'acf-field', __( 'ACF Field', 'aegis' ), function ( body ) {
+	container.appendChild( buildSection( 'acf-field', __( 'ACF Field', 'aegis-dash' ), function ( body ) {
 		buildRuleList( body, 'acfRules', 'acfLogic', 'acfRelation', [
-			{ key: 'field', type: 'text', label: __( 'Field Name', 'aegis' ), placeholder: 'field_name' },
-			{ key: 'operator', type: 'select', label: __( 'Operator', 'aegis' ), options: extendedOperators },
-			{ key: 'value', type: 'text', label: __( 'Value', 'aegis' ), placeholder: 'value' },
+			{ key: 'field', type: 'text', label: __( 'Field Name', 'aegis-dash' ), placeholder: 'field_name' },
+			{ key: 'operator', type: 'select', label: __( 'Operator', 'aegis-dash' ), options: extendedOperators },
+			{ key: 'value', type: 'text', label: __( 'Value', 'aegis-dash' ), placeholder: 'value' },
 		], { field: '', operator: 'is', value: '' } );
 	}, { keys: [ 'acfRules' ] } ) );
 	}
 
 	// --- MetaBox Field ---
 	if ( isEnabled( 'pro_conditions', 'metabox_field' ) ) {
-	container.appendChild( buildSection( 'metabox-field', __( 'Meta Box Field', 'aegis' ), function ( body ) {
+	container.appendChild( buildSection( 'metabox-field', __( 'Meta Box Field', 'aegis-dash' ), function ( body ) {
 		buildRuleList( body, 'metaboxRules', 'metaboxLogic', 'metaboxRelation', [
-			{ key: 'field', type: 'text', label: __( 'Field ID', 'aegis' ), placeholder: 'field_id' },
-			{ key: 'operator', type: 'select', label: __( 'Operator', 'aegis' ), options: extendedOperators },
-			{ key: 'value', type: 'text', label: __( 'Value', 'aegis' ), placeholder: 'value' },
+			{ key: 'field', type: 'text', label: __( 'Field ID', 'aegis-dash' ), placeholder: 'field_id' },
+			{ key: 'operator', type: 'select', label: __( 'Operator', 'aegis-dash' ), options: extendedOperators },
+			{ key: 'value', type: 'text', label: __( 'Value', 'aegis-dash' ), placeholder: 'value' },
 		], { field: '', operator: 'is', value: '' } );
 	}, { keys: [ 'metaboxRules' ] } ) );
 	}

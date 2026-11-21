@@ -42,6 +42,9 @@ coverage.xml
 *.backup
 
 # Local packaging output
-/aegis/
-/aegis.zip
-/aegis.zip.sha256
+/aegis-dash/
+/aegis-dash.zip
+/aegis-dash.zip.sha256
+
+# Documentation stays on disk only, never in the repository
+/docs/

@@ -15,8 +15,9 @@
 
 	$( document ).ready( function () {
 		initTopBarResources();
-		initSpaNavigation();
+		initNavigationHelpers();
 		initDismissGettingStarted();
+		initCopySystemReport();
 		bindPageUi();
 		initAjaxSave();
 		initBulkActions();
@@ -35,10 +36,7 @@
 				'.aegis-top-bar-resources'
 			);
 
-			if (
-				resources &&
-				! resources.contains( event.target )
-			) {
+			if ( resources && ! resources.contains( event.target ) ) {
 				resources.removeAttribute( 'open' );
 			}
 		} );
@@ -53,6 +51,52 @@
 					resources.removeAttribute( 'open' );
 				}
 			}
+		} );
+	}
+
+	/**
+	 * Copy the dashboard System card as plain text, one "Label: value" line per row.
+	 */
+	function initCopySystemReport() {
+		$( document ).on( 'click', '.aegis-dashboard-copy-report', function () {
+			const button = this;
+
+			if ( ! window.navigator.clipboard ) {
+				showNotice( button.dataset.failed, 'error' );
+				return;
+			}
+
+			const card = button.closest( '.aegis-ui-card' );
+			const body = card.querySelector( '.aegis-ui-card-body' );
+			const lines = [ body.dataset.reportTitle || 'Aegis system report', '' ];
+
+			card.querySelectorAll( '[data-system-section]' ).forEach(
+				function ( list ) {
+					const title = list.dataset.systemSection;
+
+					if ( title ) {
+						lines.push( '', '### ' + title );
+					}
+
+					list.querySelectorAll( 'li' ).forEach( function ( row ) {
+						const cells = row.children;
+						lines.push(
+							cells[ 0 ].textContent.trim() +
+								': ' +
+								cells[ 1 ].textContent.trim()
+						);
+					} );
+				}
+			);
+
+			window.navigator.clipboard
+				.writeText( lines.join( '\n' ) )
+				.then( function () {
+					showNotice( button.dataset.copied, 'success' );
+				} )
+				.catch( function () {
+					showNotice( button.dataset.failed, 'error' );
+				} );
 		} );
 	}
 
@@ -98,9 +142,30 @@
 					} )
 					.then( function ( json ) {
 						if ( json && json.success ) {
+							const $frame = $section.closest( '[data-ui-tabs]' );
+
 							$section.slideUp( 160, function () {
 								$section.remove();
 							} );
+							// The dashboard's Getting started tab goes with it.
+							$frame
+								.find( '.aegis-dashboard-start-tab' )
+								.remove();
+
+							if (
+								$frame.length &&
+								$frame.attr( 'data-ui-tabs' ) === 'start' &&
+								window.aegisUI
+							) {
+								window.aegisUI.showTab(
+									$frame[ 0 ],
+									'overview'
+								);
+								window.aegisUI.writeTab(
+									'overview',
+									'overview'
+								);
+							}
 							return;
 						}
 
@@ -136,15 +201,20 @@
 	function labelToggleSwitches() {
 		let count = 0;
 
-		$( '.aegis-toggle input[type="checkbox"]' ).each( function () {
-			if ( this.getAttribute( 'aria-label' ) || this.getAttribute( 'aria-labelledby' ) ) {
+		$( '.aegis-ui-switch input[type="checkbox"]' ).each( function () {
+			if (
+				this.getAttribute( 'aria-label' ) ||
+				this.getAttribute( 'aria-labelledby' )
+			) {
 				return;
 			}
 
 			const $card = $( this ).closest(
-				'.aegis-toggle-card, .aegis-settings-card, .aegis-card, tr, li, .aegis-analytics-card'
+				'.aegis-ui-setting, .aegis-ui-card, tr, li'
 			);
-			const heading = $card.find( 'h2, h3, h4, strong, .aegis-toggle-label' ).get( 0 );
+			const heading = $card
+				.find( 'h2, h3, h4, strong, .aegis-toggle-label' )
+				.get( 0 );
 
 			if ( ! heading ) {
 				return;
@@ -318,7 +388,9 @@
 
 		if ( page === 'aegis-performance' && hash === 'blocks' ) {
 			window.location.replace(
-				window.location.pathname + window.location.search + '#core-blocks'
+				window.location.pathname +
+					window.location.search +
+					'#core-blocks'
 			);
 			return true;
 		}
@@ -384,335 +456,17 @@
 	}
 
 	/**
-	 * In-admin navigation between Aegis screens (no full wp-admin reload).
+	 * Navigation helpers for Aegis and add-on scripts. Aegis screens load like any
+	 * other wp-admin screen, so both are plain page loads.
 	 */
-	function initSpaNavigation() {
-		if ( ! document.body.classList.contains( 'aegis-plugin-admin' ) ) {
-			return;
-		}
-
-		history.replaceState( { aegisSpa: true }, '', window.location.href );
-
-		document.addEventListener(
-			'click',
-			function ( event ) {
-				if ( event.defaultPrevented || event.button !== 0 ) {
-					return;
-				}
-
-				if (
-					event.metaKey ||
-					event.ctrlKey ||
-					event.shiftKey ||
-					event.altKey
-				) {
-					return;
-				}
-
-				const anchor = event.target.closest( 'a' );
-
-				if ( ! anchor || ! anchor.href ) {
-					return;
-				}
-
-				if (
-					anchor.target &&
-					anchor.target !== '_self' &&
-					anchor.target !== ''
-				) {
-					return;
-				}
-
-				if ( anchor.hasAttribute( 'download' ) ) {
-					return;
-				}
-
-				if ( ! isAegisSpaUrl( anchor.href ) ) {
-					return;
-				}
-
-				const dest = new URL( anchor.href, window.location.href );
-				const curr = new URL( window.location.href );
-
-				if (
-					dest.pathname === curr.pathname &&
-					dest.search === curr.search &&
-					dest.hash !== curr.hash
-				) {
-					return;
-				}
-
-				event.preventDefault();
-				navigateAegisAdmin(
-					dest.href,
-					dest.pathname !== curr.pathname ||
-						dest.search !== curr.search
-				);
-			}
-		);
-
-		document.addEventListener(
-			'submit',
-			function ( event ) {
-				const form = event.target;
-
-				if ( ! ( form instanceof window.HTMLFormElement ) ) {
-					return;
-				}
-
-				if ( ( form.getAttribute( 'method' ) || 'get' ).toLowerCase() !== 'get' ) {
-					return;
-				}
-
-				const dest = new window.URL(
-					form.getAttribute( 'action' ) || window.location.href,
-					window.location.href
-				);
-
-				new window.FormData( form ).forEach( function ( value, key ) {
-					if ( typeof value === 'string' ) {
-						dest.searchParams.set( key, value );
-					}
-				} );
-
-				if ( ! isAegisSpaUrl( dest.href ) ) {
-					return;
-				}
-
-				event.preventDefault();
-				navigateAegisAdmin( dest.href, true );
-			}
-		);
-
-		window.addEventListener( 'popstate', function () {
-			if ( ! isAegisSpaUrl( window.location.href ) ) {
-				window.location.reload();
-				return;
-			}
-
-			navigateAegisAdmin( window.location.href, false );
-		} );
-
+	function initNavigationHelpers() {
 		window.aegisNavigateAdmin = function ( href ) {
-			if ( ! isAegisSpaUrl( href ) ) {
-				window.location.href = href;
-				return;
-			}
-
-			navigateAegisAdmin( href, true );
+			window.location.href = href;
 		};
 
-		window.aegisReloadAdmin = reloadAegisAdminPage;
-	}
-
-	/**
-	 * @param {string} href Absolute or relative URL.
-	 * @return {boolean} Whether the URL is an Aegis admin screen we can swap in place.
-	 */
-	function isAegisSpaUrl( href ) {
-		let url;
-
-		try {
-			url = new URL( href, window.location.href );
-		} catch {
-			return false;
-		}
-
-		if ( url.origin !== window.location.origin ) {
-			return false;
-		}
-
-		const path = url.pathname.replace( /\/+$/, '' );
-
-		if (
-			! path.endsWith( 'admin.php' ) &&
-			! path.endsWith( '/wp-admin' )
-		) {
-			return false;
-		}
-
-		const page = url.searchParams.get( 'page' ) || '';
-
-		if ( ! page.startsWith( 'aegis-' ) ) {
-			return false;
-		}
-
-		if ( url.searchParams.has( 'edit' ) ) {
-			return false;
-		}
-
-		return true;
-	}
-
-	let spaController = null;
-
-	/**
-	 * Reload the current Aegis screen via AJAX (no full wp-admin load).
-	 */
-	function reloadAegisAdminPage() {
-		navigateAegisAdmin( window.location.href, false );
-	}
-
-	/**
-	 * @param {string}  href Destination admin URL.
-	 * @param {boolean} push Whether to push a history entry.
-	 */
-	function navigateAegisAdmin( href, push ) {
-		if ( spaController ) {
-			spaController.abort();
-		}
-
-		spaController = new window.AbortController();
-		const request = spaController;
-		const shell = document.getElementById( 'wpcontent' );
-
-		if ( shell ) {
-			shell.classList.add( 'aegis-admin-navigating' );
-			shell.setAttribute( 'aria-busy', 'true' );
-		}
-
-		const body = new window.URLSearchParams();
-		body.set( 'action', 'aegis_load_admin_page' );
-		body.set( 'nonce', typeof aegisAdmin !== 'undefined' ? aegisAdmin.nonce : '' );
-		body.set( 'url', href );
-
-		const ajaxUrl =
-			typeof aegisAdmin !== 'undefined' && aegisAdmin.ajaxUrl
-				? aegisAdmin.ajaxUrl
-				: window.ajaxurl;
-
-		window
-			.fetch( ajaxUrl, {
-				method: 'POST',
-				credentials: 'same-origin',
-				signal: request.signal,
-				headers: {
-					Accept: 'application/json',
-					'Content-Type':
-						'application/x-www-form-urlencoded; charset=UTF-8',
-					'X-Requested-With': 'AegisAdmin',
-				},
-				body: body.toString(),
-			} )
-			.then( function ( response ) {
-				if ( ! response.ok ) {
-					throw new Error( 'navigate' );
-				}
-
-				return response.json();
-			} )
-			.then( function ( json ) {
-				if ( ! json || ! json.success || ! json.data || ! json.data.content ) {
-					throw new Error( 'navigate' );
-				}
-
-				applyAegisFragment( json.data, href, push );
-				bindPageUi();
-				window.scrollTo( 0, 0 );
-			} )
-			.catch( function ( error ) {
-				if ( error && error.name === 'AbortError' ) {
-					return;
-				}
-
-				window.location.href = href;
-			} )
-			.finally( function () {
-				if ( spaController !== request ) {
-					return;
-				}
-
-				if ( shell ) {
-					shell.classList.remove( 'aegis-admin-navigating' );
-					shell.removeAttribute( 'aria-busy' );
-				}
-			} );
-	}
-
-	/**
-	 * @param {Object}  data Fragment payload.
-	 * @param {string}  href Destination URL.
-	 * @param {boolean} push Whether to push history.
-	 */
-	function applyAegisFragment( data, href, push ) {
-		if ( data.topBar ) {
-			const currBar = document.querySelector( '.aegis-top-bar' );
-			const holder = document.createElement( 'div' );
-			holder.innerHTML = data.topBar;
-			const nextBar = holder.querySelector( '.aegis-top-bar' );
-
-			if ( currBar && nextBar ) {
-				currBar.replaceWith( nextBar );
-			}
-		}
-
-		const currBody = document.querySelector( '#wpbody-content' );
-
-		if ( currBody && data.content ) {
-			currBody.innerHTML = data.content;
-		}
-
-		if ( data.title ) {
-			document.title = data.title;
-		}
-
-		if ( push ) {
-			history.pushState( { aegisSpa: true }, '', href );
-		}
-
-		const page =
-			data.page ||
-			new URL( href, window.location.href ).searchParams.get( 'page' ) ||
-			'';
-		updateAegisAdminMenu( page );
-		document.dispatchEvent(
-			new window.CustomEvent( 'aegis-admin-page-ready', {
-				detail: { page, href },
-			} )
-		);
-	}
-
-	/**
-	 * @param {string} page Query page slug, e.g. aegis-blocks.
-	 */
-	function updateAegisAdminMenu( page ) {
-		const menu = document.querySelector(
-			'#adminmenu li.toplevel_page_aegis-dashboard'
-		);
-
-		if ( ! menu ) {
-			return;
-		}
-
-		menu.querySelectorAll( '.wp-submenu li' ).forEach( function ( item ) {
-			const link = item.querySelector( 'a' );
-
-			if ( ! link ) {
-				return;
-			}
-
-			let itemPage = '';
-
-			try {
-				itemPage =
-					new URL( link.href, window.location.href ).searchParams.get(
-						'page'
-					) || '';
-			} catch {
-				itemPage = '';
-			}
-
-			const current = itemPage === page;
-
-			item.classList.toggle( 'current', current );
-			link.classList.toggle( 'current', current );
-
-			if ( current ) {
-				link.setAttribute( 'aria-current', 'page' );
-			} else {
-				link.removeAttribute( 'aria-current' );
-			}
-		} );
+		window.aegisReloadAdmin = function () {
+			window.location.reload();
+		};
 	}
 
 	/**
@@ -722,19 +476,17 @@
 		// Handle main block toggle changes
 		$( document ).on(
 			'change',
-			'.aegis-blocks-form .aegis-toggle-main input[type="checkbox"]',
+			'.aegis-blocks-form input.aegis-block-main-toggle',
 			function () {
 				const $checkbox = $( this );
 				const name = $checkbox.attr( 'name' );
 				// Extract block key from name like "aegis_blocks[modal]"
-				const match = name.match( /aegis_blocks\[(\w+)\]/ );
+				const match = name && name.match( /aegis_blocks\[(\w+)\]/ );
 
 				if ( match ) {
 					const blockKey = match[ 1 ];
 					const $suboptions = $(
-						'.aegis-toggle-suboptions[data-parent="' +
-							blockKey +
-							'"]'
+						'.aegis-ui-nested[data-parent="' + blockKey + '"]'
 					);
 
 					if ( $checkbox.is( ':checked' ) ) {
@@ -751,10 +503,12 @@
 	 * Initialize sidebar navigation with ARIA support and keyboard nav.
 	 */
 	function initNavigation() {
-		const navItems = document.querySelectorAll( '.aegis-nav-item' );
-		// Only top-level integration panels — nested blocks (e.g. Analytics providers) must not use .aegis-settings-section.
+		const navItems = document.querySelectorAll(
+			'.aegis-ui-subnav-item[href^="#"]'
+		);
+		// Only top-level panels — nested blocks (e.g. Analytics providers) must not use .aegis-ui-section.
 		const sections = document.querySelectorAll(
-			'.aegis-settings-content > .aegis-settings-section'
+			'.aegis-ui-sections > .aegis-ui-section'
 		);
 
 		if ( ! navItems.length || ! sections.length ) {
@@ -774,11 +528,11 @@
 			item.setAttribute( 'aria-controls', targetId );
 			item.setAttribute(
 				'aria-selected',
-				item.classList.contains( 'active' ) ? 'true' : 'false'
+				item.classList.contains( 'is-active' ) ? 'true' : 'false'
 			);
 			item.setAttribute(
 				'tabindex',
-				item.classList.contains( 'active' ) ? '0' : '-1'
+				item.classList.contains( 'is-active' ) ? '0' : '-1'
 			);
 		} );
 
@@ -796,18 +550,18 @@
 			}
 
 			navItems.forEach( function ( nav ) {
-				nav.classList.remove( 'active' );
+				nav.classList.remove( 'is-active' );
 				nav.setAttribute( 'aria-selected', 'false' );
 				nav.setAttribute( 'tabindex', '-1' );
 			} );
-			item.classList.add( 'active' );
+			item.classList.add( 'is-active' );
 			item.setAttribute( 'aria-selected', 'true' );
 			item.setAttribute( 'tabindex', '0' );
 
 			sections.forEach( function ( section ) {
-				section.classList.remove( 'active' );
+				section.classList.remove( 'is-active' );
 			} );
-			targetSection.classList.add( 'active' );
+			targetSection.classList.add( 'is-active' );
 
 			window.history.pushState( null, null, '#' + targetId );
 		}
@@ -852,13 +606,21 @@
 			hash = normalizeIntegrationsHash( hash );
 		}
 
-		if ( hash ) {
-			const targetNav = document.querySelector(
-				'.aegis-nav-item[href="#' + hash + '"]'
-			);
-			if ( targetNav ) {
-				activateTab( targetNav );
-			}
+		const targetNav = hash
+			? document.querySelector(
+					'.aegis-ui-subnav-item[href="#' + hash + '"]'
+				)
+			: null;
+
+		if ( targetNav ) {
+			activateTab( targetNav );
+		} else if (
+			! document.querySelector(
+				'.aegis-ui-sections > .aegis-ui-section.is-active'
+			)
+		) {
+			// Sections drawn by add-ons may be missing (e.g. BunnyCDN without Aegis Video): open the first one.
+			activateTab( navItems[ 0 ] );
 		}
 
 		// Page tabs keyboard navigation
@@ -918,45 +680,48 @@
 			'submit',
 			'.aegis-settings-form:not(.aegis-integrations-form):not(.aegis-blocks-form):not(.aegis-general-settings-form):not(.aegis-performance-form)',
 			function ( e ) {
-			e.preventDefault();
+				e.preventDefault();
 
-			if ( typeof aegisAdmin === 'undefined' ) {
-				return;
+				if ( typeof aegisAdmin === 'undefined' ) {
+					return;
+				}
+
+				const $form = $( this );
+				const $submitBtn = $form.find( 'input[type="submit"]' );
+				const originalText = $submitBtn.val();
+				$submitBtn.val( aegisAdmin.saving ).prop( 'disabled', true );
+
+				const settings = collectConditionalSettings( $form );
+
+				$.ajax( {
+					url: aegisAdmin.ajaxUrl,
+					type: 'POST',
+					data: {
+						action: 'aegis_save_settings',
+						nonce: aegisAdmin.nonce,
+						settings,
+					},
+					success( response ) {
+						if ( response.success ) {
+							showNotice( aegisAdmin.saved, 'success' );
+						} else {
+							showNotice(
+								response.data.message || aegisAdmin.error,
+								'error'
+							);
+						}
+					},
+					error() {
+						showNotice( aegisAdmin.error, 'error' );
+					},
+					complete() {
+						$submitBtn
+							.val( originalText )
+							.prop( 'disabled', false );
+					},
+				} );
 			}
-
-			const $form = $( this );
-			const $submitBtn = $form.find( 'input[type="submit"]' );
-			const originalText = $submitBtn.val();
-			$submitBtn.val( aegisAdmin.saving ).prop( 'disabled', true );
-
-			const settings = collectConditionalSettings( $form );
-
-			$.ajax( {
-				url: aegisAdmin.ajaxUrl,
-				type: 'POST',
-				data: {
-					action: 'aegis_save_settings',
-					nonce: aegisAdmin.nonce,
-					settings,
-				},
-				success( response ) {
-					if ( response.success ) {
-						showNotice( aegisAdmin.saved, 'success' );
-					} else {
-						showNotice(
-							response.data.message || aegisAdmin.error,
-							'error'
-						);
-					}
-				},
-				error() {
-					showNotice( aegisAdmin.error, 'error' );
-				},
-				complete() {
-					$submitBtn.val( originalText ).prop( 'disabled', false );
-				},
-			} );
-		} );
+		);
 
 		// Handle Blocks form
 		$( document ).on( 'submit', '.aegis-blocks-form', function ( e ) {
@@ -975,7 +740,7 @@
 			const settings = {};
 			$form.find( 'input[type="checkbox"]' ).each( function () {
 				const name = $( this ).attr( 'name' );
-				const match = name.match( /aegis_blocks\[(\w+)\]/ );
+				const match = name && name.match( /aegis_blocks\[(\w+)\]/ );
 
 				if ( match ) {
 					settings[ match[ 1 ] ] = $( this ).is( ':checked' )
@@ -1219,64 +984,70 @@
 		} );
 
 		// Handle General Settings form
-		$( document ).on( 'submit', '.aegis-general-settings-form', function ( e ) {
-			e.preventDefault();
+		$( document ).on(
+			'submit',
+			'.aegis-general-settings-form',
+			function ( e ) {
+				e.preventDefault();
 
-			if ( typeof aegisAdmin === 'undefined' ) {
-				return;
-			}
-
-			const $form = $( this );
-			const $submitBtn = $form.find( 'input[type="submit"]' );
-			const originalText = $submitBtn.val();
-			$submitBtn.val( aegisAdmin.saving ).prop( 'disabled', true );
-
-			// Collect general settings
-			const settings = {};
-			$form.find( 'input[type="checkbox"]' ).each( function () {
-				const name = $( this ).attr( 'name' );
-				const match = name.match( /aegis_settings\[(\w+)\]/ );
-
-				if ( match ) {
-					settings[ match[ 1 ] ] = $( this ).is( ':checked' )
-						? '1'
-						: '0';
+				if ( typeof aegisAdmin === 'undefined' ) {
+					return;
 				}
-			} );
 
-			$.ajax( {
-				url: aegisAdmin.ajaxUrl,
-				type: 'POST',
-				data: {
-					action: 'aegis_save_general_settings',
-					nonce: aegisAdmin.nonce,
-					settings,
-					removeData: $form
-						.find(
-							'input[name="aegis_remove_data_on_uninstall"]'
-						)
-						.is( ':checked' )
-						? '1'
-						: '0',
-				},
-				success( response ) {
-					if ( response.success ) {
-						showNotice( aegisAdmin.saved, 'success' );
-					} else {
-						showNotice(
-							response.data.message || aegisAdmin.error,
-							'error'
-						);
+				const $form = $( this );
+				const $submitBtn = $form.find( 'input[type="submit"]' );
+				const originalText = $submitBtn.val();
+				$submitBtn.val( aegisAdmin.saving ).prop( 'disabled', true );
+
+				// Collect general settings
+				const settings = {};
+				$form.find( 'input[type="checkbox"]' ).each( function () {
+					const name = $( this ).attr( 'name' );
+					const match = name && name.match( /aegis_settings\[(\w+)\]/ );
+
+					if ( match ) {
+						settings[ match[ 1 ] ] = $( this ).is( ':checked' )
+							? '1'
+							: '0';
 					}
-				},
-				error() {
-					showNotice( aegisAdmin.error, 'error' );
-				},
-				complete() {
-					$submitBtn.val( originalText ).prop( 'disabled', false );
-				},
-			} );
-		} );
+				} );
+
+				$.ajax( {
+					url: aegisAdmin.ajaxUrl,
+					type: 'POST',
+					data: {
+						action: 'aegis_save_general_settings',
+						nonce: aegisAdmin.nonce,
+						settings,
+						removeData: $form
+							.find(
+								'input[name="aegis_remove_data_on_uninstall"]'
+							)
+							.is( ':checked' )
+							? '1'
+							: '0',
+					},
+					success( response ) {
+						if ( response.success ) {
+							showNotice( aegisAdmin.saved, 'success' );
+						} else {
+							showNotice(
+								response.data.message || aegisAdmin.error,
+								'error'
+							);
+						}
+					},
+					error() {
+						showNotice( aegisAdmin.error, 'error' );
+					},
+					complete() {
+						$submitBtn
+							.val( originalText )
+							.prop( 'disabled', false );
+					},
+				} );
+			}
+		);
 
 		$( document ).on( 'submit', '.aegis-performance-form', function ( e ) {
 			e.preventDefault();
@@ -1293,13 +1064,20 @@
 			const settings = {};
 			$form.find( 'input[type="checkbox"]' ).each( function () {
 				const name = $( this ).attr( 'name' );
-				const match = name.match( /aegis_blocks\[(\w+)\]/ );
+				const match = name && name.match( /aegis_blocks\[(\w+)\]/ );
 
 				if ( match ) {
 					settings[ match[ 1 ] ] = $( this ).is( ':checked' )
 						? '1'
 						: '0';
 				}
+			} );
+
+			const tuning = {};
+			$form.find( '[data-tuning]' ).each( function () {
+				tuning[ $( this ).attr( 'data-tuning' ) ] = $( this ).is( ':checkbox' )
+					? ( $( this ).is( ':checked' ) ? '1' : '0' )
+					: $( this ).val();
 			} );
 
 			$.ajax( {
@@ -1309,6 +1087,7 @@
 					action: 'aegis_save_performance',
 					nonce: aegisAdmin.nonce,
 					settings,
+					tuning,
 				},
 				success( response ) {
 					if ( response.success ) {
@@ -1330,76 +1109,95 @@
 		} );
 
 		// Handle Code Snippets settings form
-		$( document ).on( 'submit', '.aegis-snippets-settings-form', function ( e ) {
-			e.preventDefault();
+		$( document ).on(
+			'submit',
+			'.aegis-snippets-settings-form',
+			function ( e ) {
+				e.preventDefault();
 
-			if ( typeof aegisAdmin === 'undefined' ) {
-				return;
-			}
+				if ( typeof aegisAdmin === 'undefined' ) {
+					return;
+				}
 
-			const $form = $( this );
-			const $submitBtn = $form.find( 'input[type="submit"]' );
-			const originalText = $submitBtn.val();
-			$submitBtn.val( aegisAdmin.saving ).prop( 'disabled', true );
+				const $form = $( this );
+				const $submitBtn = $form.find( 'input[type="submit"]' );
+				const originalText = $submitBtn.val();
+				$submitBtn.val( aegisAdmin.saving ).prop( 'disabled', true );
 
-			const enabledLocations = [];
-			$form
-				.find( 'input[name="enabled_locations[]"]:checked' )
-				.each( function () {
-					enabledLocations.push( $( this ).val() );
+				const enabledLocations = [];
+				$form
+					.find( 'input[name="enabled_locations[]"]:checked' )
+					.each( function () {
+						enabledLocations.push( $( this ).val() );
+					} );
+
+				const settings = {
+					php_enabled: $form
+						.find( '[name="php_enabled"]' )
+						.is( ':checked' )
+						? '1'
+						: '0',
+					// Missing keys save as off, so send Safe Mode too.
+					auto_safe_mode_on_fatal: $form
+						.find( '[name="auto_safe_mode_on_fatal"]' )
+						.is( ':checked' )
+						? '1'
+						: '0',
+					safe_mode: $form
+						.find( '[name="safe_mode"]' )
+						.is( ':checked' )
+						? '1'
+						: '0',
+					preview_hooks: $form
+						.find( '[name="preview_hooks"]' )
+						.is( ':checked' )
+						? '1'
+						: '0',
+					preview_snippets: $form
+						.find( '[name="preview_snippets"]' )
+						.is( ':checked' )
+						? '1'
+						: '0',
+					preview_admin_bar: $form
+						.find( '[name="preview_admin_bar"]' )
+						.is( ':checked' )
+						? '1'
+						: '0',
+					enabled_locations: enabledLocations,
+				};
+
+				$.ajax( {
+					url: aegisAdmin.ajaxUrl,
+					type: 'POST',
+					data: {
+						action: 'aegis_save_snippets_settings',
+						nonce: aegisAdmin.nonce,
+						settings,
+					},
+					success( response ) {
+						if ( response.success ) {
+							showNotice(
+								response.data.message || aegisAdmin.saved,
+								'success'
+							);
+						} else {
+							showNotice(
+								response.data.message || aegisAdmin.error,
+								'error'
+							);
+						}
+					},
+					error() {
+						showNotice( aegisAdmin.error, 'error' );
+					},
+					complete() {
+						$submitBtn
+							.val( originalText )
+							.prop( 'disabled', false );
+					},
 				} );
-
-			const settings = {
-				php_enabled: $form.find( '[name="php_enabled"]' ).is( ':checked' )
-					? '1'
-					: '0',
-				preview_hooks: $form
-					.find( '[name="preview_hooks"]' )
-					.is( ':checked' )
-					? '1'
-					: '0',
-				preview_snippets: $form
-					.find( '[name="preview_snippets"]' )
-					.is( ':checked' )
-					? '1'
-					: '0',
-				preview_admin_bar: $form
-					.find( '[name="preview_admin_bar"]' )
-					.is( ':checked' )
-					? '1'
-					: '0',
-				enabled_locations: enabledLocations,
-			};
-
-			$.ajax( {
-				url: aegisAdmin.ajaxUrl,
-				type: 'POST',
-				data: {
-					action: 'aegis_save_snippets_settings',
-					nonce: aegisAdmin.nonce,
-					settings,
-				},
-				success( response ) {
-					if ( response.success ) {
-						showNotice(
-							response.data.message || aegisAdmin.saved,
-							'success'
-						);
-					} else {
-						showNotice(
-							response.data.message || aegisAdmin.error,
-							'error'
-						);
-					}
-				},
-				error() {
-					showNotice( aegisAdmin.error, 'error' );
-				},
-				complete() {
-					$submitBtn.val( originalText ).prop( 'disabled', false );
-				},
-			} );
-		} );
+			}
+		);
 
 		// Handle BunnyCDN API settings save
 		$( document ).on( 'click', '.aegis-save-bunnycdn', function ( e ) {
@@ -1432,7 +1230,7 @@
 
 			$( '.aegis-bunnycdn-field' ).each( function () {
 				const name = $( this ).attr( 'name' );
-				const match = name.match( /aegis_bunnycdn\[(\w+)\]/ );
+				const match = name && name.match( /aegis_bunnycdn\[(\w+)\]/ );
 
 				if ( match ) {
 					const value = $( this ).val();
@@ -1550,12 +1348,19 @@
 	 */
 	function syncPluginStackExtras( $stack ) {
 		const key = String( $stack.data( 'integration-key' ) || '' );
+
+		// A stack with no integration (like the Map block's Google Maps card on Blocks) has no
+		// parent toggle to depend on. Locking it would disable every free toggle in it.
+		if ( ! key ) {
+			return;
+		}
+
 		const $main = key
 			? $stack.find(
 					'input[type="checkbox"][name="' +
 						integrationToggleName( key ) +
 						'"]'
-			  )
+				)
 			: $();
 		const pluginDisabled = ! $main.length || $main.is( ':disabled' );
 		const parentOn =
@@ -1569,11 +1374,9 @@
 				return;
 			}
 
-			const $card = $cb.closest( '.aegis-toggle-card' );
+			const $card = $cb.closest( '.aegis-ui-setting' );
 			const locked =
-				! parentOn ||
-				pluginDisabled ||
-				$card.hasClass( 'aegis-pro-feature' );
+				! parentOn || pluginDisabled || $card.hasClass( 'is-pro' );
 
 			$cb.prop( 'disabled', locked );
 
@@ -1581,7 +1384,7 @@
 				$cb.prop( 'checked', false );
 			}
 
-			$card.toggleClass( 'aegis-toggle-disabled', locked );
+			$card.toggleClass( 'is-disabled', locked );
 		} );
 	}
 
@@ -1597,22 +1400,19 @@
 	/**
 	 * Check or uncheck enabled toggles in a settings section.
 	 *
-	 * @param {jQuery} $section      Active settings section.
+	 * @param {jQuery}  $section     Active settings section.
 	 * @param {boolean} proInstalled Whether Aegis Pro is installed.
 	 * @param {boolean} checked      Target checked state.
 	 */
 	function setEnabledSectionToggles( $section, proInstalled, checked ) {
 		const selector = proInstalled
-			? '.aegis-toggle input[type="checkbox"]:not(:disabled)'
-			: '.aegis-toggle-card:not(.aegis-pro-feature) .aegis-toggle input[type="checkbox"]:not(:disabled)';
+			? '.aegis-ui-switch input[type="checkbox"]:not(:disabled)'
+			: '.aegis-ui-setting:not(.is-pro) .aegis-ui-switch input[type="checkbox"]:not(:disabled)';
 
 		$section.find( selector ).each( function () {
 			const $cb = $( this );
 
-			if (
-				checked &&
-				$cb.closest( '.aegis-toggle-skip-bulk' ).length
-			) {
+			if ( checked && $cb.closest( '.is-skip-bulk' ).length ) {
 				return;
 			}
 
@@ -1650,7 +1450,7 @@
 	function initBulkActions() {
 		$( document ).on( 'click', '.aegis-bulk-enable', function ( e ) {
 			e.preventDefault();
-			const $section = $( this ).closest( '.aegis-settings-section' );
+			const $section = $( this ).closest( '.aegis-ui-section' );
 			const proInstalled =
 				$( this ).data( 'pro-installed' ) === true ||
 				$( this ).data( 'pro-installed' ) === 'true';
@@ -1664,7 +1464,7 @@
 
 		$( document ).on( 'click', '.aegis-bulk-disable', function ( e ) {
 			e.preventDefault();
-			const $section = $( this ).closest( '.aegis-settings-section' );
+			const $section = $( this ).closest( '.aegis-ui-section' );
 			const proInstalled =
 				$( this ).data( 'pro-installed' ) === true ||
 				$( this ).data( 'pro-installed' ) === 'true';
@@ -1682,7 +1482,7 @@
 	function initSearch() {
 		$( document ).on( 'input', '.aegis-search-input', function () {
 			const query = $( this ).val().toLowerCase().trim();
-			const $cards = $( '.aegis-toggle-card' );
+			const $cards = $( '.aegis-ui-sections .aegis-ui-setting' );
 			const $hookRows = $( '.aegis-hooks-row' );
 			const $hookListRows = $( '.aegis-hooks-list tbody tr' );
 			const $snippetItems = $( '.aegis-snippets-item' );
@@ -1695,8 +1495,13 @@
 				$snippetItems.show();
 				$modalRows.show();
 				$( '.aegis-hooks-group' ).show();
-				$( '.aegis-settings-content > .aegis-settings-section' ).show();
-				$( '.aegis-nav-item' ).removeClass( 'has-results no-results' );
+				$( '.aegis-ui-sections > .aegis-ui-section' ).css(
+					'display',
+					''
+				);
+				$( '.aegis-ui-subnav-item' ).removeClass(
+					'has-results no-results'
+				);
 				return;
 			}
 
@@ -1741,29 +1546,27 @@
 			} );
 
 			// Show/hide sections based on visible cards
-			$( '.aegis-settings-content > .aegis-settings-section' ).each(
-				function () {
-					const $section = $( this );
-					const visibleCards = $section.find(
-						'.aegis-toggle-card:visible'
-					).length;
-					const sectionId = $section.attr( 'id' );
-					const $navItem = $(
-						'.aegis-nav-item[href="#' + sectionId + '"]'
-					);
+			$( '.aegis-ui-sections > .aegis-ui-section' ).each( function () {
+				const $section = $( this );
+				const visibleCards = $section.find(
+					'.aegis-ui-setting:visible'
+				).length;
+				const sectionId = $section.attr( 'id' );
+				const $navItem = $(
+					'.aegis-ui-subnav-item[href="#' + sectionId + '"]'
+				);
 
-					if ( visibleCards > 0 ) {
-						$section.show();
-						$navItem
-							.addClass( 'has-results' )
-							.removeClass( 'no-results' );
-					} else {
-						$navItem
-							.addClass( 'no-results' )
-							.removeClass( 'has-results' );
-					}
+				if ( visibleCards > 0 ) {
+					$section.show();
+					$navItem
+						.addClass( 'has-results' )
+						.removeClass( 'no-results' );
+				} else {
+					$navItem
+						.addClass( 'no-results' )
+						.removeClass( 'has-results' );
 				}
-			);
+			} );
 		} );
 	}
 
@@ -1780,11 +1583,13 @@
 			}
 
 			const $btn = $( this );
-			const originalText = $btn.text();
-			$btn.text( aegisAdmin.exporting || 'Exporting...' ).prop(
-				'disabled',
-				true
-			);
+			// In the Tools menu the label is the item's <strong>; keep its description.
+			const $label = $btn.find( 'strong' ).length
+				? $btn.find( 'strong' )
+				: $btn;
+			const originalText = $label.text();
+			$label.text( aegisAdmin.exporting || 'Exporting...' );
+			$btn.prop( 'disabled', true );
 
 			$.ajax( {
 				url: aegisAdmin.ajaxUrl,
@@ -1827,7 +1632,8 @@
 					showNotice( aegisAdmin.error, 'error' );
 				},
 				complete() {
-					$btn.text( originalText ).prop( 'disabled', false );
+					$label.text( originalText );
+					$btn.prop( 'disabled', false );
 				},
 			} );
 		} );
@@ -1898,7 +1704,7 @@
 						'success'
 					);
 					setTimeout( function () {
-						reloadAegisAdminPage();
+						window.location.reload();
 					}, 1500 );
 				} else {
 					showNotice(
@@ -1948,7 +1754,7 @@
 						'success'
 					);
 					setTimeout( function () {
-						reloadAegisAdminPage();
+						window.location.reload();
 					}, 1500 );
 				} else {
 					showNotice(
@@ -1966,6 +1772,7 @@
 	$( document ).on( 'click', '.aegis-purge-data', function ( e ) {
 		e.preventDefault();
 
+		// eslint-disable-next-line no-alert -- typing DELETE is the deliberate confirmation for purging all data.
 		const typed = window.prompt(
 			aegisAdmin.purgePrompt ||
 				'This permanently deletes all Aegis data. Type DELETE to confirm.'
@@ -1991,7 +1798,7 @@
 						'success'
 					);
 					setTimeout( function () {
-						reloadAegisAdminPage();
+						window.location.reload();
 					}, 1500 );
 				} else {
 					showNotice(
@@ -2012,74 +1819,22 @@
 	 * @param {string} type    Notice type (success or error).
 	 */
 	function showNotice( message, type ) {
-		// Remove existing notices
-		$( '.aegis-notice' ).remove();
-
-		const $notice = $(
-			'<div class="aegis-notice aegis-notice-' +
-				type +
-				'">' +
-				message +
-				'</div>'
+		const text = $( '<div>' ).html( message ).text();
+		const host = document.querySelector(
+			'.aegis-admin-page .aegis-ui-frame'
 		);
-		const $anchor = $(
-			'.aegis-admin-page-header, .aegis-settings-header'
-		).first();
 
-		if ( $anchor.length ) {
-			$anchor.after( $notice );
-		} else {
-			$( '.aegis-settings-wrap' ).prepend( $notice );
+		if ( window.aegisUI && host ) {
+			window.aegisUI.toast(
+				host,
+				text,
+				type === 'error' ? 'error' : 'success'
+			);
+			return;
 		}
 
-		// Auto-hide after 3 seconds
-		setTimeout( function () {
-			$notice.fadeOut( 300, function () {
-				$( this ).remove();
-			} );
-		}, 3000 );
-	}
-
-	if ( window.aegisVisibilityPresetsAdmin ) {
-		const presetConfig = window.aegisVisibilityPresetsAdmin;
-
-		$( document ).on( 'click', '#aegis-save-preset', function () {
-			const name = $( '#aegis_preset_name' ).val();
-			const visibility = $( '#aegis_preset_visibility' ).val();
-
-			if ( ! name || ! visibility ) {
-				showNotice( 'Name and visibility JSON are required.', 'error' );
-				return;
-			}
-
-			$.post( presetConfig.ajaxUrl, {
-				action: 'aegis_save_visibility_preset',
-				nonce: presetConfig.nonce,
-				name,
-				visibility,
-			} ).done( function ( response ) {
-				if ( response.success ) {
-					showNotice( 'Preset saved.', 'success' );
-					reloadAegisAdminPage();
-				} else {
-					showNotice( 'Could not save preset.', 'error' );
-				}
-			} );
-		} );
-
-		$( document ).on( 'click', '.aegis-delete-preset', function () {
-			const id = $( this ).data( 'id' );
-
-			$.post( presetConfig.ajaxUrl, {
-				action: 'aegis_delete_visibility_preset',
-				nonce: presetConfig.nonce,
-				id,
-			} ).done( function ( response ) {
-				if ( response.success ) {
-					showNotice( 'Preset deleted.', 'success' );
-					reloadAegisAdminPage();
-				}
-			} );
-		} );
+		if ( type === 'error' ) {
+			window.alert( text ); // eslint-disable-line no-alert
+		}
 	}
 } )( jQuery );

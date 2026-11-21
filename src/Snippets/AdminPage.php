@@ -10,9 +10,14 @@ declare( strict_types=1 );
 
 namespace Aegis\Plugin\Snippets;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use Aegis\Plugin\Injection\LocationRegistry;
 use Aegis\Plugin\Injection\Preview;
 use Aegis\Plugin\Integrations\WPFusion;
+use Aegis\Plugin\Admin\UI;
 use function __;
 use function add_action;
 use function add_filter;
@@ -40,6 +45,9 @@ use function filemtime;
 use function file_put_contents;
 use function implode;
 use function translate_user_role;
+use function number_format_i18n;
+use function sort;
+use function str_replace;
 use function in_array;
 use function max;
 use function plugins_url;
@@ -55,7 +63,6 @@ use function str_contains;
 use function str_starts_with;
 use function strcasecmp;
 use function trim;
-use function unlink;
 use function usort;
 use function selected;
 use function checked;
@@ -63,6 +70,7 @@ use function disabled;
 use function submit_button;
 use function ucfirst;
 use function wp_die;
+use function wp_delete_file;
 use function wp_enqueue_script;
 use function wp_enqueue_style;
 use function wp_generate_uuid4;
@@ -95,9 +103,6 @@ use function explode;
 use const JSON_PRETTY_PRINT;
 use const JSON_UNESCAPED_SLASHES;
 
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
 
 /**
  * Registers and renders the Code Snippets admin page.
@@ -138,6 +143,7 @@ final class AdminPage {
 		add_action( 'wp_ajax_aegis_toggle_snippet', array( $this, 'ajax_toggle_snippet' ) );
 		add_action( 'wp_ajax_aegis_import_snippets', array( $this, 'ajax_import_snippets' ) );
 		add_action( 'wp_ajax_aegis_lint_php', array( $this, 'ajax_lint_php' ) );
+		add_action( 'admin_post_aegis_duplicate_snippet', array( $this, 'handle_duplicate' ) );
 		add_action( 'admin_notices', array( $this, 'render_safe_mode_banner' ) );
 	}
 
@@ -149,7 +155,7 @@ final class AdminPage {
 	 */
 	public function register_admin_tab( array $tabs ): array {
 		$tabs['snippets'] = array(
-			'label' => __( 'Code Snippets', 'aegis' ),
+			'label' => __( 'Code Snippets', 'aegis-dash' ),
 			'url'   => admin_url( 'admin.php?page=aegis-snippets' ),
 		);
 
@@ -164,8 +170,8 @@ final class AdminPage {
 	public function register_menu(): void {
 		add_submenu_page(
 			'aegis-dashboard',
-			__( 'Code Snippets', 'aegis' ),
-			__( 'Code Snippets', 'aegis' ),
+			__( 'Code Snippets', 'aegis-dash' ),
+			__( 'Code Snippets', 'aegis-dash' ),
 			'manage_options',
 			'aegis-snippets',
 			array( $this, 'render' )
@@ -224,7 +230,7 @@ final class AdminPage {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['page'] ) ) : '';
 
-		if ( ! str_starts_with( $page, 'aegis-' ) ) {
+		if ( $page !== 'aegis-snippets' ) {
 			return;
 		}
 
@@ -257,16 +263,19 @@ final class AdminPage {
 				'importNonce' => wp_create_nonce( 'aegis_import_snippets' ),
 				'shortcodeTag' => Locations::SHORTCODE_TAG,
 				'i18n'        => array(
-					'copy'           => __( 'Copy shortcode', 'aegis' ),
-					'copied'         => __( 'Copied', 'aegis' ),
-					'copyUrl'           => __( 'Copy', 'aegis' ),
-					'confirmDelete'     => __( 'Delete this snippet? There is no undo.', 'aegis' ),
-					'confirmRegenerate' => __( 'Regenerate the Safe Mode URL? The old URL will stop working.', 'aegis' ),
+					'copy'           => __( 'Copy shortcode', 'aegis-dash' ),
+					'copied'         => __( 'Copied', 'aegis-dash' ),
+					'copyUrl'           => __( 'Copy', 'aegis-dash' ),
+					'confirmDelete'     => __( 'Delete this snippet? There is no undo.', 'aegis-dash' ),
+					'confirmRegenerate' => __( 'Regenerate the Safe Mode URL? The old URL will stop working.', 'aegis-dash' ),
 					/* translators: %d: number of inactive snippets */
-					'hiddenInactive'    => __( '%d inactive snippets hidden.', 'aegis' ),
-					'importFailed'      => __( 'Could not import snippets.', 'aegis' ),
-					'publishedLabel'    => __( 'Published', 'aegis' ),
-					'disabledLabel'     => __( 'Disabled', 'aegis' ),
+					'hiddenInactive'    => __( '%d inactive snippets hidden.', 'aegis-dash' ),
+					'importFailed'      => __( 'Could not import snippets.', 'aegis-dash' ),
+					'activeLabel'       => __( 'Active', 'aegis-dash' ),
+					'disabledLabel'     => __( 'Disabled', 'aegis-dash' ),
+					'enabled'           => __( 'Snippet enabled.', 'aegis-dash' ),
+					'disabled'          => __( 'Snippet disabled.', 'aegis-dash' ),
+					'toggleError'       => __( 'Could not change the snippet. Please try again.', 'aegis-dash' ),
 				),
 			)
 		);
@@ -324,11 +333,11 @@ final class AdminPage {
 					'lintNonce'     => wp_create_nonce( 'aegis_lint_php' ),
 					'phpEnabled'    => Settings::is_php_enabled(),
 					'i18n'       => array(
-						'suggestPhp'     => __( 'This looks like PHP. Switch to Functions (PHP)?', 'aegis' ),
-						'suggestCss'     => __( 'This looks like CSS. Switch to CSS?', 'aegis' ),
-						'suggestContent' => __( 'This looks like HTML. Switch to Content?', 'aegis' ),
-						'switchType'     => __( 'Switch type', 'aegis' ),
-						'dismiss'        => __( 'Dismiss', 'aegis' ),
+						'suggestPhp'     => __( 'This looks like PHP. Switch to Functions (PHP)?', 'aegis-dash' ),
+						'suggestCss'     => __( 'This looks like CSS. Switch to CSS?', 'aegis-dash' ),
+						'suggestContent' => __( 'This looks like HTML. Switch to Content?', 'aegis-dash' ),
+						'switchType'     => __( 'Switch type', 'aegis-dash' ),
+						'dismiss'        => __( 'Dismiss', 'aegis-dash' ),
 					),
 				)
 			);
@@ -340,7 +349,7 @@ final class AdminPage {
 				\Aegis\Plugin\VERSION,
 				true
 			);
-			wp_set_script_translations( 'aegis-smart-conditions', 'aegis' );
+			wp_set_script_translations( 'aegis-smart-conditions', 'aegis-dash' );
 		}
 	}
 
@@ -356,25 +365,50 @@ final class AdminPage {
 
 		$forced = Settings::is_forced_by_constant();
 		?>
-		<div class="aegis-safe-mode-banner">
-			<div>
-				<strong><?php esc_html_e( 'Safe Mode Active', 'aegis' ); ?></strong>
+		<?php // The notice shows on every admin screen, not only Aegis ones, so it carries its own small stylesheet and close handler. ?>
+		<style id="aegis-safe-mode-banner-css">
+			.aegis-safe-mode-banner{display:flex;align-items:center;gap:12px;box-sizing:border-box;margin:12px 20px 0 2px;padding:12px 16px;border:1px solid var(--aegis-error-border,#dba8a2);border-radius:6px;background:var(--aegis-error-bg,#f6e6e3);color:var(--aegis-error-text,#470000);font-size:14px;line-height:1.4}
+			.aegis-safe-mode-banner[hidden]{display:none}
+			.aegis-safe-mode-banner .dashicons{flex-shrink:0;color:inherit}
+			.aegis-safe-mode-banner .aegis-ui-alert-body{flex:1;min-width:0}
+			.aegis-safe-mode-banner .aegis-ui-alert-body strong{display:block;margin-bottom:2px;font-weight:600}
+			.aegis-safe-mode-banner .aegis-ui-alert-action{flex-shrink:0}
+			.aegis-safe-mode-banner .aegis-ui-alert-close{flex-shrink:0;display:inline-flex;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+			.aegis-safe-mode-banner .aegis-ui-alert-close:hover,.aegis-safe-mode-banner .aegis-ui-alert-close:focus{opacity:.7}
+		</style>
+		<div class="aegis-ui-alert aegis-ui-alert--error aegis-safe-mode-banner" role="alert" data-dismiss-key="aegis-safe-mode">
+			<span class="dashicons dashicons-warning aegis-ui-alert-icon" aria-hidden="true"></span>
+			<div class="aegis-ui-alert-body">
+				<strong><?php esc_html_e( 'Safe Mode Active', 'aegis-dash' ); ?></strong>
 				<span>
 					<?php
 					if ( $forced ) {
-						esc_html_e( 'AEGIS_DISABLE_SNIPPETS is defined in wp-config.php. Remove that line to turn Safe Mode off.', 'aegis' );
+						esc_html_e( 'AEGIS_DISABLE_SNIPPETS is defined in wp-config.php. Remove that line to turn Safe Mode off.', 'aegis-dash' );
 					} else {
-						esc_html_e( 'All code snippets and hook pattern output is disabled. Fix the offending snippet before turning Safe Mode off.', 'aegis' );
+						esc_html_e( 'All code snippets and hook pattern output is disabled. Fix the offending snippet before turning Safe Mode off.', 'aegis-dash' );
 					}
 					?>
 				</span>
 			</div>
 			<?php if ( $forced ) : ?>
-				<a class="button" href="<?php echo esc_url( add_query_arg( 'tab', 'settings', admin_url( 'admin.php?page=aegis-snippets' ) ) ); ?>"><?php esc_html_e( 'Open Snippet Settings', 'aegis' ); ?></a>
+				<a class="button aegis-ui-btn aegis-ui-alert-action" href="<?php echo esc_url( add_query_arg( 'tab', 'settings', admin_url( 'admin.php?page=aegis-snippets' ) ) ); ?>"><?php esc_html_e( 'Open Snippet Settings', 'aegis-dash' ); ?></a>
 			<?php else : ?>
-				<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=aegis_disable_safe_mode' ), 'aegis_disable_safe_mode' ) ); ?>"><?php esc_html_e( 'Turn off Safe Mode', 'aegis' ); ?></a>
+				<a class="button aegis-ui-btn aegis-ui-alert-action" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=aegis_disable_safe_mode' ), 'aegis_disable_safe_mode' ) ); ?>"><?php esc_html_e( 'Turn Off Safe Mode', 'aegis-dash' ); ?></a>
 			<?php endif; ?>
+			<button type="button" class="aegis-ui-alert-close" aria-label="<?php esc_attr_e( 'Dismiss', 'aegis-dash' ); ?>"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button>
 		</div>
+		<script>
+			( function () {
+				var banner = document.querySelector( '.aegis-safe-mode-banner' );
+				try { if ( banner && window.sessionStorage.getItem( 'aegisDismissed:aegis-safe-mode' ) === '1' ) { banner.hidden = true; } } catch ( e ) {}
+				document.addEventListener( 'click', function ( event ) {
+					var close = event.target.closest ? event.target.closest( '.aegis-safe-mode-banner .aegis-ui-alert-close' ) : null;
+					if ( ! close ) { return; }
+					try { window.sessionStorage.setItem( 'aegisDismissed:aegis-safe-mode', '1' ); } catch ( e ) {}
+					close.closest( '.aegis-safe-mode-banner' ).hidden = true;
+				} );
+			}() );
+		</script>
 		<?php
 	}
 
@@ -385,7 +419,7 @@ final class AdminPage {
 	 */
 	public function ajax_toggle_snippet(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis-dash' ) ) );
 		}
 
 		check_ajax_referer( 'aegis_toggle_snippet', 'nonce' );
@@ -393,8 +427,14 @@ final class AdminPage {
 		$id      = sanitize_text_field( wp_unslash( (string) ( $_POST['id'] ?? '' ) ) );
 		$enabled = ! empty( $_POST['enabled'] );
 
+		$target = $id !== '' ? Storage::get_snippet( $id ) : null;
+
+		if ( $enabled && is_array( $target ) && 'php' === Locations::normalize_type( (string) ( $target['type'] ?? '' ) ) && ! Settings::user_can_manage_php() ) {
+			wp_send_json_error( array( 'message' => __( 'You cannot turn on PHP snippets here.', 'aegis-dash' ) ) );
+		}
+
 		if ( $id === '' || ! Storage::toggle_snippet( $id, $enabled ) ) {
-			wp_send_json_error( array( 'message' => __( 'Could not update snippet.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Could not update snippet.', 'aegis-dash' ) ) );
 		}
 
 		wp_send_json_success( array( 'enabled' => $enabled ) );
@@ -407,16 +447,17 @@ final class AdminPage {
 	 */
 	public function ajax_import_snippets(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis-dash' ) ) );
 		}
 
 		check_ajax_referer( 'aegis_import_snippets', 'nonce' );
 
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- JSON text: decoded and each snippet is sanitized on import.
 		$json = isset( $_POST['payload'] ) ? (string) wp_unslash( $_POST['payload'] ) : '';
 		$data = json_decode( $json, true );
 
 		if ( ! is_array( $data ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid snippet export.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid snippet export.', 'aegis-dash' ) ) );
 		}
 
 		$count = Storage::import_payload( $data );
@@ -425,7 +466,7 @@ final class AdminPage {
 			array(
 				'message' => sprintf(
 					/* translators: %d: number of imported snippets */
-					_n( '%d snippet imported.', '%d snippets imported.', $count, 'aegis' ),
+					_n( '%d snippet imported.', '%d snippets imported.', $count, 'aegis-dash' ),
 					$count
 				),
 			)
@@ -439,7 +480,7 @@ final class AdminPage {
 	 */
 	public function handle_download(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized', 'aegis' ) );
+			wp_die( esc_html__( 'Unauthorized', 'aegis-dash' ) );
 		}
 
 		check_admin_referer( 'aegis_download_snippet' );
@@ -448,7 +489,7 @@ final class AdminPage {
 		$payload = Storage::export_payload( $id );
 
 		if ( $id === '' || empty( $payload['snippets'] ) ) {
-			wp_die( esc_html__( 'Snippet not found.', 'aegis' ) );
+			wp_die( esc_html__( 'Snippet not found.', 'aegis-dash' ) );
 		}
 
 		$this->send_snippet_download( $payload, 'aegis-snippet-' . sanitize_file_name( $id ) . '.json' );
@@ -461,7 +502,7 @@ final class AdminPage {
 	 */
 	public function handle_export(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized', 'aegis' ) );
+			wp_die( esc_html__( 'Unauthorized', 'aegis-dash' ) );
 		}
 
 		check_admin_referer( 'aegis_export_snippets' );
@@ -484,19 +525,59 @@ final class AdminPage {
 	}
 
 	/**
+	 * Syntax-check PHP without running it and without depending on a PHP command line binary.
+	 *
+	 * PHP's own tokenizer parses the code (`TOKEN_PARSE`) and throws a ParseError on a syntax error.
+	 * This works on every host, including ones where `exec()` is off or `PHP_BINARY` is php-fpm or php-cgi,
+	 * where shelling out to `php -l` fails for every snippet.
+	 *
+	 * @param string $code    Code to check.
+	 * @param bool   $wrapped Whether an opening tag was added in front of the code (line numbers move by one).
+	 * @return array<int, array{line: int, message: string, severity: string}>
+	 */
+	private static function php_syntax_errors( string $code, bool $wrapped ): array {
+		if ( ! function_exists( 'token_get_all' ) || ! defined( 'TOKEN_PARSE' ) ) {
+			return array();
+		}
+
+		try {
+			token_get_all( $code, TOKEN_PARSE );
+		} catch ( \ParseError $error ) {
+			$line = max( 1, (int) $error->getLine() );
+
+			if ( $wrapped ) {
+				$line = max( 1, $line - 1 );
+			}
+
+			return array(
+				array(
+					'line'     => $line,
+					'message'  => wp_strip_all_tags( $error->getMessage() ),
+					'severity' => 'error',
+				),
+			);
+		} catch ( \Throwable $error ) {
+			return array();
+		}
+
+		return array();
+	}
+
+	/**
 	 * Handles the AJAX request to lint PHP.
 	 *
 	 * @return void
 	 */
 	public function ajax_lint_php(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Unauthorized', 'aegis-dash' ) ) );
 		}
 
 		check_ajax_referer( 'aegis_lint_php' );
 
-		$code     = isset( $_POST['code'] ) ? (string) wp_unslash( $_POST['code'] ) : '';
-		$wrapped  = false;
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Code under test: it must stay exactly as typed and is only syntax-checked, never run.
+		$code    = isset( $_POST['code'] ) ? (string) wp_unslash( $_POST['code'] ) : '';
+		$wrapped = false;
 
 		if ( $code === '' ) {
 			wp_send_json_success( array( 'errors' => array() ) );
@@ -507,50 +588,7 @@ final class AdminPage {
 			$wrapped = true;
 		}
 
-		if ( ! Storage::ensure_directory() ) {
-			wp_send_json_error( array( 'message' => __( 'Could not write a temporary file.', 'aegis' ) ) );
-		}
-
-		$file = '.lint-' . wp_generate_uuid4() . '.php';
-		$path = Storage::resolve_snippet_path( $file );
-
-		if ( $path === null ) {
-			wp_send_json_error( array( 'message' => __( 'Could not write a temporary file.', 'aegis' ) ) );
-		}
-
-		file_put_contents( $path, $code );
-
-		$output   = array();
-		$status   = 0;
-		$php      = ( defined( 'PHP_BINARY' ) && PHP_BINARY !== '' ) ? PHP_BINARY : 'php';
-		$errors   = array();
-
-		if ( function_exists( 'exec' ) ) {
-			exec( escapeshellarg( $php ) . ' -l ' . escapeshellarg( $path ) . ' 2>&1', $output, $status );
-		}
-
-		if ( file_exists( $path ) ) {
-			unlink( $path );
-		}
-
-		if ( $status !== 0 && $output !== array() ) {
-			$raw  = implode( "\n", $output );
-			$line = 1;
-
-			if ( preg_match( '/on line (\d+)/i', $raw, $match ) ) {
-				$line = max( 1, (int) $match[1] );
-
-				if ( $wrapped ) {
-					$line = max( 1, $line - 1 );
-				}
-			}
-
-			$errors[] = array(
-				'line'     => $line,
-				'message'  => wp_strip_all_tags( $raw ),
-				'severity' => 'error',
-			);
-		}
+		$errors = self::php_syntax_errors( $code, $wrapped );
 
 		wp_send_json_success( array( 'errors' => $errors ) );
 	}
@@ -602,7 +640,7 @@ final class AdminPage {
 	 */
 	public function handle_save(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized', 'aegis' ) );
+			wp_die( esc_html__( 'Unauthorized', 'aegis-dash' ) );
 		}
 
 		check_admin_referer( 'aegis_save_snippet' );
@@ -610,19 +648,25 @@ final class AdminPage {
 		$posted_id = sanitize_text_field( wp_unslash( (string) ( $_POST['snippet_id'] ?? '' ) ) );
 		$title     = sanitize_text_field( wp_unslash( (string) ( $_POST['snippet_title'] ?? '' ) ) );
 		$type      = Locations::normalize_type( sanitize_key( wp_unslash( (string) ( $_POST['snippet_type'] ?? 'content' ) ) ) );
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Snippet code must be stored exactly as typed.
 		$content   = isset( $_POST['snippet_content'] ) ? (string) wp_unslash( $_POST['snippet_content'] ) : '';
 
 		if ( ! isset( Locations::types()[ $type ] ) ) {
 			$type = Locations::TYPE_CONTENT;
 		}
 
+		if ( $type === Locations::TYPE_PHP && ! Settings::user_can_manage_php() ) {
+			wp_die( esc_html__( 'Only a super admin on a multisite network, and only when file editing is allowed, can add PHP snippets.', 'aegis-dash' ) );
+		}
+
 		if ( $type === Locations::TYPE_PHP && ! Settings::is_php_enabled() ) {
-			wp_die( esc_html__( 'PHP snippets are disabled in settings.', 'aegis' ) );
+			wp_die( esc_html__( 'PHP snippets are disabled in settings.', 'aegis-dash' ) );
 		}
 
 		$existing = $posted_id !== '' ? Storage::get_snippet( $posted_id ) : null;
 		$id       = $existing !== null ? $posted_id : Storage::unique_id_from_title( $title );
 		$conditions   = array();
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- JSON text: decoded and used only as rule data.
 		$raw_cond     = wp_unslash( (string) ( $_POST['snippet_conditions'] ?? '' ) );
 		$decoded_cond = json_decode( $raw_cond, true );
 		if ( is_array( $decoded_cond ) ) {
@@ -648,6 +692,7 @@ final class AdminPage {
 			'title'      => $title,
 			'type'       => $type,
 			'location'   => $location,
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Cast to an integer.
 			'priority'   => (int) ( $_POST['snippet_priority'] ?? 10 ),
 			'scope'      => Locations::scope_from_location( $type, $location ),
 			'enabled'    => ! empty( $_POST['snippet_enabled'] ),
@@ -661,6 +706,26 @@ final class AdminPage {
 			'updated_at' => gmdate( 'c' ),
 			'last_error' => is_array( $existing ) ? ( $existing['last_error'] ?? null ) : null,
 		);
+
+		// Keep the last ten earlier versions of the code so they can be restored.
+		$revisions = ( is_array( $existing ) && is_array( $existing['revisions'] ?? null ) ) ? array_values( $existing['revisions'] ) : array();
+
+		if ( is_array( $existing ) ) {
+			$previous = Storage::read_snippet_file( $existing );
+
+			if ( $previous !== '' && $previous !== $content ) {
+				array_unshift(
+					$revisions,
+					array(
+						'time'    => gmdate( 'c' ),
+						'content' => $previous,
+					)
+				);
+				$revisions = array_slice( $revisions, 0, 10 );
+			}
+		}
+
+		$snippet['revisions'] = $revisions;
 
 		Storage::save_snippet( $snippet );
 		Storage::write_snippet_file( $id, $type, $content );
@@ -676,7 +741,7 @@ final class AdminPage {
 	 */
 	public function handle_delete(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized', 'aegis' ) );
+			wp_die( esc_html__( 'Unauthorized', 'aegis-dash' ) );
 		}
 
 		check_admin_referer( 'aegis_delete_snippet' );
@@ -698,7 +763,7 @@ final class AdminPage {
 	 */
 	public function handle_settings_save(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized', 'aegis' ) );
+			wp_die( esc_html__( 'Unauthorized', 'aegis-dash' ) );
 		}
 
 		check_admin_referer( 'aegis_save_snippets_settings' );
@@ -724,7 +789,7 @@ final class AdminPage {
 	 */
 	public function handle_regenerate_safe_mode_token(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized', 'aegis' ) );
+			wp_die( esc_html__( 'Unauthorized', 'aegis-dash' ) );
 		}
 
 		check_admin_referer( 'aegis_regenerate_safe_mode_token' );
@@ -748,7 +813,7 @@ final class AdminPage {
 	 */
 	public function handle_disable_safe_mode(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized', 'aegis' ) );
+			wp_die( esc_html__( 'Unauthorized', 'aegis-dash' ) );
 		}
 
 		check_admin_referer( 'aegis_disable_safe_mode' );
@@ -777,71 +842,107 @@ final class AdminPage {
 		$tab              = sanitize_key( wp_unslash( (string) ( $_GET['tab'] ?? 'snippets' ) ) );
 		$is_settings_tab  = $tab === 'settings';
 
+		$notices = array(
+			'updated'  => __( 'Snippet saved.', 'aegis-dash' ),
+			'deleted'  => __( 'Snippet deleted.', 'aegis-dash' ),
+			'imported' => __( 'Snippets imported.', 'aegis-dash' ),
+			'settings' => __( 'Snippet settings saved.', 'aegis-dash' ),
+			'token'    => __( 'Safe Mode URL regenerated. Update any copies you stored.', 'aegis-dash' ),
+		);
+		$notice  = '';
+
+		foreach ( $notices as $key => $message ) {
+			if ( isset( $_GET[ $key ] ) ) {
+				$notice = $message;
+				break;
+			}
+		}
+
 		?>
-		<div class="wrap aegis-admin-page">
+		<div class="wrap aegis-admin-page aegis-ui-page">
 			<?php do_action( 'aegis_admin_before_snippets_page' ); ?>
 
-			<div class="aegis-settings-wrap aegis-snippets-page">
-				<h1 class="screen-reader-text"><?php echo $is_editing ? esc_html__( 'Edit Snippet', 'aegis' ) : esc_html__( 'Code Snippets', 'aegis' ); ?></h1>
+			<?php if ( $is_editing ) : ?>
+				<?php $this->render_editor( $editing, $select_locations, $notice ); ?>
+			<?php else : ?>
+				<div class="aegis-ui-frame aegis-snippets-page">
+					<h1 class="screen-reader-text"><?php esc_html_e( 'Code Snippets', 'aegis-dash' ); ?></h1>
 
-				<?php if ( isset( $_GET['updated'] ) ) : ?>
-					<div class="aegis-notice aegis-notice-success"><?php esc_html_e( 'Snippet saved.', 'aegis' ); ?></div>
-				<?php elseif ( isset( $_GET['deleted'] ) ) : ?>
-					<div class="aegis-notice aegis-notice-success"><?php esc_html_e( 'Snippet deleted.', 'aegis' ); ?></div>
-				<?php elseif ( isset( $_GET['imported'] ) ) : ?>
-					<div class="aegis-notice aegis-notice-success"><?php esc_html_e( 'Snippets imported.', 'aegis' ); ?></div>
-				<?php elseif ( isset( $_GET['settings'] ) ) : ?>
-					<div class="aegis-notice aegis-notice-success"><?php esc_html_e( 'Snippet settings saved.', 'aegis' ); ?></div>
-				<?php elseif ( isset( $_GET['token'] ) ) : ?>
-					<div class="aegis-notice aegis-notice-success"><?php esc_html_e( 'Safe Mode URL regenerated. Update any copies you stored.', 'aegis' ); ?></div>
-				<?php endif; ?>
+					<?php $this->render_list_toolbar( $is_settings_tab ); ?>
 
-				<?php if ( $is_editing ) : ?>
-					<?php $this->render_editor( $editing, $select_locations ); ?>
-				<?php elseif ( $is_settings_tab ) : ?>
-					<?php $this->render_settings_screen( $settings, $locations ); ?>
-				<?php else : ?>
-					<?php $this->render_list_toolbar(); ?>
-					<?php if ( $snippets === array() ) : ?>
-						<?php $this->render_empty(); ?>
-					<?php else : ?>
-						<?php $this->render_list( $snippets ); ?>
-					<?php endif; ?>
-				<?php endif; ?>
-			</div>
+					<div class="aegis-ui-canvas">
+						<?php
+						if ( $notice !== '' ) {
+							echo UI::notice( $notice, '', 'ok', 'yes-alt' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in UI::notice().
+						}
+						?>
+						<?php if ( $is_settings_tab ) : ?>
+							<?php $this->render_settings_screen( $settings, $locations ); ?>
+						<?php elseif ( $snippets === array() ) : ?>
+							<?php $this->render_empty(); ?>
+						<?php else : ?>
+							<?php $this->render_list( $snippets ); ?>
+						<?php endif; ?>
+					</div>
+				</div>
+			<?php endif; ?>
 		</div>
 		<?php
 	}
 
 	/**
-	 * Renders list toolbar.
+	 * Renders the toolbar: Snippets / Settings tabs, Tools, and Add snippet.
 	 *
+	 * @param bool $is_settings_tab Whether the Settings tab is open.
 	 * @return void
 	 */
-	private function render_list_toolbar(): void {
+	private function render_list_toolbar( bool $is_settings_tab ): void {
 		$create_url = admin_url( 'admin.php?page=aegis-snippets&edit=new' );
 		$export_url = wp_nonce_url( admin_url( 'admin-post.php?action=aegis_export_snippets' ), 'aegis_export_snippets' );
+		$tabs       = array(
+			'snippets' => array( __( 'Snippets', 'aegis-dash' ), 'editor-code', admin_url( 'admin.php?page=aegis-snippets' ) ),
+			'settings' => array( __( 'Settings', 'aegis-dash' ), 'admin-settings', admin_url( 'admin.php?page=aegis-snippets&tab=settings' ) ),
+		);
+		$active     = $is_settings_tab ? 'settings' : 'snippets';
+
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- UI::icon() escapes its argument.
 		?>
-		<div class="wp-filter aegis-toolbar">
-			<div class="aegis-toolbar-left filter-items">
-				<a href="<?php echo esc_url( $create_url ); ?>" class="button button-primary">
-					<span class="dashicons dashicons-plus-alt2"></span>
-					<?php esc_html_e( 'Add New', 'aegis' ); ?>
+		<div class="aegis-ui-toolbar">
+			<nav class="aegis-ui-tabs" aria-label="<?php esc_attr_e( 'Code Snippets', 'aegis-dash' ); ?>">
+				<?php foreach ( $tabs as $key => [ $label, $icon, $url ] ) : ?>
+					<a class="aegis-ui-tab<?php echo $key === $active ? ' is-active' : ''; ?>" href="<?php echo esc_url( $url ); ?>"<?php echo $key === $active ? ' aria-current="page"' : ''; ?>>
+						<?php echo UI::icon( $icon ); ?>
+						<?php echo esc_html( $label ); ?>
+					</a>
+				<?php endforeach; ?>
+			</nav>
+			<div class="aegis-ui-toolbar-actions">
+				<?php if ( ! $is_settings_tab ) : ?>
+					<div class="aegis-ui-menu-wrap">
+						<button type="button" class="button aegis-ui-btn" data-ui-menu aria-haspopup="true" aria-expanded="false">
+							<?php echo UI::icon( 'admin-tools' ); ?><?php esc_html_e( 'Tools', 'aegis-dash' ); ?><span class="dashicons dashicons-arrow-down-alt2 aegis-ui-caret" aria-hidden="true"></span>
+						</button>
+						<div class="aegis-ui-menu" role="menu" hidden>
+							<a class="aegis-ui-menu-item" role="menuitem" href="<?php echo esc_url( $export_url ); ?>">
+								<?php echo UI::icon( 'download' ); ?>
+								<span><strong><?php esc_html_e( 'Export Snippets', 'aegis-dash' ); ?></strong><small><?php esc_html_e( 'Download every snippet and its code as a .json file.', 'aegis-dash' ); ?></small></span>
+							</a>
+							<button type="button" class="aegis-ui-menu-item" role="menuitem" id="aegis-snippet-import">
+								<?php echo UI::icon( 'upload' ); ?>
+								<span><strong><?php esc_html_e( 'Import Snippets', 'aegis-dash' ); ?></strong><small><?php esc_html_e( 'Add snippets from an Aegis snippets .json file.', 'aegis-dash' ); ?></small></span>
+							</button>
+						</div>
+					</div>
+					<input type="file" id="aegis-snippet-import-file" accept="application/json,.json" hidden>
+				<?php endif; ?>
+				<a href="<?php echo esc_url( $create_url ); ?>" class="button button-primary aegis-ui-btn">
+					<?php echo UI::icon( 'plus-alt2' ); ?>
+					<?php esc_html_e( 'Add Snippet', 'aegis-dash' ); ?>
 				</a>
-				<a class="button" href="<?php echo esc_url( $export_url ); ?>"><?php esc_html_e( 'Export', 'aegis' ); ?></a>
-				<button type="button" class="button" id="aegis-snippet-import">
-					<?php esc_html_e( 'Import', 'aegis' ); ?>
-				</button>
-				<input type="file" id="aegis-snippet-import-file" accept="application/json,.json" hidden>
-			</div>
-			<div class="aegis-toolbar-right search-form">
-				<p class="search-box">
-					<label for="aegis-snippet-search"><?php esc_html_e( 'Search', 'aegis' ); ?></label>
-					<input type="search" id="aegis-snippet-search" class="aegis-search-input">
-				</p>
 			</div>
 		</div>
 		<?php
+		// phpcs:enable
 	}
 
 	/**
@@ -851,18 +952,15 @@ final class AdminPage {
 	 */
 	private function render_empty(): void {
 		$create_url = admin_url( 'admin.php?page=aegis-snippets&edit=new' );
-		?>
-		<div class="aegis-snippets-empty">
-			<h2><?php esc_html_e( 'No snippets yet', 'aegis' ); ?></h2>
-			<p><?php esc_html_e( 'Click Add New to create one.', 'aegis' ); ?></p>
-			<p class="aegis-snippets-empty-action">
-				<a href="<?php echo esc_url( $create_url ); ?>" class="button button-primary">
-					<span class="dashicons dashicons-plus-alt2"></span>
-					<?php esc_html_e( 'Add New', 'aegis' ); ?>
-				</a>
-			</p>
-		</div>
-		<?php
+
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- UI helpers escape their arguments.
+		echo UI::empty_state(
+			__( 'No snippets yet', 'aegis-dash' ),
+			__( 'Add CSS, JavaScript, HTML, or PHP and choose where it runs.', 'aegis-dash' ),
+			'editor-code',
+			'<a href="' . esc_url( $create_url ) . '" class="button button-primary aegis-ui-btn">' . UI::icon( 'plus-alt2' ) . esc_html__( 'Add Snippet', 'aegis-dash' ) . '</a>'
+		);
+		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 
 	/**
@@ -880,8 +978,9 @@ final class AdminPage {
 				<?php $this->render_settings_panel( $settings ); ?>
 				<?php $this->render_safe_mode_panel( $settings ); ?>
 				<?php $this->render_location_reference( $locations ); ?>
-				<div class="aegis-snippets-settings-actions aegis-snippets-settings-actions--page">
-					<?php submit_button( __( 'Save Settings', 'aegis' ), 'primary', 'submit', false ); ?>
+				<div class="aegis-ui-savebar">
+					<span class="aegis-ui-status" aria-live="polite"></span>
+					<?php submit_button( __( 'Save Settings', 'aegis-dash' ), 'primary aegis-ui-btn', 'submit', false ); ?>
 				</div>
 			</div>
 		</form>
@@ -894,96 +993,32 @@ final class AdminPage {
 	 * @param array<string, bool> $settings Snippet settings.
 	 */
 	private function render_settings_panel( array $settings ): void {
-		$hooks_preview     = Preview::is_hooks_preview_enabled();
-		$snippets_preview  = Preview::is_snippets_preview_enabled();
-		$admin_bar_preview = Preview::is_admin_bar_shortcuts_enabled();
+		$rows = array(
+			array( 'php_enabled', ! empty( $settings['php_enabled'] ), __( 'PHP snippets', 'aegis-dash' ), __( 'Allow trusted administrators to run PHP files from the protected snippets directory.', 'aegis-dash' ) ),
+			array( 'auto_safe_mode_on_fatal', ! empty( $settings['auto_safe_mode_on_fatal'] ), __( 'Auto Safe Mode on fatal error', 'aegis-dash' ), __( 'Enable site-wide safe mode when a PHP snippet triggers a fatal error.', 'aegis-dash' ) ),
+			array( 'safe_mode_admin_bar', ! empty( $settings['safe_mode_admin_bar'] ), __( 'Safe Mode in the admin bar', 'aegis-dash' ), __( 'Show a red Safe Mode item in the top admin bar while Safe Mode is on, with a link to turn it off. Off by default.', 'aegis-dash' ) ),
+			array( 'preview_hooks', Preview::is_hooks_preview_enabled(), __( 'Show hook positions', 'aegis-dash' ), __( 'Highlight available hook locations on the frontend, including wp_head and template parts.', 'aegis-dash' ) ),
+			array( 'preview_snippets', Preview::is_snippets_preview_enabled(), __( 'Show snippet positions', 'aegis-dash' ), __( 'Highlight snippet injection points and show how many snippets use each location.', 'aegis-dash' ) ),
+			array( 'preview_admin_bar', Preview::is_admin_bar_shortcuts_enabled(), __( 'Admin bar shortcuts', 'aegis-dash' ), __( 'Show the Aegis Positions menu in the frontend admin bar with the brand icon.', 'aegis-dash' ) ),
+		);
+
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- UI helpers escape their arguments.
 		?>
-		<div class="aegis-snippets-settings aegis-settings-section active">
-			<?php $this->renderer()->render_section_header( __( 'Snippet Settings', 'aegis' ), __( 'Control PHP snippets, frontend previews, and admin bar shortcuts.', 'aegis' ), false, 'admin-settings' ); ?>
-
-			<div class="aegis-snippets-settings-list">
-				<div class="aegis-toggle-card">
-					<div class="aegis-toggle-info">
-						<div class="aegis-toggle-icon">
-							<span class="dashicons dashicons-editor-code"></span>
-						</div>
-						<div class="aegis-toggle-text">
-							<h3><?php esc_html_e( 'PHP snippets', 'aegis' ); ?></h3>
-							<p><?php esc_html_e( 'Allow trusted administrators to run PHP files from the protected snippets directory.', 'aegis' ); ?></p>
-						</div>
-					</div>
-					<label class="aegis-toggle">
-						<input type="checkbox" name="php_enabled" value="1" <?php checked( ! empty( $settings['php_enabled'] ) ); ?> />
-						<span class="aegis-toggle-slider"></span>
-					</label>
-				</div>
-
-				<div class="aegis-toggle-card">
-					<div class="aegis-toggle-info">
-						<div class="aegis-toggle-icon">
-							<span class="dashicons dashicons-warning"></span>
-						</div>
-						<div class="aegis-toggle-text">
-							<h3><?php esc_html_e( 'Auto Safe Mode on Fatal Error', 'aegis' ); ?></h3>
-							<p><?php esc_html_e( 'Enable site-wide safe mode when a PHP snippet triggers a fatal error.', 'aegis' ); ?></p>
-						</div>
-					</div>
-					<label class="aegis-toggle">
-						<input type="checkbox" name="auto_safe_mode_on_fatal" value="1" <?php checked( ! empty( $settings['auto_safe_mode_on_fatal'] ) ); ?> />
-						<span class="aegis-toggle-slider"></span>
-					</label>
-				</div>
-
-				<div class="aegis-toggle-card">
-					<div class="aegis-toggle-info">
-						<div class="aegis-toggle-icon">
-							<span class="dashicons dashicons-layout"></span>
-						</div>
-						<div class="aegis-toggle-text">
-							<h3><?php esc_html_e( 'Show hook positions', 'aegis' ); ?></h3>
-							<p><?php esc_html_e( 'Highlight available hook locations on the frontend, including wp_head and template parts.', 'aegis' ); ?></p>
-						</div>
-					</div>
-					<label class="aegis-toggle">
-						<input type="checkbox" name="preview_hooks" value="1" <?php checked( $hooks_preview ); ?> />
-						<span class="aegis-toggle-slider"></span>
-					</label>
-				</div>
-
-				<div class="aegis-toggle-card">
-					<div class="aegis-toggle-info">
-						<div class="aegis-toggle-icon">
-							<span class="dashicons dashicons-media-code"></span>
-						</div>
-						<div class="aegis-toggle-text">
-							<h3><?php esc_html_e( 'Show snippet positions', 'aegis' ); ?></h3>
-							<p><?php esc_html_e( 'Highlight snippet injection points and show how many snippets use each location.', 'aegis' ); ?></p>
-						</div>
-					</div>
-					<label class="aegis-toggle">
-						<input type="checkbox" name="preview_snippets" value="1" <?php checked( $snippets_preview ); ?> />
-						<span class="aegis-toggle-slider"></span>
-					</label>
-				</div>
-
-				<div class="aegis-toggle-card">
-					<div class="aegis-toggle-info">
-						<div class="aegis-toggle-icon">
-							<span class="dashicons dashicons-admin-site"></span>
-						</div>
-						<div class="aegis-toggle-text">
-							<h3><?php esc_html_e( 'Admin bar shortcuts', 'aegis' ); ?></h3>
-							<p><?php esc_html_e( 'Show the Aegis Positions menu in the frontend admin bar with the brand icon.', 'aegis' ); ?></p>
-						</div>
-					</div>
-					<label class="aegis-toggle">
-						<input type="checkbox" name="preview_admin_bar" value="1" <?php checked( $admin_bar_preview ); ?> />
-						<span class="aegis-toggle-slider"></span>
-					</label>
+		<section class="aegis-ui-card aegis-snippets-settings">
+			<div class="aegis-ui-card-head">
+				<div>
+					<h3><?php echo UI::icon( 'admin-settings' ); ?><?php esc_html_e( 'Snippet settings', 'aegis-dash' ); ?></h3>
+					<p><?php esc_html_e( 'Control PHP snippets, frontend previews, and admin bar shortcuts.', 'aegis-dash' ); ?></p>
 				</div>
 			</div>
-		</div>
+			<div class="aegis-ui-fields">
+				<?php foreach ( $rows as [ $name, $checked, $title, $desc ] ) : ?>
+					<?php echo UI::toggle( $name, $checked, $title, $desc ); ?>
+				<?php endforeach; ?>
+			</div>
+		</section>
 		<?php
+		// phpcs:enable
 	}
 
 	/**
@@ -994,50 +1029,49 @@ final class AdminPage {
 	private function render_safe_mode_panel( array $settings ): void {
 		$forced         = Settings::is_forced_by_constant();
 		$regenerate_url = wp_nonce_url( admin_url( 'admin-post.php?action=aegis_regenerate_safe_mode_token' ), 'aegis_regenerate_safe_mode_token' );
-		?>
-		<div class="aegis-snippets-settings aegis-safe-mode-panel aegis-settings-section active">
-			<?php $this->renderer()->render_section_header( __( 'Safe Mode', 'aegis' ), __( 'Turn every snippet and hook pattern off at once. The URL works without logging in.', 'aegis' ), false, 'shield' ); ?>
 
-			<div class="aegis-snippets-settings-list">
-				<div class="aegis-toggle-card">
-					<div class="aegis-toggle-info">
-						<div class="aegis-toggle-icon">
-							<span class="dashicons dashicons-shield"></span>
-						</div>
-						<div class="aegis-toggle-text">
-							<h3><?php esc_html_e( 'Enable Safe Mode', 'aegis' ); ?></h3>
-							<p><?php esc_html_e( 'Temporarily disable all snippet and hook pattern output. Admin screens still work so you can fix the offending snippet first.', 'aegis' ); ?></p>
-							<?php if ( $forced ) : ?>
-								<p class="description"><?php esc_html_e( 'AEGIS_DISABLE_SNIPPETS is defined in wp-config.php, so Safe Mode stays on until you remove that line.', 'aegis' ); ?></p>
-							<?php endif; ?>
-						</div>
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- UI helpers escape their arguments.
+		?>
+		<section class="aegis-ui-card aegis-safe-mode-panel">
+			<div class="aegis-ui-card-head">
+				<div>
+					<h3><?php echo UI::icon( 'shield' ); ?><?php esc_html_e( 'Safe Mode', 'aegis-dash' ); ?></h3>
+					<p><?php esc_html_e( 'Turn every snippet and hook pattern off at once. The URL works without logging in.', 'aegis-dash' ); ?></p>
+				</div>
+			</div>
+			<div class="aegis-ui-fields">
+				<div class="aegis-ui-setting">
+					<div>
+						<strong><?php esc_html_e( 'Enable Safe Mode', 'aegis-dash' ); ?></strong>
+						<small><?php esc_html_e( 'Temporarily disable all snippet and hook pattern output. Admin screens still work so you can fix the offending snippet first.', 'aegis-dash' ); ?></small>
+						<?php if ( $forced ) : ?>
+							<small><?php esc_html_e( 'AEGIS_DISABLE_SNIPPETS is defined in wp-config.php, so Safe Mode stays on until you remove that line.', 'aegis-dash' ); ?></small>
+						<?php endif; ?>
 					</div>
-					<label class="aegis-toggle">
-						<input type="checkbox" name="safe_mode" value="1" <?php checked( $forced || ! empty( $settings['safe_mode'] ) ); ?> <?php disabled( $forced ); ?> />
-						<span class="aegis-toggle-slider"></span>
+					<label class="aegis-ui-switch">
+						<input type="checkbox" name="safe_mode" value="1" aria-label="<?php esc_attr_e( 'Enable Safe Mode', 'aegis-dash' ); ?>" <?php checked( $forced || ! empty( $settings['safe_mode'] ) ); ?> <?php disabled( $forced ); ?> />
+						<span></span>
 					</label>
 				</div>
-			</div>
-
-			<div class="aegis-safe-mode-panel-body">
-				<div class="aegis-safe-mode-url-field">
-					<label for="aegis-safe-mode-url"><?php esc_html_e( 'Safe Mode URL', 'aegis' ); ?></label>
-					<p class="description"><?php esc_html_e( 'Copy this somewhere you can reach without your site. Anyone with the URL can disable custom code, so treat it like a password.', 'aegis' ); ?></p>
+				<div class="aegis-ui-field">
+					<span><?php esc_html_e( 'Safe Mode URL', 'aegis-dash' ); ?></span>
+					<small><?php esc_html_e( 'Copy this somewhere you can reach without your site. Anyone with the URL can disable custom code, so treat it like a password.', 'aegis-dash' ); ?></small>
 					<div class="aegis-safe-mode-url-row">
 						<code id="aegis-safe-mode-url"><?php echo esc_html( Settings::get_safe_mode_url() ); ?></code>
-						<button type="button" class="button aegis-safe-mode-url-copy"><?php esc_html_e( 'Copy', 'aegis' ); ?></button>
-						<a class="button aegis-safe-mode-url-regenerate" href="<?php echo esc_url( $regenerate_url ); ?>"><?php esc_html_e( 'Regenerate', 'aegis' ); ?></a>
+						<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm aegis-safe-mode-url-copy"><?php esc_html_e( 'Copy', 'aegis-dash' ); ?></button>
+						<a class="button aegis-ui-btn aegis-ui-btn--sm aegis-safe-mode-url-regenerate" href="<?php echo esc_url( $regenerate_url ); ?>"><?php esc_html_e( 'Regenerate', 'aegis-dash' ); ?></a>
 					</div>
 				</div>
-
-				<div class="aegis-safe-mode-constant">
-					<p><?php esc_html_e( 'If you cannot reach the site over HTTP, add this to wp-config.php:', 'aegis' ); ?></p>
-					<pre><code><?php echo esc_html( "define( 'AEGIS_DISABLE_SNIPPETS', true );" ); ?></code></pre>
-					<p class="description"><?php esc_html_e( 'Remove the line to turn Safe Mode off. That cannot be undone from the admin.', 'aegis' ); ?></p>
+				<div class="aegis-ui-field">
+					<span><?php esc_html_e( 'If you cannot reach the site', 'aegis-dash' ); ?></span>
+					<small><?php esc_html_e( 'If you cannot reach the site over HTTP, add this to wp-config.php:', 'aegis-dash' ); ?></small>
+					<pre class="aegis-safe-mode-constant"><code><?php echo esc_html( "define( 'AEGIS_DISABLE_SNIPPETS', true );" ); ?></code></pre>
+					<small><?php esc_html_e( 'Remove the line to turn Safe Mode off. That cannot be undone from the admin.', 'aegis-dash' ); ?></small>
 				</div>
 			</div>
-		</div>
+		</section>
 		<?php
+		// phpcs:enable
 	}
 
 	/**
@@ -1077,139 +1111,125 @@ final class AdminPage {
 				++$type_counts[ $type_key ];
 			}
 		}
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- UI::icon() escapes its argument.
 		?>
-		<div class="aegis-hooks-reference aegis-snippets-list" data-view="table">
-			<div class="aegis-hooks-reference-header">
-				<span class="dashicons dashicons-editor-code"></span>
-				<span><?php esc_html_e( 'Your Snippets', 'aegis' ); ?></span>
+		<section class="aegis-ui-card aegis-snippets-list" data-view="table">
+			<div class="aegis-ui-card-head">
+				<div><h3><?php echo UI::icon( 'editor-code' ); ?><?php esc_html_e( 'Your snippets', 'aegis-dash' ); ?></h3></div>
+				<div class="aegis-ui-card-actions">
+					<div class="aegis-ui-segmented" role="group" aria-label="<?php esc_attr_e( 'View', 'aegis-dash' ); ?>">
+						<button type="button" class="aegis-snippet-view" data-view="grouped" aria-pressed="false"><?php esc_html_e( 'Grouped', 'aegis-dash' ); ?></button>
+						<button type="button" class="aegis-snippet-view is-active" data-view="table" aria-pressed="true"><?php esc_html_e( 'Table', 'aegis-dash' ); ?></button>
+					</div>
+				</div>
 			</div>
 			<div class="aegis-snippets-filters">
-				<div class="aegis-snippets-filters-primary">
-					<label class="aegis-snippets-hide-inactive">
-						<span><?php esc_html_e( 'Hide inactives', 'aegis' ); ?></span>
-						<span class="aegis-toggle">
-							<input type="checkbox" id="aegis-snippet-hide-inactive" />
-							<span class="aegis-toggle-slider"></span>
-						</span>
-					</label>
-					<ul class="subsubsub aegis-snippets-type-filters">
-						<li>
-							<button type="button" class="aegis-snippet-type-filter current is-active" data-type="" aria-pressed="true">
-								<?php esc_html_e( 'All snippets', 'aegis' ); ?>
-								<span class="count">(<?php echo esc_html( (string) number_format_i18n( (int) $type_counts[''] ) ); ?>)</span>
-							</button>
-						</li>
-						<?php foreach ( Locations::types() as $type_key => $type_label ) : ?>
-							<li>
-								<button type="button" class="aegis-snippet-type-filter" data-type="<?php echo esc_attr( $type_key ); ?>" aria-pressed="false">
-									<?php echo esc_html( $type_label ); ?>
-									<span class="count">(<?php echo esc_html( (string) number_format_i18n( (int) ( $type_counts[ $type_key ] ?? 0 ) ) ); ?>)</span>
-								</button>
-							</li>
-						<?php endforeach; ?>
-					</ul>
+				<div class="aegis-ui-filters aegis-snippets-type-filters" role="group" aria-label="<?php esc_attr_e( 'Filter by type', 'aegis-dash' ); ?>">
+					<button type="button" class="aegis-ui-filter aegis-snippet-type-filter is-active" data-type="" aria-pressed="true">
+						<?php esc_html_e( 'All', 'aegis-dash' ); ?>
+						<span class="count"><?php echo esc_html( (string) number_format_i18n( (int) $type_counts[''] ) ); ?></span>
+					</button>
+					<?php foreach ( Locations::types() as $type_key => $type_label ) : ?>
+						<button type="button" class="aegis-ui-filter aegis-snippet-type-filter" data-type="<?php echo esc_attr( $type_key ); ?>" aria-pressed="false">
+							<?php echo esc_html( $type_label ); ?>
+							<span class="count"><?php echo esc_html( (string) number_format_i18n( (int) ( $type_counts[ $type_key ] ?? 0 ) ) ); ?></span>
+						</button>
+					<?php endforeach; ?>
 				</div>
 				<div class="aegis-snippets-filters-secondary">
-					<div class="aegis-snippets-view-toggle" role="group" aria-label="<?php esc_attr_e( 'View', 'aegis' ); ?>">
-						<button type="button" class="button aegis-snippet-view" data-view="grouped" aria-pressed="false"><?php esc_html_e( 'Grouped', 'aegis' ); ?></button>
-						<button type="button" class="button aegis-snippet-view is-active" data-view="table" aria-pressed="true"><?php esc_html_e( 'Table', 'aegis' ); ?></button>
+					<div class="aegis-snippets-search">
+						<label class="screen-reader-text" for="aegis-snippet-search"><?php esc_html_e( 'Search snippets', 'aegis-dash' ); ?></label>
+						<?php echo UI::icon( 'search' ); ?>
+						<input type="search" id="aegis-snippet-search" class="aegis-ui-input" placeholder="<?php esc_attr_e( 'Search snippets', 'aegis-dash' ); ?>">
 					</div>
-					<label class="screen-reader-text" for="aegis-snippet-tag-filter"><?php esc_html_e( 'Filter by tag', 'aegis' ); ?></label>
-					<select id="aegis-snippet-tag-filter">
-						<option value=""><?php esc_html_e( 'All tags', 'aegis' ); ?></option>
+					<label class="screen-reader-text" for="aegis-snippet-tag-filter"><?php esc_html_e( 'Filter by tag', 'aegis-dash' ); ?></label>
+					<select id="aegis-snippet-tag-filter" class="aegis-ui-input">
+						<option value=""><?php esc_html_e( 'All tags', 'aegis-dash' ); ?></option>
 						<?php foreach ( $tags as $tag ) : ?>
 							<option value="<?php echo esc_attr( $tag ); ?>"><?php echo esc_html( $tag ); ?></option>
 						<?php endforeach; ?>
 					</select>
-					<label class="screen-reader-text" for="aegis-snippet-sort"><?php esc_html_e( 'Sort snippets', 'aegis' ); ?></label>
-					<select id="aegis-snippet-sort">
-						<option value="name-asc"><?php esc_html_e( 'Name', 'aegis' ); ?></option>
-						<option value="created-desc"><?php esc_html_e( 'Created (newest)', 'aegis' ); ?></option>
-						<option value="created-asc"><?php esc_html_e( 'Created (oldest)', 'aegis' ); ?></option>
-						<option value="updated-desc"><?php esc_html_e( 'Updated (newest)', 'aegis' ); ?></option>
-						<option value="updated-asc"><?php esc_html_e( 'Updated (oldest)', 'aegis' ); ?></option>
-						<option value="priority-asc"><?php esc_html_e( 'Priority (low first)', 'aegis' ); ?></option>
-						<option value="priority-desc"><?php esc_html_e( 'Priority (high first)', 'aegis' ); ?></option>
+					<label class="screen-reader-text" for="aegis-snippet-sort"><?php esc_html_e( 'Sort snippets', 'aegis-dash' ); ?></label>
+					<select id="aegis-snippet-sort" class="aegis-ui-input">
+						<option value="name-asc"><?php esc_html_e( 'Name', 'aegis-dash' ); ?></option>
+						<option value="created-desc"><?php esc_html_e( 'Created (newest)', 'aegis-dash' ); ?></option>
+						<option value="created-asc"><?php esc_html_e( 'Created (oldest)', 'aegis-dash' ); ?></option>
+						<option value="updated-desc"><?php esc_html_e( 'Updated (newest)', 'aegis-dash' ); ?></option>
+						<option value="updated-asc"><?php esc_html_e( 'Updated (oldest)', 'aegis-dash' ); ?></option>
+						<option value="priority-asc"><?php esc_html_e( 'Priority (low first)', 'aegis-dash' ); ?></option>
+						<option value="priority-desc"><?php esc_html_e( 'Priority (high first)', 'aegis-dash' ); ?></option>
 					</select>
+					<label class="aegis-snippets-hide-inactive">
+						<span class="aegis-ui-switch">
+							<input type="checkbox" id="aegis-snippet-hide-inactive" />
+							<span></span>
+						</span>
+						<?php esc_html_e( 'Hide inactive', 'aegis-dash' ); ?>
+					</label>
 				</div>
 			</div>
-			<div class="aegis-snippets-table-view">
-					<div class="aegis-admin-table-wrap">
-						<table class="aegis-admin-table aegis-snippets-table">
-							<thead>
-								<tr>
-									<th><?php esc_html_e( 'Title', 'aegis' ); ?></th>
-									<th><?php esc_html_e( 'Description', 'aegis' ); ?></th>
-									<th><?php esc_html_e( 'Type', 'aegis' ); ?></th>
-									<th><?php esc_html_e( 'Runs at', 'aegis' ); ?></th>
-									<th><?php esc_html_e( 'Tags', 'aegis' ); ?></th>
-									<th><?php esc_html_e( 'Date', 'aegis' ); ?></th>
-									<th><?php esc_html_e( 'Status', 'aegis' ); ?></th>
-									<th><?php esc_html_e( 'Actions', 'aegis' ); ?></th>
-								</tr>
-							</thead>
-							<tbody>
-								<?php foreach ( $snippets as $snippet ) : ?>
-									<?php $this->render_snippet_table_row( $snippet ); ?>
-								<?php endforeach; ?>
-							</tbody>
-						</table>
-					</div>
-				</div>
-				<div class="aegis-snippets-grouped-view" hidden>
-					<?php
-					$grouped   = array();
-					$ungrouped = array();
-					foreach ( $snippets as $snippet ) {
-						$group = trim( (string) ( $snippet['group'] ?? '' ) );
-						if ( $group === '' ) {
-							$ungrouped[] = $snippet;
-						} else {
-							$grouped[ $group ][] = $snippet;
-						}
+			<div class="aegis-snippets-table-view aegis-snippets-table-scroll">
+				<table class="aegis-ui-table aegis-snippets-table">
+					<thead>
+						<tr>
+							<th scope="col"><?php esc_html_e( 'Name', 'aegis-dash' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Description', 'aegis-dash' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Type', 'aegis-dash' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Runs At', 'aegis-dash' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Tags', 'aegis-dash' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Status', 'aegis-dash' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Last Modified', 'aegis-dash' ); ?></th>
+							<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'aegis-dash' ); ?></span></th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php foreach ( $snippets as $snippet ) : ?>
+							<?php $this->render_snippet_table_row( $snippet ); ?>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
+			</div>
+			<div class="aegis-snippets-grouped-view" hidden>
+				<?php
+				$grouped   = array();
+				$ungrouped = array();
+				foreach ( $snippets as $snippet ) {
+					$group = trim( (string) ( $snippet['group'] ?? '' ) );
+					if ( $group === '' ) {
+						$ungrouped[] = $snippet;
+					} else {
+						$grouped[ $group ][] = $snippet;
 					}
-					ksort( $grouped, SORT_NATURAL | SORT_FLAG_CASE );
-					foreach ( $grouped as $group_name => $group_snippets ) :
-						?>
-						<div class="aegis-snippets-folder" data-snippet-group="<?php echo esc_attr( (string) $group_name ); ?>">
-							<button type="button" class="aegis-snippets-folder-header">
-								<span class="dashicons dashicons-category"></span>
-								<strong><?php echo esc_html( (string) $group_name ); ?></strong>
-								<span class="aegis-snippets-folder-count"><?php echo esc_html( (string) count( $group_snippets ) ); ?></span>
-							</button>
-							<div class="aegis-admin-table-wrap">
-								<table class="aegis-admin-table aegis-snippets-table">
-									<tbody>
-										<?php foreach ( $group_snippets as $snippet ) : ?>
-											<?php $this->render_snippet_table_row( $snippet ); ?>
-										<?php endforeach; ?>
-									</tbody>
-								</table>
-							</div>
+				}
+				ksort( $grouped, SORT_NATURAL | SORT_FLAG_CASE );
+				if ( $ungrouped !== array() ) {
+					$grouped[''] = $ungrouped;
+				}
+				foreach ( $grouped as $group_name => $group_snippets ) :
+					?>
+					<div class="aegis-snippets-folder" data-snippet-group="<?php echo esc_attr( (string) $group_name ); ?>">
+						<button type="button" class="aegis-snippets-folder-header" aria-expanded="true">
+							<?php echo UI::icon( 'category' ); ?>
+							<strong><?php echo esc_html( (string) $group_name !== '' ? (string) $group_name : __( 'Ungrouped', 'aegis-dash' ) ); ?></strong>
+							<span class="aegis-ui-pill aegis-snippets-folder-count"><?php echo esc_html( (string) count( $group_snippets ) ); ?></span>
+							<span class="dashicons dashicons-arrow-down-alt2 aegis-ui-caret" aria-hidden="true"></span>
+						</button>
+						<div class="aegis-snippets-table-scroll">
+							<table class="aegis-ui-table aegis-snippets-table">
+								<tbody>
+									<?php foreach ( $group_snippets as $snippet ) : ?>
+										<?php $this->render_snippet_table_row( $snippet ); ?>
+									<?php endforeach; ?>
+								</tbody>
+							</table>
 						</div>
-					<?php endforeach; ?>
-					<?php if ( $ungrouped !== array() ) : ?>
-						<div class="aegis-snippets-folder" data-snippet-group="">
-							<button type="button" class="aegis-snippets-folder-header">
-								<span class="dashicons dashicons-category"></span>
-								<strong><?php esc_html_e( 'Ungrouped', 'aegis' ); ?></strong>
-								<span class="aegis-snippets-folder-count"><?php echo esc_html( (string) count( $ungrouped ) ); ?></span>
-							</button>
-							<div class="aegis-admin-table-wrap">
-								<table class="aegis-admin-table aegis-snippets-table">
-									<tbody>
-										<?php foreach ( $ungrouped as $snippet ) : ?>
-											<?php $this->render_snippet_table_row( $snippet ); ?>
-										<?php endforeach; ?>
-									</tbody>
-								</table>
-							</div>
-						</div>
-					<?php endif; ?>
-				</div>
-				<p class="aegis-snippets-hidden-count" hidden></p>
-		</div>
+					</div>
+				<?php endforeach; ?>
+			</div>
+			<p class="aegis-ui-muted aegis-snippets-hidden-count" hidden></p>
+		</section>
 		<?php
+		// phpcs:enable
 	}
 
 	/**
@@ -1231,9 +1251,12 @@ final class AdminPage {
 		$created      = (int) strtotime( (string) ( $snippet['created_at'] ?? '' ) );
 		$updated      = (int) strtotime( (string) ( $snippet['updated_at'] ?? $snippet['created_at'] ?? '' ) );
 		$paused       = ! $enabled && $error !== '';
+		$title        = (string) ( $snippet['title'] ?? '' );
 		$runs_at      = $location_key === 'shortcode'
 			? Locations::shortcode_markup( $id )
 			: $this->get_location_label( $location_key, $type );
+
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- UI helpers escape their arguments.
 		?>
 		<tr
 			class="aegis-snippet-item<?php echo $paused ? ' has-error' : ''; ?>"
@@ -1243,66 +1266,78 @@ final class AdminPage {
 			data-snippet-tags="<?php echo esc_attr( implode( ',', $tag_list ) ); ?>"
 			data-snippet-enabled="<?php echo $enabled ? '1' : '0'; ?>"
 			data-search="<?php echo esc_attr( $search ); ?>"
-			data-sort-name="<?php echo esc_attr( strtolower( (string) ( $snippet['title'] ?? '' ) ) ); ?>"
+			data-sort-name="<?php echo esc_attr( strtolower( $title ) ); ?>"
 			data-sort-created="<?php echo esc_attr( (string) $created ); ?>"
 			data-sort-updated="<?php echo esc_attr( (string) $updated ); ?>"
 			data-sort-priority="<?php echo esc_attr( (string) $priority ); ?>"
 		>
 			<td>
-				<div class="aegis-snippet-title-cell">
-					<strong><?php echo esc_html( (string) ( $snippet['title'] ?? '' ) ); ?></strong>
-				</div>
+				<strong><?php echo esc_html( $title ); ?></strong>
 				<?php if ( $group !== '' ) : ?>
-					<span class="aegis-hooks-meta aegis-snippet-group-label"><span class="dashicons dashicons-category"></span><?php echo esc_html( $group ); ?></span>
+					<span class="aegis-hooks-meta aegis-snippet-group-label"><?php echo UI::icon( 'category' ); ?><?php echo esc_html( $group ); ?></span>
 				<?php endif; ?>
 			</td>
-			<td>
+			<td class="aegis-snippets-note">
 				<?php if ( $error !== '' ) : ?>
 					<span class="aegis-snippets-error"><?php echo esc_html( $error ); ?></span>
 				<?php else : ?>
 					<?php echo $note !== '' ? esc_html( $note ) : '—'; ?>
 				<?php endif; ?>
 			</td>
-			<td><span class="aegis-badge aegis-badge-type aegis-badge-type-<?php echo esc_attr( $type ); ?>"><?php echo esc_html( Locations::type_label( $type ) ); ?></span></td>
-			<td>
-				<span class="aegis-snippet-runs-at">
-					<span class="dashicons dashicons-superhero"></span>
-					<?php echo esc_html( $runs_at ); ?>
-					<code>= <?php echo esc_html( (string) $priority ); ?></code>
+			<td><?php echo UI::pill( Locations::type_label( $type ), 'info' ); ?></td>
+			<td class="aegis-snippets-runs-at">
+				<?php echo esc_html( $runs_at ); ?>
+				<span class="aegis-hooks-meta">
+					<?php
+					/* translators: %d: snippet priority */
+					echo esc_html( sprintf( __( 'Priority %d', 'aegis-dash' ), $priority ) );
+					?>
 				</span>
 			</td>
 			<td>
 				<?php foreach ( $tag_list as $tag ) : ?>
-					<span class="aegis-tag-chip"><?php echo esc_html( $tag ); ?></span>
+					<?php echo UI::pill( $tag ); ?>
 				<?php endforeach; ?>
 				<?php if ( $tag_list === array() ) : ?>
 					—
 				<?php endif; ?>
 			</td>
-			<td>
-				<?php esc_html_e( 'Last Modified', 'aegis' ); ?>
-				<span class="aegis-hooks-meta"><?php echo esc_html( $this->format_list_date( (string) ( $snippet['updated_at'] ?? $snippet['created_at'] ?? '' ) ) ); ?></span>
-			</td>
 			<td class="aegis-snippets-status">
-				<?php if ( $enabled ) : ?>
-					<span class="aegis-status-enabled"><?php esc_html_e( 'Published', 'aegis' ); ?></span>
-				<?php else : ?>
-					<span class="aegis-status-disabled"><?php esc_html_e( 'Disabled', 'aegis' ); ?></span>
-				<?php endif; ?>
+				<?php
+				if ( $paused ) {
+					echo UI::pill( __( 'Paused', 'aegis-dash' ), 'err' );
+				} elseif ( $enabled ) {
+					echo UI::pill( __( 'Active', 'aegis-dash' ), 'ok' );
+				} else {
+					echo UI::pill( __( 'Disabled', 'aegis-dash' ) );
+				}
+				?>
 			</td>
+			<td><?php echo esc_html( $this->format_list_date( (string) ( $snippet['updated_at'] ?? $snippet['created_at'] ?? '' ) ) ); ?></td>
 			<td>
-				<div class="aegis-hooks-row-actions">
-					<label class="aegis-toggle" title="<?php esc_attr_e( 'Enable or disable snippet', 'aegis' ); ?>">
-						<input type="checkbox" class="aegis-snippet-status-toggle" value="1" <?php checked( $enabled ); ?> />
-						<span class="aegis-toggle-slider"></span>
+				<span class="aegis-ui-row-actions">
+					<label class="aegis-ui-switch" title="<?php esc_attr_e( 'Enable or disable snippet', 'aegis-dash' ); ?>">
+						<input type="checkbox" class="aegis-snippet-status-toggle" value="1" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: snippet title */ __( 'Enable %s', 'aegis-dash' ), $title ) ); ?>" <?php checked( $enabled ); ?> />
+						<span></span>
 					</label>
-					<a class="button button-compact" href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-snippets&edit=' . rawurlencode( $id ) ) ); ?>"><?php esc_html_e( 'Edit', 'aegis' ); ?></a>
-					<a class="button button-compact" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=aegis_download_snippet&id=' . rawurlencode( $id ) ), 'aegis_download_snippet' ) ); ?>"><?php esc_html_e( 'Download', 'aegis' ); ?></a>
-					<a class="button button-compact aegis-snippet-delete" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=aegis_delete_snippet&id=' . rawurlencode( $id ) ), 'aegis_delete_snippet' ) ); ?>"><?php esc_html_e( 'Delete', 'aegis' ); ?></a>
-				</div>
+					<a class="button aegis-ui-btn aegis-ui-btn--sm" href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-snippets&edit=' . rawurlencode( $id ) ) ); ?>"><?php esc_html_e( 'Edit', 'aegis-dash' ); ?></a>
+					<a class="aegis-ui-icon-btn" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=aegis_duplicate_snippet&id=' . rawurlencode( $id ) ), 'aegis_duplicate_snippet' ) ); ?>" title="<?php esc_attr_e( 'Duplicate', 'aegis-dash' ); ?>">
+						<?php echo UI::icon( 'admin-page' ); ?>
+						<span class="screen-reader-text"><?php esc_html_e( 'Duplicate', 'aegis-dash' ); ?></span>
+					</a>
+					<a class="aegis-ui-icon-btn" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=aegis_download_snippet&id=' . rawurlencode( $id ) ), 'aegis_download_snippet' ) ); ?>" title="<?php esc_attr_e( 'Download', 'aegis-dash' ); ?>">
+						<?php echo UI::icon( 'download' ); ?>
+						<span class="screen-reader-text"><?php esc_html_e( 'Download', 'aegis-dash' ); ?></span>
+					</a>
+					<a class="aegis-ui-icon-btn is-danger aegis-snippet-delete" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=aegis_delete_snippet&id=' . rawurlencode( $id ) ), 'aegis_delete_snippet' ) ); ?>" title="<?php esc_attr_e( 'Delete', 'aegis-dash' ); ?>">
+						<?php echo UI::icon( 'trash' ); ?>
+						<span class="screen-reader-text"><?php esc_html_e( 'Delete', 'aegis-dash' ); ?></span>
+					</a>
+				</span>
 			</td>
 		</tr>
 		<?php
+		// phpcs:enable
 	}
 
 	/**
@@ -1353,9 +1388,9 @@ final class AdminPage {
 
 		return sprintf(
 			/* translators: 1: Date, 2: Time. */
-			__( '%1$s at %2$s', 'aegis' ),
-			(string) wp_date( __( 'Y/m/d', 'aegis' ), $time ),
-			(string) wp_date( __( 'g:i a', 'aegis' ), $time )
+			__( '%1$s at %2$s', 'aegis-dash' ),
+			(string) wp_date( __( 'Y/m/d', 'aegis-dash' ), $time ),
+			(string) wp_date( __( 'g:i a', 'aegis-dash' ), $time )
 		);
 	}
 
@@ -1375,38 +1410,52 @@ final class AdminPage {
 			'editor'         => 'dashicons-edit',
 		);
 
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- UI::icon() escapes its argument.
 		?>
-		<div class="aegis-hooks-reference aegis-snippet-locations aegis-settings-section active">
-			<?php $this->renderer()->render_section_header( __( 'Available Locations', 'aegis' ), __( 'These hooks appear as custom run locations for Content and PHP snippets. Header, shortcode, CSS, and JavaScript locations are always available.', 'aegis' ), true, 'location' ); ?>
+		<section class="aegis-ui-card aegis-snippet-locations">
+			<div class="aegis-ui-card-head">
+				<div>
+					<h3><?php echo UI::icon( 'location' ); ?><?php esc_html_e( 'Available locations', 'aegis-dash' ); ?></h3>
+					<p><?php esc_html_e( 'These hooks appear as custom run locations for Content and PHP snippets. Header, shortcode, CSS, and JavaScript locations are always available.', 'aegis-dash' ); ?></p>
+				</div>
+				<div class="aegis-ui-card-actions">
+					<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm aegis-snippet-locations-all" data-checked="1"><?php esc_html_e( 'Enable All', 'aegis-dash' ); ?></button>
+					<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm aegis-snippet-locations-all" data-checked="0"><?php esc_html_e( 'Disable All', 'aegis-dash' ); ?></button>
+				</div>
+			</div>
 			<input type="hidden" name="enabled_locations[]" value="" />
 			<?php foreach ( $locations as $group => $hooks ) : ?>
 				<?php
-				if ( empty( $hooks ) ) :
+				if ( empty( $hooks ) ) {
 					continue;
-endif;
+				}
 				?>
-				<div class="aegis-hooks-group is-collapsed" data-location-group="<?php echo esc_attr( $group ); ?>">
-					<div class="aegis-hooks-group-header">
-						<span class="dashicons <?php echo esc_attr( $icons[ $group ] ?? 'dashicons-admin-generic' ); ?>"></span>
-						<span class="aegis-hooks-group-title"><?php echo esc_html( ucfirst( str_replace( '-', ' ', $group ) ) ); ?></span>
-						<span class="aegis-hooks-group-count"><?php echo esc_html( (string) count( $hooks ) ); ?></span>
-					</div>
-					<?php foreach ( $hooks as $hook => $description ) : ?>
-						<div class="aegis-hooks-row aegis-hooks-row--toggle">
-							<div class="aegis-hooks-row-main">
-								<code class="aegis-hooks-row-name"><?php echo esc_html( $hook ); ?></code>
-								<span class="aegis-hooks-row-desc"><?php echo esc_html( $description ); ?></span>
+				<details class="aegis-snippet-location-group" data-location-group="<?php echo esc_attr( $group ); ?>">
+					<summary>
+						<?php echo UI::icon( str_replace( 'dashicons-', '', $icons[ $group ] ?? 'dashicons-admin-generic' ) ); ?>
+						<strong><?php echo esc_html( ucfirst( str_replace( '-', ' ', $group ) ) ); ?></strong>
+						<span class="aegis-ui-pill"><?php echo esc_html( (string) count( $hooks ) ); ?></span>
+						<span class="dashicons dashicons-arrow-down-alt2 aegis-ui-caret" aria-hidden="true"></span>
+					</summary>
+					<div class="aegis-ui-fields">
+						<?php foreach ( $hooks as $hook => $description ) : ?>
+							<div class="aegis-ui-setting">
+								<div>
+									<strong><code><?php echo esc_html( $hook ); ?></code></strong>
+									<small><?php echo esc_html( $description ); ?></small>
+								</div>
+								<label class="aegis-ui-switch" title="<?php esc_attr_e( 'Enable this location for snippets', 'aegis-dash' ); ?>">
+									<input type="checkbox" name="enabled_locations[]" value="<?php echo esc_attr( $hook ); ?>" aria-label="<?php echo esc_attr( $hook ); ?>" <?php checked( Settings::is_location_enabled( $hook ) ); ?> />
+									<span></span>
+								</label>
 							</div>
-							<label class="aegis-toggle" title="<?php esc_attr_e( 'Enable this location for snippets', 'aegis' ); ?>">
-								<input type="checkbox" name="enabled_locations[]" value="<?php echo esc_attr( $hook ); ?>" <?php checked( Settings::is_location_enabled( $hook ) ); ?> />
-								<span class="aegis-toggle-slider"></span>
-							</label>
-						</div>
-					<?php endforeach; ?>
-				</div>
+						<?php endforeach; ?>
+					</div>
+				</details>
 			<?php endforeach; ?>
-		</div>
+		</section>
 		<?php
+		// phpcs:enable
 	}
 
 	/**
@@ -1414,8 +1463,9 @@ endif;
 	 *
 	 * @param array<string, mixed>|null            $snippet   Snippet being edited.
 	 * @param array<string, array<string, string>> $locations Grouped locations.
+	 * @param string                               $notice    Message to show above the editor.
 	 */
-	private function render_editor( ?array $snippet, array $locations ): void {
+	private function render_editor( ?array $snippet, array $locations, string $notice = '' ): void {
 		$is_new      = $snippet === null;
 		$snippet_id  = $is_new ? '' : (string) ( $snippet['id'] ?? '' );
 		$type        = Locations::normalize_type( (string) ( $snippet['type'] ?? Locations::TYPE_CONTENT ) );
@@ -1436,126 +1486,220 @@ endif;
 		}
 		$groups      = Locations::for_editor( Locations::custom_hooks_for_editor( $locations ) );
 		$type_badges = Locations::type_badges();
+		$type_descs  = array(
+			Locations::TYPE_PHP     => __( 'Runs like code in functions.php.', 'aegis-dash' ),
+			Locations::TYPE_CONTENT => __( 'Outputs HTML, text, or shortcodes where you place it.', 'aegis-dash' ),
+			Locations::TYPE_CSS     => __( 'Adds styles to the site or the admin.', 'aegis-dash' ),
+			Locations::TYPE_JS      => __( 'Adds scripts to the site or the admin.', 'aegis-dash' ),
+		);
+		$revisions   = ( is_array( $snippet ) && is_array( $snippet['revisions'] ?? null ) ) ? array_values( $snippet['revisions'] ) : array();
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- UI helpers escape their arguments.
 		?>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="aegis-snippet-editor">
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="aegis-ui-frame aegis-snippet-editor">
 			<input type="hidden" name="action" value="aegis_save_snippet" />
 			<input type="hidden" name="snippet_id" value="<?php echo esc_attr( $snippet_id ); ?>" />
 			<input type="hidden" id="snippet_conditions" name="snippet_conditions" value="<?php echo esc_attr( wp_json_encode( $conditions ) ); ?>" />
 			<input type="hidden" id="snippet_tags" name="snippet_tags" value="<?php echo esc_attr( implode( ',', $tags ) ); ?>" />
 			<?php wp_nonce_field( 'aegis_save_snippet' ); ?>
+			<h1 class="screen-reader-text"><?php $is_new ? esc_html_e( 'Add Snippet', 'aegis-dash' ) : esc_html_e( 'Edit Snippet', 'aegis-dash' ); ?></h1>
 
-			<div class="aegis-snippet-editor-topbar">
-				<div class="aegis-snippet-editor-title">
-					<label for="snippet_title" class="screen-reader-text"><?php esc_html_e( 'Title', 'aegis' ); ?></label>
-					<input type="text" class="regular-text" id="snippet_title" name="snippet_title" value="<?php echo esc_attr( (string) ( $snippet['title'] ?? '' ) ); ?>" placeholder="<?php esc_attr_e( 'Snippet title', 'aegis' ); ?>" required />
-				</div>
-				<div class="aegis-snippet-editor-actions">
+			<div class="aegis-ui-toolbar">
+				<a class="aegis-ui-scope aegis-snippet-back" href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-snippets' ) ); ?>">
+					<?php echo UI::icon( 'arrow-left-alt2' ); ?>
+					<?php esc_html_e( 'Snippets', 'aegis-dash' ); ?>
+				</a>
+				<fieldset class="aegis-ui-tabs aegis-snippet-type-tabs">
+					<legend class="screen-reader-text"><?php esc_html_e( 'Snippet Type', 'aegis-dash' ); ?></legend>
+					<?php foreach ( Locations::types() as $type_key => $type_label ) : ?>
+						<label class="aegis-ui-tab<?php echo $type === $type_key ? ' is-active' : ''; ?>" title="<?php echo esc_attr( $type_descs[ $type_key ] ?? '' ); ?>">
+							<input type="radio" name="snippet_type" value="<?php echo esc_attr( $type_key ); ?>" <?php checked( $type, $type_key ); ?> />
+							<?php echo esc_html( $type_label ); ?>
+						</label>
+					<?php endforeach; ?>
+				</fieldset>
+				<div class="aegis-ui-toolbar-actions">
 					<label class="aegis-snippet-enabled" for="snippet_enabled">
-						<input type="checkbox" id="snippet_enabled" name="snippet_enabled" value="1" <?php checked( $is_new || ! empty( $snippet['enabled'] ) ); ?> />
-						<?php esc_html_e( 'Enabled', 'aegis' ); ?>
+						<span class="aegis-ui-switch">
+							<input type="checkbox" id="snippet_enabled" name="snippet_enabled" value="1" <?php checked( $is_new || ! empty( $snippet['enabled'] ) ); ?> />
+							<span></span>
+						</span>
+						<?php esc_html_e( 'Enabled', 'aegis-dash' ); ?>
 					</label>
-					<?php submit_button( $is_new ? __( 'Create Snippet', 'aegis' ) : __( 'Update Snippet', 'aegis' ), 'primary', 'submit', false ); ?>
-					<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-snippets' ) ); ?>"><?php esc_html_e( 'Cancel', 'aegis' ); ?></a>
+					<a class="button aegis-ui-btn" href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-snippets' ) ); ?>"><?php esc_html_e( 'Cancel', 'aegis-dash' ); ?></a>
+					<?php submit_button( $is_new ? __( 'Create Snippet', 'aegis-dash' ) : __( 'Update Snippet', 'aegis-dash' ), 'primary aegis-ui-btn', 'submit', false ); ?>
 				</div>
 			</div>
 
-			<fieldset class="nav-tab-wrapper aegis-snippet-type-tabs">
-				<legend class="screen-reader-text"><?php esc_html_e( 'Snippet type', 'aegis' ); ?></legend>
-				<?php foreach ( Locations::types() as $type_key => $type_label ) : ?>
-					<label class="nav-tab<?php echo $type === $type_key ? ' nav-tab-active' : ''; ?>">
-						<input type="radio" name="snippet_type" value="<?php echo esc_attr( $type_key ); ?>" <?php checked( $type, $type_key ); ?> />
-						<?php echo esc_html( $type_label ); ?>
-					</label>
-				<?php endforeach; ?>
-			</fieldset>
+			<div class="aegis-ui-canvas">
+				<?php
+				if ( $notice !== '' ) {
+					echo UI::notice( $notice, '', 'ok', 'yes-alt' );
+				}
+				?>
 
-			<div class="aegis-snippet-editor-layout">
-				<div class="aegis-snippet-editor-main">
-					<div class="aegis-snippet-code-panel">
-						<div class="aegis-snippet-code-toolbar">
-							<span class="aegis-snippet-code-label">
-								<?php esc_html_e( 'Code', 'aegis' ); ?>
-								<span class="aegis-snippet-type-badge" id="aegis-snippet-type-badge"><?php echo esc_html( $type_badges[ $type ] ?? $type ); ?></span>
-							</span>
-							<button type="button" class="button" id="aegis-snippet-format"><?php esc_html_e( 'Format', 'aegis' ); ?></button>
+				<div class="aegis-snippet-title-field">
+					<label for="snippet_title" class="screen-reader-text"><?php esc_html_e( 'Title', 'aegis-dash' ); ?></label>
+					<input type="text" class="aegis-ui-input" id="snippet_title" name="snippet_title" value="<?php echo esc_attr( (string) ( $snippet['title'] ?? '' ) ); ?>" placeholder="<?php esc_attr_e( 'Snippet title', 'aegis-dash' ); ?>" required />
+				</div>
+
+				<div class="aegis-snippet-editor-layout">
+					<div class="aegis-snippet-editor-main">
+						<div class="aegis-snippet-code-panel">
+							<div class="aegis-snippet-code-toolbar">
+								<span class="aegis-snippet-code-label">
+									<?php esc_html_e( 'Code', 'aegis-dash' ); ?>
+									<span class="aegis-snippet-type-badge" id="aegis-snippet-type-badge"><?php echo esc_html( $type_badges[ $type ] ?? $type ); ?></span>
+								</span>
+								<span class="aegis-snippet-type-desc" id="aegis-snippet-type-desc"><?php echo esc_html( $type_descs[ $type ] ?? '' ); ?></span>
+								<span class="aegis-snippet-code-actions">
+									<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" id="aegis-snippet-templates-open" aria-haspopup="dialog"><?php esc_html_e( 'Library', 'aegis-dash' ); ?></button>
+									<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" id="aegis-snippet-fullscreen" aria-pressed="false"><?php esc_html_e( 'Fullscreen', 'aegis-dash' ); ?></button>
+									<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" id="aegis-snippet-format"><?php esc_html_e( 'Format', 'aegis-dash' ); ?></button>
+								</span>
+							</div>
+							<div id="aegis-snippet-type-hint" class="notice notice-info inline aegis-snippet-type-hint" hidden></div>
+							<label class="screen-reader-text" for="snippet_content"><?php esc_html_e( 'Code', 'aegis-dash' ); ?></label>
+							<textarea id="snippet_content" name="snippet_content" rows="20" class="large-text code" spellcheck="false"><?php echo esc_textarea( $content ); ?></textarea>
 						</div>
-						<div id="aegis-snippet-type-hint" class="notice notice-info inline aegis-snippet-type-hint" hidden></div>
-						<label class="screen-reader-text" for="snippet_content"><?php esc_html_e( 'Code', 'aegis' ); ?></label>
-						<textarea id="snippet_content" name="snippet_content" rows="20" class="large-text code" spellcheck="false"><?php echo esc_textarea( $content ); ?></textarea>
+
+						<section class="aegis-ui-card aegis-snippet-run">
+							<div class="aegis-ui-card-head">
+								<div><h3><?php echo UI::icon( 'location' ); ?><?php esc_html_e( 'Where to Run', 'aegis-dash' ); ?></h3></div>
+							</div>
+							<div class="aegis-ui-card-body">
+								<label class="screen-reader-text" for="snippet_location"><?php esc_html_e( 'Select snippet run location', 'aegis-dash' ); ?></label>
+								<select id="snippet_location" name="snippet_location" class="aegis-ui-input">
+									<?php $this->render_location_options( $groups[ $type ] ?? array(), $location ); ?>
+								</select>
+								<div id="aegis-snippet-location-cards" class="aegis-snippet-location-cards">
+									<?php $this->render_location_cards( $type, $location ); ?>
+								</div>
+								<div class="aegis-snippet-shortcode-row" <?php echo $location === 'shortcode' ? '' : 'hidden'; ?>>
+									<p><?php esc_html_e( 'Use Shortcode to display the return or print content of this snippet:', 'aegis-dash' ); ?></p>
+									<div class="aegis-snippet-shortcode-copy">
+										<code
+											id="aegis-snippet-shortcode-markup"
+											data-locked="<?php echo $is_new ? '0' : '1'; ?>"
+											data-id="<?php echo esc_attr( $snippet_id ); ?>"
+										><?php echo esc_html( Locations::shortcode_markup( $snippet_id !== '' ? $snippet_id : Locations::id_from_title( (string) ( $snippet['title'] ?? '' ) ) ) ); ?></code>
+										<button type="button" class="aegis-ui-icon-btn aegis-snippet-shortcode-copy-button" aria-label="<?php esc_attr_e( 'Copy shortcode', 'aegis-dash' ); ?>">
+											<?php echo UI::icon( 'admin-page' ); ?>
+										</button>
+									</div>
+								</div>
+							</div>
+						</section>
+
+						<section class="aegis-ui-card aegis-snippet-conditions-box">
+							<div class="aegis-ui-card-head">
+								<div><h3><?php echo UI::icon( 'visibility' ); ?><?php esc_html_e( 'Conditions', 'aegis-dash' ); ?></h3></div>
+							</div>
+							<div class="aegis-ui-card-body">
+								<div id="aegis-smart-conditions-ui"></div>
+							</div>
+						</section>
 					</div>
 
-					<div class="aegis-snippet-section aegis-snippet-run">
-						<h2><?php esc_html_e( 'Where to run?', 'aegis' ); ?></h2>
-						<label class="screen-reader-text" for="snippet_location"><?php esc_html_e( 'Select snippet run location', 'aegis' ); ?></label>
-						<select id="snippet_location" name="snippet_location" class="widefat">
-							<?php $this->render_location_options( $groups[ $type ] ?? array(), $location ); ?>
-						</select>
-						<div id="aegis-snippet-location-cards" class="aegis-snippet-location-cards">
-							<?php $this->render_location_cards( $type, $location ); ?>
+					<aside class="aegis-ui-card aegis-snippet-editor-sidebar">
+						<div class="aegis-ui-card-head">
+							<div><h3><?php echo UI::icon( 'admin-generic' ); ?><?php esc_html_e( 'Snippet', 'aegis-dash' ); ?></h3></div>
 						</div>
-						<div class="aegis-snippet-shortcode-row" <?php echo $location === 'shortcode' ? '' : 'hidden'; ?>>
-							<p><?php esc_html_e( 'Use Shortcode to display the return or print content of this snippet:', 'aegis' ); ?></p>
-							<div class="aegis-snippet-shortcode-copy">
-								<code
-									id="aegis-snippet-shortcode-markup"
-									data-locked="<?php echo $is_new ? '0' : '1'; ?>"
-									data-id="<?php echo esc_attr( $snippet_id ); ?>"
-								><?php echo esc_html( Locations::shortcode_markup( $snippet_id !== '' ? $snippet_id : Locations::id_from_title( (string) ( $snippet['title'] ?? '' ) ) ) ); ?></code>
-								<button type="button" class="aegis-snippet-shortcode-copy-button" aria-label="<?php esc_attr_e( 'Copy shortcode', 'aegis' ); ?>">
-									<span class="dashicons dashicons-admin-page" aria-hidden="true"></span>
-								</button>
+						<div class="aegis-ui-card-body">
+							<div class="aegis-ui-field">
+								<label for="snippet_group"><span><?php esc_html_e( 'Group', 'aegis-dash' ); ?></span></label>
+								<input type="text" class="aegis-ui-input" id="snippet_group" name="snippet_group" list="aegis-snippet-group-suggestions" value="<?php echo esc_attr( (string) ( $snippet['group'] ?? '' ) ); ?>" />
+								<datalist id="aegis-snippet-group-suggestions">
+									<?php
+									$group_names = array();
+									foreach ( Storage::get_snippets() as $row ) {
+										$group_name = trim( (string) ( $row['group'] ?? '' ) );
+										if ( $group_name !== '' && ! in_array( $group_name, $group_names, true ) ) {
+											$group_names[] = $group_name;
+										}
+									}
+									sort( $group_names );
+									foreach ( $group_names as $group_name ) :
+										?>
+										<option value="<?php echo esc_attr( $group_name ); ?>"></option>
+									<?php endforeach; ?>
+								</datalist>
+								<small><?php esc_html_e( 'Optional folder-style label for the snippets list.', 'aegis-dash' ); ?></small>
+							</div>
+							<div class="aegis-ui-field">
+								<label for="snippet_priority"><span><?php esc_html_e( 'Priority', 'aegis-dash' ); ?></span></label>
+								<input type="number" class="aegis-ui-input aegis-ui-input--sm" id="snippet_priority" name="snippet_priority" value="<?php echo esc_attr( (string) ( $snippet['priority'] ?? 10 ) ); ?>" min="1" max="999" />
+								<span class="aegis-snippet-priority-presets" role="group" aria-label="<?php esc_attr_e( 'Priority presets', 'aegis-dash' ); ?>">
+									<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-priority="5"><?php esc_html_e( 'Early', 'aegis-dash' ); ?></button>
+									<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-priority="10"><?php esc_html_e( 'Default', 'aegis-dash' ); ?></button>
+									<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-priority="50"><?php esc_html_e( 'Late', 'aegis-dash' ); ?></button>
+								</span>
+								<small><?php esc_html_e( 'Lower numbers run earlier at the same location.', 'aegis-dash' ); ?></small>
+							</div>
+							<div class="aegis-ui-field">
+								<label for="aegis-snippet-tags"><span><?php esc_html_e( 'Tags', 'aegis-dash' ); ?></span></label>
+								<div id="aegis-snippet-tags"></div>
+							</div>
+							<div class="aegis-ui-field">
+								<label for="snippet_note"><span><?php esc_html_e( 'Description', 'aegis-dash' ); ?></span></label>
+								<textarea id="snippet_note" name="snippet_note" rows="4" maxlength="240" class="aegis-ui-input"><?php echo esc_textarea( (string) ( $snippet['note'] ?? '' ) ); ?></textarea>
+								<small class="aegis-snippet-note-count" id="aegis-snippet-note-count" aria-live="polite"></small>
 							</div>
 						</div>
-					</div>
-
-					<div class="aegis-snippet-section aegis-snippet-conditions-box">
-						<h2><?php esc_html_e( 'Advanced Conditional Logic', 'aegis' ); ?></h2>
-						<div class="aegis-snippet-section-body">
-							<div id="aegis-smart-conditions-ui"></div>
-						</div>
-					</div>
+					</aside>
+					<?php if ( ! $is_new ) : ?>
+						<aside class="aegis-ui-card aegis-snippet-revisions">
+							<div class="aegis-ui-card-head">
+								<div><h3><?php echo UI::icon( 'backup' ); ?><?php esc_html_e( 'Revisions', 'aegis-dash' ); ?></h3></div>
+							</div>
+							<div class="aegis-ui-card-body">
+								<?php if ( $revisions === array() ) : ?>
+									<p class="aegis-ui-muted"><?php esc_html_e( 'Earlier versions appear here after you save changes.', 'aegis-dash' ); ?></p>
+								<?php else : ?>
+									<ul class="aegis-snippet-revision-list">
+										<?php foreach ( $revisions as $index => $revision ) : ?>
+											<li>
+												<span><?php echo esc_html( $this->format_list_date( (string) ( is_array( $revision ) ? ( $revision['time'] ?? '' ) : '' ) ) ); ?></span>
+												<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm aegis-snippet-revision-restore" data-index="<?php echo esc_attr( (string) $index ); ?>"><?php esc_html_e( 'Restore', 'aegis-dash' ); ?></button>
+											</li>
+										<?php endforeach; ?>
+									</ul>
+									<small><?php esc_html_e( 'Restore loads the old code into the editor. Save to keep it.', 'aegis-dash' ); ?></small>
+								<?php endif; ?>
+							</div>
+						</aside>
+					<?php endif; ?>
 				</div>
-
-				<aside class="aegis-snippet-editor-sidebar">
-					<h2><?php esc_html_e( 'Snippet', 'aegis' ); ?></h2>
-					<div class="aegis-snippet-sidebar-fields">
-						<p class="aegis-snippet-metabox-field">
-							<label for="snippet_group"><?php esc_html_e( 'Group', 'aegis' ); ?></label>
-							<input type="text" class="widefat" id="snippet_group" name="snippet_group" list="aegis-snippet-group-suggestions" value="<?php echo esc_attr( (string) ( $snippet['group'] ?? '' ) ); ?>" />
-							<datalist id="aegis-snippet-group-suggestions">
-								<?php
-								$group_names = array();
-								foreach ( Storage::get_snippets() as $row ) {
-									$group_name = trim( (string) ( $row['group'] ?? '' ) );
-									if ( $group_name !== '' && ! in_array( $group_name, $group_names, true ) ) {
-										$group_names[] = $group_name;
-									}
-								}
-								sort( $group_names );
-								foreach ( $group_names as $group_name ) :
-									?>
-									<option value="<?php echo esc_attr( $group_name ); ?>"></option>
-								<?php endforeach; ?>
-							</datalist>
-							<span class="description"><?php esc_html_e( 'Optional folder-style label for the snippets list.', 'aegis' ); ?></span>
-						</p>
-						<p class="aegis-snippet-metabox-field">
-							<label for="snippet_priority"><?php esc_html_e( 'Priority', 'aegis' ); ?></label>
-							<input type="number" class="small-text" id="snippet_priority" name="snippet_priority" value="<?php echo esc_attr( (string) ( $snippet['priority'] ?? 10 ) ); ?>" min="1" max="999" />
-						</p>
-						<div class="aegis-snippet-metabox-field">
-							<label for="aegis-snippet-tags"><?php esc_html_e( 'Tags', 'aegis' ); ?></label>
-							<div id="aegis-snippet-tags"></div>
-						</div>
-						<p class="aegis-snippet-metabox-field">
-							<label for="snippet_note"><?php esc_html_e( 'Description', 'aegis' ); ?></label>
-							<textarea id="snippet_note" name="snippet_note" rows="4" class="widefat"><?php echo esc_textarea( (string) ( $snippet['note'] ?? '' ) ); ?></textarea>
-						</p>
-					</div>
-				</aside>
 			</div>
 		</form>
+		<?php
+		// phpcs:enable
+		?>
+			<dialog id="aegis-snippet-templates" class="aegis-snippet-templates" aria-labelledby="aegis-snippet-templates-title">
+				<div class="aegis-ui-card-head">
+					<div>
+						<h3 id="aegis-snippet-templates-title"><?php esc_html_e( 'Snippet Library', 'aegis-dash' ); ?></h3>
+						<p><?php esc_html_e( 'Ready-made snippets from the Aegis documentation. Pick one to load it into the editor.', 'aegis-dash' ); ?></p>
+					</div>
+					<button type="button" class="aegis-ui-icon-btn aegis-snippet-templates-close" aria-label="<?php esc_attr_e( 'Close', 'aegis-dash' ); ?>"><?php echo UI::icon( 'no-alt' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- UI::icon() escapes the slug. ?></button>
+				</div>
+				<div class="aegis-ui-card-body">
+					<input type="search" id="aegis-snippet-templates-search" class="aegis-ui-input" placeholder="<?php esc_attr_e( 'Search the library', 'aegis-dash' ); ?>" />
+					<div id="aegis-snippet-templates-list" class="aegis-snippet-templates-list"></div>
+				</div>
+			</dialog>
 		<script>
+			window.aegisSnippetEditorExtras = {
+				typeDescriptions: <?php echo wp_json_encode( $type_descs ); ?>,
+				revisions: <?php echo wp_json_encode( array_map( static fn( $r ) => (string) ( is_array( $r ) ? ( $r['content'] ?? '' ) : '' ), $revisions ) ); ?>,
+				templates: <?php echo wp_json_encode( $this->snippet_templates() ); ?>,
+				i18n: {
+					leave: <?php echo wp_json_encode( __( 'You have unsaved changes. Leave this page?', 'aegis-dash' ) ); ?>,
+					overwrite: <?php echo wp_json_encode( __( 'Replace the current code with this snippet?', 'aegis-dash' ) ); ?>,
+					restore: <?php echo wp_json_encode( __( 'Replace the current code with this earlier version?', 'aegis-dash' ) ); ?>,
+					exitFullscreen: <?php echo wp_json_encode( __( 'Exit Fullscreen', 'aegis-dash' ) ); ?>,
+					fullscreen: <?php echo wp_json_encode( __( 'Fullscreen', 'aegis-dash' ) ); ?>
+				}
+			};
 			window.aegisCodeEditorConfig = {
 				textareaId: 'snippet_content',
 				typeInputName: 'snippet_type'
@@ -1572,6 +1716,56 @@ endif;
 			};
 		</script>
 		<?php
+	}
+
+	/**
+	 * Library snippets offered when adding a snippet (from the Aegis code-snippet docs).
+	 *
+	 * @return array<int, array{group: string, type: string, label: string, desc: string, code: string}>
+	 */
+	private function snippet_templates(): array {
+		return Library::entries();
+	}
+
+	/**
+	 * Duplicates a snippet (as disabled, so the copy cannot run by surprise).
+	 */
+	public function handle_duplicate(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Unauthorized', 'aegis-dash' ) );
+		}
+
+		check_admin_referer( 'aegis_duplicate_snippet' );
+
+		$source_id = sanitize_text_field( wp_unslash( (string) ( $_GET['id'] ?? '' ) ) );
+		$source    = Storage::get_snippet( $source_id );
+
+		if ( $source === null ) {
+			wp_safe_redirect( admin_url( 'admin.php?page=aegis-snippets' ) );
+			exit;
+		}
+
+		$title = sprintf(
+			/* translators: %s: snippet title */
+			__( '%s (Copy)', 'aegis-dash' ),
+			(string) ( $source['title'] ?? $source_id )
+		);
+		$id           = Storage::unique_id_from_title( $title );
+		$copy         = $source;
+		$copy['id']   = $id;
+		$copy['title']   = $title;
+		$copy['enabled'] = false;
+		$copy['shortcode'] = '';
+		$copy['last_error'] = null;
+		$copy['revisions']  = array();
+		$copy['created_at'] = gmdate( 'c' );
+		$copy['updated_at'] = gmdate( 'c' );
+
+		Storage::save_snippet( $copy );
+		Storage::write_snippet_file( $id, (string) ( $copy['type'] ?? Locations::TYPE_CONTENT ), Storage::read_snippet_file( $source ) );
+
+		wp_safe_redirect( admin_url( 'admin.php?page=aegis-snippets&edit=' . rawurlencode( $id ) ) );
+		exit;
 	}
 
 	/**

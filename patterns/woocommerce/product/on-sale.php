@@ -7,6 +7,10 @@
  * Description: On-sale products grid filtered to show only discounted items.
  * Viewport Width: 1280
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 
 <!-- wp:group {"metadata":{"categories":["product"],"patternName":"on-sale","name":"On Sale Products"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|lg","bottom":"var:preset|spacing|lg"}}},"backgroundColor":"neutral-50","layout":{"type":"constrained"}} -->
@@ -16,11 +20,11 @@
 		<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|xxs"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 		<div class="wp-block-group">
 			<!-- wp:heading {"fontSize":"32"} -->
-			<h2 class="wp-block-heading has-32-font-size"><?php echo esc_html__( 'On Sale Now', 'aegis' ); ?></h2>
+			<h2 class="wp-block-heading has-32-font-size"><?php echo esc_html__( 'On Sale Now', 'aegis-dash' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"className":"is-style-sub-heading","textColor":"primary-500","fontSize":"14"} -->
-			<p class="is-style-sub-heading has-primary-500-color has-text-color has-14-font-size"><?php echo esc_html__( 'Limited Time', 'aegis' ); ?></p>
+			<p class="is-style-sub-heading has-primary-500-color has-text-color has-14-font-size"><?php echo esc_html__( 'Limited Time', 'aegis-dash' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -28,7 +32,7 @@
 		<!-- wp:buttons -->
 		<div class="wp-block-buttons">
 			<!-- wp:button {"className":"is-style-ghost","fontSize":"14"} -->
-<div class="wp-block-button is-style-ghost"><a class="wp-block-button__link has-14-font-size has-custom-font-size wp-element-button" href="#"><?php echo esc_html__( 'View All Sales →', 'aegis' ); ?></a></div>
+<div class="wp-block-button is-style-ghost"><a class="wp-block-button__link has-14-font-size has-custom-font-size wp-element-button" href="#"><?php echo esc_html__( 'View All Sales →', 'aegis-dash' ); ?></a></div>
 <!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->
@@ -63,7 +67,7 @@
 
 		<!-- wp:woocommerce/product-collection-no-results -->
 		<!-- wp:paragraph {"align":"center","fontSize":"18"} -->
-		<p class="aligncenter has-text-align-center has-18-font-size aligncenter"><?php echo esc_html__( 'No products are currently on sale. Check back soon for deals!', 'aegis' ); ?></p>
+		<p class="aligncenter has-text-align-center has-18-font-size aligncenter"><?php echo esc_html__( 'No products are currently on sale. Check back soon for deals!', 'aegis-dash' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- /wp:woocommerce/product-collection-no-results -->
 	</div>

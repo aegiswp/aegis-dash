@@ -33,7 +33,7 @@ final class Secrets {
 	public const MASK_CHAR = '•';
 
 	/**
-	 * Mask a secret value for admin display (fully masked — no suffix leak).
+	 * Mask a secret value for admin display. Always the same length, so the length of the secret is not revealed.
 	 *
 	 * @param string $value   Raw secret value.
 	 * @param int    $visible Unused; kept for signature compatibility (always fully masked).
@@ -45,7 +45,7 @@ final class Secrets {
 			return '';
 		}
 
-		return str_repeat( self::MASK_CHAR, max( 8, min( 32, strlen( $value ) ) ) );
+		return str_repeat( self::MASK_CHAR, 12 );
 	}
 
 	/**
@@ -95,46 +95,156 @@ final class Secrets {
 	}
 
 	/**
-	 * Encrypt a value using wp_salt as the key source.
+	 * Prefix of a stored, encrypted value.
+	 */
+	public const ENCRYPTED_PREFIX = 'aegis-enc:v1:';
+
+	/**
+	 * Whether a stored value is encrypted by encrypt().
+	 *
+	 * @param string $value Stored value.
+	 */
+	public static function is_encrypted( string $value ): bool {
+		return str_starts_with( $value, self::ENCRYPTED_PREFIX );
+	}
+
+	/**
+	 * Encrypt a secret for storage in the database.
+	 *
+	 * Uses libsodium's authenticated secretbox (XSalsa20-Poly1305) with a fresh random nonce
+	 * for every value, and a key derived from the site's authentication salt. A copy of the
+	 * database without wp-config.php cannot be read, and tampering is detected.
 	 *
 	 * @param string $value Plaintext value.
 	 */
 	public static function encrypt( string $value ): string {
-		if ( $value === '' ) {
-			return '';
-		}
-
-		$key    = hash( 'sha256', wp_salt( 'auth' ), true );
-		$iv     = substr( hash( 'sha256', wp_salt( 'secure_auth' ), true ), 0, 16 );
-		$cipher = openssl_encrypt( $value, 'AES-256-CBC', $key, OPENSSL_RAW_DATA, $iv );
-
-		if ( $cipher === false ) {
+		if ( '' === $value || self::is_encrypted( $value ) ) {
 			return $value;
 		}
 
-		return base64_encode( $cipher );
+		if ( ! function_exists( 'sodium_crypto_secretbox' ) ) {
+			return $value;
+		}
+
+		try {
+			$nonce  = random_bytes( SODIUM_CRYPTO_SECRETBOX_NONCEBYTES );
+			$cipher = sodium_crypto_secretbox( $value, $nonce, self::key() );
+		} catch ( \Throwable $e ) {
+			unset( $e );
+
+			return $value;
+		}
+
+		return self::ENCRYPTED_PREFIX . base64_encode( $nonce . $cipher );
 	}
 
 	/**
-	 * Decrypt a value encrypted with encrypt().
+	 * Decrypt a value from encrypt(). A value that was never encrypted is returned as it is.
 	 *
-	 * @param string $value Encrypted value.
+	 * An encrypted value that cannot be opened (for example after the site's salts changed)
+	 * comes back empty, so the secret reads as "not set" and can be entered again.
+	 *
+	 * @param string $value Stored value.
 	 */
 	public static function decrypt( string $value ): string {
-		if ( $value === '' ) {
+		if ( ! self::is_encrypted( $value ) ) {
+			// Values saved by Aegis 1.0 were encrypted with AES-256-CBC and have no prefix.
+			$legacy = self::decrypt_legacy( $value );
+
+			return null !== $legacy ? $legacy : $value;
+		}
+
+		$decoded = base64_decode( substr( $value, strlen( self::ENCRYPTED_PREFIX ) ), true );
+
+		if ( false === $decoded || strlen( $decoded ) <= SODIUM_CRYPTO_SECRETBOX_NONCEBYTES || ! function_exists( 'sodium_crypto_secretbox_open' ) ) {
 			return '';
 		}
 
-		$key     = hash( 'sha256', wp_salt( 'auth' ), true );
-		$iv      = substr( hash( 'sha256', wp_salt( 'secure_auth' ), true ), 0, 16 );
-		$decoded = base64_decode( $value, true );
+		$nonce  = substr( $decoded, 0, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES );
+		$cipher = substr( $decoded, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES );
+		$plain  = sodium_crypto_secretbox_open( $cipher, $nonce, self::key() );
 
-		if ( $decoded === false ) {
-			return $value;
+		return is_string( $plain ) ? $plain : '';
+	}
+
+	/**
+	 * Open a value from the first version of encrypt() (AES-256-CBC, no prefix).
+	 *
+	 * Returns null when the value is not one of those, so plain-text values pass through.
+	 *
+	 * @param string $value Stored value.
+	 */
+	private static function decrypt_legacy( string $value ): ?string {
+		if ( '' === $value || strlen( $value ) < 24 || ! preg_match( '/^[A-Za-z0-9+\/]+={0,2}$/', $value ) || ! function_exists( 'openssl_decrypt' ) ) {
+			return null;
 		}
 
+		$decoded = base64_decode( $value, true );
+
+		if ( false === $decoded || 0 !== strlen( $decoded ) % 16 ) {
+			return null;
+		}
+
+		$key   = hash( 'sha256', wp_salt( 'auth' ), true );
+		$iv    = substr( hash( 'sha256', wp_salt( 'secure_auth' ), true ), 0, 16 );
 		$plain = openssl_decrypt( $decoded, 'AES-256-CBC', $key, OPENSSL_RAW_DATA, $iv );
 
-		return is_string( $plain ) ? $plain : $value;
+		// Real keys are printable text; random bytes that happen to unpad are not.
+		return ( is_string( $plain ) && '' !== $plain && 1 === preg_match( '/^[\x20-\x7E]+$/', $plain ) ) ? $plain : null;
+	}
+
+	/**
+	 * Re-encrypt a stored value in the current format. Plain-text and first-version values are
+	 * upgraded; current values are returned as they are.
+	 *
+	 * @param string $stored Stored value.
+	 */
+	public static function upgrade( string $stored ): string {
+		if ( '' === $stored || self::is_encrypted( $stored ) ) {
+			return $stored;
+		}
+
+		return self::encrypt( self::decrypt( $stored ) );
+	}
+
+	/**
+	 * Encrypt the listed keys of a settings array.
+	 *
+	 * @param array<string, mixed> $settings Settings.
+	 * @param array<int, string>   $keys     Secret keys.
+	 * @return array<string, mixed>
+	 */
+	public static function encrypt_keys( array $settings, array $keys ): array {
+		foreach ( $keys as $key ) {
+			if ( isset( $settings[ $key ] ) && is_string( $settings[ $key ] ) ) {
+				$settings[ $key ] = self::encrypt( $settings[ $key ] );
+			}
+		}
+
+		return $settings;
+	}
+
+	/**
+	 * Decrypt the listed keys of a settings array.
+	 *
+	 * @param array<string, mixed> $settings Settings.
+	 * @param array<int, string>   $keys     Secret keys.
+	 * @return array<string, mixed>
+	 */
+	public static function decrypt_keys( array $settings, array $keys ): array {
+		foreach ( $keys as $key ) {
+			if ( isset( $settings[ $key ] ) && is_string( $settings[ $key ] ) ) {
+				$settings[ $key ] = self::decrypt( $settings[ $key ] );
+			}
+		}
+
+		return $settings;
+	}
+
+	/**
+	 * Encryption key derived from the site's authentication salt.
+	 */
+	private static function key(): string {
+		return hash_hkdf( 'sha256', wp_salt( 'auth' ), SODIUM_CRYPTO_SECRETBOX_KEYBYTES, 'aegis-secrets-v1' );
 	}
 }

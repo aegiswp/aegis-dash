@@ -24,6 +24,10 @@ use function current_user_can;
 use function esc_html__;
 use function file_exists;
 use function filemtime;
+use function array_filter;
+use function array_key_first;
+use function array_keys;
+use function count;
 use function get_current_user_id;
 use function is_array;
 use function plugins_url;
@@ -71,13 +75,13 @@ class Menu {
 		add_action( 'admin_menu', array( $this, 'reorder_submenus' ), 1001 );
 		add_action( 'in_admin_header', array( $this, 'render_top_bar' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_menu_styles' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'register_ui_assets' ), 5 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_filter( 'parent_file', array( $this, 'fix_admin_parent_file' ) );
 		add_filter( 'submenu_file', array( $this, 'fix_admin_submenu_file' ) );
 		add_filter( 'admin_body_class', array( $this, 'admin_body_class' ) );
 		add_filter( 'aegis_admin_tabs', array( AdminTabs::class, 'sort' ), 999 );
 		add_action( 'wp_ajax_aegis_dismiss_getting_started', array( $this, 'ajax_dismiss_getting_started' ) );
-		( new PageLoader( $this->renderer ) )->init();
 	}
 
 	/**
@@ -85,11 +89,11 @@ class Menu {
 	 */
 	public function ajax_dismiss_getting_started(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
 		}
 
 		update_user_meta( get_current_user_id(), Renderer::GETTING_STARTED_DISMISSED_META, '1' );
@@ -145,15 +149,16 @@ class Menu {
 			'aegis_admin_tabs',
 			array(
 				'dashboard' => array(
-					'label' => __( 'Dashboard', 'aegis' ),
+					'label' => __( 'Dashboard', 'aegis-dash' ),
 					'url'   => admin_url( 'admin.php?page=aegis-dashboard' ),
 				),
 			)
 		);
 
-		$desired_order = array();
+		// Pages in tab order, grouped by the plugin that owns them: plugin key => [ slug => tab label ].
+		$plugins = array();
 
-		foreach ( $tabs as $tab ) {
+		foreach ( $tabs as $key => $tab ) {
 			if ( ! is_array( $tab ) || empty( $tab['url'] ) ) {
 				continue;
 			}
@@ -162,7 +167,7 @@ class Menu {
 			parse_str( (string) wp_parse_url( $tab['url'], PHP_URL_QUERY ), $query );
 
 			if ( ! empty( $query['page'] ) && $query['page'] !== 'aegis-dashboard' ) {
-				$desired_order[] = (string) $query['page'];
+				$plugins[ AdminTabs::plugin( (string) $key, $tab ) ][ (string) $query['page'] ] = (string) ( $tab['label'] ?? '' );
 			}
 		}
 
@@ -179,14 +184,47 @@ class Menu {
 		// Match core menus (Appearance → Themes): landing page is first submenu with the same slug.
 		if ( isset( $items_by_slug['aegis-dashboard'] ) ) {
 			$dashboard_item    = $items_by_slug['aegis-dashboard'];
-			$dashboard_item[0] = esc_html__( 'Dashboard', 'aegis' );
+			$dashboard_item[0] = esc_html__( 'Dashboard', 'aegis-dash' );
 			$reordered[]       = $dashboard_item;
 			unset( $items_by_slug['aegis-dashboard'] );
 		}
 
-		foreach ( $desired_order as $slug ) {
-			if ( isset( $items_by_slug[ $slug ] ) ) {
-				$reordered[] = $items_by_slug[ $slug ];
+		// Aegis > Plugins > [Plugin]. Submenus are one level deep, so "Plugins" and each
+		// multi-screen plugin are submenu rows with an inert link; the fifth field becomes
+		// the li class. A plugin with a single screen is just that screen's link.
+		$heading_added = false;
+
+		foreach ( $plugins as $plugin => $pages ) {
+			$pages = array_filter(
+				$pages,
+				static fn ( string $slug ): bool => isset( $items_by_slug[ $slug ] ),
+				ARRAY_FILTER_USE_KEY
+			);
+
+			if ( array() === $pages ) {
+				continue;
+			}
+
+			if ( ! $heading_added ) {
+				$reordered[]   = array( esc_html__( 'Plugins', 'aegis-dash' ), 'read', '#aegis-plugins', '', 'aegis-menu-heading' );
+				$heading_added = true;
+			}
+
+			if ( count( $pages ) === 1 ) {
+				$slug        = (string) array_key_first( $pages );
+				$single      = $items_by_slug[ $slug ];
+				$single[4]   = 'aegis-menu-plugin aegis-menu-plugin-link';
+				$reordered[] = $single;
+				unset( $items_by_slug[ $slug ] );
+				continue;
+			}
+
+			$reordered[] = array( AdminTabs::plugin_label( (string) $plugin, (string) $plugin ), 'read', '#aegis-plugin-' . $plugin, '', 'aegis-menu-plugin' );
+
+			foreach ( array_keys( $pages ) as $slug ) {
+				$child       = $items_by_slug[ $slug ];
+				$child[4]    = 'aegis-menu-child';
+				$reordered[] = $child;
 				unset( $items_by_slug[ $slug ] );
 			}
 		}
@@ -246,8 +284,8 @@ class Menu {
 		$icon = Renderer::BRAND_ICON_DATA_URI;
 
 		add_menu_page(
-			esc_html__( 'Aegis', 'aegis' ),
-			esc_html__( 'Aegis', 'aegis' ),
+			esc_html__( 'Aegis', 'aegis-dash' ),
+			esc_html__( 'Aegis', 'aegis-dash' ),
 			'manage_options',
 			'aegis-dashboard',
 			array( $this->renderer, 'render_dashboard_page' ),
@@ -258,8 +296,8 @@ class Menu {
 		// Register before other submenus so WordPress does not auto-insert a duplicate parent item.
 		add_submenu_page(
 			'aegis-dashboard',
-			esc_html__( 'Dashboard', 'aegis' ),
-			esc_html__( 'Dashboard', 'aegis' ),
+			esc_html__( 'Dashboard', 'aegis-dash' ),
+			esc_html__( 'Dashboard', 'aegis-dash' ),
 			'manage_options',
 			'aegis-dashboard',
 			array( $this->renderer, 'render_dashboard_page' )
@@ -273,11 +311,42 @@ class Menu {
 	 * the same pattern but hides the duplicate because the top-level item already opens it.
 	 */
 	public function enqueue_admin_menu_styles(): void {
-		wp_register_style( 'aegis-admin-menu', false );
+		wp_register_style( 'aegis-admin-menu', false, array(), \Aegis\Plugin\VERSION );
 		wp_enqueue_style( 'aegis-admin-menu' );
 		wp_add_inline_style(
 			'aegis-admin-menu',
-			'#adminmenu li#toplevel_page_aegis-dashboard .wp-submenu li:has(> a[href*="page=aegis-dashboard"]) { display: none; }'
+			'#adminmenu .wp-submenu li.aegis-menu-heading { margin-top: 6px; }'
+			. '#adminmenu .wp-submenu li.aegis-menu-heading > a { pointer-events: none; padding-top: 6px; padding-bottom: 2px; opacity: 0.7; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }'
+			. '#adminmenu .wp-submenu li.aegis-menu-plugin > a { padding-top: 6px; padding-bottom: 2px; font-weight: 600; }'
+			. '#adminmenu .wp-submenu li.aegis-menu-plugin:not(.aegis-menu-plugin-link) > a { pointer-events: none; }'
+			. '#adminmenu .wp-submenu li.aegis-menu-child > a { padding-left: 20px; }'
+		);
+	}
+
+	/**
+	 * Register the shared admin UI kit (admin-ui.css / admin-ui.js) early, so add-ons
+	 * can list `aegis-admin-ui` as a dependency of their own app assets.
+	 */
+	public function register_ui_assets(): void {
+		$plugin_dir = \Aegis\Plugin\DIR;
+		$css        = $plugin_dir . 'assets/admin/src/css/admin-ui.css';
+		$js         = $plugin_dir . 'assets/admin/src/js/admin-ui.js';
+
+		// Tokens come from aegis-admin-shell, registered in enqueue_assets(); WordPress
+		// resolves the dependency when styles print.
+		wp_register_style(
+			UI::STYLE_HANDLE,
+			plugins_url( 'assets/admin/src/css/admin-ui.css', \Aegis\Plugin\FILE ),
+			array( 'aegis-admin-shell', 'dashicons' ),
+			file_exists( $css ) ? (string) filemtime( $css ) : \Aegis\Plugin\VERSION
+		);
+
+		wp_register_script(
+			UI::SCRIPT_HANDLE,
+			plugins_url( 'assets/admin/src/js/admin-ui.js', \Aegis\Plugin\FILE ),
+			array(),
+			file_exists( $js ) ? (string) filemtime( $js ) : \Aegis\Plugin\VERSION,
+			true
 		);
 	}
 
@@ -290,6 +359,9 @@ class Menu {
 		if ( ! str_contains( $hook_suffix, 'aegis' ) ) {
 			return;
 		}
+
+		wp_enqueue_style( UI::STYLE_HANDLE );
+		wp_enqueue_script( UI::SCRIPT_HANDLE );
 
 		$plugin_dir = \Aegis\Plugin\DIR;
 		$plugin_url = plugins_url( '', \Aegis\Plugin\FILE );
@@ -392,29 +464,11 @@ class Menu {
 			array(
 				'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
 				'nonce'       => wp_create_nonce( 'aegis_settings_nonce' ),
-				'saving'      => __( 'Saving...', 'aegis' ),
-				'saved'       => __( 'Settings saved.', 'aegis' ),
-				'error'       => __( 'Error saving settings.', 'aegis' ),
-				'purgePrompt' => __( 'This permanently deletes all Aegis data. Type DELETE to confirm.', 'aegis' ),
-				'loadError'   => __( 'Could not load that screen. Reloading…', 'aegis' ),
+				'saving'      => __( 'Saving...', 'aegis-dash' ),
+				'saved'       => __( 'Settings saved.', 'aegis-dash' ),
+				'error'       => __( 'Error saving settings.', 'aegis-dash' ),
+				'purgePrompt' => __( 'This permanently deletes all Aegis data. Type DELETE to confirm.', 'aegis-dash' ),
 			)
-		);
-
-		$hook_css  = $plugin_dir . 'assets/admin/hook-patterns.css';
-		$modal_css = $plugin_dir . 'assets/admin/modals.css';
-
-		wp_enqueue_style(
-			'aegis-hook-patterns-admin',
-			plugins_url( 'assets/admin/hook-patterns.css', \Aegis\Plugin\FILE ),
-			array( 'aegis-admin-settings' ),
-			file_exists( $hook_css ) ? (string) filemtime( $hook_css ) : \Aegis\Plugin\VERSION
-		);
-
-		wp_enqueue_style(
-			'aegis-modals-admin',
-			plugins_url( 'assets/admin/modals.css', \Aegis\Plugin\FILE ),
-			array( 'aegis-hook-patterns-admin' ),
-			file_exists( $modal_css ) ? (string) filemtime( $modal_css ) : \Aegis\Plugin\VERSION
 		);
 	}
 }

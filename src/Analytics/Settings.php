@@ -358,7 +358,7 @@ final class Settings {
 			&& ! preg_match( '/^G-[A-Z0-9]+$/i', $sanitized['ga4_measurement_id'] )
 		) {
 			$sanitized['ga4_measurement_id'] = (string) ( $existing['ga4_measurement_id'] ?? '' );
-			$notes[] = __( 'Invalid GA4 Measurement ID was ignored. Use a G-XXXXXXXXXX value.', 'aegis' );
+			$notes[] = __( 'Invalid GA4 Measurement ID was ignored. Use a G-XXXXXXXXXX value.', 'aegis-dash' );
 		}
 
 		if ( array_key_exists( 'gtm_container_id', $input )
@@ -366,7 +366,7 @@ final class Settings {
 			&& ! preg_match( '/^GTM-[A-Z0-9]+$/i', $sanitized['gtm_container_id'] )
 		) {
 			$sanitized['gtm_container_id'] = (string) ( $existing['gtm_container_id'] ?? '' );
-			$notes[] = __( 'Invalid GTM Container ID was ignored. Use a GTM-XXXXXXX value.', 'aegis' );
+			$notes[] = __( 'Invalid GTM Container ID was ignored. Use a GTM-XXXXXXX value.', 'aegis-dash' );
 		}
 
 		if ( array_key_exists( 'clarity_project_id', $input ) ) {
@@ -379,7 +379,7 @@ final class Settings {
 					$sanitized['clarity_project_id'] = self::normalize_clarity_project_id(
 						(string) ( $existing['clarity_project_id'] ?? '' )
 					);
-					$notes[] = __( 'Invalid Clarity Project ID was ignored. Use 6–16 letters or digits from the Clarity dashboard.', 'aegis' );
+					$notes[] = __( 'Invalid Clarity Project ID was ignored. Use 6–16 letters or digits from the Clarity dashboard.', 'aegis-dash' );
 				} else {
 					$sanitized['clarity_project_id'] = $clarity_id;
 				}
@@ -395,7 +395,7 @@ final class Settings {
 					$sanitized['plausible_domain'] = self::normalize_plausible_domain(
 						(string) ( $existing['plausible_domain'] ?? '' )
 					);
-					$notes[] = __( 'Invalid Plausible domain was ignored. Use a hostname like example.com (comma-separated for multiple).', 'aegis' );
+					$notes[] = __( 'Invalid Plausible domain was ignored. Use a hostname like example.com (comma-separated for multiple).', 'aegis-dash' );
 				} else {
 					$sanitized['plausible_domain'] = $plausible_domain;
 				}
@@ -411,7 +411,7 @@ final class Settings {
 					$sanitized['plausible_script_url'] = self::normalize_plausible_script_url(
 						(string) ( $existing['plausible_script_url'] ?? '' )
 					);
-					$notes[] = __( 'Invalid Plausible script URL was ignored. Use an http(s) URL.', 'aegis' );
+					$notes[] = __( 'Invalid Plausible script URL was ignored. Use an http(s) URL.', 'aegis-dash' );
 				} else {
 					$sanitized['plausible_script_url'] = $plausible_url;
 				}
@@ -427,7 +427,7 @@ final class Settings {
 					$sanitized['fathom_site_id'] = self::normalize_fathom_site_id(
 						(string) ( $existing['fathom_site_id'] ?? '' )
 					);
-					$notes[] = __( 'Invalid Fathom Site ID was ignored. Use 5–10 letters or digits from the Fathom dashboard (e.g. ABCDEFG).', 'aegis' );
+					$notes[] = __( 'Invalid Fathom Site ID was ignored. Use 5–10 letters or digits from the Fathom dashboard (e.g. ABCDEFG).', 'aegis-dash' );
 				} else {
 					$sanitized['fathom_site_id'] = $fathom_id;
 				}
@@ -443,7 +443,7 @@ final class Settings {
 					$sanitized['fathom_script_url'] = self::normalize_fathom_script_url(
 						(string) ( $existing['fathom_script_url'] ?? '' )
 					);
-					$notes[] = __( 'Invalid Fathom script URL was ignored. Use an http(s) URL.', 'aegis' );
+					$notes[] = __( 'Invalid Fathom script URL was ignored. Use an http(s) URL.', 'aegis-dash' );
 				} else {
 					$sanitized['fathom_script_url'] = $fathom_url;
 				}
@@ -459,7 +459,7 @@ final class Settings {
 					$sanitized['matomo_url'] = self::normalize_matomo_url(
 						(string) ( $existing['matomo_url'] ?? '' )
 					);
-					$notes[] = __( 'Invalid Matomo URL was ignored. Use an http(s) URL or host/path to your Matomo instance.', 'aegis' );
+					$notes[] = __( 'Invalid Matomo URL was ignored. Use an http(s) URL or host/path to your Matomo instance.', 'aegis-dash' );
 				} else {
 					$sanitized['matomo_url'] = $matomo_url;
 				}
@@ -475,7 +475,7 @@ final class Settings {
 					$sanitized['matomo_site_id'] = self::normalize_matomo_site_id(
 						(string) ( $existing['matomo_site_id'] ?? '' )
 					);
-					$notes[] = __( 'Invalid Matomo Site ID was ignored. Use a positive integer from your Matomo dashboard.', 'aegis' );
+					$notes[] = __( 'Invalid Matomo Site ID was ignored. Use a positive integer from your Matomo dashboard.', 'aegis-dash' );
 				} else {
 					$sanitized['matomo_site_id'] = $matomo_site_id;
 				}
@@ -491,7 +491,7 @@ final class Settings {
 					$sanitized['meta_pixel_id'] = self::normalize_meta_pixel_id(
 						(string) ( $existing['meta_pixel_id'] ?? '' )
 					);
-					$notes[] = __( 'Invalid Meta Pixel ID was ignored. Use the numeric Pixel ID from Meta Events Manager.', 'aegis' );
+					$notes[] = __( 'Invalid Meta Pixel ID was ignored. Use the numeric Pixel ID from Meta Events Manager.', 'aegis-dash' );
 				} else {
 					$sanitized['meta_pixel_id'] = $meta_pixel_id;
 				}
@@ -499,29 +499,29 @@ final class Settings {
 		}
 
 		if ( ! empty( $sanitized['ga4_enabled'] ) && $sanitized['ga4_measurement_id'] === '' ) {
-			$notes[] = __( 'Google Analytics is enabled but no Measurement ID is set.', 'aegis' );
+			$notes[] = __( 'Google Analytics is enabled but no Measurement ID is set.', 'aegis-dash' );
 		}
 
 		if ( ! empty( $sanitized['gtm_enabled'] ) && $sanitized['gtm_container_id'] === '' ) {
-			$notes[] = __( 'Google Tag Manager is enabled but no Container ID is set.', 'aegis' );
+			$notes[] = __( 'Google Tag Manager is enabled but no Container ID is set.', 'aegis-dash' );
 		}
 
 		if ( ! empty( $sanitized['clarity_enabled'] )
 			&& self::normalize_clarity_project_id( (string) ( $sanitized['clarity_project_id'] ?? '' ) ) === ''
 		) {
-			$notes[] = __( 'Microsoft Clarity is enabled but no Project ID is set.', 'aegis' );
+			$notes[] = __( 'Microsoft Clarity is enabled but no Project ID is set.', 'aegis-dash' );
 		}
 
 		if ( ! empty( $sanitized['plausible_enabled'] )
 			&& self::normalize_plausible_domain( (string) ( $sanitized['plausible_domain'] ?? '' ) ) === ''
 		) {
-			$notes[] = __( 'Plausible is enabled but no domain is set.', 'aegis' );
+			$notes[] = __( 'Plausible is enabled but no domain is set.', 'aegis-dash' );
 		}
 
 		if ( ! empty( $sanitized['fathom_enabled'] )
 			&& self::normalize_fathom_site_id( (string) ( $sanitized['fathom_site_id'] ?? '' ) ) === ''
 		) {
-			$notes[] = __( 'Fathom is enabled but no Site ID is set.', 'aegis' );
+			$notes[] = __( 'Fathom is enabled but no Site ID is set.', 'aegis-dash' );
 		}
 
 		if ( ! empty( $sanitized['matomo_enabled'] ) ) {
@@ -529,55 +529,55 @@ final class Settings {
 			$matomo_id_ok  = self::normalize_matomo_site_id( (string) ( $sanitized['matomo_site_id'] ?? '' ) ) !== '';
 
 			if ( ! $matomo_url_ok && ! $matomo_id_ok ) {
-				$notes[] = __( 'Matomo is enabled but URL and Site ID are missing or invalid.', 'aegis' );
+				$notes[] = __( 'Matomo is enabled but URL and Site ID are missing or invalid.', 'aegis-dash' );
 			} elseif ( ! $matomo_url_ok ) {
-				$notes[] = __( 'Matomo is enabled but no valid Matomo URL is set.', 'aegis' );
+				$notes[] = __( 'Matomo is enabled but no valid Matomo URL is set.', 'aegis-dash' );
 			} elseif ( ! $matomo_id_ok ) {
-				$notes[] = __( 'Matomo is enabled but no valid Site ID is set.', 'aegis' );
+				$notes[] = __( 'Matomo is enabled but no valid Site ID is set.', 'aegis-dash' );
 			}
 		}
 
 		if ( ! empty( $sanitized['meta_pixel_enabled'] )
 			&& self::normalize_meta_pixel_id( (string) ( $sanitized['meta_pixel_id'] ?? '' ) ) === ''
 		) {
-			$notes[] = __( 'Meta Pixel is enabled but no valid Pixel ID is set.', 'aegis' );
+			$notes[] = __( 'Meta Pixel is enabled but no valid Pixel ID is set.', 'aegis-dash' );
 		}
 
 		if ( ! empty( $sanitized['ga4_consent_mode'] ) ) {
 			$consent_ga4 = ! empty( $sanitized['ga4_enabled'] ) && (string) ( $sanitized['ga4_measurement_id'] ?? '' ) !== '';
 			$consent_gtm = ! empty( $sanitized['gtm_enabled'] ) && (string) ( $sanitized['gtm_container_id'] ?? '' ) !== '';
 			if ( ! $consent_ga4 && ! $consent_gtm ) {
-				$notes[] = __( 'Consent Mode v2 is enabled but neither GA4 nor GTM is configured. Defaults only apply when GA4 and/or GTM load.', 'aegis' );
+				$notes[] = __( 'Consent Mode v2 is enabled but neither GA4 nor GTM is configured. Defaults only apply when GA4 and/or GTM load.', 'aegis-dash' );
 			}
 		}
 
 		if ( ! empty( $sanitized['gdpr_consent_required'] ) && empty( $sanitized['gdpr_complianz'] ) ) {
-			$notes[] = __( 'Require Consent needs Complianz Integration and the Complianz plugin; scripts load normally until both are active.', 'aegis' );
+			$notes[] = __( 'Require Consent needs Complianz Integration and the Complianz plugin; scripts load normally until both are active.', 'aegis-dash' );
 		}
 
 		if ( ! empty( $sanitized['gdpr_complianz'] ) && ! defined( 'CMPLZ_VERSION' ) ) {
-			$notes[] = __( 'Complianz Integration is enabled but the Complianz plugin is not active.', 'aegis' );
+			$notes[] = __( 'Complianz Integration is enabled but the Complianz plugin is not active.', 'aegis-dash' );
 		}
 
 		if ( ! empty( $sanitized['gdpr_consent_required'] )
 			&& ! empty( $sanitized['gdpr_complianz'] )
 			&& ! defined( 'CMPLZ_VERSION' )
 		) {
-			$notes[] = __( 'Require Consent has no effect until the Complianz plugin is active.', 'aegis' );
+			$notes[] = __( 'Require Consent has no effect until the Complianz plugin is active.', 'aegis-dash' );
 		}
 
 		if ( ! empty( $sanitized['local_scripts'] ) ) {
 			$local_ga4 = ! empty( $sanitized['ga4_enabled'] ) && (string) ( $sanitized['ga4_measurement_id'] ?? '' ) !== '';
 			$local_gtm = ! empty( $sanitized['gtm_enabled'] ) && (string) ( $sanitized['gtm_container_id'] ?? '' ) !== '';
 			if ( ! $local_ga4 && ! $local_gtm ) {
-				$notes[] = __( 'Local Script Loading is enabled but neither GA4 nor GTM is configured. Only those scripts are proxied.', 'aegis' );
+				$notes[] = __( 'Local Script Loading is enabled but neither GA4 nor GTM is configured. Only those scripts are proxied.', 'aegis-dash' );
 			}
 		}
 
 		if ( ! empty( $sanitized['ga4_enabled'] ) && ! empty( $sanitized['gtm_enabled'] )
 			&& $sanitized['ga4_measurement_id'] !== '' && $sanitized['gtm_container_id'] !== ''
 		) {
-			$notes[] = __( 'Both GA4 and GTM are enabled. Avoid firing the same Google Analytics tags from both, or traffic may be double-counted.', 'aegis' );
+			$notes[] = __( 'Both GA4 and GTM are enabled. Avoid firing the same Google Analytics tags from both, or traffic may be double-counted.', 'aegis-dash' );
 		}
 
 		if ( null !== $warnings ) {

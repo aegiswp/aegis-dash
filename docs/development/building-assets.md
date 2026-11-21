@@ -34,11 +34,11 @@ npm run start:editor
 | Admin dashboard | `assets/admin/src` (Studio enqueue) / `assets/admin/build` (webpack output) |
 | Video editor extension | `assets/editor/` (extends `core/video`) |
 
-The plugin does **not** ship portable copies of theme blocks. Theme-owned blocks are built in the theme repository.
+The six TypeScript blocks (countdown, slider, slide, toggle, toggle-content, related-posts) are built in this plugin with `npm run build:blocks`.
 
 ## Theme Blocks
 
-Theme-owned blocks (countdown, slider, slide, toggle, toggle-content, related-posts) are built in the **theme** repository:
+Until the theme release that removes them, the theme also builds its own copies in the **theme** repository:
 
 ```bash
 cd wp-content/themes/aegis
@@ -55,13 +55,13 @@ In this Studio checkout, admin CSS/JS load from `assets/admin/src` when `assets/
 
 ## Release packaging
 
-GitHub Releases (tag `v*`) run `.github/workflows/release.yml`: build assets, run PHPCS, then `rsync` with `.distignore` into an `aegis/` folder and attach `aegis.zip` + SHA256.
+Release tags (`v*`) run the release workflow (`release.yml`): build assets, run PHPCS, then `rsync` with `.distignore` into an `aegis/` folder and attach `aegis.zip` + SHA256.
 
 | Included in zip | Excluded |
 |-----------------|----------|
-| `aegis.php`, `uninstall.php`, `src/`, `config/`, `patterns/`, `templates/`, `languages/`, `public/`, compiled assets | `.github/`, `docs/`, Node/Composer manifests, `vendor/`, admin/editor **sources**, tests/tools |
+| `aegis.php`, `uninstall.php`, `src/`, `config/`, `patterns/`, `templates/`, `languages/`, `public/`, compiled assets | CI configuration, `docs/`, Node/Composer manifests, `vendor/`, admin/editor **sources**, tests/tools |
 
-`.gitattributes` `export-ignore` mirrors `.distignore` for `git archive`. Details: `.github/WORKFLOWS.md` and root [CONTRIBUTING.md](../../CONTRIBUTING.md).
+`.gitattributes` `export-ignore` mirrors `.distignore` for `git archive`. Details: the plugin's root `CONTRIBUTING.md`.
 
 ## Translations
 
@@ -83,7 +83,7 @@ With the Aegis theme and plugin active:
 
 - Map and Modal blocks appear in the block inserter
 - The **Aegis** admin menu loads without errors
-- Theme blocks (countdown, slider, etc.) appear from the theme build
+- Countdown, Slider, Toggle, and Related Posts blocks appear (from the plugin build)
 
 ## Next Steps
 

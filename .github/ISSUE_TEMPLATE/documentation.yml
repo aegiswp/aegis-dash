@@ -24,10 +24,9 @@ body:
     attributes:
       label: Where is the documentation issue?
       options:
-        - docs/ (in-repo)
+        - Documentation site (atmostfear-entertainment.com/docs)
         - README.md
         - CONTRIBUTING.md
-        - Wiki
         - Inline code comments
         - Other
     validations:
@@ -37,7 +36,7 @@ body:
     id: doc-page
     attributes:
       label: Documentation page or file
-      placeholder: "docs/features/integrations-dashboard.md"
+      placeholder: "https://www.atmostfear-entertainment.com/docs/aegis/plugin/aegis-dash/integrations-dashboard/"
     validations:
       required: true
 

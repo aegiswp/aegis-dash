@@ -12,29 +12,33 @@
 
 declare(strict_types=1);
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
-<!-- wp:aegis/modal {"modalId":"modal-newsletter","triggerType":"exit-intent","modalTitle":"<?php echo esc_attr__( 'Subscribe to Our Newsletter', 'aegis' ); ?>","animation":"zoom","exitIntentSensitivity":20,"showOnce":true,"showOnceExpiry":7} -->
+<!-- wp:aegis/modal {"modalId":"modal-newsletter","triggerType":"exit-intent","modalTitle":"<?php echo esc_attr__( 'Subscribe to Our Newsletter', 'aegis-dash' ); ?>","animation":"zoom","exitIntentSensitivity":20,"showOnce":true,"showOnceExpiry":7} -->
 <!-- wp:heading {"level":3,"textAlign":"center"} -->
-<h3 class="has-text-align-center"><?php echo esc_html__( 'Don\'t Miss Out!', 'aegis' ); ?></h3>
+<h3 class="has-text-align-center"><?php echo esc_html__( 'Don\'t Miss Out!', 'aegis-dash' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"align":"center"} -->
-<p class="has-text-align-center"><?php echo esc_html__( 'Subscribe to our newsletter and get exclusive updates, tips, and offers delivered straight to your inbox.', 'aegis' ); ?></p>
+<p class="has-text-align-center"><?php echo esc_html__( 'Subscribe to our newsletter and get exclusive updates, tips, and offers delivered straight to your inbox.', 'aegis-dash' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"layout":{"type":"constrained"}} -->
 <div class="wp-block-group">
 	<!-- wp:html -->
 	<form class="newsletter-form" style="display:flex;gap:8px;max-width:400px;margin:0 auto">
-		<label for="modal-newsletter-email" class="screen-reader-text"><?php echo esc_html__( 'Enter your email', 'aegis' ); ?></label>
-		<input type="email" id="modal-newsletter-email" name="email" placeholder="<?php echo esc_attr__( 'Enter your email', 'aegis' ); ?>" required style="flex:1;padding:12px;border:1px solid;border-color:var(--wp--preset--color--neutral-200);border-radius:4px;background:var(--wp--preset--color--neutral-0);color:var(--wp--preset--color--neutral-950)">
-		<button type="submit" style="padding:12px 24px;background:var(--wp--preset--color--primary-500);color:var(--wp--preset--color--neutral-0);border:none;border-radius:4px;cursor:pointer"><?php echo esc_html__( 'Subscribe', 'aegis' ); ?></button>
+		<label for="modal-newsletter-email" class="screen-reader-text"><?php echo esc_html__( 'Enter your email', 'aegis-dash' ); ?></label>
+		<input type="email" id="modal-newsletter-email" name="email" placeholder="<?php echo esc_attr__( 'Enter your email', 'aegis-dash' ); ?>" required style="flex:1;padding:12px;border:1px solid;border-color:var(--wp--preset--color--neutral-200);border-radius:4px;background:var(--wp--preset--color--neutral-0);color:var(--wp--preset--color--neutral-950)">
+		<button type="submit" style="padding:12px 24px;background:var(--wp--preset--color--primary-500);color:var(--wp--preset--color--neutral-0);border:none;border-radius:4px;cursor:pointer"><?php echo esc_html__( 'Subscribe', 'aegis-dash' ); ?></button>
 	</form>
 	<!-- /wp:html -->
 </div>
 <!-- /wp:group -->
 
 <!-- wp:paragraph {"align":"center","fontSize":"14"} -->
-<p class="has-text-align-center has-14-font-size"><?php echo esc_html__( 'We respect your privacy. Unsubscribe at any time.', 'aegis' ); ?></p>
+<p class="has-text-align-center has-14-font-size"><?php echo esc_html__( 'We respect your privacy. Unsubscribe at any time.', 'aegis-dash' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- /wp:aegis/modal -->

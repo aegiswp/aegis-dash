@@ -7,16 +7,14 @@
 	'use strict';
 
 	function showNotice( message, type ) {
-		$( '.aegis-notice' ).remove();
-		const $notice = $(
-			'<div class="aegis-notice aegis-notice-' + type + '">' + message + '</div>'
-		);
-		$( '.aegis-settings-header' ).after( $notice );
-		setTimeout( function () {
-			$notice.fadeOut( 300, function () {
-				$( this ).remove();
-			} );
-		}, 3000 );
+		const host = document.querySelector( '.aegis-admin-page .aegis-ui-frame' );
+		const text = $( '<div>' ).html( message ).text();
+
+		if ( window.aegisUI && host ) {
+			window.aegisUI.toast( host, text, type === 'error' ? 'error' : 'success' );
+		} else if ( type === 'error' ) {
+			window.alert( text ); // eslint-disable-line no-alert
+		}
 	}
 
 	function secretFilled( value ) {

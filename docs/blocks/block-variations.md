@@ -4,6 +4,10 @@ Block variations (Accordion List, Counter, Marquee, Newsletter, etc.) are implem
 
 ## How Toggles Work
 
+![Aegis → Blocks with the block variation toggles listed, some switched on and some off.](../screenshots/blocks-variation-toggles.png)
+
+*Each variation can be turned on or off.*
+
 1. The framework registers variations when a parent feature key is enabled in plugin settings.
 2. `ServiceProvider::is_block_enabled()` reads `aegis_blocks` options.
 3. When the plugin is inactive, framework defaults treat features as enabled.
@@ -23,7 +27,8 @@ Block variations (Accordion List, Counter, Marquee, Newsletter, etc.) are implem
 
 See [[newsletter]] for Email Validation, Success Message, and Custom Placeholder extras.
 
-> **Related Posts vs Query Loop:** The theme's **`aegis/related-posts`** block is a separate custom block (**Aegis → Blocks → Related Posts**). Query Loop extras apply only to **`core/query`**. Pro can add a related-posts *query mode* on Query Loop (`aegisProRelatedPosts`); that is not a block variation and is not the Related Posts block.
+> [!NOTE]
+> **Related Posts vs Query Loop.** The theme's **`aegis/related-posts`** block is a separate custom block (**Aegis → Blocks → Related Posts**). Query Loop extras apply only to **`core/query`**. Pro can add a related-posts *query mode* on Query Loop (`aegisProRelatedPosts`); that is not a block variation and is not the Related Posts block.
 
 See [[query-loop]] for the full Query Loop extra list.
 
@@ -36,15 +41,15 @@ Each parent block has many sub-feature toggles (~150 total). Examples:
 - **Icon (`core/icon`):** Core Icon library collections, custom SVG, gallery, gradients — [Theme SVG Icons](../../../../themes/aegis/docs/features/svg-icons.md)
 - **Lightbox (`core/image`):** grouped navigation, zoom, thumbnails, swipe — [Theme Lightbox](../../../../themes/aegis/docs/features/image-lightbox.md)
 - **Query Loop (`core/query`):** post types, taxonomy, include/exclude, meta, layout, no results, Field Picker, Product Query — [[query-loop]]. Query Loop **Performance** gating is at [Aegis → Performance](../features/performance.md)
-- **Related Posts (`aegis/related-posts`):** Related By, Order By, Fallback, Style Variants, Excerpt Length, Image Aspect Ratio — [Theme Related Posts](../../../../themes/aegis/docs/blocks/related-posts.md). Not Query Loop’s `aegisProRelatedPosts` mode.
-- **Slider (`aegis/slider`):** Fade, Navigation, Pagination, Loop, Keyboard, Responsive, Autoplay — [Theme Slider](../../../../themes/aegis/docs/blocks/slider.md). Default **Slides Per Page** is 1 (saved blocks keep their stored value). Pro: thumbnails, lightbox, mousewheel, aspect ratio, lazy load, arrow/dot styles.
+- **Related Posts (`aegis/related-posts`):** Related By, Order By, Fallback, Style Variants, Excerpt Length, Image Aspect Ratio — [Theme Related Posts](related-posts.md). Not Query Loop’s `aegisProRelatedPosts` mode.
+- **Slider (`aegis/slider`):** Fade, Navigation, Pagination, Loop, Keyboard, Responsive, Autoplay — [Theme Slider](slider.md). Default **Slides Per Page** is 1 (saved blocks keep their stored value). Pro: thumbnails, lightbox, mousewheel, aspect ratio, lazy load, arrow/dot styles.
 - **Map (`aegis/map`):** Google Maps style presets (including the Static Maps facade), controls, and Pro extras; OpenStreetMap fallback; Shared markers and schema — [Map](map.md)
 - **Marquee (`core/group`):** pause on hover, direction, loop duration, repeat clones; Pro: responsive desktop duration from 782px — [[marquee]]
 - **Newsletter (`core/search`):** email validation, success message, custom placeholder; signup vs decorative fields — [[newsletter]]
 - **SVG (`core/image`):** Paste Markup, Mask Mode, Onclick, Inline SVG in text, Inline SVG files — [Theme SVG](../../../../themes/aegis/docs/blocks/block-variations.md#svg). Empty SVG shows the Aegis placeholder (preview-only) until markup is pasted in **SVG Settings**. No Optimize SVG control. Not the Icon block.
-- **Video (`core/video`):** Custom Player (theme), Theater Mode and Keyboard Shortcuts (require Custom Player), Schema Markup; Pro: ambient light, thumbnail preview, touch gestures, playlists, sticky player, focus mode, save progress, chapters, email capture (includes CTA overlays / action bar / YouTube subscribe in the same module; Mailchimp/ConvertKit subscribe only), analytics, multi-audio, privacy, video sitemap (SEO plugin adapters). There is no parent Video toggle — each extra is independent. Muted autoplay is per-block when any Engagement extra is on. BunnyCDN is **Aegis → Connectors → BunnyCDN**. LearnDash, LifterLMS, and FluentCRM inspector panels follow **Aegis → Integrations** (LMS / CRM), not Blocks extras.
-- **Countdown (`aegis/countdown`):** segments, labels, separator, layout, expiry message, timezone, Schema.org Event; Pro: evergreen, animations, auto-restart, expiry actions, urgency — [Theme Countdown](../../../../themes/aegis/docs/blocks/countdown.md)
-- **Toggle (`aegis/toggle`):** pill, switch, and button switcher styles (light/dark via body and button tokens); alignment; custom labels; Pro: URL sync, persist, click animations (fade/slide/flip/scale), nested switchers, conditional visibility — [Theme Toggle](../../../../themes/aegis/docs/blocks/toggle.md). Not an accordion.
+- **Video (`core/video`):** The video settings are in the **Aegis Video** add-on (**Aegis → Video → Settings**). The Dashboard shows an **Aegis Video** card to install or activate it. Without Aegis Video, Video blocks use the browser player and these extras are off. Free: Custom Player, Player styles, Theater Mode and Keyboard Shortcuts (require Custom Player), Schema Markup; Pro: ambient light, thumbnail preview, touch gestures, playlists, sticky player, focus mode, save progress, chapters, email capture (includes CTA overlays / action bar / YouTube subscribe in the same module; Mailchimp/ConvertKit subscribe only), analytics, multi-audio, privacy, video sitemap (SEO plugin adapters). There is no parent Video toggle — each extra is independent. Muted autoplay is per-block when any Engagement extra is on. BunnyCDN is **Aegis → Connectors → BunnyCDN**. LearnDash, LifterLMS, and FluentCRM inspector panels follow **Aegis → Integrations** (LMS / CRM), not Blocks extras.
+- **Countdown (`aegis/countdown`):** segments, labels, separator, layout, expiry message, timezone, Schema.org Event; Pro: evergreen, animations, auto-restart, expiry actions, urgency — [Theme Countdown](countdown.md)
+- **Toggle (`aegis/toggle`):** pill, switch, and button switcher styles (light/dark via body and button tokens); alignment; custom labels; Pro: URL sync, persist, click animations (fade/slide/flip/scale), nested switchers, conditional visibility — [Theme Toggle](toggle.md). Not an accordion.
 
 Pro-gated toggles display a Pro badge in the Blocks admin UI.
 
@@ -54,10 +59,10 @@ Pro-gated toggles display a Pro badge in the Blocks admin UI.
 - [[marquee]] — Group Marquee variation
 - [[newsletter]] — Search Newsletter variation
 - [[query-loop]] — Query Loop extras
-- [Theme Slider](../../../../themes/aegis/docs/blocks/slider.md) — `aegis/slider` extras
-- [Theme Related Posts](../../../../themes/aegis/docs/blocks/related-posts.md) — `aegis/related-posts` extras
-- [Theme Countdown](../../../../themes/aegis/docs/blocks/countdown.md) — `aegis/countdown` extras
-- [Theme Toggle](../../../../themes/aegis/docs/blocks/toggle.md) — `aegis/toggle` extras
+- [Theme Slider](slider.md) — `aegis/slider` extras
+- [Theme Related Posts](related-posts.md) — `aegis/related-posts` extras
+- [Theme Countdown](countdown.md) — `aegis/countdown` extras
+- [Theme Toggle](toggle.md) — `aegis/toggle` extras
 - [Theme SVG](../../../../themes/aegis/docs/blocks/block-variations.md#svg) — `core/image` SVG variation extras
 - [Theme Block Variations](../../../../themes/aegis/docs/blocks/block-variations.md) — Usage guide
 - [Pro Block Extensions](../../../aegis-pro/docs/features/block-extensions.md)

@@ -54,47 +54,47 @@ final class Shortcode {
 		$id   = sanitize_text_field( (string) ( $atts['id'] ?? '' ) );
 
 		if ( ( defined( 'AEGIS_DISABLE_SNIPPETS' ) && AEGIS_DISABLE_SNIPPETS ) || Settings::is_safe_mode() ) {
-			return $this->notice( __( 'Snippets are disabled', 'aegis' ) );
+			return $this->notice( __( 'Snippets are disabled', 'aegis-dash' ) );
 		}
 
 		if ( $id === '' ) {
-			return $this->notice( __( 'Snippet not found', 'aegis' ) );
+			return $this->notice( __( 'Snippet not found', 'aegis-dash' ) );
 		}
 
 		$snippet = Storage::get_snippet( $id );
 
 		if ( $snippet === null ) {
-			return $this->notice( __( 'Snippet not found', 'aegis' ) );
+			return $this->notice( __( 'Snippet not found', 'aegis-dash' ) );
 		}
 
 		if ( ! empty( $snippet['last_error'] ) ) {
-			return $this->notice( __( 'Snippet has an error', 'aegis' ) );
+			return $this->notice( __( 'Snippet has an error', 'aegis-dash' ) );
 		}
 
 		$type = Locations::normalize_type( (string) ( $snippet['type'] ?? '' ) );
 
 		if ( $type !== Locations::TYPE_CONTENT ) {
-			return $this->notice( __( 'Snippet type is not PHP Content', 'aegis' ) );
+			return $this->notice( __( 'Snippet type is not PHP Content', 'aegis-dash' ) );
 		}
 
 		if ( (string) ( $snippet['location'] ?? '' ) !== 'shortcode' ) {
-			return $this->notice( __( 'Snippet run at is not shortcode', 'aegis' ) );
+			return $this->notice( __( 'Snippet run at is not shortcode', 'aegis-dash' ) );
 		}
 
 		if ( empty( $snippet['enabled'] ) ) {
-			return $this->notice( __( 'Snippet status is not published', 'aegis' ) );
+			return $this->notice( __( 'Snippet status is not published', 'aegis-dash' ) );
 		}
 
 		$conditions = is_array( $snippet['conditions'] ?? null ) ? $snippet['conditions'] : array();
 
 		if ( ! $this->evaluator->should_render_conditions( $conditions ) ) {
-			return $this->notice( __( 'Snippet condition is not valid', 'aegis' ) );
+			return $this->notice( __( 'Snippet condition is not valid', 'aegis-dash' ) );
 		}
 
 		$output = ( new ContentExecutor() )->get_shortcode_output( $snippet, $atts, is_string( $content ) ? $content : null );
 
 		if ( $output === null ) {
-			return $this->notice( __( 'Return Data is not valid', 'aegis' ) );
+			return $this->notice( __( 'Return Data is not valid', 'aegis-dash' ) );
 		}
 
 		return $output;

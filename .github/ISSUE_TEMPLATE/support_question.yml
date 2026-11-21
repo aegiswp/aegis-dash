@@ -8,7 +8,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Before opening a support request, check the [wiki](https://github.com/aegiswp/plugin/wiki) and [Discussions](https://github.com/aegiswp/plugin/discussions).
+        Before opening a support request, check the [documentation](https://www.atmostfear-entertainment.com/docs/aegis/plugin/aegis-dash/).
         **For bugs**, use the Bug Report template instead.
 
   - type: textarea

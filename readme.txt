@@ -1,10 +1,10 @@
-=== Aegis ===
+=== Aegis Dash ===
 Contributors: atmostfear
 Tags: blocks, gutenberg, integrations, woocommerce, seo
 Requires at least: 7.0
-Tested up to: 7.1.3
+Tested up to: 7.1.4
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Custom Gutenberg blocks, integrations dashboard, conditionals, code snippets, an
 
 == Description ==
 
-Aegis is the companion plugin for the [Aegis block theme](https://www.atmostfear-entertainment.com/aegis/). It adds custom blocks, a unified settings dashboard, third-party integrations, display conditionals, code snippets, a hook location catalog, and privacy-friendly analytics.
+Aegis Dash is the dashboard and block toolkit for the [Aegis block theme](https://www.atmostfear-entertainment.com/aegis/). It adds custom blocks, a unified settings dashboard, third-party integrations, display conditionals, code snippets, a hook location catalog, and privacy-friendly analytics.
 
 The plugin requires the Aegis theme. Activate the theme before the plugin.
 
@@ -20,7 +20,7 @@ The plugin requires the Aegis theme. Activate the theme before the plugin.
 
 Enable or disable parent blocks and per-block features from **Aegis → Blocks**:
 
-* Accordion, Counter, Icon, Lightbox, Compare, Map, Marquee, Modal, Newsletter, Query Loop, Related Posts, Slider, SVG, Toggle, Countdown, and Video enhancements
+* Accordion, Counter, Icon, Lightbox, Compare, Map, Marquee, Modal, Newsletter, Query Loop, Related Posts, Slider, SVG, Toggle, and Countdown enhancements (Video enhancements are in the free Aegis Video add-on)
 * Schema.org output for FAQ, Event, Local Business, and Video where supported
 * Google Maps with OpenStreetMap fallback when no API key is configured
 
@@ -67,7 +67,7 @@ Some integration sub-features (Co-Authors Plus pattern control, BunnyCDN video h
 
 = Do I need the Aegis theme? =
 
-Yes. The companion plugin requires the Aegis theme and will not bootstrap on other themes.
+Yes. Aegis Dash requires the Aegis theme and will not bootstrap on other themes.
 
 = Do I need Aegis Pro? =
 
@@ -116,14 +116,41 @@ BunnyCDN Stream settings can be stored in this plugin’s integrations screen, b
 
 1. Aegis dashboard with blocks, integrations, and settings tabs
 2. Integrations page with third-party plugin toggles
-3. Block feature settings for accordion, map, and video blocks
+3. Block feature settings for accordion and map blocks
 
 == Changelog ==
+
+= 1.1.0 - 2026-11-20 =
+* Added: a framework bridge on the new aegis_framework_companion filter, so the Aegis theme asks Dash for integration, block-setting and conditional-visibility answers instead of looking for Dash classes by name. Behaviour is unchanged; it needs Aegis theme 1.1.0 or newer.
+* Changed: the plugin is now called Aegis Dash. The folder is aegis-dash, the text domain is aegis-dash, and the download installs without renaming a folder. Settings, blocks and add-ons are unchanged. Install and activate Aegis Dash to replace the old Aegis plugin; it keeps your settings and deactivates the old copy.
+* Added: the Countdown, Related Posts, Slider, Slide, Toggle and Toggle Content blocks are now registered by this plugin. They were part of the Aegis theme. Block names, markup and CSS classes are unchanged, so existing content keeps working.
+* Added: the Slider Books pattern and four Related Posts layouts (Cards, Grid, List, Minimal).
+* Added: a one-time settings step. If saved content already uses one of these blocks, its settings are turned on the first time the plugin loads. Blocks that no content uses are left as they are. Your earlier block settings are kept in the aegis_blocks_premigration option.
+* Changed: extras marked Pro on these blocks stay tied to Aegis Pro. Sites that used them through the theme alone will see them off after installing the plugin.
+* Changed: the slider patterns use the theme's versions (no automatic rotation, second-level headings, theme spacing tokens).
+
+= 1.0.2 - 2026-10-24 =
+* Added: an aegis_admin_docs_url filter so an add-on screen can point the top-bar Documentation link at its own docs.
+* Added: WooCommerce bookshop patterns, including a product buy box, live product grids, store headers, and checkout and order-confirmation pages.
+* Changed: the Aegis admin top bar is full-bleed, follows the WordPress admin color scheme, and shows the current screen, the plugin version, and Get Pro or a Pro badge.
+
+= 1.0.1 - 2026-10-20 =
+* Changed: the Resources menu in the Aegis top bar is now a Documentation link to https://www.atmostfear-entertainment.com/docs/aegis/.
+* Added: extension points for add-ons on the Aegis dashboard (the aegis_general_settings_sections action and the aegis_admin_page_description and aegis_admin_settings_url filters).
 
 = 1.0.0 - 2026-10-19 =
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Aegis is now Aegis Dash: install and activate it, and it replaces the old Aegis plugin with all settings kept. The Slider, Toggle, Countdown and Related Posts blocks now come from this plugin. Update the plugin before updating the Aegis theme to a release that removes them. Extras marked Pro (such as slider autoplay and lazy load) need Aegis Pro; they are off on sites that used them through the theme alone.
+
+= 1.0.2 =
+Dashboard top bar follows the WordPress admin color scheme and shows the current screen. Adds WooCommerce bookshop patterns.
+
+= 1.0.1 =
+Adds dashboard extension points for add-ons. No changes to existing settings.
 
 = 1.0.0 =
 Initial release.

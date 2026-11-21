@@ -11,7 +11,7 @@
 
 	<ini name="memory_limit" value="512M"/>
 
-	<file>./aegis.php</file>
+	<file>./aegis-dash.php</file>
 	<file>./uninstall.php</file>
 	<file>./index.php</file>
 	<file>./src</file>
@@ -42,7 +42,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="aegis"/>
+				<element value="aegis-dash"/>
 			</property>
 		</properties>
 	</rule>
@@ -50,6 +50,7 @@
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
+				<element value="aegis-dash"/>
 				<element value="aegis"/>
 			</property>
 		</properties>

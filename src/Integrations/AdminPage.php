@@ -87,7 +87,7 @@ final class AdminPage {
 	 */
 	public function register_admin_tab( array $tabs ): array {
 		$tabs['integrations'] = array(
-			'label' => __( 'Integrations', 'aegis' ),
+			'label' => __( 'Integrations', 'aegis-dash' ),
 			'url'   => admin_url( 'admin.php?page=aegis-integrations' ),
 		);
 
@@ -102,8 +102,8 @@ final class AdminPage {
 	public function register_menu(): void {
 		$hook = add_submenu_page(
 			'aegis-dashboard',
-			__( 'Integrations', 'aegis' ),
-			__( 'Integrations', 'aegis' ),
+			__( 'Integrations', 'aegis-dash' ),
+			__( 'Integrations', 'aegis-dash' ),
 			'manage_options',
 			'aegis-integrations',
 			array( $this, 'render' )
@@ -115,7 +115,7 @@ final class AdminPage {
 				static function (): void {
 					global $title;
 					// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- sets the admin page title core prints.
-					$title = __( 'Integrations', 'aegis' );
+					$title = __( 'Integrations', 'aegis-dash' );
 				}
 			);
 		}
@@ -168,7 +168,7 @@ final class AdminPage {
 	 */
 	public function render(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'aegis' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'aegis-dash' ) );
 		}
 
 		$options  = Settings::get_settings();

@@ -20,14 +20,8 @@ use function current_user_can;
 use function do_action;
 use function esc_html__;
 use function file_exists;
-use function filemtime;
 use function is_string;
-use function plugins_url;
-use function sanitize_text_field;
-use function str_starts_with;
 use function wp_die;
-use function wp_enqueue_script;
-use function wp_unslash;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -65,38 +59,7 @@ final class AdminPage {
 	 */
 	public function init(): void {
 		add_action( 'admin_menu', array( $this, 'register_menu' ) );
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
 		add_filter( 'aegis_admin_tabs', array( $this, 'register_admin_tab' ) );
-	}
-
-	/**
-	 * Enqueue BunnyCDN connector script on Aegis admin pages.
-	 *
-	 * @param string $hook_suffix Current admin page hook.
-	 */
-	public function enqueue_admin_assets( string $hook_suffix ): void {
-		unset( $hook_suffix );
-
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['page'] ) ) : '';
-
-		if ( ! str_starts_with( $page, 'aegis-' ) ) {
-			return;
-		}
-
-		$script_path = \Aegis\Plugin\DIR . 'assets/js/bunnycdn-settings.js';
-
-		if ( ! file_exists( $script_path ) ) {
-			return;
-		}
-
-		wp_enqueue_script(
-			'aegis-bunnycdn-settings',
-			plugins_url( 'assets/js/bunnycdn-settings.js', \Aegis\Plugin\FILE ),
-			array( 'jquery', 'aegis-admin-settings' ),
-			(string) filemtime( $script_path ),
-			true
-		);
 	}
 
 	/**
@@ -107,7 +70,7 @@ final class AdminPage {
 	 */
 	public function register_admin_tab( array $tabs ): array {
 		$tabs['connectors'] = array(
-			'label' => __( 'Connectors', 'aegis' ),
+			'label' => __( 'Connectors', 'aegis-dash' ),
 			'url'   => admin_url( 'admin.php?page=aegis-connectors' ),
 		);
 
@@ -122,8 +85,8 @@ final class AdminPage {
 	public function register_menu(): void {
 		$hook = add_submenu_page(
 			'aegis-dashboard',
-			__( 'Connectors', 'aegis' ),
-			__( 'Connectors', 'aegis' ),
+			__( 'Connectors', 'aegis-dash' ),
+			__( 'Connectors', 'aegis-dash' ),
 			'manage_options',
 			'aegis-connectors',
 			array( $this, 'render' )
@@ -135,7 +98,7 @@ final class AdminPage {
 				static function (): void {
 					global $title;
 					// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- sets the admin page title core prints.
-					$title = __( 'Connectors', 'aegis' );
+					$title = __( 'Connectors', 'aegis-dash' );
 				}
 			);
 		}
@@ -148,13 +111,12 @@ final class AdminPage {
 	 */
 	public function render(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'aegis' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'aegis-dash' ) );
 		}
 
-		$options           = Settings::get_settings();
-		$bunnycdn_settings = Settings::get_bunnycdn_settings();
-		$renderer          = $this->renderer();
-		$template          = dirname( __DIR__, 2 ) . '/templates/connectors-admin-page.php';
+		$options  = Settings::get_settings();
+		$renderer = $this->renderer();
+		$template = dirname( __DIR__, 2 ) . '/templates/connectors-admin-page.php';
 
 		?>
 		<div class="wrap aegis-admin-page">

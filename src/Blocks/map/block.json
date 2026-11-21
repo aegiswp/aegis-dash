@@ -7,7 +7,7 @@
   "category": "design",
   "description": "An interactive map block with Google Maps and OpenStreetMap support, markers, style presets, and map controls.",
   "icon": "location-alt",
-  "textdomain": "aegis",
+  "textdomain": "aegis-dash",
   "keywords": [
     "map",
     "google maps",

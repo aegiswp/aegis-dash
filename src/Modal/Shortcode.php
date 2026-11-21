@@ -83,7 +83,7 @@ final class Shortcode {
 		$modal_id = sanitize_text_field( (string) ( $atts['id'] ?? '' ) );
 
 		if ( $modal_id === '' ) {
-			return $this->notice( __( 'Modal not found', 'aegis' ) );
+			return $this->notice( __( 'Modal not found', 'aegis-dash' ) );
 		}
 
 		if ( isset( self::$rendering[ $modal_id ] ) ) {
@@ -91,23 +91,23 @@ final class Shortcode {
 		}
 
 		if ( ! ServiceProvider::is_block_enabled( 'modal' ) ) {
-			return $this->notice( __( 'Modal block is disabled', 'aegis' ) );
+			return $this->notice( __( 'Modal block is disabled', 'aegis-dash' ) );
 		}
 
 		$found = InstanceRepository::find_block_by_modal_id( $modal_id );
 
 		if ( $found === null ) {
-			return $this->notice( __( 'Modal not found', 'aegis' ) );
+			return $this->notice( __( 'Modal not found', 'aegis-dash' ) );
 		}
 
 		if ( empty( $found['enabled'] ) ) {
-			return $this->notice( __( 'Modal is disabled', 'aegis' ) );
+			return $this->notice( __( 'Modal is disabled', 'aegis-dash' ) );
 		}
 
 		$block = $found['block'];
 
 		if ( ! is_array( $block ) ) {
-			return $this->notice( __( 'Modal not found', 'aegis' ) );
+			return $this->notice( __( 'Modal not found', 'aegis-dash' ) );
 		}
 
 		self::$rendering[ $modal_id ] = true;

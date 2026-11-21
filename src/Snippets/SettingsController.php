@@ -36,11 +36,11 @@ final class SettingsController {
 	 */
 	public function ajax_save_settings(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
 		}
 
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
@@ -52,7 +52,7 @@ final class SettingsController {
 
 		$this->persist_settings( $input );
 
-		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'aegis' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'aegis-dash' ) ) );
 	}
 
 	/**
@@ -64,6 +64,7 @@ final class SettingsController {
 		$save_input = array(
 			'php_enabled'             => ! empty( $input['php_enabled'] ),
 			'safe_mode'               => ! empty( $input['safe_mode'] ),
+			'safe_mode_admin_bar'     => ! empty( $input['safe_mode_admin_bar'] ),
 			'auto_safe_mode_on_fatal' => ! empty( $input['auto_safe_mode_on_fatal'] ),
 			'enabled_locations'       => $input['enabled_locations'] ?? null,
 		);

@@ -8,7 +8,7 @@ body:
     attributes:
       value: |
         **Thank you for suggesting an improvement to the Aegis plugin.**
-        Theme features belong in [aegiswp/theme](https://github.com/aegiswp/theme); Pro features in [aegiswp/pro](https://github.com/aegiswp/pro).
+        Theme features belong in [aegiswp/aegis](https://github.com/aegiswp/aegis).
 
   - type: textarea
     id: problem

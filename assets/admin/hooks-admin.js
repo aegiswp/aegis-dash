@@ -38,22 +38,35 @@
 		} );
 	}
 
-	function statusMarkup( enabled, postStatusLabel ) {
+	function statusMarkup( enabled, postStatusLabel, published ) {
 		var strings = config();
 
 		if ( ! enabled ) {
 			return (
-				'<span class="aegis-status-disabled">' +
-				( strings.disabledLabel || 'Disabled' ) +
+				'<span class="aegis-ui-pill">' +
+				$( '<div>' ).text( strings.disabledLabel || 'Disabled' ).html() +
 				'</span>'
 			);
 		}
 
 		return (
-			'<span class="aegis-status-enabled">' +
+			'<span class="aegis-ui-pill aegis-ui-pill--' + ( published ? 'ok' : 'warn' ) + '">' +
 			$( '<div>' ).text( postStatusLabel ).html() +
 			'</span>'
 		);
+	}
+
+	/**
+	 * Message in the corner of the screen (Aegis admin kit).
+	 *
+	 * @param {Element} el      Element on the Hooks screen.
+	 * @param {string}  message Text.
+	 * @param {string}  type    success or error.
+	 */
+	function notify( el, message, type ) {
+		if ( window.aegisUI && message ) {
+			window.aegisUI.toast( el, message, type );
+		}
 	}
 
 	$( document ).on( 'click', '.aegis-hooks-copy', function () {
@@ -112,18 +125,22 @@
 			.done( function ( response ) {
 				if ( ! response || ! response.success ) {
 					$toggle.prop( 'checked', ! enabled );
+					notify( $toggle[ 0 ], strings.toggleError, 'error' );
 					return;
 				}
 
+				notify( $toggle[ 0 ], enabled ? strings.enabled : strings.disabled, 'success' );
 				$row.find( '.aegis-hooks-status' ).html(
 					statusMarkup(
 						enabled,
-						String( $row.data( 'post-status-label' ) || '' )
+						String( $row.data( 'post-status-label' ) || '' ),
+						String( $row.data( 'published' ) ) === '1'
 					)
 				);
 			} )
 			.fail( function () {
 				$toggle.prop( 'checked', ! enabled );
+				notify( $toggle[ 0 ], strings.toggleError, 'error' );
 			} )
 			.always( function () {
 				$toggle.prop( 'disabled', false );
@@ -157,9 +174,11 @@
 			.done( function ( response ) {
 				if ( ! response || ! response.success ) {
 					$button.prop( 'disabled', false );
+					notify( $button[ 0 ], strings.deleteError, 'error' );
 					return;
 				}
 
+				notify( $button[ 0 ], strings.deleted, 'success' );
 				$row.remove();
 
 				if ( $( '.aegis-hooks-list tbody tr' ).length === 0 ) {
@@ -172,6 +191,7 @@
 			} )
 			.fail( function () {
 				$button.prop( 'disabled', false );
+				notify( $button[ 0 ], strings.deleteError, 'error' );
 			} );
 	} );
 }( jQuery ) );

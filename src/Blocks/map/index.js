@@ -346,26 +346,26 @@
 		const inspector = [
 			el(
 				PanelBody,
-				{ title: __( 'Map Settings', 'aegis' ), key: 'settings' },
+				{ title: __( 'Map Settings', 'aegis-dash' ), key: 'settings' },
 				el( SelectControl, {
-					label: __( 'Map Provider', 'aegis' ),
+					label: __( 'Map Provider', 'aegis-dash' ),
 					value: attributes.provider,
 					options: [
-						{ label: __( 'Google Maps', 'aegis' ), value: 'google' },
-						{ label: __( 'OpenStreetMap', 'aegis' ), value: 'openstreetmap' },
+						{ label: __( 'Google Maps', 'aegis-dash' ), value: 'google' },
+						{ label: __( 'OpenStreetMap', 'aegis-dash' ), value: 'openstreetmap' },
 					],
 					onChange: function ( value ) { setAttributes( { provider: value } ); },
 					help: attributes.provider !== 'google' || hasBrowserKey
 						? undefined
-						: __( 'Configure your API key in Aegis → Connectors → Google Maps.', 'aegis' ),
+						: __( 'Configure your API key in Aegis → Connectors → Google Maps.', 'aegis-dash' ),
 				} ),
 				el( TextControl, {
-					label: __( 'Address', 'aegis' ),
+					label: __( 'Address', 'aegis-dash' ),
 					value: addressInput,
 					onChange: setAddressInput,
 					help: canGeocode
-						? __( 'Enter an address and click Search to geocode.', 'aegis' )
-						: __( 'Configure a server API key in Aegis → Connectors → Google Maps to search addresses.', 'aegis' ),
+						? __( 'Enter an address and click Search to geocode.', 'aegis-dash' )
+						: __( 'Configure a server API key in Aegis → Connectors → Google Maps to search addresses.', 'aegis-dash' ),
 				} ),
 				el( Button, {
 					variant: 'secondary',
@@ -373,9 +373,9 @@
 					isBusy: searching,
 					disabled: searching || ! canGeocode || ! addressInput,
 					style: { marginBottom: '16px' },
-				}, searching ? __( 'Searching…', 'aegis' ) : __( 'Search Address', 'aegis' ) ),
+				}, searching ? __( 'Searching…', 'aegis-dash' ) : __( 'Search Address', 'aegis-dash' ) ),
 				el( TextControl, {
-					label: __( 'Latitude', 'aegis' ),
+					label: __( 'Latitude', 'aegis-dash' ),
 					value: String( attributes.lat ),
 					onChange: function ( value ) {
 						const parsed = parseFloat( value );
@@ -385,7 +385,7 @@
 					},
 				} ),
 				el( TextControl, {
-					label: __( 'Longitude', 'aegis' ),
+					label: __( 'Longitude', 'aegis-dash' ),
 					value: String( attributes.lng ),
 					onChange: function ( value ) {
 						const parsed = parseFloat( value );
@@ -395,14 +395,14 @@
 					},
 				} ),
 				el( RangeControl, {
-					label: __( 'Zoom', 'aegis' ),
+					label: __( 'Zoom', 'aegis-dash' ),
 					value: attributes.zoom,
 					onChange: function ( value ) { setAttributes( { zoom: value } ); },
 					min: 1,
 					max: 21,
 				} ),
 				el( UnitControl, {
-					label: __( 'Height', 'aegis' ),
+					label: __( 'Height', 'aegis-dash' ),
 					value: attributes.height,
 					onChange: function ( value ) { setAttributes( { height: value || '400px' } ); },
 				} )
@@ -413,7 +413,7 @@
 			inspector.push(
 				el(
 					PanelBody,
-					{ title: __( 'Markers', 'aegis' ), initialOpen: false, key: 'markers' },
+					{ title: __( 'Markers', 'aegis-dash' ), initialOpen: false, key: 'markers' },
 					( attributes.markers || [] ).map( function ( marker, index ) {
 						return el(
 							'div',
@@ -421,10 +421,10 @@
 								key: index,
 								style: { padding: '12px', marginBottom: '12px', border: '1px solid #ddd', borderRadius: '4px', background: '#fafafa' },
 							},
-							el( TextControl, { label: __( 'Title', 'aegis' ), value: marker.title, onChange: function ( value ) { updateMarker( index, { title: value } ); } } ),
-							el( TextControl, { label: __( 'Description', 'aegis' ), value: marker.description, onChange: function ( value ) { updateMarker( index, { description: value } ); } } ),
+							el( TextControl, { label: __( 'Title', 'aegis-dash' ), value: marker.title, onChange: function ( value ) { updateMarker( index, { title: value } ); } } ),
+							el( TextControl, { label: __( 'Description', 'aegis-dash' ), value: marker.description, onChange: function ( value ) { updateMarker( index, { description: value } ); } } ),
 							el( TextControl, {
-								label: __( 'Latitude', 'aegis' ),
+								label: __( 'Latitude', 'aegis-dash' ),
 								value: String( marker.lat ),
 								onChange: function ( value ) {
 									const parsed = parseFloat( value );
@@ -434,7 +434,7 @@
 								},
 							} ),
 							el( TextControl, {
-								label: __( 'Longitude', 'aegis' ),
+								label: __( 'Longitude', 'aegis-dash' ),
 								value: String( marker.lng ),
 								onChange: function ( value ) {
 									const parsed = parseFloat( value );
@@ -450,7 +450,7 @@
 									setAttributes( { markers: attributes.markers.filter( function ( _item, i ) { return i !== index; } ) } );
 								},
 								style: { marginTop: '4px' },
-							}, __( 'Remove Marker', 'aegis' ) )
+							}, __( 'Remove Marker', 'aegis-dash' ) )
 						);
 					} ),
 					el( Button, {
@@ -461,7 +461,7 @@
 							} );
 						},
 						style: { width: '100%', justifyContent: 'center' },
-					}, __( 'Add Marker at Center', 'aegis' ) )
+					}, __( 'Add Marker at Center', 'aegis-dash' ) )
 				)
 			);
 		}
@@ -470,39 +470,39 @@
 			inspector.push(
 				el(
 					PanelBody,
-					{ title: __( 'Map Style', 'aegis' ), initialOpen: false, key: 'style' },
+					{ title: __( 'Map Style', 'aegis-dash' ), initialOpen: false, key: 'style' },
 					useGoogle
 						? el(
 							Fragment,
 							null,
 							el( SelectControl, {
-								label: __( 'Map Type', 'aegis' ),
+								label: __( 'Map Type', 'aegis-dash' ),
 								value: attributes.mapType,
 								options: [
-									{ label: __( 'Roadmap', 'aegis' ), value: 'roadmap' },
-									{ label: __( 'Satellite', 'aegis' ), value: 'satellite' },
-									{ label: __( 'Hybrid', 'aegis' ), value: 'hybrid' },
-									{ label: __( 'Terrain', 'aegis' ), value: 'terrain' },
+									{ label: __( 'Roadmap', 'aegis-dash' ), value: 'roadmap' },
+									{ label: __( 'Satellite', 'aegis-dash' ), value: 'satellite' },
+									{ label: __( 'Hybrid', 'aegis-dash' ), value: 'hybrid' },
+									{ label: __( 'Terrain', 'aegis-dash' ), value: 'terrain' },
 								],
 								onChange: function ( value ) { setAttributes( { mapType: value } ); },
 							} ),
 							feat.styles
 								? el( SelectControl, {
-									label: __( 'Style Preset', 'aegis' ),
+									label: __( 'Style Preset', 'aegis-dash' ),
 									value: attributes.mapStyle,
 									options: [
-										{ label: __( 'Default', 'aegis' ), value: 'default' },
-										{ label: __( 'Silver', 'aegis' ), value: 'silver' },
-										{ label: __( 'Dark', 'aegis' ), value: 'dark' },
-										{ label: __( 'Retro', 'aegis' ), value: 'retro' },
-										{ label: __( 'Night', 'aegis' ), value: 'night' },
-										{ label: __( 'Aubergine', 'aegis' ), value: 'aubergine' },
+										{ label: __( 'Default', 'aegis-dash' ), value: 'default' },
+										{ label: __( 'Silver', 'aegis-dash' ), value: 'silver' },
+										{ label: __( 'Dark', 'aegis-dash' ), value: 'dark' },
+										{ label: __( 'Retro', 'aegis-dash' ), value: 'retro' },
+										{ label: __( 'Night', 'aegis-dash' ), value: 'night' },
+										{ label: __( 'Aubergine', 'aegis-dash' ), value: 'aubergine' },
 									],
 									onChange: function ( value ) { setAttributes( { mapStyle: value } ); },
 								} )
 								: null
 						)
-						: el( 'p', { style: { color: '#757575', fontStyle: 'italic' } }, __( 'Style presets are available with Google Maps provider.', 'aegis' ) )
+						: el( 'p', { style: { color: '#757575', fontStyle: 'italic' } }, __( 'Style presets are available with Google Maps provider.', 'aegis-dash' ) )
 				)
 			);
 		}
@@ -511,19 +511,19 @@
 			inspector.push(
 				el(
 					PanelBody,
-					{ title: __( 'Controls', 'aegis' ), initialOpen: false, key: 'controls' },
-					el( ToggleControl, { label: __( 'Zoom Control', 'aegis' ), checked: attributes.showZoomControl, onChange: function ( value ) { setAttributes( { showZoomControl: value } ); } } ),
+					{ title: __( 'Controls', 'aegis-dash' ), initialOpen: false, key: 'controls' },
+					el( ToggleControl, { label: __( 'Zoom Control', 'aegis-dash' ), checked: attributes.showZoomControl, onChange: function ( value ) { setAttributes( { showZoomControl: value } ); } } ),
 					useGoogle
 						? el(
 							Fragment,
 							null,
-							el( ToggleControl, { label: __( 'Map Type Control', 'aegis' ), checked: attributes.showMapType, onChange: function ( value ) { setAttributes( { showMapType: value } ); } } ),
-							el( ToggleControl, { label: __( 'Street View Control', 'aegis' ), checked: attributes.showStreetView, onChange: function ( value ) { setAttributes( { showStreetView: value } ); } } ),
-							el( ToggleControl, { label: __( 'Fullscreen Control', 'aegis' ), checked: attributes.showFullscreen, onChange: function ( value ) { setAttributes( { showFullscreen: value } ); } } )
+							el( ToggleControl, { label: __( 'Map Type Control', 'aegis-dash' ), checked: attributes.showMapType, onChange: function ( value ) { setAttributes( { showMapType: value } ); } } ),
+							el( ToggleControl, { label: __( 'Street View Control', 'aegis-dash' ), checked: attributes.showStreetView, onChange: function ( value ) { setAttributes( { showStreetView: value } ); } } ),
+							el( ToggleControl, { label: __( 'Fullscreen Control', 'aegis-dash' ), checked: attributes.showFullscreen, onChange: function ( value ) { setAttributes( { showFullscreen: value } ); } } )
 						)
 						: null,
-					el( ToggleControl, { label: __( 'Scroll Wheel Zoom', 'aegis' ), checked: attributes.scrollWheel, onChange: function ( value ) { setAttributes( { scrollWheel: value } ); }, help: __( 'Allow zooming with the mouse scroll wheel.', 'aegis' ) } ),
-					el( ToggleControl, { label: __( 'Draggable', 'aegis' ), checked: attributes.draggable, onChange: function ( value ) { setAttributes( { draggable: value } ); } } )
+					el( ToggleControl, { label: __( 'Scroll Wheel Zoom', 'aegis-dash' ), checked: attributes.scrollWheel, onChange: function ( value ) { setAttributes( { scrollWheel: value } ); }, help: __( 'Allow zooming with the mouse scroll wheel.', 'aegis-dash' ) } ),
+					el( ToggleControl, { label: __( 'Draggable', 'aegis-dash' ), checked: attributes.draggable, onChange: function ( value ) { setAttributes( { draggable: value } ); } } )
 				)
 			);
 		}
@@ -532,15 +532,15 @@
 			inspector.push(
 				el(
 					PanelBody,
-					{ title: __( 'Schema.org LocalBusiness', 'aegis' ), initialOpen: false, key: 'schema' },
-					el( ToggleControl, { label: __( 'Enable Schema Markup', 'aegis' ), checked: attributes.schemaEnabled, onChange: function ( value ) { setAttributes( { schemaEnabled: value } ); }, help: __( 'Add LocalBusiness structured data for search engines.', 'aegis' ) } ),
+					{ title: __( 'Schema.org LocalBusiness', 'aegis-dash' ), initialOpen: false, key: 'schema' },
+					el( ToggleControl, { label: __( 'Enable Schema Markup', 'aegis-dash' ), checked: attributes.schemaEnabled, onChange: function ( value ) { setAttributes( { schemaEnabled: value } ); }, help: __( 'Add LocalBusiness structured data for search engines.', 'aegis-dash' ) } ),
 					attributes.schemaEnabled
 						? el(
 							Fragment,
 							null,
-							el( TextControl, { label: __( 'Business Name', 'aegis' ), value: attributes.schemaBusinessName, onChange: function ( value ) { setAttributes( { schemaBusinessName: value } ); } } ),
-							el( TextControl, { label: __( 'Phone', 'aegis' ), value: attributes.schemaPhone, onChange: function ( value ) { setAttributes( { schemaPhone: value } ); }, type: 'tel' } ),
-							el( TextControl, { label: __( 'Address', 'aegis' ), value: attributes.schemaAddress, onChange: function ( value ) { setAttributes( { schemaAddress: value } ); } } )
+							el( TextControl, { label: __( 'Business Name', 'aegis-dash' ), value: attributes.schemaBusinessName, onChange: function ( value ) { setAttributes( { schemaBusinessName: value } ); } } ),
+							el( TextControl, { label: __( 'Phone', 'aegis-dash' ), value: attributes.schemaPhone, onChange: function ( value ) { setAttributes( { schemaPhone: value } ); }, type: 'tel' } ),
+							el( TextControl, { label: __( 'Address', 'aegis-dash' ), value: attributes.schemaAddress, onChange: function ( value ) { setAttributes( { schemaAddress: value } ); } } )
 						)
 						: null
 				)
@@ -549,9 +549,9 @@
 
 		let previewNotice = null;
 		if ( attributes.provider === 'google' && ! hasBrowserKey && osmFallback ) {
-			previewNotice = el( Notice, { status: 'warning', isDismissible: false }, __( 'Google Maps API key not configured. Using OpenStreetMap fallback. Configure your key in Aegis → Connectors → Google Maps.', 'aegis' ) );
+			previewNotice = el( Notice, { status: 'warning', isDismissible: false }, __( 'Google Maps API key not configured. Using OpenStreetMap fallback. Configure your key in Aegis → Connectors → Google Maps.', 'aegis-dash' ) );
 		} else if ( attributes.provider === 'google' && ! hasBrowserKey && ! osmFallback ) {
-			previewNotice = el( Notice, { status: 'warning', isDismissible: false }, __( 'This map needs a Google Maps API key. Configure it in Aegis → Connectors → Google Maps.', 'aegis' ) );
+			previewNotice = el( Notice, { status: 'warning', isDismissible: false }, __( 'This map needs a Google Maps API key. Configure it in Aegis → Connectors → Google Maps.', 'aegis-dash' ) );
 		}
 
 		let preview = null;
@@ -563,7 +563,7 @@
 					? el( 'div', {
 						className: 'aegis-map-editor__loading',
 						style: { position: 'absolute', inset: 0, zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f0f0f0', borderRadius: '4px', color: '#757575' },
-					}, __( 'Loading map…', 'aegis' ) )
+					}, __( 'Loading map…', 'aegis-dash' ) )
 					: null,
 				el( 'div', {
 					ref: canvasRef,
@@ -574,7 +574,7 @@
 			);
 		} else if ( showOsm ) {
 			preview = el( 'iframe', {
-				title: __( 'OpenStreetMap', 'aegis' ),
+				title: __( 'OpenStreetMap', 'aegis-dash' ),
 				src: osmSrc,
 				style: { width: '100%', height: attributes.height, border: 'none', borderRadius: '4px' },
 				loading: 'lazy',

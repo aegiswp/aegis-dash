@@ -83,8 +83,8 @@ class MultiStepCheckout {
 			'aegis-checkout-multi-step',
 			'aegisCheckout',
 			array(
-				'continueToPayment' => esc_html__( 'Continue to Payment →', 'aegis' ),
-				'reviewOrder'       => esc_html__( 'Review Order →', 'aegis' ),
+				'continueToPayment' => esc_html__( 'Continue to Payment →', 'aegis-dash' ),
+				'reviewOrder'       => esc_html__( 'Review Order →', 'aegis-dash' ),
 			)
 		);
 	}

@@ -97,7 +97,7 @@ final class PatternsManager {
 			'_aegis_conditions',
 			array(
 				'type'          => 'string',
-				'description'   => __( 'JSON-encoded conditional logic rules.', 'aegis' ),
+				'description'   => __( 'JSON-encoded conditional logic rules.', 'aegis-dash' ),
 				'single'        => true,
 				'show_in_rest'  => true,
 				'default'       => '',
@@ -165,7 +165,7 @@ final class PatternsManager {
 			\Aegis\Plugin\VERSION,
 			true
 		);
-		wp_set_script_translations( 'aegis-smart-conditions', 'aegis' );
+		wp_set_script_translations( 'aegis-smart-conditions', 'aegis-dash' );
 
 		wp_enqueue_script(
 			'aegis-hook-patterns-conditions',
@@ -174,7 +174,7 @@ final class PatternsManager {
 			\Aegis\Plugin\VERSION,
 			true
 		);
-		wp_set_script_translations( 'aegis-hook-patterns-conditions', 'aegis' );
+		wp_set_script_translations( 'aegis-hook-patterns-conditions', 'aegis-dash' );
 	}
 
 	/**
@@ -217,7 +217,7 @@ final class PatternsManager {
 
 		add_meta_box(
 			'aegis_conditions',
-			__( 'Conditionals', 'aegis' ),
+			__( 'Conditionals', 'aegis-dash' ),
 			array( $this, 'render_conditions_meta_box' ),
 			$post_type,
 			'side',
@@ -295,7 +295,7 @@ final class PatternsManager {
 		}
 
 		if ( ! isset( $_POST['aegis_conditions_nonce'] )
-			|| ! wp_verify_nonce( wp_unslash( $_POST['aegis_conditions_nonce'] ), 'aegis_save_conditions' )
+			|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['aegis_conditions_nonce'] ) ), 'aegis_save_conditions' )
 		) {
 			return;
 		}
@@ -305,6 +305,7 @@ final class PatternsManager {
 		}
 
 		if ( isset( $_POST['aegis_conditions'] ) ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- JSON text: decoded and every field sanitized below.
 			$raw     = wp_unslash( $_POST['aegis_conditions'] );
 			$decoded = json_decode( $raw, true );
 

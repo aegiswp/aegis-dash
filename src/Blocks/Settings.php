@@ -10,6 +10,7 @@ declare( strict_types=1 );
 
 namespace Aegis\Plugin\Blocks;
 
+use function apply_filters;
 use function array_key_exists;
 use function filter_var;
 use function get_option;
@@ -65,6 +66,7 @@ final class Settings {
 		'perf_disable_dashicons' => false,
 		'perf_disable_frontend_heartbeat' => false,
 		'perf_remove_emoji' => false,
+		'perf_disable_random_redirect' => false,
 		'perf_disable_xmlrpc' => false,
 		'perf_remove_rsd_link' => false,
 		'perf_remove_shortlink' => false,
@@ -87,16 +89,15 @@ final class Settings {
 		'toggle_animations' => false,
 		'toggle_nested' => false,
 		'toggle_conditional' => false,
-		// @todo Uncomment for v1.0.0 release.
-		// 'global_styles' => false,
-		// 'global_styles_spacing' => false,
-		// 'global_styles_typography' => false,
-		// 'global_styles_layout' => false,
-		// 'global_styles_effects' => false,
-		// 'global_styles_create' => false,
-		// 'global_styles_library' => false,
-		// 'global_styles_transfer' => false,
-		// 'global_styles_export' => false,
+		'global_styles' => false,
+		'global_styles_spacing' => false,
+		'global_styles_typography' => false,
+		'global_styles_layout' => false,
+		'global_styles_effects' => false,
+		'global_styles_create' => false,
+		'global_styles_library' => false,
+		'global_styles_transfer' => false,
+		'global_styles_export' => false,
 		'query_loop' => false,
 		'query_loop_post_types' => false,
 		'query_loop_taxonomy' => false,
@@ -126,23 +127,6 @@ final class Settings {
 		'related_posts_style_variants' => false,
 		'related_posts_excerpt_length' => false,
 		'related_posts_image_ratio' => false,
-		'video_custom_player' => false,
-		'video_theater_mode' => false,
-		'video_keyboard_shortcuts' => false,
-		'video_schema_markup' => false,
-		'video_ambient_light' => false,
-		'video_thumbnail_preview' => false,
-		'video_touch_gestures' => false,
-		'video_playlists' => false,
-		'video_sticky_player' => false,
-		'video_focus_mode' => false,
-		'video_save_progress' => false,
-		'video_chapters' => false,
-		'video_email_capture' => false,
-		'video_analytics' => false,
-		'video_multi_audio' => false,
-		'video_privacy' => false,
-		'video_sitemap' => false,
 		'accordion' => false,
 		'accordion_open_first' => false,
 		'accordion_open_all' => false,
@@ -221,6 +205,16 @@ final class Settings {
 		'image_compare_handle' => false,
 		'image_compare_smoothing' => false,
 		'image_compare_fluid' => false,
+		// Code block defaults. The copy button has always been on, so it stays on until switched off.
+		'code_copy_button' => true,
+		'code_line_numbers' => false,
+		'code_wrap_lines' => false,
+		'code_language_label' => false,
+		'code_collapse' => false,
+		'code_filename' => false,
+		'code_highlight_lines' => false,
+		'code_download' => false,
+		'code_copy_position' => false,
 	);
 
 	/**
@@ -234,6 +228,7 @@ final class Settings {
 		'perf_disable_dashicons',
 		'perf_disable_frontend_heartbeat',
 		'perf_remove_emoji',
+		'perf_disable_random_redirect',
 		'perf_disable_xmlrpc',
 		'perf_remove_rsd_link',
 		'perf_remove_shortlink',
@@ -262,6 +257,82 @@ final class Settings {
 		'svg',
 		'map',
 		'image_compare',
+	);
+
+	/**
+	 * Block settings that need Aegis Pro.
+	 *
+	 * They read as off, and cannot be turned on, until Aegis Pro is active. After that they
+	 * start off and the admin chooses. Keep this list in step with the toggles flagged Pro
+	 * on the Blocks screen.
+	 *
+	 * @var array<int, string>
+	 */
+	public const PRO_KEYS = array(
+		'accordion_single_open',
+		'global_styles_create',
+		'global_styles_library',
+		'global_styles_transfer',
+		'global_styles_export',
+		'code_collapse',
+		'code_filename',
+		'code_highlight_lines',
+		'code_download',
+		'code_copy_position',
+		'countdown_evergreen',
+		'countdown_animation',
+		'countdown_auto_restart',
+		'countdown_expiry_actions',
+		'countdown_urgency',
+		'counter_intersection',
+		'icon_rest_api',
+		'image_compare_orientation',
+		'image_compare_labels',
+		'image_compare_starting_point',
+		'image_compare_hover_start',
+		'image_compare_handle',
+		'image_compare_smoothing',
+		'image_compare_fluid',
+		'map_directions',
+		'map_store_locator',
+		'map_geolocation',
+		'map_heatmap',
+		'map_drawing',
+		'map_kml_geojson',
+		'map_dynamic_markers',
+		'map_custom_styles',
+		'map_custom_icons',
+		'map_clustering',
+		'marquee_responsive_speed',
+		'modal_exit_intent',
+		'modal_scroll_depth',
+		'modal_time_delay',
+		'modal_auto_close',
+		'modal_show_once',
+		'modal_device_visibility',
+		'query_loop_advanced_meta',
+		'query_loop_date_query',
+		'query_loop_parent_child',
+		'query_loop_acf_integration',
+		'query_loop_ajax_pagination',
+		'query_loop_frontend_filters',
+		'query_loop_masonry_layout',
+		'query_loop_carousel_layout',
+		'query_loop_woocommerce',
+		'slider_autoplay',
+		'slider_effects',
+		'slider_thumbnails',
+		'slider_lightbox',
+		'slider_mousewheel',
+		'slider_aspect_ratio',
+		'slider_lazy_load',
+		'slider_arrow_styles',
+		'slider_dot_styles',
+		'toggle_url_sync',
+		'toggle_persist',
+		'toggle_animations',
+		'toggle_nested',
+		'toggle_conditional',
 	);
 
 	/**
@@ -301,6 +372,11 @@ final class Settings {
 	 * @return bool
 	 */
 	public static function is_enabled( string $key ): bool {
+		// Video toggles belong to the Aegis Video add-on; without it they are off.
+		if ( str_starts_with( $key, 'video_' ) ) {
+			return (bool) apply_filters( 'aegis_video_feature_enabled', false, $key );
+		}
+
 		$settings = self::get_settings();
 
 		if ( ! empty( $settings[ $key ] ) ) {
@@ -325,6 +401,19 @@ final class Settings {
 		}
 
 		return false;
+	}
+
+	/**
+	 * Answers the theme's `aegis_code_block_default` filter from the Code settings.
+	 *
+	 * @param bool   $value Default the theme would use.
+	 * @param string $key   copy_button, line_numbers, wrap_lines, or language_label.
+	 */
+	public static function code_block_default( $value, $key ): bool {
+		$settings = self::get_settings();
+		$name     = 'code_' . (string) $key;
+
+		return array_key_exists( $name, $settings ) ? (bool) $settings[ $name ] : (bool) $value;
 	}
 
 	/**
@@ -360,6 +449,14 @@ final class Settings {
 			}
 
 			$sanitized[ $key ] = self::to_bool( $input[ $key ] ?? false );
+		}
+
+		// Keep the old video toggles so Aegis Video can import them when it is first activated.
+		$stored = get_option( self::OPTION, array() );
+		foreach ( is_array( $stored ) ? $stored : array() as $key => $value ) {
+			if ( str_starts_with( (string) $key, 'video_' ) ) {
+				$sanitized[ $key ] = self::to_bool( $value );
+			}
 		}
 
 		return self::apply_pro_performance_gates( $sanitized );
@@ -450,7 +547,10 @@ final class Settings {
 	 */
 	private static function apply_pro_performance_gates( array $settings ): array {
 		if ( ! self::is_pro_active() ) {
-			$settings['perf_remove_emoji']      = false;
+			foreach ( self::PRO_KEYS as $pro_key ) {
+				$settings[ $pro_key ] = false;
+			}
+
 			$settings['query_loop_performance'] = false;
 		}
 

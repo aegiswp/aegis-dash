@@ -10,6 +10,7 @@ declare( strict_types=1 );
 
 namespace Aegis\Plugin\Integrations;
 
+use function apply_filters;
 use function array_filter;
 use function array_key_exists;
 use function defined;
@@ -21,6 +22,7 @@ use function is_array;
 use function is_bool;
 use function preg_match;
 use function sanitize_text_field;
+use function str_starts_with;
 use function update_option;
 use function wp_parse_args;
 
@@ -206,9 +208,12 @@ final class Settings {
 
 		$options = get_option( self::BUNNYCDN_OPTION, array() );
 
-		self::$bunnycdn_cache = wp_parse_args(
-			is_array( $options ) ? $options : array(),
-			self::BUNNYCDN_DEFAULTS
+		self::$bunnycdn_cache = Secrets::decrypt_keys(
+			wp_parse_args(
+				is_array( $options ) ? $options : array(),
+				self::BUNNYCDN_DEFAULTS
+			),
+			self::BUNNYCDN_SECRET_KEYS
 		);
 
 		return self::$bunnycdn_cache;
@@ -220,9 +225,23 @@ final class Settings {
 	 * @param string $integration Integration key.
 	 */
 	public static function is_integration_enabled( string $integration ): bool {
+		// BunnyCDN Stream and the SEO video keys belong to video: off unless Aegis Video says it is active.
+		if ( self::is_video_key( $integration ) && ! apply_filters( 'aegis_video_integrations_available', false ) ) {
+			return false;
+		}
+
 		$settings = self::get_settings();
 
 		return $settings[ $integration ] ?? ( self::INTEGRATION_DEFAULTS[ $integration ] ?? false );
+	}
+
+	/**
+	 * Whether an integration key is a video one (BunnyCDN Stream, SEO video schema / sitemap).
+	 *
+	 * @param string $integration Integration key.
+	 */
+	public static function is_video_key( string $integration ): bool {
+		return str_starts_with( $integration, 'bunny_cdn' ) || str_starts_with( $integration, 'seo_video_' );
 	}
 
 	/**
@@ -353,6 +372,8 @@ final class Settings {
 	 */
 	public static function sanitize_bunnycdn( array $input ): array {
 		$existing = self::get_bunnycdn_settings();
+		// Already-encrypted values arrive when WordPress runs this callback a second time on save.
+		$input    = Secrets::decrypt_keys( $input, self::BUNNYCDN_SECRET_KEYS );
 		$merged   = Secrets::merge_on_save( $existing, $input, self::BUNNYCDN_SECRET_KEYS );
 		$sanitized = array();
 
@@ -387,14 +408,38 @@ final class Settings {
 			$sanitized[ $key ] = $value;
 		}
 
-		return $sanitized;
+		// Secrets are stored encrypted. Readers get the plain value from get_bunnycdn_settings().
+		return Secrets::encrypt_keys( $sanitized, self::BUNNYCDN_SECRET_KEYS );
+	}
+
+	/**
+	 * Encrypt BunnyCDN secrets saved in plain text by earlier versions.
+	 */
+	public static function encrypt_stored_secrets(): void {
+		$raw = get_option( self::BUNNYCDN_OPTION, array() );
+
+		if ( ! is_array( $raw ) ) {
+			return;
+		}
+
+		$encrypted = Secrets::encrypt_keys( $raw, self::BUNNYCDN_SECRET_KEYS );
+
+		if ( $encrypted !== $raw ) {
+			// Written straight to the table: the sanitize callback would decrypt and re-run its rules.
+			global $wpdb;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time re-save of the same option.
+			$wpdb->update( $wpdb->options, array( 'option_value' => maybe_serialize( $encrypted ) ), array( 'option_name' => self::BUNNYCDN_OPTION ) );
+			wp_cache_delete( self::BUNNYCDN_OPTION, 'options' );
+			wp_cache_delete( 'alloptions', 'options' );
+			self::flush_cache();
+		}
 	}
 
 	/**
 	 * One-time migration from legacy Pro BunnyCDN option.
 	 */
 	public static function migrate_legacy_bunnycdn_option(): void {
-		if ( get_option( 'aegis_bunnycdn_migrated_v1' ) ) {
+		if ( \Aegis\Plugin\Settings\Migration::is_done( 'aegis_bunnycdn_migrated_v1' ) ) {
 			self::migrate_bunnycdn_token_key_v2();
 			return;
 		}
@@ -422,7 +467,7 @@ final class Settings {
 			self::flush_cache();
 		}
 
-		update_option( 'aegis_bunnycdn_migrated_v1', true, false );
+		\Aegis\Plugin\Settings\Migration::mark_done( 'aegis_bunnycdn_migrated_v1' );
 		self::migrate_bunnycdn_token_key_v2();
 	}
 
@@ -433,7 +478,7 @@ final class Settings {
 	 * real library AccessKey on newer installs).
 	 */
 	public static function migrate_bunnycdn_token_key_v2(): void {
-		if ( get_option( 'aegis_bunnycdn_token_key_v2' ) ) {
+		if ( \Aegis\Plugin\Settings\Migration::is_done( 'aegis_bunnycdn_token_key_v2' ) ) {
 			return;
 		}
 
@@ -449,7 +494,7 @@ final class Settings {
 			self::flush_cache();
 		}
 
-		update_option( 'aegis_bunnycdn_token_key_v2', true, false );
+		\Aegis\Plugin\Settings\Migration::mark_done( 'aegis_bunnycdn_token_key_v2' );
 	}
 
 	/**
@@ -543,7 +588,7 @@ final class Settings {
 	 * Persist inactive third-party integrations as off so leftover stored ons do not return when the plugin is installed later.
 	 */
 	public static function persist_inactive_plugin_toggles(): void {
-		if ( get_option( 'aegis_inactive_integrations_cleared_v1' ) ) {
+		if ( \Aegis\Plugin\Settings\Migration::is_done( 'aegis_inactive_integrations_cleared_v1' ) ) {
 			return;
 		}
 
@@ -560,7 +605,7 @@ final class Settings {
 			update_option( self::PATTERN_CONTROL_OPTION, self::sanitize_pattern_control( $patterns ) );
 		}
 
-		update_option( 'aegis_inactive_integrations_cleared_v1', true, false );
+		\Aegis\Plugin\Settings\Migration::mark_done( 'aegis_inactive_integrations_cleared_v1' );
 	}
 
 	/**

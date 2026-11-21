@@ -200,7 +200,7 @@ final class Block {
 		if ( ! IntegrationsSettings::is_integration_enabled( 'google_maps' ) ) {
 			return new \WP_Error(
 				'integration_disabled',
-				__( 'Google Maps integration is disabled.', 'aegis' ),
+				__( 'Google Maps integration is disabled.', 'aegis-dash' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -210,7 +210,7 @@ final class Block {
 		if ( $api_key === '' ) {
 			return new \WP_Error(
 				'no_api_key',
-				__( 'Google Maps server API key is not configured.', 'aegis' ),
+				__( 'Google Maps server API key is not configured.', 'aegis-dash' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -220,7 +220,7 @@ final class Block {
 		if ( $address === '' || strlen( $address ) > 200 ) {
 			return new \WP_Error(
 				'invalid_address',
-				__( 'Provide a valid address (max 200 characters).', 'aegis' ),
+				__( 'Provide a valid address (max 200 characters).', 'aegis-dash' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -233,7 +233,7 @@ final class Block {
 		if ( $count >= 20 ) {
 			return new \WP_Error(
 				'rate_limited',
-				__( 'Geocoding rate limit exceeded. Please try again later.', 'aegis' ),
+				__( 'Geocoding rate limit exceeded. Please try again later.', 'aegis-dash' ),
 				array( 'status' => 429 )
 			);
 		}
@@ -259,7 +259,7 @@ final class Block {
 		if ( is_wp_error( $response ) ) {
 			return new \WP_Error(
 				'geocode_failed',
-				__( 'Geocoding failed. Check the address and API key configuration.', 'aegis' ),
+				__( 'Geocoding failed. Check the address and API key configuration.', 'aegis-dash' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -270,7 +270,7 @@ final class Block {
 		if ( $code >= 400 || ! is_array( $body ) ) {
 			return new \WP_Error(
 				'geocode_failed',
-				__( 'Geocoding failed. Check the address and API key configuration.', 'aegis' ),
+				__( 'Geocoding failed. Check the address and API key configuration.', 'aegis-dash' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -288,7 +288,7 @@ final class Block {
 
 			return new \WP_Error(
 				'geocode_failed',
-				__( 'Geocoding failed. Check the address and API key configuration.', 'aegis' ),
+				__( 'Geocoding failed. Check the address and API key configuration.', 'aegis-dash' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -298,7 +298,7 @@ final class Block {
 		if ( ! $location ) {
 			return new \WP_Error(
 				'no_results',
-				__( 'No results found for the given address.', 'aegis' ),
+				__( 'No results found for the given address.', 'aegis-dash' ),
 				array( 'status' => 404 )
 			);
 		}

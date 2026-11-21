@@ -65,7 +65,7 @@ final class IntegrationsPanel {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['page'] ) ) : '';
 
-		if ( ! str_starts_with( $page, 'aegis-' ) ) {
+		if ( $page !== 'aegis-connectors' ) {
 			return;
 		}
 
@@ -90,9 +90,9 @@ final class IntegrationsPanel {
 	public function render_nav_item(): void {
 		$renderer = new \Aegis\Plugin\Admin\Renderer();
 		?>
-		<a href="#maps" class="aegis-nav-item">
+		<a href="#maps" class="aegis-ui-subnav-item">
 			<?php $renderer->render_ui_icon( 'location', 'google-maps' ); ?>
-			<?php esc_html_e( 'Google Maps', 'aegis' ); ?>
+			<?php esc_html_e( 'Google Maps', 'aegis-dash' ); ?>
 		</a>
 		<?php
 	}
@@ -105,95 +105,95 @@ final class IntegrationsPanel {
 		$integrations         = IntegrationsSettings::get_settings();
 		$renderer             = new \Aegis\Plugin\Admin\Renderer();
 		?>
-		<section id="maps" class="aegis-settings-section">
-			<div class="aegis-settings-section-header">
-				<h2>
-					<?php $renderer->render_ui_icon( 'location', 'google-maps' ); ?>
-					<?php esc_html_e( 'Google Maps', 'aegis' ); ?>
-				</h2>
-				<p><?php esc_html_e( 'Google Maps API configuration for the Map block. Use separate browser and server keys in Google Cloud Console.', 'aegis' ); ?></p>
+		<section id="maps" class="aegis-ui-section">
+			<div class="aegis-ui-head">
+				<div class="aegis-ui-head-text">
+					<h2>
+						<?php $renderer->render_ui_icon( 'location', 'google-maps' ); ?>
+						<?php esc_html_e( 'Google Maps', 'aegis-dash' ); ?>
+					</h2>
+					<p><?php esc_html_e( 'Google Maps API configuration for the Map block. Use separate browser and server keys in Google Cloud Console.', 'aegis-dash' ); ?></p>
+				</div>
 			</div>
 
-			<div class="aegis-settings-grid">
-				<div class="aegis-toggle-card">
-					<div class="aegis-toggle-info">
-						<div class="aegis-toggle-icon">
+			<div class="aegis-ui-card aegis-ui-fields">
+				<div class="aegis-ui-setting">
+					<div class="aegis-ui-setting-main">
+						<div class="aegis-ui-setting-icon">
 							<?php $renderer->render_ui_icon( 'location', 'google-maps' ); ?>
 						</div>
-						<div class="aegis-toggle-text">
-							<h3><?php esc_html_e( 'Google Maps', 'aegis' ); ?></h3>
-							<p><?php esc_html_e( 'Enable Google Maps provider for the Map block. OpenStreetMap remains available when disabled.', 'aegis' ); ?></p>
+						<div class="aegis-ui-setting-text">
+							<h3><?php esc_html_e( 'Google Maps', 'aegis-dash' ); ?></h3>
+							<p><?php esc_html_e( 'Enable Google Maps provider for the Map block. OpenStreetMap remains available when disabled.', 'aegis-dash' ); ?></p>
 						</div>
 					</div>
-					<label class="aegis-toggle">
+					<label class="aegis-ui-switch">
 						<input type="checkbox" name="<?php echo esc_attr( IntegrationsSettings::OPTION . '[google_maps]' ); ?>" value="1" <?php checked( ! empty( $integrations['google_maps'] ) ); ?>>
-						<span class="aegis-toggle-slider"></span>
+						<span></span>
 					</label>
 				</div>
 			</div>
 
-			<div class="aegis-api-config">
-				<div class="aegis-api-config-header">
-					<div class="aegis-api-config-title">
-						<div class="aegis-api-config-heading">
-							<?php $renderer->render_ui_icon( 'location', 'google-maps' ); ?>
-							<span><?php esc_html_e( 'Google Maps API', 'aegis' ); ?></span>
-						</div>
-						<p><?php esc_html_e( 'Browser and server keys from Google Cloud Console.', 'aegis' ); ?></p>
+			<div class="aegis-ui-card">
+				<div class="aegis-ui-card-head">
+					<div>
+						<h3><?php $renderer->render_ui_icon( 'location', 'google-maps' ); ?>
+							<span><?php esc_html_e( 'Google Maps API', 'aegis-dash' ); ?></span></h3>
+						<p><?php esc_html_e( 'Browser and server keys from Google Cloud Console.', 'aegis-dash' ); ?></p>
 					</div>
 				</div>
 
-				<div class="aegis-api-config-body">
-				<div class="aegis-api-field-row">
-					<div class="aegis-api-field-info">
-						<div class="aegis-api-field-icon">
+				<div class="aegis-ui-fields">
+				<div class="aegis-ui-setting">
+					<div class="aegis-ui-setting-main">
+						<div class="aegis-ui-setting-icon">
 							<span class="dashicons dashicons-admin-site-alt3"></span>
 						</div>
-						<div class="aegis-api-field-text">
-							<label><?php esc_html_e( 'Browser API Key', 'aegis' ); ?></label>
-							<p><?php esc_html_e( 'Used for Static Maps and Maps JavaScript on the frontend. Restrict by HTTP referrer in Google Cloud Console.', 'aegis' ); ?></p>
+						<div class="aegis-ui-setting-text">
+							<label><?php esc_html_e( 'Browser API Key', 'aegis-dash' ); ?></label>
+							<p><?php esc_html_e( 'Used for Static Maps and Maps JavaScript on the frontend. Restrict by HTTP referrer in Google Cloud Console.', 'aegis-dash' ); ?></p>
 						</div>
 					</div>
-					<div class="aegis-api-field-input">
+					<div class="aegis-ui-setting-control">
 						<input
 							type="password"
 							name="<?php echo esc_attr( Settings::OPTION_KEY . '[browser_api_key]' ); ?>"
 							value="<?php echo esc_attr( Secrets::mask( $google_maps_settings['browser_api_key'] ) ); ?>"
 							class="aegis-google-maps-field"
-							placeholder="<?php esc_attr_e( 'Enter Browser API Key', 'aegis' ); ?>"
+							placeholder="<?php esc_attr_e( 'Enter Browser API Key', 'aegis-dash' ); ?>"
 						>
 					</div>
 				</div>
 
-				<div class="aegis-api-field-row">
-					<div class="aegis-api-field-info">
-						<div class="aegis-api-field-icon">
+				<div class="aegis-ui-setting">
+					<div class="aegis-ui-setting-main">
+						<div class="aegis-ui-setting-icon">
 							<span class="dashicons dashicons-admin-network"></span>
 						</div>
-						<div class="aegis-api-field-text">
-							<label><?php esc_html_e( 'Server API Key', 'aegis' ); ?></label>
-							<p><?php esc_html_e( 'Used for geocoding in the block editor. Restrict by IP address and never expose to visitors.', 'aegis' ); ?></p>
+						<div class="aegis-ui-setting-text">
+							<label><?php esc_html_e( 'Server API Key', 'aegis-dash' ); ?></label>
+							<p><?php esc_html_e( 'Used for geocoding in the block editor. Restrict by IP address and never expose to visitors.', 'aegis-dash' ); ?></p>
 						</div>
 					</div>
-					<div class="aegis-api-field-input">
+					<div class="aegis-ui-setting-control">
 						<input
 							type="password"
 							name="<?php echo esc_attr( Settings::OPTION_KEY . '[server_api_key]' ); ?>"
 							value="<?php echo esc_attr( Secrets::mask( $google_maps_settings['server_api_key'] ) ); ?>"
 							class="aegis-google-maps-field"
-							placeholder="<?php esc_attr_e( 'Enter Server API Key', 'aegis' ); ?>"
+							placeholder="<?php esc_attr_e( 'Enter Server API Key', 'aegis-dash' ); ?>"
 						>
 					</div>
 				</div>
 
-				<div class="aegis-settings-notice">
+				<div class="aegis-ui-notice aegis-ui-notice--info">
 					<p>
-						<strong><?php esc_html_e( 'Security Recommendation', 'aegis' ); ?></strong><br>
-						<?php esc_html_e( 'Create two separate keys: a browser key with HTTP referrer restrictions (Maps JavaScript and Static Maps; optionally Directions for Pro routes), and a server key with IP restrictions for Geocoding only. Never enable Geocoding on the browser key, and never reuse the same key for both fields.', 'aegis' ); ?>
+						<strong><?php esc_html_e( 'Security Recommendation', 'aegis-dash' ); ?></strong><br>
+						<?php esc_html_e( 'Create two separate keys: a browser key with HTTP referrer restrictions (Maps JavaScript and Static Maps; optionally Directions for Pro routes), and a server key with IP restrictions for Geocoding only. Never enable Geocoding on the browser key, and never reuse the same key for both fields.', 'aegis-dash' ); ?>
 					</p>
 				</div>
 
-				<div class="aegis-api-config-footer">
+				<div class="aegis-ui-card-foot">
 					<?php
 					$has_browser_key = ( $google_maps_settings['browser_api_key'] ?? '' ) !== '';
 					$has_server_key  = ( $google_maps_settings['server_api_key'] ?? '' ) !== '';
@@ -201,11 +201,11 @@ final class IntegrationsPanel {
 					?>
 					<button type="button" class="button button-primary aegis-save-google-maps" <?php disabled( ! $has_any_key ); ?>>
 						<span class="dashicons dashicons-saved"></span>
-						<span class="aegis-button-label"><?php esc_html_e( 'Save API Settings', 'aegis' ); ?></span>
+						<span class="aegis-button-label"><?php esc_html_e( 'Save API Settings', 'aegis-dash' ); ?></span>
 					</button>
 					<button type="button" class="button aegis-test-google-maps" <?php disabled( ! $has_server_key ); ?>>
 						<span class="dashicons dashicons-yes-alt"></span>
-						<span class="aegis-button-label"><?php esc_html_e( 'Test Connection', 'aegis' ); ?></span>
+						<span class="aegis-button-label"><?php esc_html_e( 'Test Connection', 'aegis-dash' ); ?></span>
 					</button>
 				</div>
 				</div>
@@ -219,11 +219,11 @@ final class IntegrationsPanel {
 	 */
 	public function ajax_save(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
 		}
 
 		$settings = isset( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
@@ -238,7 +238,7 @@ final class IntegrationsPanel {
 			\Aegis\Plugin\Settings\Repository::flush_cache();
 		}
 
-		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'aegis' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'aegis-dash' ) ) );
 	}
 
 	/**
@@ -246,17 +246,17 @@ final class IntegrationsPanel {
 	 */
 	public function ajax_test(): void {
 		if ( ! check_ajax_referer( 'aegis_settings_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'aegis-dash' ) ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
 		}
 
 		$api_key = Settings::get_server_api_key();
 
 		if ( $api_key === '' ) {
-			wp_send_json_error( array( 'message' => __( 'Connection test failed. Verify your API credentials.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Connection test failed. Verify your API credentials.', 'aegis-dash' ) ) );
 		}
 
 		$response = wp_remote_get(
@@ -271,15 +271,15 @@ final class IntegrationsPanel {
 		);
 
 		if ( is_wp_error( $response ) ) {
-			wp_send_json_error( array( 'message' => __( 'Connection test failed. Verify your API credentials.', 'aegis' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Connection test failed. Verify your API credentials.', 'aegis-dash' ) ) );
 		}
 
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
 
 		if ( isset( $body['status'] ) && $body['status'] === 'OK' ) {
-			wp_send_json_success( array( 'message' => __( 'Connection successful.', 'aegis' ) ) );
+			wp_send_json_success( array( 'message' => __( 'Connection successful.', 'aegis-dash' ) ) );
 		}
 
-		wp_send_json_error( array( 'message' => __( 'Connection test failed. Verify your API credentials.', 'aegis' ) ) );
+		wp_send_json_error( array( 'message' => __( 'Connection test failed. Verify your API credentials.', 'aegis-dash' ) ) );
 	}
 }
