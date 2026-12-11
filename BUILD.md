@@ -35,7 +35,7 @@ Release packaging uses `.distignore` (and matching `.gitattributes` `export-igno
 
 ## Blocks Build
 
-The plugin builds the six TypeScript blocks (countdown, slider, slide, toggle, toggle-content, related-posts) with `npm run build:blocks` (`webpack.blocks.config.js`; output is written next to each `block.json`, then `tools/generate-blocks-manifest.php` refreshes `src/Blocks/blocks-manifest.php`). Map and Modal are hand-maintained and are never rebundled. Until the theme release that removes them, the theme also builds its own copies: see [`themes/aegis/BUILD.md`](../../themes/aegis/BUILD.md).
+The plugin builds the six TypeScript blocks (countdown, slider, slide, toggle, toggle-content, related-posts) with `npm run build:blocks` (`webpack.blocks.config.js`; output is written next to each `block.json`, then `tools/generate-blocks-manifest.php` refreshes `src/Blocks/blocks-manifest.php`). Map and Modal are hand-maintained and are never rebundled. Until the theme release that removes them, the theme also builds its own copies: see [`themes/aegis/BUILD.md`](https://github.com/aegiswp/aegis/blob/main/BUILD.md).
 
 ## Verification
 
@@ -47,6 +47,6 @@ The plugin does not load on other themes.
 
 ## Documentation
 
-- [Plugin docs](docs/home.md)
-- [Theme docs](../../themes/aegis/docs/home.md)
-- [Pro docs](../aegis-pro/docs/home.md)
+- [Plugin docs](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/overview/)
+- [Theme docs](https://www.atmostfear-entertainment.com/docs/aegis/themes/theme/)
+- [Pro docs](https://www.atmostfear-entertainment.com/docs/aegis/plugins/pro/)

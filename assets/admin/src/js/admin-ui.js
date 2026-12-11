@@ -432,7 +432,9 @@
 
 		// A WordPress-style notice at the top of the page that stays in view while you scroll: icon, message, and a close button.
 		const iconEl = document.createElement( 'span' );
-		iconEl.className = 'dashicons ' + ( kind === 'success' ? 'dashicons-yes-alt' : 'dashicons-warning' );
+		iconEl.className =
+			'dashicons ' +
+			( kind === 'success' ? 'dashicons-yes-alt' : 'dashicons-warning' );
 		iconEl.setAttribute( 'aria-hidden', 'true' );
 
 		const text = document.createElement( 'span' );
@@ -444,13 +446,17 @@
 		const close = document.createElement( 'button' );
 		close.type = 'button';
 		close.className = 'aegis-ui-toast-close';
-		close.innerHTML = '<span class="dashicons dashicons-no-alt" aria-hidden="true"></span>';
+		close.innerHTML =
+			'<span class="dashicons dashicons-no-alt" aria-hidden="true"></span>';
 		close.setAttribute( 'aria-label', 'Dismiss' );
 		close.addEventListener( 'click', () => el.remove() );
 
 		el.append( iconEl, text, close );
 		clearTimeout( el._aegisTimer );
-		el._aegisTimer = setTimeout( () => el.remove(), kind === 'error' ? 9000 : 5000 );
+		el._aegisTimer = setTimeout(
+			() => el.remove(),
+			kind === 'error' ? 9000 : 5000
+		);
 	}
 
 	/**
@@ -502,51 +508,67 @@
 	 */
 	function initTableSort() {
 		const SORTABLE = [ 'name', 'status', 'last modified' ];
-		document.querySelectorAll( '.aegis-modals-table, .aegis-hooks-table, .aegis-snippets-table, .aegis-presets-table' ).forEach( ( table ) => {
-			const headRow = table.querySelector( 'thead tr' );
-			const body = table.querySelector( 'tbody' );
-			if ( ! headRow || ! body ) {
-				return;
-			}
-			Array.from( headRow.children ).forEach( ( th, index ) => {
-				const label = th.textContent.trim().toLowerCase();
-				if ( SORTABLE.indexOf( label ) === -1 ) {
+		document
+			.querySelectorAll(
+				'.aegis-modals-table, .aegis-hooks-table, .aegis-snippets-table, .aegis-presets-table'
+			)
+			.forEach( ( table ) => {
+				const headRow = table.querySelector( 'thead tr' );
+				const body = table.querySelector( 'tbody' );
+				if ( ! headRow || ! body ) {
 					return;
 				}
-				th.classList.add( 'aegis-ui-sortable' );
-				th.tabIndex = 0;
-				th.setAttribute( 'role', 'columnheader' );
-				th.setAttribute( 'aria-sort', 'none' );
-				const sort = () => {
-					const dir = th.getAttribute( 'aria-sort' ) === 'ascending' ? 'descending' : 'ascending';
-					Array.from( headRow.children ).forEach( ( other ) => other.hasAttribute( 'aria-sort' ) && other.setAttribute( 'aria-sort', 'none' ) );
-					th.setAttribute( 'aria-sort', dir );
-					const value = ( tr ) => {
-						const cell = tr.children[ index ];
-						const text = cell ? cell.textContent.replace( /s+/g, ' ' ).trim() : '';
-						if ( label === 'last modified' ) {
-							const time = Date.parse( text );
-							return isNaN( time ) ? 0 : time;
-						}
-						return text.toLowerCase();
-					};
-					const rows = Array.from( body.querySelectorAll( ':scope > tr' ) );
-					rows.sort( ( a, b ) => {
-						const x = value( a );
-						const y = value( b );
-						return ( x < y ? -1 : x > y ? 1 : 0 ) * ( dir === 'ascending' ? 1 : -1 );
-					} );
-					rows.forEach( ( row ) => body.appendChild( row ) );
-				};
-				th.addEventListener( 'click', sort );
-				th.addEventListener( 'keydown', ( event ) => {
-					if ( event.key === 'Enter' || event.key === ' ' ) {
-						event.preventDefault();
-						sort();
+				Array.from( headRow.children ).forEach( ( th, index ) => {
+					const label = th.textContent.trim().toLowerCase();
+					if ( SORTABLE.indexOf( label ) === -1 ) {
+						return;
 					}
+					th.classList.add( 'aegis-ui-sortable' );
+					th.tabIndex = 0;
+					th.setAttribute( 'role', 'columnheader' );
+					th.setAttribute( 'aria-sort', 'none' );
+					const sort = () => {
+						const dir =
+							th.getAttribute( 'aria-sort' ) === 'ascending'
+								? 'descending'
+								: 'ascending';
+						Array.from( headRow.children ).forEach(
+							( other ) =>
+								other.hasAttribute( 'aria-sort' ) &&
+								other.setAttribute( 'aria-sort', 'none' )
+						);
+						th.setAttribute( 'aria-sort', dir );
+						const value = ( tr ) => {
+							const cell = tr.children[ index ];
+							const text = cell
+								? cell.textContent.replace( /s+/g, ' ' ).trim()
+								: '';
+							if ( label === 'last modified' ) {
+								const time = Date.parse( text );
+								return isNaN( time ) ? 0 : time;
+							}
+							return text.toLowerCase();
+						};
+						const rows = Array.from(
+							body.querySelectorAll( ':scope > tr' )
+						);
+						rows.sort( ( a, b ) => {
+							const x = value( a );
+							const y = value( b );
+							const order = Number( x > y ) - Number( x < y );
+							return dir === 'ascending' ? order : -order;
+						} );
+						rows.forEach( ( row ) => body.appendChild( row ) );
+					};
+					th.addEventListener( 'click', sort );
+					th.addEventListener( 'keydown', ( event ) => {
+						if ( event.key === 'Enter' || event.key === ' ' ) {
+							event.preventDefault();
+							sort();
+						}
+					} );
 				} );
 			} );
-		} );
 	}
 
 	if ( document.readyState === 'loading' ) {
@@ -558,28 +580,38 @@
 	/**
 	 * Alerts printed by PHP (for example Safe Mode): the close button hides the alert. An alert with a
 	 * data-dismiss-key stays hidden for the rest of the browser session.
+	 * @param {string}  key   Dismiss key of the alert.
+	 * @param {boolean} write Whether to remember the dismissal.
 	 */
 	function dismissStore( key, write ) {
 		try {
 			if ( write ) {
 				window.sessionStorage.setItem( 'aegisDismissed:' + key, '1' );
 			}
-			return window.sessionStorage.getItem( 'aegisDismissed:' + key ) === '1';
-		} catch ( e ) {
+			return (
+				window.sessionStorage.getItem( 'aegisDismissed:' + key ) === '1'
+			);
+		} catch {
 			return false;
 		}
 	}
 
 	function initAlerts() {
-		document.querySelectorAll( '.aegis-ui-alert[data-dismiss-key]' ).forEach( ( el ) => {
-			if ( dismissStore( el.getAttribute( 'data-dismiss-key' ), false ) ) {
-				el.hidden = true;
-			}
-		} );
+		document
+			.querySelectorAll( '.aegis-ui-alert[data-dismiss-key]' )
+			.forEach( ( el ) => {
+				if (
+					dismissStore( el.getAttribute( 'data-dismiss-key' ), false )
+				) {
+					el.hidden = true;
+				}
+			} );
 	}
 
 	document.addEventListener( 'click', ( e ) => {
-		const btn = e.target.closest ? e.target.closest( '.aegis-ui-alert-close' ) : null;
+		const btn = e.target.closest
+			? e.target.closest( '.aegis-ui-alert-close' )
+			: null;
 		const alert = btn ? btn.closest( '.aegis-ui-alert' ) : null;
 
 		if ( ! alert ) {

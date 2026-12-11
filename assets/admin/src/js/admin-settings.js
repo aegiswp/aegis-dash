@@ -68,7 +68,10 @@
 
 			const card = button.closest( '.aegis-ui-card' );
 			const body = card.querySelector( '.aegis-ui-card-body' );
-			const lines = [ body.dataset.reportTitle || 'Aegis system report', '' ];
+			const lines = [
+				body.dataset.reportTitle || 'Aegis system report',
+				'',
+			];
 
 			card.querySelectorAll( '[data-system-section]' ).forEach(
 				function ( list ) {
@@ -1003,7 +1006,8 @@
 				const settings = {};
 				$form.find( 'input[type="checkbox"]' ).each( function () {
 					const name = $( this ).attr( 'name' );
-					const match = name && name.match( /aegis_settings\[(\w+)\]/ );
+					const match =
+						name && name.match( /aegis_settings\[(\w+)\]/ );
 
 					if ( match ) {
 						settings[ match[ 1 ] ] = $( this ).is( ':checked' )
@@ -1075,8 +1079,11 @@
 
 			const tuning = {};
 			$form.find( '[data-tuning]' ).each( function () {
-				tuning[ $( this ).attr( 'data-tuning' ) ] = $( this ).is( ':checkbox' )
-					? ( $( this ).is( ':checked' ) ? '1' : '0' )
+				const checked = $( this ).is( ':checked' ) ? '1' : '0';
+				tuning[ $( this ).attr( 'data-tuning' ) ] = $( this ).is(
+					':checkbox'
+				)
+					? checked
 					: $( this ).val();
 			} );
 

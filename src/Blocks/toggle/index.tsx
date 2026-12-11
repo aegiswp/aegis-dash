@@ -421,7 +421,10 @@ function Edit( { attributes, setAttributes, clientId }: EditProps ) {
 									(
 										{
 											pill: __( 'Pill', 'aegis-dash' ),
-											buttons: __( 'Buttons', 'aegis-dash' ),
+											buttons: __(
+												'Buttons',
+												'aegis-dash'
+											),
 										} as Record< string, string >
 									 )[ value ] ?? __( 'Switch', 'aegis-dash' ),
 								value,
@@ -459,12 +462,14 @@ function Edit( { attributes, setAttributes, clientId }: EditProps ) {
 						value={ attributes.initialContent }
 						options={ [
 							{
-								label: primaryLabel || __( 'First', 'aegis-dash' ),
+								label:
+									primaryLabel || __( 'First', 'aegis-dash' ),
 								value: 'a',
 							},
 							{
 								label:
-									secondaryLabel || __( 'Second', 'aegis-dash' ),
+									secondaryLabel ||
+									__( 'Second', 'aegis-dash' ),
 								value: 'b',
 							},
 						] }
@@ -475,7 +480,10 @@ function Edit( { attributes, setAttributes, clientId }: EditProps ) {
 					/>
 					{ extras.animations && (
 						<RangeControl
-							label={ __( 'Animation Duration (ms)', 'aegis-dash' ) }
+							label={ __(
+								'Animation Duration (ms)',
+								'aegis-dash'
+							) }
 							value={ attributes.animationDuration }
 							onChange={ ( value ) =>
 								setAttributes( {
@@ -523,7 +531,9 @@ function Edit( { attributes, setAttributes, clientId }: EditProps ) {
 							/>
 						</span>
 					) : (
-						<span>{ primaryLabel || __( 'First', 'aegis-dash' ) }</span>
+						<span>
+							{ primaryLabel || __( 'First', 'aegis-dash' ) }
+						</span>
 					) }
 				</div>
 				{ switchStyle === 'switch' && (

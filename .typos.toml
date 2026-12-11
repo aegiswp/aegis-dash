@@ -4,6 +4,7 @@
 [files]
 extend-exclude = [
     "vendor/",
+    "assets/lib/",
     "node_modules/",
     "tools/",
     "docs/",
@@ -38,5 +39,8 @@ extend-ignore-re = [
 ]
 
 [default.extend-words]
+# Not misspellings here.
+Csses = "Csses"
+IIF = "IIF"
 colour = "colour"
 colours = "colours"

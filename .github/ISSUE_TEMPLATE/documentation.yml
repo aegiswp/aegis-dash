@@ -36,7 +36,7 @@ body:
     id: doc-page
     attributes:
       label: Documentation page or file
-      placeholder: "https://www.atmostfear-entertainment.com/docs/aegis/plugin/aegis-dash/integrations-dashboard/"
+      placeholder: "https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/integrations-dashboard/"
     validations:
       required: true
 

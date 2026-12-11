@@ -83,7 +83,10 @@ const HEADING_TAGS = [
 ];
 
 const RELATED_BY_OPTIONS = [
-	{ label: __( 'Auto (all public taxonomies)', 'aegis-dash' ), value: 'auto' },
+	{
+		label: __( 'Auto (all public taxonomies)', 'aegis-dash' ),
+		value: 'auto',
+	},
 	{ label: __( 'Category', 'aegis-dash' ), value: 'category' },
 	{ label: __( 'Tag', 'aegis-dash' ), value: 'post_tag' },
 	{ label: __( 'Author', 'aegis-dash' ), value: 'author' },
@@ -580,7 +583,10 @@ export default function Edit( { attributes, setAttributes }: EditProps ) {
 					/>
 					{ extras.excerptLength && attributes.showExcerpt && (
 						<RangeControl
-							label={ __( 'Excerpt Length (words)', 'aegis-dash' ) }
+							label={ __(
+								'Excerpt Length (words)',
+								'aegis-dash'
+							) }
 							value={ attributes.excerptLength }
 							onChange={ ( value ) => {
 								if ( undefined !== value ) {
@@ -734,7 +740,10 @@ export default function Edit( { attributes, setAttributes }: EditProps ) {
 						) }
 						{ extras.fallback && (
 							<SelectControl
-								label={ __( 'Fallback Behavior', 'aegis-dash' ) }
+								label={ __(
+									'Fallback Behavior',
+									'aegis-dash'
+								) }
 								value={ attributes.fallbackBehavior }
 								options={ FALLBACK_OPTIONS }
 								onChange={ ( value ) =>

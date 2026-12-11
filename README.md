@@ -50,7 +50,7 @@ Aegis Dash is the **dashboard and block toolkit** for the [Aegis block theme](ht
 
 The plugin **requires the Aegis theme**. It will not bootstrap on other themes — activate the theme before the plugin.
 
-For WordPress.org-style packaging notes and external-service disclosures, see [readme.txt](readme.txt). Full feature docs live at [atmostfear-entertainment.com/docs/aegis-dash](https://www.atmostfear-entertainment.com/docs/aegis/plugin/aegis-dash/).
+For WordPress.org-style packaging notes and external-service disclosures, see [readme.txt](readme.txt). Full feature docs live at [atmostfear-entertainment.com/docs/aegis-dash](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/).
 
 ## What it includes
 
@@ -69,7 +69,7 @@ The Aegis stack splits registration across three layers. The plugin loads only w
 | Toggle Content | `aegis/toggle-content` | Toggle panel content |
 | Related Posts | `aegis/related-posts` | Plugin-owned; extras at **Aegis → Blocks → Related Posts** |
 
-Attribute reference: [Custom blocks](../../themes/aegis/docs/blocks/custom-blocks.md)
+Attribute reference: [Custom blocks](https://www.atmostfear-entertainment.com/docs/aegis/themes/theme/)
 
 #### Plugin (this repository)
 
@@ -84,7 +84,7 @@ Attribute reference: [Custom blocks](../../themes/aegis/docs/blocks/custom-block
 | Video editor | `core/video` | Editor extensions (not a separate `aegis/video` block) |
 | Commerce patterns | WooCommerce / TI Wishlist | Gated when those plugins and toggles allow |
 
-#### Pro (`aegiswp/pro`)
+#### Pro
 
 | Capability | Name / notes |
 |------------|--------------|
@@ -110,17 +110,17 @@ Parent sections and sub-feature toggles live at **Aegis → Blocks** (`admin.php
 
 | Block | Name | What you get |
 |-------|------|--------------|
-| **Map** | `aegis/map` | Interactive Google Maps; Static Maps facade; optional OSM provider; OSM fallback when Google has no key; Local Business schema when that extra is on. Keys: **Aegis → Connectors → Google Maps**. Docs: [Map](docs/blocks/map.md) |
-| **Modal** | `aegis/modal` | Popup, off-canvas, bottom sheet, fullscreen (sheet/fullscreen fall back to popup when those extras are off). Click triggers; Pro exit intent / scroll / time delay. Instance list at **Aegis → Modals**; shortcode `[aegis_modal id="…"]`. Docs: [Modal](docs/blocks/modal.md) · [Modals tab](docs/blocks/modals.md) |
+| **Map** | `aegis/map` | Interactive Google Maps; Static Maps facade; optional OSM provider; OSM fallback when Google has no key; Local Business schema when that extra is on. Keys: **Aegis → Connectors → Google Maps**. Docs: [Map](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/map/) |
+| **Modal** | `aegis/modal` | Popup, off-canvas, bottom sheet, fullscreen (sheet/fullscreen fall back to popup when those extras are off). Click triggers; Pro exit intent / scroll / time delay. Instance list at **Aegis → Modals**; shortcode `[aegis_modal id="…"]`. Docs: [Modal](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/modals/) · [Modals tab](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/modals/) |
 
 #### Theme blocks (extras gated here)
 
 | Block | Name | Extras (summary) |
 |-------|------|------------------|
 | **Countdown** | `aegis/countdown` | Theme block; enable extras under **Blocks → Countdown** |
-| **Slider** | `aegis/slider` + `aegis/slide` | Free: slide/fade, arrows, dots, loop, keyboard, responsive. Pro: autoplay, thumbnails, lightbox, mousewheel, aspect ratio, lazy load, arrow/dot styles. Docs: [Theme Slider](../../themes/aegis/docs/blocks/slider.md) |
+| **Slider** | `aegis/slider` + `aegis/slide` | Free: slide/fade, arrows, dots, loop, keyboard, responsive. Pro: autoplay, thumbnails, lightbox, mousewheel, aspect ratio, lazy load, arrow/dot styles. Docs: [Theme Slider](https://www.atmostfear-entertainment.com/docs/aegis/themes/theme/) |
 | **Toggle** | `aegis/toggle` + `aegis/toggle-content` | Theme disclosure; extras under **Blocks → Toggle** |
-| **Related Posts** | `aegis/related-posts` | Related By, Order By, Fallback, style variants. Docs: [Theme Related Posts](../../themes/aegis/docs/blocks/related-posts.md) |
+| **Related Posts** | `aegis/related-posts` | Related By, Order By, Fallback, style variants. Docs: [Theme Related Posts](https://www.atmostfear-entertainment.com/docs/aegis/themes/theme/) |
 
 #### Core variations and enhancements (toggles here)
 
@@ -131,9 +131,9 @@ Parent sections and sub-feature toggles live at **Aegis → Blocks** (`admin.php
 | **Icon** | `core/icon` | Aegis collections on the WordPress Icon library (WP 7.1+). No Image Icon variation |
 | **Lightbox** | `core/image` | Grouped nav, zoom, thumbnails, swipe (theme lightbox extras) |
 | **Compare** | Pro `aegis/image-compare` | Before/after slider; extras at **Blocks → Compare** |
-| **Marquee** | `core/group` | Continuous horizontal ticker (Group variation). Docs: [Marquee](docs/blocks/marquee.md) |
-| **Newsletter** | `core/group` / search variation | Newsletter signup layout. Docs: [Newsletter](docs/blocks/newsletter.md) |
-| **Query Loop** | `core/query` | Query shape, layout, AJAX, field pickers, WooCommerce sub-features. Docs: [Query Loop](docs/blocks/query-loop.md) |
+| **Marquee** | `core/group` | Continuous horizontal ticker (Group variation). Docs: [Marquee](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/) |
+| **Newsletter** | `core/group` / search variation | Newsletter signup layout. Docs: [Newsletter](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/) |
+| **Query Loop** | `core/query` | Query shape, layout, AJAX, field pickers, WooCommerce sub-features. Docs: [Query Loop](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/) |
 | **SVG** | `core/image` (`is-style-svg`) | Inline SVG with sanitization; paste markup in **SVG Settings**. Decorative icons use Icon, not this variation |
 | **Video** | `core/video` | Editor extensions; Stream / advanced hosting in Pro |
 
@@ -141,7 +141,7 @@ Parent sections and sub-feature toggles live at **Aegis → Blocks** (`admin.php
 
 Where supported on Map / video / related blocks, optional JSON-LD for **FAQ**, **Event**, **Local Business**, and **Video**. SEO plugin integrations can **delegate** those outputs when enabled (see [SEO](#seo)).
 
-Full Blocks tab reference: [Custom blocks](docs/blocks/custom-blocks.md) · [Block variations](docs/blocks/block-variations.md)
+Full Blocks tab reference: [Custom blocks](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/custom-blocks/) · [Block variations](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/block-variations/)
 
 ### Admin dashboard
 
@@ -164,7 +164,7 @@ In-admin links between Aegis screens load via AJAX (`aegis_load_admin_page`) and
 | **Settings** | Settings | `aegis-general-settings` | Global export / import / reset, delete-data-on-uninstall |
 | **License** | License | `aegis-license` | Get Pro upsell when Pro is inactive; license activation when Pro is active |
 
-See [Dashboard overview](docs/admin/dashboard-overview.md) · [General settings](docs/features/general-settings.md)
+See [Dashboard overview](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/dashboard-overview/) · [General settings](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/general-settings/)
 
 ### Integrations
 
@@ -177,7 +177,7 @@ Manage compatibility from **Aegis → Integrations** (`admin.php?page=aegis-inte
 - Admin notices remind you when a supported plugin is present but its integration is disabled.
 - Stack headers and rows use brand marks when available; otherwise dashicons.
 - Categories and plugins in each category are listed alphabetically in the UI.
-- Full toggle / CSS / location details: [Integrations dashboard](docs/features/integrations-dashboard.md) · Theme CSS: [Plugin integrations](../../themes/aegis/docs/features/plugin-integrations.md)
+- Full toggle / CSS / location details: [Integrations dashboard](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/integrations-dashboard/) · Theme CSS: [Plugin integrations](https://www.atmostfear-entertainment.com/docs/aegis/themes/theme/)
 
 #### E-commerce
 
@@ -234,7 +234,7 @@ Each SEO plugin has its **own** stack description on the Integrations screen. En
 | **All in One SEO** | Delegates the same schema set to AIOSEO; Pro video sitemaps |
 | **SEOPress** | Delegates the same schema set to SEOPress; styles SEOPress breadcrumbs; Pro video sitemaps |
 
-See also [SEO schema delegation](docs/features/seo-schema-delegation.md).
+See also [SEO schema delegation](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/).
 
 #### Developer
 
@@ -253,25 +253,25 @@ BunnyCDN and Google Maps are configured under **Aegis → Connectors** (not the 
 
 **Aegis → Code Snippets** stores CSS, JavaScript, HTML, or PHP under `uploads/aegis-snippets/`. Snippets attach to theme and integration hook locations. PHP requires an explicit admin opt-in and auto-disables on fatal errors. Content snippets can also render via shortcode.
 
-See [Code snippets](docs/features/code-snippets.md).
+See [Code snippets](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/code-snippets/).
 
 ### Hooks
 
-**Aegis → Hooks** lists injection locations and instances. Creating and rendering hook patterns (block CPT) requires **[Aegis Pro](https://github.com/aegiswp/pro)**. Without Pro, **Add New** links to **Aegis → License**. Free sites still use the location catalog for snippets.
+**Aegis → Hooks** lists injection locations and instances. Creating and rendering hook patterns (block CPT) requires **[Aegis Pro](https://www.atmostfear-entertainment.com/docs/aegis/plugins/pro/)**. Without Pro, **Add New** links to **Aegis → License**. Free sites still use the location catalog for snippets.
 
-See [Hook patterns](docs/features/hook-patterns.md).
+See [Hook patterns](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/hook-patterns/).
 
 ### Conditionals
 
 Show or hide blocks by user role, capability, device, date, URL, schedule, accessibility, and integration extras (including WP Fusion tag / list / CRM logged-in when enabled). Visibility presets are a Pro feature.
 
-See [Conditional logic](docs/features/conditional-logic.md).
+See [Conditional logic](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/conditional-logic/).
 
 ### Analytics & connectors
 
 Optional, opt-in tags under **Aegis → Connectors** (one tab per service): Google Analytics 4, Google Tag Manager, Plausible, Fathom, Microsoft Clarity, Matomo, Meta Pixel. Google Maps browser and server keys live under **Connectors → Google Maps**. Nothing is sent until you save credentials and enable a provider.
 
-See [Analytics](docs/features/analytics.md) · External-service disclosures in [readme.txt](readme.txt).
+See [Analytics](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/analytics/) · External-service disclosures in [readme.txt](readme.txt).
 
 ### Patterns
 
@@ -281,11 +281,11 @@ See [Analytics](docs/features/analytics.md) · External-service disclosures in [
 | Theme | Generic FSE patterns (~200+) |
 | Pro | Pattern control extras (unregister third-party patterns when toggled) |
 
-See [Plugin patterns](docs/features/plugin-patterns.md).
+See [Plugin patterns](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/plugin-patterns/).
 
 ## Aegis Pro
 
-The free plugin is complete for Map/Modal, integrations toggles, snippets, conditionals, Hooks catalog, analytics, and SEO delegation. **[Aegis Pro](https://github.com/aegiswp/pro)** adds hook pattern CPT rendering, BunnyCDN Stream video, advanced query conditions, visibility presets, pattern control, and Pro blocks (tabs, image-compare). Pro is not distributed on WordPress.org.
+The free plugin is complete for Map/Modal, integrations toggles, snippets, conditionals, Hooks catalog, analytics, and SEO delegation. **[Aegis Pro](https://www.atmostfear-entertainment.com/docs/aegis/plugins/pro/)** adds hook pattern CPT rendering, BunnyCDN Stream video, advanced query conditions, visibility presets, pattern control, and Pro blocks (tabs, image-compare). Pro is not distributed on WordPress.org.
 
 
 ## Getting started
@@ -308,7 +308,7 @@ The free plugin is complete for Map/Modal, integrations toggles, snippets, condi
 3. Activate **Aegis** under **Plugins**.
 4. Open **Aegis** in the admin — features are **off by default**; enable only what you need.
 
-Step-by-step: [Installation docs](docs/getting-started/installation.md)
+Step-by-step: [Installation docs](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/installation/)
 
 ### Release version
 
@@ -341,7 +341,7 @@ Text domain: `aegis`. PHP namespace: `Aegis\Plugin\`.
 
 Map and Modal block assets under `src/Blocks/map/` and `src/Blocks/modal/` are hand-maintained IIFEs and are not part of the build.
 
-Details: [CONTRIBUTING.md](CONTRIBUTING.md) · [Building assets](docs/development/building-assets.md)
+Details: [CONTRIBUTING.md](CONTRIBUTING.md) · [Building assets](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/building-assets/)
 
 ## Contributing
 
@@ -354,14 +354,14 @@ Thank you for contributing. Please read [CONTRIBUTING.md](CONTRIBUTING.md) befor
 Related repositories:
 
 - Theme: [aegiswp/aegis](https://github.com/aegiswp/aegis)
-- Pro: [aegiswp/pro](https://github.com/aegiswp/pro)
+- Pro: [documentation](https://www.atmostfear-entertainment.com/docs/aegis/plugins/pro/)
 
 ## Resources
 
 | Resource | Link |
 |----------|------|
-| Plugin docs | https://www.atmostfear-entertainment.com/docs/aegis/plugin/aegis-dash/ |
-| Theme docs | https://www.atmostfear-entertainment.com/docs/aegis/theme/aegis-theme/ |
+| Plugin docs | https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/ |
+| Theme docs | https://www.atmostfear-entertainment.com/docs/aegis/themes/theme/ |
 | WordPress.org-style readme | [readme.txt](readme.txt) |
 | Changelog | [CHANGELOG.md](CHANGELOG.md) |
 

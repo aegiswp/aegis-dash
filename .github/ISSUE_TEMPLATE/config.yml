@@ -4,7 +4,7 @@ contact_links:
     url: https://github.com/aegiswp/aegis-dash/security/advisories/new
     about: Report a vulnerability privately. Do not open a public issue.
   - name: Documentation
-    url: https://www.atmostfear-entertainment.com/docs/aegis/plugin/aegis-dash/
+    url: https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/
     about: Consult the plugin docs before opening a new issue.
   - name: Theme repository
     url: https://github.com/aegiswp/aegis

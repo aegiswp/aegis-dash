@@ -55,7 +55,7 @@ Use the PR template. Include testing notes (WordPress, PHP, browser) and confirm
 ## Related Repositories
 
 - Theme: [aegiswp/aegis](https://github.com/aegiswp/aegis)
-- Pro: [aegiswp/pro](https://github.com/aegiswp/pro)
+- Pro: [documentation](https://www.atmostfear-entertainment.com/docs/aegis/plugins/pro/)
 
 ## License
 

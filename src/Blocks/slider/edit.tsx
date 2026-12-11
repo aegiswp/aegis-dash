@@ -186,7 +186,9 @@ export default function Edit( {
 			label: __( 'Marquee', 'aegis-dash' ),
 			value: 'marquee',
 		},
-		extras.fade ? { label: __( 'Fade', 'aegis-dash' ), value: 'fade' } : null,
+		extras.fade
+			? { label: __( 'Fade', 'aegis-dash' ), value: 'fade' }
+			: null,
 	].filter( Boolean ) as { label: string; value: string }[];
 
 	return (
@@ -284,7 +286,10 @@ export default function Edit( {
 						{ attributes.autoplay && (
 							<>
 								<RangeControl
-									label={ __( 'Interval (ms)', 'aegis-dash' ) }
+									label={ __(
+										'Interval (ms)',
+										'aegis-dash'
+									) }
 									value={ attributes.interval }
 									onChange={ ( value ) =>
 										setAttributes( { interval: value } )
@@ -294,7 +299,10 @@ export default function Edit( {
 									step={ 500 }
 								/>
 								<ToggleControl
-									label={ __( 'Pause on Hover', 'aegis-dash' ) }
+									label={ __(
+										'Pause on Hover',
+										'aegis-dash'
+									) }
 									checked={ attributes.pauseOnHover }
 									onChange={ ( value ) =>
 										setAttributes( { pauseOnHover: value } )

@@ -325,7 +325,10 @@ export default function Edit( { attributes, setAttributes }: EditProps ) {
 							label={ __( 'Timezone', 'aegis-dash' ) }
 							value={ timezone }
 							options={ [
-								{ label: __( 'UTC', 'aegis-dash' ), value: 'utc' },
+								{
+									label: __( 'UTC', 'aegis-dash' ),
+									value: 'utc',
+								},
 								{
 									label: __( 'Visitor Local', 'aegis-dash' ),
 									value: 'local',
