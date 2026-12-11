@@ -421,6 +421,39 @@ body.aegis-shell.is-dark :is(.wrap, dialog) :is(select, textarea) {
 	color: var(--aegis-text);
 }
 
+/*
+ * Dark appearance: WordPress's outlined buttons and tinted tiles are drawn for a light page,
+ * so secondary buttons and icons get a solid fill and a light foreground here.
+ */
+:is(body.aegis-shell.is-dark #wpcontent, #aegis-ads-app.is-dark, body:has(#aegis-ads-app.is-dark) dialog.aad-dialog) .button:not(.button-primary, .button-link, .wp-color-result) {
+	border-color: #4a4a50;
+	background: #2a2a2d;
+	color: #f4f4f5;
+}
+
+:is(body.aegis-shell.is-dark #wpcontent, #aegis-ads-app.is-dark, body:has(#aegis-ads-app.is-dark) dialog.aad-dialog) .button:not(.button-primary, .button-link, .wp-color-result):is(:hover, :focus) {
+	border-color: #6b6b73;
+	background: #36363a;
+	color: #fff;
+}
+
+:is(body.aegis-shell.is-dark, #aegis-ads-app.is-dark, body:has(#aegis-ads-app.is-dark) dialog.aad-dialog) :is(.aegis-ui-icon, .aegis-ui-setting-icon) {
+	background: #2a2a2d;
+	color: #f4f4f5;
+}
+
+:is(body.aegis-shell.is-dark, #aegis-ads-app.is-dark, body:has(#aegis-ads-app.is-dark) dialog.aad-dialog) :is(.aegis-ui-tab.is-active, .aegis-ui-subnav-item.is-active) {
+	color: #f4f4f5;
+}
+
+:is(body.aegis-shell.is-dark, #aegis-ads-app.is-dark, body:has(#aegis-ads-app.is-dark) dialog.aad-dialog) .dashicons:not(.button-primary .dashicons, .aegis-ui-toast .dashicons) {
+	color: #d4d4d8;
+}
+
+:is(body.aegis-shell.is-dark #wpcontent, #aegis-ads-app.is-dark, body:has(#aegis-ads-app.is-dark) dialog.aad-dialog) :is(.button-link, .wrap a:not(.button, .aegis-ui-btn, .aegis-ui-tab, .aegis-ui-menu-item, .aegis-ui-stat, .aegis-dashboard-shortcut, .aegis-ui-subnav-item), .aegis-ui-link) {
+	color: #9db1ff;
+}
+
 /* Settings: label and description on the left, control beside it, dotted rules between. */
 
 body.aegis-shell .aegis-ui-card.aegis-ui-fields {
