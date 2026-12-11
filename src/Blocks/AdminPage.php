@@ -621,7 +621,7 @@ final class AdminPage {
 									<section id="global-styles" class="aegis-ui-section">
 										<?php $this->renderer()->render_section_header( __( 'Utilities', 'aegis-dash' ), __( 'Utility CSS classes for consistent styling across blocks.', 'aegis-dash' ), true, 'screenoptions' ); ?>
 										<?php if ( '' !== menu_page_url( 'aegis-global-styles', false ) ) : ?>
-											<p><a class="button aegis-ui-btn" href="<?php echo esc_url( menu_page_url( 'aegis-global-styles', false ) ); ?>"><?php esc_html_e( 'Manage classes', 'aegis-dash' ); ?></a></p>
+											<p><a class="button aegis-ui-btn" href="<?php echo esc_url( menu_page_url( 'aegis-global-styles', false ) ); ?>"><?php esc_html_e( 'Manage Classes', 'aegis-dash' ); ?></a></p>
 										<?php endif; ?>
 										<div class="aegis-ui-stack">
 											<div class="aegis-ui-card aegis-ui-fields">

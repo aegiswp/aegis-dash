@@ -228,7 +228,7 @@ final class Shell {
 		<div class="aegis-app-bar">
 			<a class="aegis-app-brand" href="<?php echo esc_url( self::url( 'aegis-dashboard' ) ); ?>">
 				<?php Renderer::render_brand_icon( 20 ); ?>
-				<span class="screen-reader-text"><?php esc_html_e( 'Aegis dashboard', 'aegis-dash' ); ?></span>
+				<span class="screen-reader-text"><?php esc_html_e( 'Aegis Dashboard', 'aegis-dash' ); ?></span>
 			</a>
 			<span class="aegis-app-badge"><?php echo esc_html( $data['is_pro'] ? __( 'Pro', 'aegis-dash' ) : __( 'Free', 'aegis-dash' ) ); ?></span>
 			<nav class="aegis-app-trail" aria-label="<?php esc_attr_e( 'Breadcrumbs', 'aegis-dash' ); ?>">
@@ -310,15 +310,15 @@ final class Shell {
 				?>
 				<a class="aegis-app-tool<?php echo $key === $current ? ' is-active' : ''; ?>" href="<?php echo esc_url( self::url( (string) array_key_first( $items[ $key ] ) ) ); ?>" title="<?php echo esc_attr( $name ); ?>" aria-label="<?php echo esc_attr( $name ); ?>"><?php self::icon( $key ); ?></a>
 			<?php endforeach; ?>
-			<button type="button" class="aegis-app-tool aegis-app-theme" data-aegis-app="theme" aria-pressed="false" aria-label="<?php esc_attr_e( 'Dark appearance', 'aegis-dash' ); ?>">
+			<button type="button" class="aegis-app-tool aegis-app-theme" data-aegis-app="theme" aria-pressed="false" aria-label="<?php esc_attr_e( 'Dark Appearance', 'aegis-dash' ); ?>">
 				<span class="aegis-app-moon"><?php self::icon( 'moon' ); ?></span>
 				<span class="aegis-app-sun"><?php self::icon( 'sun' ); ?></span>
 			</button>
 		</div>
-		<nav class="aegis-app-nav" aria-label="<?php esc_attr_e( 'Aegis sections', 'aegis-dash' ); ?>">
+		<nav class="aegis-app-nav" aria-label="<?php esc_attr_e( 'Aegis Sections', 'aegis-dash' ); ?>">
 			<div class="aegis-app-navhead">
 				<span><?php echo esc_html( $areas[ $current ] ?? $areas['plugins'] ); ?></span>
-				<button type="button" class="aegis-app-tool" data-aegis-app="nav" aria-expanded="true" aria-label="<?php esc_attr_e( 'Show section names', 'aegis-dash' ); ?>"><?php self::icon( 'panel' ); ?></button>
+				<button type="button" class="aegis-app-tool" data-aegis-app="nav" aria-expanded="true" aria-label="<?php esc_attr_e( 'Show Section Names', 'aegis-dash' ); ?>"><?php self::icon( 'panel' ); ?></button>
 			</div>
 			<?php foreach ( $items[ $current ] ?? array() as $slug => $label ) : ?>
 				<a class="aegis-app-link" href="<?php echo esc_url( self::url( (string) $slug ) ); ?>" title="<?php echo esc_attr( $label ); ?>"<?php echo $slug === $active ? ' aria-current="page"' : ''; ?>>

@@ -115,26 +115,14 @@ body.aegis-shell .aegis-admin-page {
 	--aegis-app-muted: #6b6b73;
 	--aegis-app-hover: #f4f4f5;
 	--aegis-app-track: #d4d4d8;
-	--aegis-text: #18181b;
 	--aegis-text-secondary: var(--aegis-app-muted);
 	--aegis-text-muted: var(--aegis-app-muted);
 	--aegis-ui-text-secondary: var(--aegis-app-muted);
-	--aegis-accent: var(--aegis-text);
-	--aegis-accent-hover: var(--aegis-text);
-	--aegis-accent-ring: var(--aegis-text);
-	--aegis-accent-soft: var(--aegis-app-hover);
-	--aegis-accent-dim-10: var(--aegis-app-hover);
-	--aegis-accent-dim-20: var(--aegis-app-hover);
-	--aegis-on-accent: var(--aegis-app-bg);
 	--aegis-border: var(--aegis-app-line);
 	--aegis-border-subtle: var(--aegis-app-line);
 	--aegis-surface: var(--aegis-app-bg);
 	--aegis-surface-muted: var(--aegis-app-bg-2);
 	--aegis-page: var(--aegis-app-bg);
-	--aegis-ui-radius-control: 8px;
-	--aegis-ui-radius-card: 10px;
-	--aegis-ui-shadow-card: none;
-	--wp-admin-theme-color: var(--aegis-text);
 }
 
 body.aegis-shell.is-dark,
@@ -158,5 +146,8 @@ body.aegis-shell.is-dark .aegis-admin-page {
 	--aegis-info-bg: #0f2a45;
 	--aegis-info-text: #9cc9f5;
 	--aegis-info-border: #1c4a78;
+	--aegis-accent-soft: var(--aegis-app-hover);
+	--aegis-accent-dim-10: var(--aegis-app-hover);
+	--aegis-accent-dim-20: var(--aegis-app-hover);
 	color-scheme: dark;
 }

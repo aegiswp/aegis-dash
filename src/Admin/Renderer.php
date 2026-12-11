@@ -263,7 +263,7 @@ class Renderer {
 				'%s <a href="%s">%s</a>',
 				esc_html__( 'Save reusable visibility rule sets for the block editor.', 'aegis-dash' ),
 				esc_url( admin_url( 'admin.php?page=aegis-settings' ) ),
-				esc_html__( 'Manage condition types', 'aegis-dash' )
+				esc_html__( 'Manage Condition Types', 'aegis-dash' )
 			);
 		}
 
@@ -1167,9 +1167,9 @@ class Renderer {
 		?>
 		<div class="aegis-ui-toolbar">
 			<div class="aegis-ui-scope aegis-ui-scope--search">
-				<label class="screen-reader-text" for="aegis-search-settings"><?php esc_html_e( 'Search settings', 'aegis-dash' ); ?></label>
+				<label class="screen-reader-text" for="aegis-search-settings"><?php esc_html_e( 'Search Settings', 'aegis-dash' ); ?></label>
 				<span class="dashicons dashicons-search" aria-hidden="true"></span>
-				<input type="search" id="aegis-search-settings" class="aegis-ui-input aegis-search-input" placeholder="<?php esc_attr_e( 'Search settings', 'aegis-dash' ); ?>">
+				<input type="search" id="aegis-search-settings" class="aegis-ui-input aegis-search-input" placeholder="<?php esc_attr_e( 'Search Settings', 'aegis-dash' ); ?>">
 			</div>
 			<div class="aegis-ui-toolbar-actions">
 				<div class="aegis-ui-menu-wrap">
@@ -1362,12 +1362,12 @@ class Renderer {
 		$steps = array(
 			array( 'site-editor.php', __( 'Customize your theme in the Site Editor', 'aegis-dash' ), __( 'Templates, headers, footers, and global styles with full block control.', 'aegis-dash' ), false ),
 			array( 'admin.php?page=aegis-settings', __( 'Hide a block by role, device, or schedule', 'aegis-dash' ), __( 'Turn on the conditions you need, then set them on any block.', 'aegis-dash' ), false ),
-			array( 'admin.php?page=aegis-integrations', __( 'Connect your plugins', 'aegis-dash' ), __( 'WooCommerce, LMS, forms, and other plugins.', 'aegis-dash' ), $active_integrations > 0 ),
-			array( 'admin.php?page=aegis-snippets', __( 'Add a code snippet', 'aegis-dash' ), __( 'CSS, JavaScript, HTML, or PHP at theme and integration hook locations.', 'aegis-dash' ), $snippets_count > 0 ),
+			array( 'admin.php?page=aegis-integrations', __( 'Connect Your Plugins', 'aegis-dash' ), __( 'WooCommerce, LMS, forms, and other plugins.', 'aegis-dash' ), $active_integrations > 0 ),
+			array( 'admin.php?page=aegis-snippets', __( 'Add a Code Snippet', 'aegis-dash' ), __( 'CSS, JavaScript, HTML, or PHP at theme and integration hook locations.', 'aegis-dash' ), $snippets_count > 0 ),
 		);
 
 		if ( $hook_patterns_available ) {
-			$steps[] = array( 'admin.php?page=aegis-hook-patterns', __( 'Add your first hook pattern', 'aegis-dash' ), __( 'Place a pattern at a theme hook without editing templates.', 'aegis-dash' ), $hook_patterns_count > 0 );
+			$steps[] = array( 'admin.php?page=aegis-hook-patterns', __( 'Add Your First Hook Pattern', 'aegis-dash' ), __( 'Place a pattern at a theme hook without editing templates.', 'aegis-dash' ), $hook_patterns_count > 0 );
 		}
 		?>
 		<div class="wrap aegis-admin-page aegis-ui-page">
@@ -1408,9 +1408,9 @@ class Renderer {
 					<div class="aegis-ui-canvas">
 					<div class="aegis-blocks-overview" data-ui-panel="blocks"<?php echo 'blocks' === $active ? '' : ' hidden'; ?>>
 						<div class="aegis-blocks-overview-bar">
-							<label class="screen-reader-text" for="aegis-blocks-search"><?php esc_html_e( 'Search blocks', 'aegis-dash' ); ?></label>
-							<input type="search" id="aegis-blocks-search" class="aegis-ui-input" placeholder="<?php esc_attr_e( 'Search blocks', 'aegis-dash' ); ?>" />
-							<div class="aegis-blocks-filters" role="group" aria-label="<?php esc_attr_e( 'Filter blocks', 'aegis-dash' ); ?>">
+							<label class="screen-reader-text" for="aegis-blocks-search"><?php esc_html_e( 'Search Blocks', 'aegis-dash' ); ?></label>
+							<input type="search" id="aegis-blocks-search" class="aegis-ui-input" placeholder="<?php esc_attr_e( 'Search Blocks', 'aegis-dash' ); ?>" />
+							<div class="aegis-blocks-filters" role="group" aria-label="<?php esc_attr_e( 'Filter Blocks', 'aegis-dash' ); ?>">
 								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm is-active" data-filter="all"><?php esc_html_e( 'All', 'aegis-dash' ); ?></button>
 								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-filter="on"><?php esc_html_e( 'On', 'aegis-dash' ); ?></button>
 								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-filter="off"><?php esc_html_e( 'Off', 'aegis-dash' ); ?></button>
@@ -1472,15 +1472,15 @@ class Renderer {
 					<div class="aegis-ui-stats"<?php echo $panel( '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built with esc_attr(). ?>>
 						<?php
 						// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- UI::stat() escapes its arguments.
-						echo UI::stat( __( 'Active blocks', 'aegis-dash' ), (string) $active_blocks, 'block-default', __( 'enabled', 'aegis-dash' ), admin_url( 'admin.php?page=aegis-blocks' ) );
+						echo UI::stat( __( 'Active Blocks', 'aegis-dash' ), (string) $active_blocks, 'block-default', __( 'enabled', 'aegis-dash' ), admin_url( 'admin.php?page=aegis-blocks' ) );
 						echo UI::stat( __( 'Conditionals', 'aegis-dash' ), (string) $active_conditionals, 'visibility', __( 'conditions turned on', 'aegis-dash' ), admin_url( 'admin.php?page=aegis-settings' ) );
 						echo UI::stat( __( 'Integrations', 'aegis-dash' ), (string) $active_integrations, 'admin-plugins', __( 'plugins connected', 'aegis-dash' ), admin_url( 'admin.php?page=aegis-integrations' ) );
 
 						if ( $hook_patterns_available ) {
-							echo UI::stat( __( 'Hook patterns', 'aegis-dash' ), (string) $hook_patterns_count, 'admin-links', __( 'published', 'aegis-dash' ), admin_url( 'admin.php?page=aegis-hook-patterns' ) );
+							echo UI::stat( __( 'Hook Patterns', 'aegis-dash' ), (string) $hook_patterns_count, 'admin-links', __( 'published', 'aegis-dash' ), admin_url( 'admin.php?page=aegis-hook-patterns' ) );
 						}
 
-						echo UI::stat( __( 'Code snippets', 'aegis-dash' ), (string) $snippets_count, 'editor-code', __( 'saved', 'aegis-dash' ), admin_url( 'admin.php?page=aegis-snippets' ) );
+						echo UI::stat( __( 'Code Snippets', 'aegis-dash' ), (string) $snippets_count, 'editor-code', __( 'saved', 'aegis-dash' ), admin_url( 'admin.php?page=aegis-snippets' ) );
 						// phpcs:enable
 						?>
 					</div>
@@ -1558,7 +1558,7 @@ class Renderer {
 						<?php if ( $show_getting_started ) : ?>
 							<section class="aegis-ui-card aegis-dashboard-getting-started-section"<?php echo $panel( 'start' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built with esc_attr(). ?>>
 								<div class="aegis-ui-card-head">
-									<div><h3><?php echo UI::icon( 'flag' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in UI::icon(). ?><?php esc_html_e( 'Getting started', 'aegis-dash' ); ?></h3></div>
+									<div><h3><?php echo UI::icon( 'flag' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in UI::icon(). ?><?php esc_html_e( 'Getting Started', 'aegis-dash' ); ?></h3></div>
 									<button type="button" class="button-link aegis-dismiss-getting-started"><?php esc_html_e( 'Dismiss', 'aegis-dash' ); ?></button>
 								</div>
 								<div class="aegis-ui-card-body">
@@ -1619,7 +1619,7 @@ class Renderer {
 			array( __( 'PHP', 'aegis-dash' ), PHP_VERSION ),
 			array( __( 'Database', 'aegis-dash' ), $database ),
 			array( __( 'Theme', 'aegis-dash' ), $theme->get( 'Name' ) . ' ' . $theme->get( 'Version' ) ),
-			array( __( 'Aegis plugin', 'aegis-dash' ), \Aegis\Plugin\VERSION ),
+			array( __( 'Aegis Plugin', 'aegis-dash' ), \Aegis\Plugin\VERSION ),
 		);
 
 		if ( $pro_active ) {
@@ -1637,18 +1637,18 @@ class Renderer {
 		$opcache         = function_exists( 'opcache_get_status' ) && ini_get( 'opcache.enable' );
 
 		$server = array(
-			array( __( 'Web server', 'aegis-dash' ), '' !== $server_software ? $server_software : __( 'Unknown', 'aegis-dash' ) ),
-			array( __( 'PHP interface', 'aegis-dash' ), PHP_SAPI ),
-			array( __( 'Operating system', 'aegis-dash' ), PHP_OS_FAMILY ),
-			array( __( 'Database engine', 'aegis-dash' ), $is_sqlite ? 'SQLite (SQLite Database Integration)' : $database ),
-			array( __( 'PHP memory limit', 'aegis-dash' ), (string) ini_get( 'memory_limit' ) ),
-			array( __( 'Max execution time', 'aegis-dash' ), (string) ini_get( 'max_execution_time' ) ),
-			array( __( 'Max input variables', 'aegis-dash' ), (string) ini_get( 'max_input_vars' ) ),
-			array( __( 'Upload max filesize', 'aegis-dash' ), (string) ini_get( 'upload_max_filesize' ) ),
-			array( __( 'Post max size', 'aegis-dash' ), (string) ini_get( 'post_max_size' ) ),
+			array( __( 'Web Server', 'aegis-dash' ), '' !== $server_software ? $server_software : __( 'Unknown', 'aegis-dash' ) ),
+			array( __( 'PHP Interface', 'aegis-dash' ), PHP_SAPI ),
+			array( __( 'Operating System', 'aegis-dash' ), PHP_OS_FAMILY ),
+			array( __( 'Database Engine', 'aegis-dash' ), $is_sqlite ? 'SQLite (SQLite Database Integration)' : $database ),
+			array( __( 'PHP Memory Limit', 'aegis-dash' ), (string) ini_get( 'memory_limit' ) ),
+			array( __( 'Max Execution Time', 'aegis-dash' ), (string) ini_get( 'max_execution_time' ) ),
+			array( __( 'Max Input Variables', 'aegis-dash' ), (string) ini_get( 'max_input_vars' ) ),
+			array( __( 'Upload Max Filesize', 'aegis-dash' ), (string) ini_get( 'upload_max_filesize' ) ),
+			array( __( 'Post Max Size', 'aegis-dash' ), (string) ini_get( 'post_max_size' ) ),
 			array( __( 'OPcache', 'aegis-dash' ), $yes_no( (bool) $opcache ) ),
 			array( __( 'Xdebug', 'aegis-dash' ), $yes_no( extension_loaded( 'xdebug' ) ) ),
-			array( __( 'PHP extensions', 'aegis-dash' ), implode( ', ', $extensions ) ),
+			array( __( 'PHP Extensions', 'aegis-dash' ), implode( ', ', $extensions ) ),
 			array( __( 'HTTPS', 'aegis-dash' ), $yes_no( is_ssl() ) ),
 		);
 
@@ -1657,22 +1657,22 @@ class Renderer {
 		$cron    = defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON;
 
 		$wordpress_rows = array(
-			array( __( 'Site address', 'aegis-dash' ), $clean( home_url() ) ),
-			array( __( 'WordPress address', 'aegis-dash' ), $clean( site_url() ) ),
+			array( __( 'Site Address', 'aegis-dash' ), $clean( home_url() ) ),
+			array( __( 'WordPress Address', 'aegis-dash' ), $clean( site_url() ) ),
 			array( __( 'Language', 'aegis-dash' ), get_locale() ),
-			array( __( 'Time zone', 'aegis-dash' ), wp_timezone_string() ),
+			array( __( 'Time Zone', 'aegis-dash' ), wp_timezone_string() ),
 			array( __( 'Multisite', 'aegis-dash' ), $yes_no( is_multisite() ) ),
 			array( __( 'Permalinks', 'aegis-dash' ), '' !== (string) get_option( 'permalink_structure' ) ? (string) get_option( 'permalink_structure' ) : __( 'Plain', 'aegis-dash' ) ),
-			array( __( 'WP memory limit', 'aegis-dash' ), defined( 'WP_MEMORY_LIMIT' ) ? (string) WP_MEMORY_LIMIT : '' ),
+			array( __( 'WP Memory Limit', 'aegis-dash' ), defined( 'WP_MEMORY_LIMIT' ) ? (string) WP_MEMORY_LIMIT : '' ),
 			array( 'WP_DEBUG', $yes_no( defined( 'WP_DEBUG' ) && WP_DEBUG ) ),
 			array( 'WP_DEBUG_LOG', $yes_no( defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) ),
 			array( 'SCRIPT_DEBUG', $yes_no( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ),
 			array( 'WP_CACHE', $yes_no( defined( 'WP_CACHE' ) && WP_CACHE ) ),
-			array( __( 'External object cache', 'aegis-dash' ), $yes_no( wp_using_ext_object_cache() ) ),
-			array( __( 'WP-Cron disabled', 'aegis-dash' ), $yes_no( $cron ) ),
-			array( __( 'Uploads folder writable', 'aegis-dash' ), $yes_no( empty( $uploads['error'] ) && wp_is_writable( (string) $uploads['basedir'] ) ) ),
-			array( __( 'Block theme', 'aegis-dash' ), $yes_no( wp_is_block_theme() ) ),
-			array( __( 'Parent theme', 'aegis-dash' ), $theme->parent() ? $theme->parent()->get( 'Name' ) . ' ' . $theme->parent()->get( 'Version' ) : __( 'None', 'aegis-dash' ) ),
+			array( __( 'External Object Cache', 'aegis-dash' ), $yes_no( wp_using_ext_object_cache() ) ),
+			array( __( 'WP-Cron Disabled', 'aegis-dash' ), $yes_no( $cron ) ),
+			array( __( 'Uploads Folder Writable', 'aegis-dash' ), $yes_no( empty( $uploads['error'] ) && wp_is_writable( (string) $uploads['basedir'] ) ) ),
+			array( __( 'Block Theme', 'aegis-dash' ), $yes_no( wp_is_block_theme() ) ),
+			array( __( 'Parent Theme', 'aegis-dash' ), $theme->parent() ? $theme->parent()->get( 'Name' ) . ' ' . $theme->parent()->get( 'Version' ) : __( 'None', 'aegis-dash' ) ),
 		);
 
 		// Aegis.
@@ -1680,11 +1680,11 @@ class Renderer {
 		$blocks_option = is_array( $blocks_option ) ? $blocks_option : array();
 
 		$aegis = array(
-			array( __( 'Plugin version', 'aegis-dash' ), \Aegis\Plugin\VERSION ),
-			array( __( 'Theme version', 'aegis-dash' ), (string) $theme->get( 'Version' ) ),
-			array( __( 'Aegis Pro', 'aegis-dash' ), $pro_active ? (string) AEGIS_PRO_VERSION : ( defined( 'Aegis\\Pro\\VERSION' ) ? __( 'Installed, not licensed', 'aegis-dash' ) : __( 'Not active', 'aegis-dash' ) ) ),
-			array( __( 'Block settings turned on', 'aegis-dash' ), (string) count( array_filter( $blocks_option ) ) . ' / ' . (string) count( $blocks_option ) ),
-			array( __( 'Blocks migration', 'aegis-dash' ), \Aegis\Plugin\Settings\Migration::is_done( 'aegis_theme_blocks_v2' ) ? __( 'Done', 'aegis-dash' ) : __( 'Not run', 'aegis-dash' ) ),
+			array( __( 'Plugin Version', 'aegis-dash' ), \Aegis\Plugin\VERSION ),
+			array( __( 'Theme Version', 'aegis-dash' ), (string) $theme->get( 'Version' ) ),
+			array( __( 'Aegis Pro', 'aegis-dash' ), $pro_active ? (string) AEGIS_PRO_VERSION : ( defined( 'Aegis\\Pro\\VERSION' ) ? __( 'Installed, not licensed', 'aegis-dash' ) : __( 'Not Active', 'aegis-dash' ) ) ),
+			array( __( 'Block Settings Turned On', 'aegis-dash' ), (string) count( array_filter( $blocks_option ) ) . ' / ' . (string) count( $blocks_option ) ),
+			array( __( 'Blocks Migration', 'aegis-dash' ), \Aegis\Plugin\Settings\Migration::is_done( 'aegis_theme_blocks_v2' ) ? __( 'Done', 'aegis-dash' ) : __( 'Not Run', 'aegis-dash' ) ),
 		);
 
 		// Plugins.
@@ -1711,7 +1711,7 @@ class Renderer {
 			);
 		}
 
-		$plugins[] = array( __( 'Inactive plugins', 'aegis-dash' ), (string) $inactive );
+		$plugins[] = array( __( 'Inactive Plugins', 'aegis-dash' ), (string) $inactive );
 
 		$must_use = array();
 
@@ -1730,11 +1730,11 @@ class Renderer {
 			__( 'Server', 'aegis-dash' )                 => $server,
 			__( 'WordPress', 'aegis-dash' )              => $wordpress_rows,
 			__( 'Aegis', 'aegis-dash' )                  => $aegis,
-			__( 'Active plugins', 'aegis-dash' )         => $plugins,
+			__( 'Active Plugins', 'aegis-dash' )         => $plugins,
 		);
 
 		if ( array() !== $must_use ) {
-			$sections[ __( 'Must-use plugins', 'aegis-dash' ) ] = $must_use;
+			$sections[ __( 'Must-use Plugins', 'aegis-dash' ) ] = $must_use;
 		}
 
 		if ( array() !== $dropins ) {
@@ -1823,11 +1823,11 @@ class Renderer {
 				array(
 					'label'   => __( 'Aegis Pro', 'aegis-dash' ),
 					'icon'    => 'aegis',
-					'status'  => $is_valid ? __( 'Licensed', 'aegis-dash' ) : __( 'No license', 'aegis-dash' ),
+					'status'  => $is_valid ? __( 'Licensed', 'aegis-dash' ) : __( 'No License', 'aegis-dash' ),
 					'tone'    => $is_valid ? 'ok' : 'warn',
 					'summary' => $is_valid ? __( 'License active: updates and support are on.', 'aegis-dash' ) : __( 'Pro features are on. Add a key to get updates.', 'aegis-dash' ),
 					'url'     => admin_url( 'admin.php?page=aegis-license' ),
-					'action'  => $is_valid ? __( 'Manage license', 'aegis-dash' ) : __( 'Add license key', 'aegis-dash' ),
+					'action'  => $is_valid ? __( 'Manage License', 'aegis-dash' ) : __( 'Add License Key', 'aegis-dash' ),
 				),
 				$defaults
 			);
@@ -1875,7 +1875,7 @@ class Renderer {
 				array(
 					'label'   => $label,
 					'icon'    => $icon,
-					'status'  => $installed ? __( 'Inactive', 'aegis-dash' ) : __( 'Not installed', 'aegis-dash' ),
+					'status'  => $installed ? __( 'Inactive', 'aegis-dash' ) : __( 'Not Installed', 'aegis-dash' ),
 					'tone'    => '',
 					'summary' => $summary,
 					'url'     => $installed ? admin_url( 'plugins.php?plugin_status=inactive' ) : 'https://www.atmostfear-entertainment.com/aegis/' . substr( $slug, 6 ) . '/',

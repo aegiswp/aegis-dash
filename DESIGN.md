@@ -23,6 +23,12 @@ Tokens are scoped to `body.aegis-plugin-admin` and `.aegis-admin-page`. Add-ons 
 
 ---
 
+## WordPress defaults
+
+Buttons, fields, checkboxes, switches, page titles and save notices use the sizes and colours of the current WordPress admin. Don't restyle `.button` or form fields; the kit only lays them out. `aegis-ui-switch` matches the WordPress form toggle (32 by 16) and `aegis-ui-toast` matches `.notice`. The dark appearance recolours surfaces and fields, and keeps the accent.
+
+Buttons, tabs, headings and labels are in Title Case. Descriptions and sentences are in sentence case.
+
 ## Colour
 
 Each token maps to a WordPress Design System variable (`--wpds-*`) with a fixed fallback.
@@ -138,7 +144,7 @@ Use an existing component before writing new CSS. If a new one is needed by more
 
 ## Workspace shell
 
-The newer layout: a bar across the top (mark, version, Pro badge, breadcrumbs, links), an icon rail, a section list, a page title and a note. The bar and the side navigation are always dark (`--aegis-chrome-*` in `admin-app.css`, applied to Aegis Ads and Aegis Press too); the page follows the light or dark switch. It replaces the old top bar, and it is opt-in so that add-ons written for the top bar do not change when Aegis Dash updates.
+The newer layout: a bar across the top (mark, Pro or Free badge, breadcrumbs, links), an icon rail, a section list, a page title and a note. The bar and the icon rail are always dark (`--aegis-chrome-*` in `admin-app.css`, applied to Aegis Ads and Aegis Press too); the section list and the page follow the light or dark switch. It replaces the old top bar, and it is opt-in so that add-ons written for the top bar do not change when Aegis Dash updates.
 
 | Part | Where |
 |------|-------|

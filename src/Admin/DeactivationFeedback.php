@@ -148,7 +148,7 @@ final class DeactivationFeedback {
 			),
 			'other'       => array(
 				'label'  => __( 'Other', 'aegis-dash' ),
-				'prompt' => __( 'Tell us more', 'aegis-dash' ),
+				'prompt' => __( 'Tell Us More', 'aegis-dash' ),
 			),
 		);
 	}
@@ -238,7 +238,7 @@ final class DeactivationFeedback {
 					<p><?php esc_html_e( 'If you have a moment, tell us why. It helps us decide what to fix and build next.', 'aegis-dash' ); ?></p>
 
 					<fieldset class="aegis-feedback-reasons">
-						<legend class="screen-reader-text"><?php esc_html_e( 'Reason for deactivating', 'aegis-dash' ); ?></legend>
+						<legend class="screen-reader-text"><?php esc_html_e( 'Reason for Deactivating', 'aegis-dash' ); ?></legend>
 						<?php foreach ( self::reasons() as $key => $reason ) : ?>
 							<div class="aegis-feedback-reason">
 								<label>
@@ -261,13 +261,13 @@ final class DeactivationFeedback {
 							<input type="checkbox" name="aegis_feedback_contact" value="1" />
 							<?php esc_html_e( 'You may email me about this', 'aegis-dash' ); ?>
 						</label>
-						<input type="email" class="regular-text" name="aegis_feedback_email" value="<?php echo esc_attr( (string) $user->user_email ); ?>" aria-label="<?php esc_attr_e( 'Email address', 'aegis-dash' ); ?>" hidden />
+						<input type="email" class="regular-text" name="aegis_feedback_email" value="<?php echo esc_attr( (string) $user->user_email ); ?>" aria-label="<?php esc_attr_e( 'Email Address', 'aegis-dash' ); ?>" hidden />
 					</div>
 
 					<p class="description">
 						<?php esc_html_e( 'Only what you choose here is sent to Atmostfear Entertainment: the plugin, its version, your reason, and your note.', 'aegis-dash' ); ?>
 						<?php if ( $privacy_url !== '' ) : ?>
-							<a href="<?php echo esc_url( $privacy_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy policy', 'aegis-dash' ); ?></a>
+							<a href="<?php echo esc_url( $privacy_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy Policy', 'aegis-dash' ); ?></a>
 						<?php endif; ?>
 					</p>
 				</div>

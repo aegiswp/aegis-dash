@@ -166,10 +166,10 @@ final class AdminPage {
 				'nonce'           => wp_create_nonce( 'aegis_manage_modal' ),
 				'confirmDelete'   => __( 'Delete this modal from the page? If the page only contains this modal, the draft will also be moved to Trash.', 'aegis-dash' ),
 				'copied'          => __( 'Copied', 'aegis-dash' ),
-				'copyId'          => __( 'Copy modal ID', 'aegis-dash' ),
-				'copyShortcode'   => __( 'Copy shortcode', 'aegis-dash' ),
+				'copyId'          => __( 'Copy Modal ID', 'aegis-dash' ),
+				'copyShortcode'   => __( 'Copy Shortcode', 'aegis-dash' ),
 				'disabledLabel'   => __( 'Disabled', 'aegis-dash' ),
-				'triggerOffLabel' => __( 'Trigger off', 'aegis-dash' ),
+				'triggerOffLabel' => __( 'Trigger Off', 'aegis-dash' ),
 				'enabled'         => __( 'Modal enabled.', 'aegis-dash' ),
 				'disabled'        => __( 'Modal disabled.', 'aegis-dash' ),
 				'toggleError'     => __( 'Could not change the modal. Please try again.', 'aegis-dash' ),
@@ -403,7 +403,7 @@ final class AdminPage {
 				'feature'     => 'modal_click',
 				'enable'      => array( 'modal_animations' ),
 				'pro'         => false,
-				'page_title'  => __( 'Contact modal', 'aegis-dash' ),
+				'page_title'  => __( 'Contact Modal', 'aegis-dash' ),
 			),
 			'newsletter' => array(
 				'label'       => __( 'Newsletter', 'aegis-dash' ),
@@ -414,7 +414,7 @@ final class AdminPage {
 				'enable'      => array( 'modal_animations' ),
 				'enable_pro'  => array( 'modal_show_once' ),
 				'pro'         => true,
-				'page_title'  => __( 'Newsletter modal', 'aegis-dash' ),
+				'page_title'  => __( 'Newsletter Modal', 'aegis-dash' ),
 			),
 			'video'      => array(
 				'label'       => __( 'Video', 'aegis-dash' ),
@@ -424,7 +424,7 @@ final class AdminPage {
 				'feature'     => 'modal_click',
 				'enable'      => array( 'modal_animations' ),
 				'pro'         => false,
-				'page_title'  => __( 'Video modal', 'aegis-dash' ),
+				'page_title'  => __( 'Video Modal', 'aegis-dash' ),
 				'requires_video' => true,
 			),
 			'cookie'     => array(
@@ -436,7 +436,7 @@ final class AdminPage {
 				'enable'      => array( 'modal_offcanvas', 'modal_animations' ),
 				'enable_pro'  => array( 'modal_show_once' ),
 				'pro'         => true,
-				'page_title'  => __( 'Cookie consent', 'aegis-dash' ),
+				'page_title'  => __( 'Cookie Consent', 'aegis-dash' ),
 			),
 		);
 	}

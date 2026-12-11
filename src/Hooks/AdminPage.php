@@ -126,7 +126,7 @@ final class AdminPage {
 				'nonce'         => wp_create_nonce( 'aegis_manage_hook' ),
 				'confirmDelete' => __( 'Move this hook pattern to Trash?', 'aegis-dash' ),
 				'copied'        => __( 'Copied', 'aegis-dash' ),
-				'copyHook'      => __( 'Copy hook name', 'aegis-dash' ),
+				'copyHook'      => __( 'Copy Hook Name', 'aegis-dash' ),
 				'disabledLabel' => __( 'Disabled', 'aegis-dash' ),
 				'enabled'       => __( 'Hook pattern enabled.', 'aegis-dash' ),
 				'disabled'      => __( 'Hook pattern disabled.', 'aegis-dash' ),

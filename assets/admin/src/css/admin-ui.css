@@ -132,7 +132,7 @@
 	border-bottom: 2px solid transparent;
 	background: transparent;
 	color: var(--aegis-ui-text-secondary);
-	font-size: var(--aegis-ui-font-md);
+	font-size: var(--aegis-ui-font-base);
 	font-weight: 500;
 	white-space: nowrap;
 	text-decoration: none;
@@ -457,9 +457,8 @@
 }
 
 /*
- * Buttons: WordPress's own .button / .button-primary, corners and colors included,
- * at the admin's compact size (32px, like Add New on Pages). Every .button on an
- * Aegis screen (.aegis-admin-page) gets the same size, so kit buttons and plain WordPress buttons match.
+ * Buttons: WordPress's own .button / .button-primary, with its sizes and colours.
+ * The kit only lines up an icon with the label.
  */
 
 .aegis-admin-page .button:not(.button-link, .wp-color-result, .wp-picker-clear, .wp-picker-default),
@@ -469,19 +468,15 @@
 	align-items: center;
 	justify-content: center;
 	gap: 6px;
-	min-height: 32px;
-	padding: 0 12px;
-	font-weight: 500;
-	line-height: 1;
 }
 
-.aegis-admin-page .button.button-small,
 .aegis-admin-page .button.aegis-ui-btn--sm,
 .aegis-ui-frame .aegis-ui-btn--sm,
 .aegis-ui-btn--sm {
 	min-height: 24px;
 	padding: 0 8px;
-	font-size: var(--aegis-ui-font-sm);
+	line-height: 22px;
+	font-size: 11px;
 }
 
 .aegis-ui-btn--danger {
@@ -525,13 +520,13 @@
 .aegis-ui-frame select.aegis-ui-input {
 	width: 100%;
 	max-width: none;
-	min-height: 32px;
-	padding: 4px 8px;
-	border: 1px solid var(--aegis-border);
+	min-height: 40px;
+	padding: 0 12px;
+	border: 1px solid var(--aegis-border-input, #949494);
 	border-radius: var(--aegis-ui-radius-control);
 	background: var(--aegis-surface);
 	color: var(--aegis-text);
-	font-size: var(--aegis-ui-font-base);
+	font-size: var(--aegis-ui-font-md);
 	box-shadow: none;
 }
 
@@ -1311,29 +1306,9 @@ a.aegis-ui-stat:focus-visible {
 }
 
 /* Single-line fields at WordPress's compact height (like Search Pages); textareas grow. */
-.aegis-admin-page input.aegis-ui-input,
-.aegis-admin-page select.aegis-ui-input,
-.aegis-admin-page .aegis-ui-setting-control :is(input[type="text"], input[type="password"], input[type="url"], input[type="email"], input[type="number"], select) {
-	height: 32px;
-	min-height: 32px;
-	padding-top: 0;
-	padding-bottom: 0;
-}
-
 .aegis-admin-page .aegis-ui-setting-control :is(input[type="text"], input[type="password"], input[type="url"], input[type="email"], input[type="number"], select, textarea) {
 	width: 100%;
 	max-width: none;
-	min-height: 32px;
-	padding: 4px 8px;
-	border: 1px solid var(--aegis-border);
-	border-radius: var(--aegis-ui-radius-control);
-	background: var(--aegis-surface);
-	color: var(--aegis-text);
-}
-
-.aegis-admin-page .aegis-ui-setting-control select {
-	line-height: 1.4;
-	padding-right: 28px;
 }
 
 .aegis-ui-setting-control :is(input, select, textarea):focus {
@@ -1410,12 +1385,13 @@ a.aegis-ui-stat:focus-visible {
 
 /* Switch */
 
+/* The WordPress form toggle: 32 by 16, outlined when off, theme colour when on. */
 .aegis-ui-switch {
 	position: relative;
 	display: inline-flex;
 	flex: none;
-	width: 36px;
-	height: 20px;
+	width: 32px;
+	height: 16px;
 }
 
 .aegis-ui-switch input {
@@ -1432,29 +1408,33 @@ a.aegis-ui-stat:focus-visible {
 .aegis-ui-switch span {
 	position: absolute;
 	inset: 0;
+	box-sizing: border-box;
+	border: 1px solid var(--wpds-color-stroke-interactive-neutral, #8d8d8d);
 	border-radius: 999px;
-	background: var(--aegis-border-strong, #949494);
-	transition: background-color 0.12s ease;
+	background: transparent;
+	transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .aegis-ui-switch span::after {
 	content: "";
 	position: absolute;
-	top: 3px;
-	left: 3px;
-	width: 14px;
-	height: 14px;
+	top: 1px;
+	left: 1px;
+	width: 12px;
+	height: 12px;
 	border-radius: 50%;
-	background: #fff;
-	transition: left 0.12s ease;
+	background: var(--aegis-text, #1e1e1e);
+	transition: transform 0.2s ease;
 }
 
 .aegis-ui-switch input:checked + span {
+	border-color: var(--aegis-accent);
 	background: var(--aegis-accent);
 }
 
 .aegis-ui-switch input:checked + span::after {
-	left: 19px;
+	background: var(--aegis-on-accent, #fff);
+	transform: translateX(16px);
 }
 
 .aegis-ui-switch input:focus-visible + span {
@@ -1711,12 +1691,34 @@ a.aegis-ui-stat:focus-visible {
 	color: var(--aegis-warning-text, #4f3500);
 }
 
-/* Save notice: sticky so it stays in view under the admin bar while you scroll. */
+/* Save notice: a WordPress admin notice, sticky so it stays in view while you scroll. */
 .aegis-ui-toast {
+	border-width: 0 0 0 4px;
+	border-radius: 0;
+	padding: 8px 12px;
+	border-left-color: var(--aegis-notice-success, #4ab866);
+	background: var(--aegis-notice-success-bg, #eff9f1);
+	color: var(--aegis-text);
+	font-size: 13px;
 	position: sticky;
 	top: calc(var(--wp-admin--admin-bar--height, 32px) + 8px);
 	z-index: 100000;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.aegis-ui-toast[data-type="error"] {
+	border-color: var(--aegis-notice-error, #d63638);
+	background: var(--aegis-notice-error-bg, #fcf0f1);
+}
+
+.aegis-ui-toast[data-type="warning"] {
+	border-color: var(--aegis-notice-warning, #f0b849);
+	background: var(--aegis-notice-warning-bg, #fef8ee);
+}
+
+body.is-dark .aegis-ui-toast {
+	--aegis-notice-success-bg: var(--aegis-success-bg);
+	--aegis-notice-error-bg: var(--aegis-error-bg);
+	--aegis-notice-warning-bg: var(--aegis-warning-bg);
 }
 
 /* Alerts printed by PHP above the page frame line up with the panels (the .wrap margins). */
