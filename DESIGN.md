@@ -138,7 +138,7 @@ Use an existing component before writing new CSS. If a new one is needed by more
 
 ## Workspace shell
 
-The newer layout: a bar across the top (mark, version, Pro badge, breadcrumbs, links), an icon rail, a section list, a page title and a note, with light and dark. It replaces the dark top bar, and it is opt-in so that add-ons written for the top bar do not change when Aegis Dash updates.
+The newer layout: a bar across the top (mark, version, Pro badge, breadcrumbs, links), an icon rail, a section list, a page title and a note. The bar and the side navigation are always dark (`--aegis-chrome-*` in `admin-app.css`, applied to Aegis Ads and Aegis Press too); the page follows the light or dark switch. It replaces the old top bar, and it is opt-in so that add-ons written for the top bar do not change when Aegis Dash updates.
 
 | Part | Where |
 |------|-------|
