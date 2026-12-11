@@ -26,13 +26,13 @@
 
 .aegis-ui-chart-summary dt {
 	color: var(--aegis-text-secondary);
-	font-size: 12px;
+	font-size: var(--aegis-ui-font-sm);
 }
 
 .aegis-ui-chart-summary dd {
 	margin: 0;
 	color: var(--aegis-text);
-	font-size: 18px;
+	font-size: var(--aegis-ui-font-lg);
 	font-weight: 600;
 }
 
@@ -117,7 +117,7 @@ stop.aegis-ui-chart-stop:first-child {
 	display: grid;
 	justify-items: center;
 	padding: var(--aegis-ui-space-1) var(--aegis-ui-space-3);
-	border-radius: 8px;
+	border-radius: var(--aegis-ui-radius-card);
 	background: var(--aegis-text);
 	color: var(--aegis-surface, #fff);
 	font-size: 11px;
@@ -130,7 +130,7 @@ stop.aegis-ui-chart-stop:first-child {
 }
 
 .aegis-ui-chart-tip strong {
-	font-size: 14px;
+	font-size: var(--aegis-ui-font-md);
 }
 
 .aegis-ui-chart-tip::after {
@@ -161,7 +161,7 @@ stop.aegis-ui-chart-stop:first-child {
 	bottom: calc(100% + 6px);
 	transform: translateX(50%);
 	padding: 0 var(--aegis-ui-space-2);
-	border-radius: 6px;
+	border-radius: var(--aegis-ui-radius-tile);
 	background: var(--aegis-surface-muted);
 	color: var(--aegis-text);
 	font-size: 11px;

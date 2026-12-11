@@ -11,7 +11,7 @@
  * Labels are days (YYYY-MM-DD). The reader can group them by week or month and open the
  * figures as a table.
  *
- * window.aegisChart.period( element, { from, to, text, onChange( from, to ) } );
+ * window.aegisChart.period( element, { from, to, text, onChange( from, to, days ) } );
  */
 ( () => {
 	const SVG = 'http://www.w3.org/2000/svg';
@@ -425,7 +425,8 @@
 	 * Period picker: recent days, one month, one year, or two dates.
 	 *
 	 * @param {HTMLElement} host    Where to put it.
-	 * @param {Object}      options from, to (YYYY-MM-DD), text and onChange( from, to ).
+	 * @param {Object}      options from, to (YYYY-MM-DD), text and onChange( from, to, days );
+	 *                              days is set for the recent-days choices only.
 	 */
 	function period( host, options ) {
 		if ( ! host ) {
@@ -558,7 +559,8 @@
 			if ( count ) {
 				const start = new Date( now );
 				start.setDate( start.getDate() - count + 1 );
-				options.onChange( iso( start ), today );
+				// The count lets the server work the dates out on the site's clock.
+				options.onChange( iso( start ), today, count );
 			} else if ( mode.value === 'month' ) {
 				options.onChange( today.slice( 0, 7 ) + '-01', today );
 			} else if ( mode.value === 'year' ) {
