@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **New admin layout** on every Aegis Dash screen: a bar across the top with the version, breadcrumbs and links, an icon rail, a section list, a title and note, and a light or dark appearance, matching Aegis Ads and Aegis Press. It replaces the dark top bar.
 - **Bar links:** Docs opens the page for the screen you are on; Support opens support tickets with a Pro licence and the community group without; Donate shows only without a Pro licence.
-- **Navigation:** the bar shows breadcrumbs and Free or Pro; the section list is light; the bar and side columns stay in view. The Aegis menu is one flat list, and Block Utilities opens from Blocks → Utilities.
+- **Navigation:** the bar shows breadcrumbs and Free or Pro; the section list is light; the bar and side columns stay in view. The page scrolls inside the Aegis panel, so the WordPress menu stays put. The Aegis menu is one flat list, and Block Utilities opens from Blocks → Utilities.
 - **For add-ons:** a screen joins the layout through the new `aegis_admin_shell_screens` filter. Add-ons that do not use it keep the top bar and look as before; the `aegis-admin-ui` kit is unchanged.
 
 ## [1.1.0] - 2026-11-20

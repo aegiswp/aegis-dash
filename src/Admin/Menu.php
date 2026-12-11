@@ -248,7 +248,8 @@ class Menu {
 			$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['page'] ) ) : '';
 
 			if ( str_starts_with( $page, 'aegis-' ) ) {
-				return $page;
+				// A child screen has no menu row, so its parent is the current one.
+				return Shell::PARENTS[ $page ] ?? $page;
 			}
 		}
 

@@ -514,48 +514,90 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
 	}
 }
 
-/* The bar and both side columns stay in view while the page scrolls under the admin bar. */
+/*
+ * The page inside the Aegis panel scrolls by itself, so the WordPress menu does not
+ * move with it. The Aegis bar and side columns sit outside that scroll.
+ */
 @media (min-width: 783px) {
-	/* The WordPress menu can be taller than the screen; the shell stretches to match it. */
-	body.aegis-shell #wpwrap {
+	/* The menu can be taller than the screen: the panel stays put while the window scrolls to the rest of it. */
+	body.aegis-no-topbar #wpwrap {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	body.aegis-shell :is(#adminmenumain, #wpcontent) {
+	body.aegis-no-topbar :is(#adminmenumain, #wpcontent) {
 		grid-area: 1 / 1;
 	}
 
-	body.aegis-shell #adminmenumain {
+	body.aegis-no-topbar #adminmenumain {
 		justify-self: start;
+	}
+
+	body.aegis-no-topbar #wpfooter {
+		display: none;
 	}
 
 	body.aegis-no-topbar .aegis-app-bar {
 		position: sticky;
 		top: 32px;
 		z-index: 100;
+		flex-wrap: nowrap;
 	}
 
-	/* Lists and panels inside a page follow the scroll too; a clipping frame would stop them. */
-	body.aegis-shell .aegis-ui-frame {
-		overflow: visible;
-	}
-
-	body.aegis-shell .wrap :is(.aegis-ui-subnav, .aegis-ui-panel) {
-		position: sticky;
-		top: 105px;
-		align-self: start;
-		max-height: calc(100vh - 121px);
-		overflow-y: auto;
-	}
-
-	body.aegis-shell :is(.aegis-app-rail, .aegis-app-nav),
-	body.aegis-no-topbar :is(.aad-rail, .aad-nav, .aegis-press__rail, .aegis-press__nav) {
+	body.aegis-no-topbar #wpbody {
 		position: sticky;
 		top: 89px;
 		align-self: start;
 		height: calc(100vh - 89px);
 		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+
+	/* A plugin's own frame reaches into the content padding, which the scroll area would clip. */
+	body.aegis-no-topbar:not(.aegis-shell) #wpbody {
+		margin-inline-start: -20px;
+		padding-inline-start: 20px;
+	}
+
+	/* A pixel of overflow, so that a short screen keeps the wheel to itself too. */
+	body.aegis-no-topbar #wpbody::after {
+		content: "";
+		display: block;
+		clear: both;
+		height: 1px;
+	}
+
+	body.aegis-shell :is(.aegis-app-rail, .aegis-app-nav) {
+		position: sticky;
+		top: 89px;
+		align-self: start;
+		height: calc(100vh - 89px);
+		overflow-y: auto;
+	}
+
+	/* Columns, lists and panels inside a page follow its scroll; a clipping frame would stop them. */
+	body.aegis-shell .aegis-ui-frame {
+		overflow: visible;
+	}
+
+	body.aegis-no-topbar :is(.aad-rail, .aad-nav, .aegis-press__rail, .aegis-press__nav) {
+		position: sticky;
+		top: 0;
+		align-self: start;
+		height: calc(100vh - 89px);
+		overflow-y: auto;
+	}
+
+	body.aegis-shell .wrap :is(.aegis-ui-subnav, .aegis-ui-panel) {
+		position: sticky;
+		top: 16px;
+		align-self: start;
+		max-height: calc(100vh - 121px);
+		overflow-y: auto;
+	}
+
+	body.aegis-no-topbar .aegis-ui-toast {
+		top: 8px;
 	}
 }
 
