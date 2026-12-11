@@ -527,9 +527,9 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
 
 	body.aegis-no-topbar #wpbody {
 		position: sticky;
-		top: 89px;
+		top: 88px;
 		align-self: start;
-		height: calc(100vh - 89px);
+		height: calc(100vh - 88px);
 		overflow-y: auto;
 		overscroll-behavior: contain;
 	}
@@ -550,9 +550,9 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
 
 	body.aegis-shell :is(.aegis-app-rail, .aegis-app-nav) {
 		position: sticky;
-		top: 89px;
+		top: 88px;
 		align-self: start;
-		height: calc(100vh - 89px);
+		height: calc(100vh - 88px);
 		overflow-y: auto;
 	}
 
@@ -570,7 +570,7 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
 		position: sticky;
 		top: 0;
 		align-self: start;
-		height: calc(100vh - 89px);
+		height: calc(100vh - 88px);
 		overflow-y: auto;
 	}
 
