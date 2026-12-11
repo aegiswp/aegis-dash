@@ -1,0 +1,188 @@
+/*
+ * Charts and labelled progress bars. Tokens come from admin-shell.css.
+ * Markup is built by admin-chart.js.
+ */
+
+.aegis-ui-chart {
+	display: grid;
+	gap: var(--aegis-ui-space-4);
+	min-width: 0;
+}
+
+.aegis-ui-chart-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--aegis-ui-space-4);
+}
+
+.aegis-ui-chart-summary {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--aegis-ui-space-5);
+	margin: 0;
+}
+
+.aegis-ui-chart-summary dt {
+	color: var(--aegis-text-secondary);
+	font-size: 12px;
+}
+
+.aegis-ui-chart-summary dd {
+	margin: 0;
+	color: var(--aegis-text);
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.aegis-ui-chart-tabs {
+	display: flex;
+	gap: var(--aegis-ui-space-4);
+}
+
+.aegis-ui-chart-tab {
+	padding: var(--aegis-ui-space-1) 0 var(--aegis-ui-space-2);
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: none;
+	color: var(--aegis-text-secondary);
+	cursor: pointer;
+}
+
+.aegis-ui-chart-tab[aria-pressed="true"] {
+	border-bottom-color: var(--aegis-text);
+	color: var(--aegis-text);
+	font-weight: 600;
+}
+
+.aegis-ui-chart-tab:focus-visible,
+.aegis-ui-chart-plot:focus-visible {
+	outline: 2px solid var(--aegis-accent-ring);
+	outline-offset: 2px;
+}
+
+.aegis-ui-chart-plot {
+	position: relative;
+	min-width: 0;
+	touch-action: pan-y;
+}
+
+.aegis-ui-chart-plot svg {
+	display: block;
+	overflow: visible;
+}
+
+.aegis-ui-chart-plot text {
+	fill: var(--aegis-text-secondary);
+	font-size: 11px;
+}
+
+.aegis-ui-chart-grid {
+	stroke: var(--aegis-border, #e0e0e0);
+	stroke-width: 1;
+	opacity: 0.6;
+}
+
+.aegis-ui-chart-line {
+	fill: none;
+	stroke: var(--aegis-accent);
+	stroke-width: 2;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.aegis-ui-chart-stop {
+	stop-color: var(--aegis-accent);
+}
+
+stop.aegis-ui-chart-stop:first-child {
+	stop-opacity: 0.18;
+}
+
+.aegis-ui-chart-band {
+	fill: var(--aegis-text);
+	opacity: 0.08;
+}
+
+.aegis-ui-chart-dot {
+	fill: var(--aegis-accent);
+	stroke: var(--aegis-surface, #fff);
+	stroke-width: 2;
+}
+
+.aegis-ui-chart-tip {
+	position: absolute;
+	transform: translate(-50%, -100%);
+	display: grid;
+	justify-items: center;
+	padding: var(--aegis-ui-space-1) var(--aegis-ui-space-3);
+	border-radius: 8px;
+	background: var(--aegis-text);
+	color: var(--aegis-surface, #fff);
+	font-size: 11px;
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+.aegis-ui-chart-tip[hidden] {
+	display: none;
+}
+
+.aegis-ui-chart-tip strong {
+	font-size: 14px;
+}
+
+.aegis-ui-chart-tip::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	border: 5px solid transparent;
+	border-top-color: var(--aegis-text);
+}
+
+/* <span class="aegis-ui-progress aegis-ui-progress--labeled"><i style="width: 70%" data-label="70%"></i></span> */
+.aegis-ui-progress.aegis-ui-progress--labeled {
+	margin-top: var(--aegis-ui-space-5);
+	overflow: visible;
+}
+
+.aegis-ui-progress--labeled i {
+	position: relative;
+	min-width: 8px;
+}
+
+.aegis-ui-progress--labeled i::after {
+	content: attr(data-label);
+	position: absolute;
+	right: 0;
+	bottom: calc(100% + 6px);
+	transform: translateX(50%);
+	padding: 0 var(--aegis-ui-space-2);
+	border-radius: 6px;
+	background: var(--aegis-surface-muted);
+	color: var(--aegis-text);
+	font-size: 11px;
+	font-style: normal;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.aegis-ui-period,
+.aegis-ui-period-fields {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--aegis-ui-space-2);
+}
+
+.aegis-ui-chart-table summary {
+	color: var(--aegis-text-secondary);
+	cursor: pointer;
+}
+
+.aegis-ui-chart-table table {
+	margin-top: var(--aegis-ui-space-3);
+}
