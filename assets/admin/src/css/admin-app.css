@@ -1,0 +1,439 @@
+/**
+ * Aegis workspace shell — icon rail, section list, breadcrumbs, light and dark.
+ *
+ * Every rule hangs on body.aegis-shell, which only screens listed in
+ * `aegis_admin_shell_screens` get. Nothing here reaches a screen that still uses
+ * the top bar. Tokens (--aegis-app-* and the overrides of --aegis-*) are set in
+ * admin-shell.css under the same class.
+ *
+ * @package Aegis
+ * @since   1.2.0
+ */
+
+body.aegis-shell {
+	background: var(--aegis-app-bg);
+}
+
+body.aegis-shell #wpcontent {
+	display: flex;
+	align-items: stretch;
+	min-height: calc(100vh - 32px);
+	padding-left: 0;
+	background: var(--aegis-app-bg);
+	color: var(--aegis-text);
+}
+
+body.aegis-shell #wpbody {
+	flex: 1;
+	min-width: 0;
+}
+
+body.aegis-shell #wpbody-content {
+	box-sizing: border-box;
+	float: none;
+	padding: 20px 40px 60px;
+}
+
+/* The footer would otherwise lie over the foot of the screen, and the menu's pointer would show against dark. */
+body.aegis-shell #wpfooter {
+	display: none;
+}
+
+body.aegis-shell #adminmenu a.wp-has-current-submenu::after,
+body.aegis-shell #adminmenu > li.current > a.current::after {
+	content: none;
+}
+
+.aegis-app-rail,
+.aegis-app-nav {
+	box-sizing: border-box;
+	border-inline-end: 1px solid var(--aegis-app-line);
+	background: var(--aegis-app-bg-2);
+}
+
+.aegis-app-rail {
+	display: flex;
+	flex: 0 0 62px;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 16px 0;
+}
+
+.aegis-app-logo {
+	margin-bottom: 14px;
+	color: var(--aegis-text);
+}
+
+.aegis-app-icon {
+	flex: none;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.aegis-app-tool {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--aegis-app-muted);
+	cursor: pointer;
+}
+
+.aegis-app-tool:hover,
+.aegis-app-tool:focus,
+.aegis-app-tool.is-active,
+.aegis-app-link:hover,
+.aegis-app-link:focus,
+.aegis-app-link[aria-current="page"] {
+	background: var(--aegis-app-hover);
+	color: var(--aegis-text);
+}
+
+.aegis-app-sun,
+body.aegis-shell.is-dark .aegis-app-moon {
+	display: none;
+}
+
+body.aegis-shell.is-dark .aegis-app-sun {
+	display: block;
+}
+
+.aegis-app-nav {
+	flex: 0 0 230px;
+	padding: 16px 12px;
+}
+
+.aegis-app-navhead {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	min-height: 36px;
+	margin-bottom: 14px;
+	padding-inline-start: 8px;
+	font-weight: 600;
+}
+
+.aegis-app-link {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 2px;
+	padding: 9px 10px;
+	border-radius: 8px;
+	color: var(--aegis-app-muted);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+body.aegis-shell.is-nav-closed .aegis-app-nav {
+	flex-basis: 61px;
+}
+
+body.aegis-shell.is-nav-closed .aegis-app-navhead {
+	justify-content: center;
+	padding: 0;
+}
+
+body.aegis-shell.is-nav-closed .aegis-app-navhead > span,
+body.aegis-shell.is-nav-closed .aegis-app-link > span {
+	position: absolute;
+	overflow: hidden;
+	width: 1px;
+	height: 1px;
+	clip-path: inset(50%);
+}
+
+body.aegis-shell.is-nav-closed .aegis-app-link {
+	justify-content: center;
+}
+
+body.aegis-shell #wpcontent :is(a, button):focus-visible {
+	outline: 2px solid var(--aegis-text);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+/* Header: breadcrumbs and links, title, note. */
+
+.aegis-app-topline {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 10px;
+	color: var(--aegis-app-muted);
+	font-weight: 500;
+}
+
+.aegis-app-crumbs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.aegis-app-crumbs li {
+	margin: 0;
+	padding: 3px 0;
+}
+
+.aegis-app-crumbs li + li::before {
+	content: "\203A";
+	margin-inline-end: 10px;
+}
+
+.aegis-app-crumbs li[aria-current="page"] {
+	padding: 3px 9px;
+	border-radius: 6px;
+	background: var(--aegis-app-hover);
+	color: var(--aegis-text);
+}
+
+.aegis-app-crumbs li[aria-current="page"]::before {
+	display: none;
+}
+
+.aegis-app-links {
+	display: flex;
+	gap: 16px;
+}
+
+body.aegis-shell .aegis-app-links a {
+	color: var(--aegis-app-muted);
+	text-decoration: none;
+}
+
+body.aegis-shell .aegis-app-links a:hover {
+	color: var(--aegis-text);
+}
+
+.aegis-app-title {
+	margin: 26px 0 18px;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.aegis-app-banner {
+	display: flex;
+	gap: 11px;
+	margin-bottom: 20px;
+	padding: 13px 16px;
+	border: 1px solid var(--aegis-app-line);
+	border-radius: 10px;
+	background: var(--aegis-app-bg-2);
+}
+
+.aegis-app-banner p {
+	margin: 0;
+}
+
+body.aegis-shell .aegis-app-banner a {
+	color: inherit;
+}
+
+/* Page content: one surface, no second title, no outer boxes. */
+
+body.aegis-shell .wrap {
+	max-width: none;
+	margin: 0;
+}
+
+body.aegis-shell .wrap.aegis-ui-page {
+	margin-right: 0;
+}
+
+/* The shell already names the page. The heading stays for screen readers. */
+body.aegis-shell .wrap > h1:first-child,
+body.aegis-shell .aegis-settings-header h1 {
+	position: absolute;
+	overflow: hidden;
+	width: 1px;
+	height: 1px;
+	clip-path: inset(50%);
+}
+
+body.aegis-shell :is(.wrap, .aegis-ui-frame, .aegis-ui-card, dialog) :is(h2, h3, h4) {
+	color: var(--aegis-text);
+}
+
+body.aegis-shell .aegis-ui-frame {
+	min-height: 0;
+	margin-top: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background: var(--aegis-app-bg);
+}
+
+body.aegis-shell .aegis-ui-toolbar {
+	min-height: 48px;
+	border-bottom-color: var(--aegis-app-line);
+}
+
+body.aegis-shell .aegis-ui-canvas {
+	padding: 20px 0 0;
+	background: transparent;
+}
+
+body.aegis-shell .aegis-ui-body.has-panel {
+	column-gap: 24px;
+}
+
+body.aegis-shell .aegis-ui-panel {
+	align-self: start;
+	margin-top: 20px;
+	border: 1px solid var(--aegis-app-line);
+	border-radius: 10px;
+	background: var(--aegis-app-bg-2);
+}
+
+body.aegis-shell .aegis-ui-stat {
+	padding: 13px 16px;
+	background: var(--aegis-app-bg-2);
+}
+
+body.aegis-shell .aegis-ui-btn.button,
+body.aegis-shell .wrap .button:not(.button-link, .wp-color-result, .wp-picker-clear, .wp-picker-default),
+body.aegis-shell dialog .button:not(.button-link) {
+	border: 1px solid var(--aegis-app-line);
+	border-radius: 8px;
+	background: var(--aegis-app-bg);
+	color: var(--aegis-text);
+	font-weight: 600;
+}
+
+body.aegis-shell .wrap .button.button-primary,
+body.aegis-shell dialog .button.button-primary {
+	border-color: var(--aegis-text);
+	background: var(--aegis-text);
+	color: var(--aegis-app-bg);
+}
+
+body.aegis-shell .wrap .button:disabled {
+	opacity: 0.5;
+}
+
+body.aegis-shell .wrap :is(.button-link, a:not(.button, .aegis-ui-btn, .aegis-ui-tab, .aegis-ui-menu-item)) {
+	color: var(--aegis-text);
+}
+
+body.aegis-shell :is(.wrap, dialog) input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="range"], [type="color"]),
+body.aegis-shell :is(.wrap, dialog) :is(select, textarea) {
+	border-color: var(--aegis-app-line);
+	border-radius: 8px;
+	background-color: var(--aegis-app-bg);
+	color: var(--aegis-text);
+}
+
+body.aegis-shell .aegis-ui-switch {
+	width: 38px;
+	height: 22px;
+}
+
+body.aegis-shell .aegis-ui-switch span {
+	background: var(--aegis-app-track);
+}
+
+body.aegis-shell .aegis-ui-switch span::after {
+	top: 2px;
+	left: 2px;
+	width: 18px;
+	height: 18px;
+}
+
+body.aegis-shell .aegis-ui-switch input:checked + span {
+	background: var(--aegis-text);
+}
+
+body.aegis-shell .aegis-ui-switch input:checked + span::after {
+	left: 18px;
+	background: var(--aegis-app-bg);
+}
+
+/* Settings: label and description on the left, control beside it, dotted rules between. */
+
+body.aegis-shell .aegis-ui-card.aegis-ui-fields {
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background: transparent;
+}
+
+body.aegis-shell .aegis-ui-fields > .aegis-ui-setting {
+	display: grid;
+	grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+	align-items: center;
+	gap: 12px 30px;
+	margin: 0;
+	padding: 20px 0;
+	border: 0;
+	border-top: 2px dotted var(--aegis-app-line);
+}
+
+body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
+	justify-self: start;
+}
+
+@media (max-width: 1200px) {
+	body.aegis-shell .aegis-ui-fields > .aegis-ui-setting {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+}
+
+@media (max-width: 1200px) {
+	body.aegis-shell #wpbody-content {
+		padding-inline: 24px;
+	}
+
+	body.aegis-shell .aegis-ui-body.has-panel {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 16px;
+	}
+}
+
+@media (max-width: 782px) {
+	body.aegis-shell #wpcontent {
+		flex-direction: column;
+		min-height: 0;
+		padding-top: 0;
+	}
+
+	.aegis-app-rail {
+		flex-basis: auto;
+		flex-direction: row;
+		padding: 8px 12px;
+		border-bottom: 1px solid var(--aegis-app-line);
+		border-inline-end: 0;
+	}
+
+	.aegis-app-logo {
+		margin: 0 8px 0 0;
+	}
+
+	.aegis-app-nav,
+	body.aegis-shell.is-nav-closed .aegis-app-nav {
+		flex-basis: auto;
+		border-bottom: 1px solid var(--aegis-app-line);
+		border-inline-end: 0;
+	}
+
+	.aegis-app-navhead button {
+		display: none;
+	}
+
+	body.aegis-shell #wpbody-content {
+		padding: 16px;
+	}
+}

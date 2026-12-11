@@ -101,3 +101,62 @@ body.aegis-plugin-admin,
 	border-radius: var(--aegis-radius-md);
 	font-size: 13px;
 }
+
+/*
+ * Workspace shell (admin-app.css), for screens that opted in. Only body.aegis-shell
+ * gets these; the tokens above stay as they are for every other screen.
+ */
+/* .aegis-admin-page sets the tokens again, so it is listed too. */
+body.aegis-shell,
+body.aegis-shell .aegis-admin-page {
+	--aegis-app-bg: #fff;
+	--aegis-app-bg-2: #fafafa;
+	--aegis-app-line: #e4e4e7;
+	--aegis-app-muted: #6b6b73;
+	--aegis-app-hover: #f4f4f5;
+	--aegis-app-track: #d4d4d8;
+	--aegis-text: #18181b;
+	--aegis-text-secondary: var(--aegis-app-muted);
+	--aegis-text-muted: var(--aegis-app-muted);
+	--aegis-ui-text-secondary: var(--aegis-app-muted);
+	--aegis-accent: var(--aegis-text);
+	--aegis-accent-hover: var(--aegis-text);
+	--aegis-accent-ring: var(--aegis-text);
+	--aegis-accent-soft: var(--aegis-app-hover);
+	--aegis-accent-dim-10: var(--aegis-app-hover);
+	--aegis-accent-dim-20: var(--aegis-app-hover);
+	--aegis-on-accent: var(--aegis-app-bg);
+	--aegis-border: var(--aegis-app-line);
+	--aegis-border-subtle: var(--aegis-app-line);
+	--aegis-surface: var(--aegis-app-bg);
+	--aegis-surface-muted: var(--aegis-app-bg-2);
+	--aegis-page: var(--aegis-app-bg);
+	--aegis-ui-radius-control: 8px;
+	--aegis-ui-radius-card: 10px;
+	--aegis-ui-shadow-card: none;
+	--wp-admin-theme-color: var(--aegis-text);
+}
+
+body.aegis-shell.is-dark,
+body.aegis-shell.is-dark .aegis-admin-page {
+	--aegis-app-bg: #161617;
+	--aegis-app-bg-2: #1f1f21;
+	--aegis-app-line: #303033;
+	--aegis-app-muted: #a1a1aa;
+	--aegis-app-hover: #2a2a2d;
+	--aegis-app-track: #3f3f46;
+	--aegis-text: #f4f4f5;
+	--aegis-success-bg: #12351f;
+	--aegis-success-text: #8fdca8;
+	--aegis-success-border: #1f5c36;
+	--aegis-error-bg: #3b1515;
+	--aegis-error-text: #f8a5a5;
+	--aegis-error-border: #6b2626;
+	--aegis-warning-bg: #3a2d08;
+	--aegis-warning-text: #f2cf6b;
+	--aegis-warning-border: #6b5412;
+	--aegis-info-bg: #0f2a45;
+	--aegis-info-text: #9cc9f5;
+	--aegis-info-border: #1c4a78;
+	color-scheme: dark;
+}

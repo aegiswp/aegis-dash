@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **New admin layout** on every Aegis Dash screen: an icon rail, a section list, breadcrumbs with the page's links, a title and note, and a light or dark appearance, matching Aegis Ads and Aegis Press. It replaces the dark top bar.
+- **For add-ons:** a screen joins the layout through the new `aegis_admin_shell_screens` filter. Add-ons that do not use it keep the top bar and look as before; the `aegis-admin-ui` kit is unchanged.
+
 ## [1.1.0] - 2026-11-20
 
 ### Changed

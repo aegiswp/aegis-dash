@@ -136,6 +136,60 @@ Use an existing component before writing new CSS. If a new one is needed by more
 
 ---
 
+## Workspace shell
+
+The newer layout: an icon rail, a section list, breadcrumbs, a page title and a note, with light and dark. It replaces the dark top bar, and it is opt-in so that add-ons written for the top bar do not change when Aegis Dash updates.
+
+| Part | Where |
+|------|-------|
+| Markup and screen registry | `src/Admin/Shell.php` |
+| Styles | `assets/admin/src/css/admin-app.css` (handle `aegis-admin-app`, depends on `aegis-admin-ui`) |
+| Appearance and section list | `assets/admin/src/js/admin-app.js` |
+| Tokens | `admin-shell.css`, under `body.aegis-shell` |
+
+### Opting a screen in
+
+```php
+add_filter( 'aegis_admin_shell_screens', array( $this, 'shell_screens' ) );
+
+public function shell_screens( array $screens ): array {
+	$screens['aegis-example'] = array( 'area' => 'plugins' );
+	return $screens;
+}
+```
+
+| Key | Values |
+|-----|--------|
+| `area` | `home`, `build`, `settings` or `plugins` (default). The rail icon the page sits under. |
+| `label` | Name in the section list, for a page without a menu item. |
+| `icon` | A 24 by 24 outline path. |
+| `frame` | `dash` (default): Aegis Dash draws the shell. `own`: the plugin draws its own rail and header, and Dash only leaves out the top bar and adds `aegis-no-topbar` to `<body>`. |
+
+Nothing else is needed. The title, note and links come from the same `aegis_admin_*` filters as the top bar. Older versions of Aegis Dash ignore the filter, so an updated add-on keeps the top bar there.
+
+Settings rows (`.aegis-ui-fields > .aegis-ui-setting`) have no card around them: the label and description sit on the left, the control beside them, with a 2px dotted rule between rows.
+
+### Compatibility rules
+
+- Every rule in `admin-app.css` hangs on `body.aegis-shell`. Do not change what `admin-ui.css` or the top-bar tokens render.
+- The `aegis-admin-ui` handle, the `aegis-ui-*` classes and the `--aegis-*` variables stay. Inside the shell the variables take the new values, so kit components follow without markup changes.
+- Appearance is shared by every Aegis screen, in `localStorage`: `aegisAdminTheme` (`dark` or `light`) and `aegisAdminNavClosed` (`1` or empty).
+
+### Shell tokens
+
+| Token | Light | Dark | Use |
+|-------|-------|------|-----|
+| `--aegis-app-bg` | `#fff` | `#161617` | Page |
+| `--aegis-app-bg-2` | `#fafafa` | `#1f1f21` | Rail, section list, notes, stat tiles |
+| `--aegis-app-line` | `#e4e4e7` | `#303033` | Borders |
+| `--aegis-app-muted` | `#6b6b73` | `#a1a1aa` | Secondary text |
+| `--aegis-app-hover` | `#f4f4f5` | `#2a2a2d` | Hover and current item |
+| `--aegis-app-track` | `#d4d4d8` | `#3f3f46` | Switch track |
+
+`--aegis-text` is `#18181b` (dark `#f4f4f5`), and the accent is the text colour, not the WordPress admin colour. Spacing: rail 62px, section list 230px, page padding 20px 40px 60px (24px sides below 1200px, 16px below 782px). Radius: 8px controls, 10px cards.
+
+---
+
 ## Conventions
 
 - **No raw colour values in admin CSS.** Use an `--aegis-*` token. A hex value is allowed only as the last fallback inside `var()`, or in the token definitions in `admin-shell.css`.

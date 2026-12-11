@@ -80,6 +80,7 @@ class Menu {
 		add_filter( 'parent_file', array( $this, 'fix_admin_parent_file' ) );
 		add_filter( 'submenu_file', array( $this, 'fix_admin_submenu_file' ) );
 		add_filter( 'admin_body_class', array( $this, 'admin_body_class' ) );
+		( new Shell( $this->renderer ) )->init();
 		add_filter( 'aegis_admin_tabs', array( AdminTabs::class, 'sort' ), 999 );
 		add_action( 'wp_ajax_aegis_dismiss_getting_started', array( $this, 'ajax_dismiss_getting_started' ) );
 	}
@@ -118,7 +119,8 @@ class Menu {
 	 * Output the full-bleed Aegis header on plugin admin screens.
 	 */
 	public function render_top_bar(): void {
-		if ( ! $this->is_aegis_admin_screen() ) {
+		// Screens on the new header print their own (Shell, or the plugin itself).
+		if ( ! $this->is_aegis_admin_screen() || null !== Shell::current() ) {
 			return;
 		}
 
@@ -348,6 +350,25 @@ class Menu {
 			file_exists( $js ) ? (string) filemtime( $js ) : \Aegis\Plugin\VERSION,
 			true
 		);
+
+		// The workspace shell sits on top of the kit and loads only on screens that opted in.
+		$app_css = $plugin_dir . 'assets/admin/src/css/admin-app.css';
+		$app_js  = $plugin_dir . 'assets/admin/src/js/admin-app.js';
+
+		wp_register_style(
+			Shell::HANDLE,
+			plugins_url( 'assets/admin/src/css/admin-app.css', \Aegis\Plugin\FILE ),
+			array( UI::STYLE_HANDLE ),
+			file_exists( $app_css ) ? (string) filemtime( $app_css ) : \Aegis\Plugin\VERSION
+		);
+
+		wp_register_script(
+			Shell::HANDLE,
+			plugins_url( 'assets/admin/src/js/admin-app.js', \Aegis\Plugin\FILE ),
+			array(),
+			file_exists( $app_js ) ? (string) filemtime( $app_js ) : \Aegis\Plugin\VERSION,
+			true
+		);
 	}
 
 	/**
@@ -362,6 +383,11 @@ class Menu {
 
 		wp_enqueue_style( UI::STYLE_HANDLE );
 		wp_enqueue_script( UI::SCRIPT_HANDLE );
+
+		if ( Shell::is_shell() ) {
+			wp_enqueue_style( Shell::HANDLE );
+			wp_enqueue_script( Shell::HANDLE );
+		}
 
 		$plugin_dir = \Aegis\Plugin\DIR;
 		$plugin_url = plugins_url( '', \Aegis\Plugin\FILE );

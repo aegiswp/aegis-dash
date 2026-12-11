@@ -169,6 +169,22 @@ class Renderer {
 	}
 
 	/**
+	 * What a screen's header shows: the same text and links as the top bar.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param string $page Admin page slug.
+	 * @return array{label: string, description: string, docs_url: string, settings_url: string, get_pro_url: string}
+	 */
+	public function header_data( string $page ): array {
+		return $this->current_admin_chrome( $page ) + array(
+			'docs_url'     => $this->docs_url_for_page( $page ),
+			'settings_url' => $this->settings_url_for_page( $page ),
+			'get_pro_url'  => $this->is_aegis_pro_active() ? '' : admin_url( 'admin.php?page=aegis-license' ),
+		);
+	}
+
+	/**
 	 * Current TopBar label and SubBar description for an Aegis admin screen.
 	 *
 	 * @param string $page Page.
