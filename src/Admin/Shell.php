@@ -35,6 +35,9 @@ final class Shell {
 	 * Outline icons, as 24px paths.
 	 */
 	private const ICONS = array(
+		'donate'   => 'M12 20s-8-4.7-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6.3-8 11-8 11z',
+		'support'  => 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9',
+		'docs'     => 'M12 6C10 4.5 7 4.5 4 5v13c3-.5 6-.5 8 1 2-1.5 5-1.5 8-1V5c-3-.5-6-.5-8 1zM12 6v13',
 		'home'     => 'M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z',
 		'build'    => 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
 		'settings' => 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',
@@ -206,7 +209,7 @@ final class Shell {
 				<strong><?php esc_html_e( 'Aegis', 'aegis-dash' ); ?></strong>
 				<span><?php echo esc_html( \Aegis\Plugin\VERSION ); ?></span>
 			</a>
-			<?php if ( '' === $data['get_pro_url'] ) : ?>
+			<?php if ( $data['is_pro'] ) : ?>
 				<span class="aegis-app-badge"><?php esc_html_e( 'Pro', 'aegis-dash' ); ?></span>
 			<?php endif; ?>
 			<ol class="aegis-app-crumbs">
@@ -218,9 +221,15 @@ final class Shell {
 					<a href="<?php echo esc_url( $data['get_pro_url'] ); ?>"><?php esc_html_e( 'Get Pro', 'aegis-dash' ); ?></a>
 				<?php endif; ?>
 				<?php if ( $data['settings_url'] !== '' ) : ?>
-					<a href="<?php echo esc_url( $data['settings_url'] ); ?>"><?php esc_html_e( 'Settings', 'aegis-dash' ); ?></a>
+					<a href="<?php echo esc_url( $data['settings_url'] ); ?>"><?php self::icon( 'settings' ); ?><?php esc_html_e( 'Settings', 'aegis-dash' ); ?></a>
 				<?php endif; ?>
-				<a href="<?php echo esc_url( $data['docs_url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Documentation', 'aegis-dash' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'aegis-dash' ); ?></span></a>
+				<?php
+				if ( $data['donate_url'] !== '' ) {
+					self::external_link( $data['donate_url'], 'donate', __( 'Donate', 'aegis-dash' ) );
+				}
+				self::external_link( $data['support_url'], 'support', __( 'Support', 'aegis-dash' ) );
+				self::external_link( $data['docs_url'], 'docs', __( 'Docs', 'aegis-dash' ) );
+				?>
 			</div>
 		</div>
 		<?php
@@ -356,6 +365,19 @@ final class Shell {
 	 */
 	private static function url( string $slug ): string {
 		return admin_url( 'admin.php?page=' . rawurlencode( $slug ) );
+	}
+
+	/**
+	 * A link in the bar that leaves the site.
+	 *
+	 * @param string $url   Address.
+	 * @param string $icon  Icon name.
+	 * @param string $label Visible text.
+	 */
+	private static function external_link( string $url, string $icon, string $label ): void {
+		?>
+		<a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer"><?php self::icon( $icon ); ?><?php echo esc_html( $label ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'aegis-dash' ); ?></span></a>
+		<?php
 	}
 
 	/**

@@ -20,6 +20,13 @@ use Aegis\Plugin\Settings\Repository as SettingsRepository;
  */
 class Renderer {
 
+	private const DOCS_BASE = 'https://www.atmostfear-entertainment.com/docs/';
+
+	/**
+	 * Add-on screens with no published handbook. Remove a slug when its docs go live.
+	 */
+	private const UNPUBLISHED_DOCS = array( 'aegis-audio', 'aegis-docs', 'aegis-forms', 'aegis-press', 'aegis-video' );
+
 	/**
 	 * Aegis brand mark as a data URI for wp-admin menu registration.
 	 */
@@ -174,13 +181,19 @@ class Renderer {
 	 * @since 1.2.0
 	 *
 	 * @param string $page Admin page slug.
-	 * @return array{label: string, description: string, docs_url: string, settings_url: string, get_pro_url: string}
+	 * @return array{label: string, description: string, docs_url: string, settings_url: string, get_pro_url: string, is_pro: bool, support_url: string, donate_url: string}
 	 */
 	public function header_data( string $page ): array {
+		$licensed = $this->is_aegis_pro_active();
+
 		return $this->current_admin_chrome( $page ) + array(
-			'docs_url'     => $this->docs_url_for_page( $page ),
+			// Add-ons whose handbook is not published yet open the plugin docs instead of a missing page.
+			'docs_url'     => in_array( $page, self::UNPUBLISHED_DOCS, true ) ? self::DOCS_BASE . 'aegis/plugins/' : $this->docs_url_for_page( $page ),
 			'settings_url' => $this->settings_url_for_page( $page ),
-			'get_pro_url'  => $this->is_aegis_pro_active() ? '' : admin_url( 'admin.php?page=aegis-license' ),
+			'get_pro_url'  => $licensed ? '' : admin_url( 'admin.php?page=aegis-license' ),
+			'is_pro'       => $licensed,
+			'support_url'  => $licensed ? 'https://www.atmostfear-entertainment.com/account/support-tickets/' : 'https://www.facebook.com/groups/aegiswp',
+			'donate_url'   => $licensed ? '' : 'https://paypal.me/aedonation',
 		);
 	}
 
@@ -304,37 +317,29 @@ class Renderer {
 		 * @param string $url  Documentation URL.
 		 * @param string $page Admin page slug.
 		 */
-		$base = 'https://www.atmostfear-entertainment.com/docs/';
+		$base = self::DOCS_BASE . 'aegis/plugins/';
 
-		// Aegis Dash screens open the matching Aegis Dash doc.
-		$dash_docs = array(
-			'aegis-dashboard'          => 'dashboard-overview',
-			'aegis-blocks'             => 'block-variations',
-			'aegis-modals'             => 'modals',
-			'aegis-hook-patterns'      => 'hook-patterns',
-			'aegis-snippets'           => 'code-snippets',
-			'aegis-visibility-presets' => 'visibility-presets',
-			'aegis-settings'           => 'conditional-logic',
-			'aegis-integrations'       => 'integrations-dashboard',
-			'aegis-connectors'         => 'connectors',
-			'aegis-performance'        => 'performance',
-			'aegis-general-settings'   => 'general-settings',
+		// Each screen opens its own page on the live site.
+		$pages = array(
+			'aegis-dashboard'          => 'dash/dashboard-overview',
+			'aegis-blocks'             => 'dash/block-variations',
+			'aegis-modals'             => 'dash/modals',
+			'aegis-hook-patterns'      => 'dash/hook-patterns',
+			'aegis-snippets'           => 'dash/code-snippets',
+			'aegis-visibility-presets' => 'dash/visibility-presets',
+			'aegis-settings'           => 'dash/conditional-logic',
+			'aegis-integrations'       => 'dash/integrations-dashboard',
+			'aegis-connectors'         => 'dash/connectors',
+			'aegis-performance'        => 'dash/performance',
+			'aegis-general-settings'   => 'dash/general-settings',
+			'aegis-ads'                => 'ads',
+			'aegis-docs'               => 'docs',
+			'aegis-license'            => 'pro/license',
+			'aegis-global-styles'      => 'pro/block-utilities',
+			'aegis-video-analytics'    => 'pro/analytics-pro',
 		);
 
-		// Add-on screens open their own Doc Set.
-		$addon_sets = array(
-			'aegis-ads'     => 'aegis/plugin/ads/',
-			'aegis-docs'    => 'aegis/plugin/docs/',
-			'aegis-license' => 'aegis/plugin/pro/',
-		);
-
-		if ( isset( $dash_docs[ $page ] ) ) {
-			$url = $base . 'aegis/plugin/aegis-dash/' . $dash_docs[ $page ] . '/';
-		} elseif ( isset( $addon_sets[ $page ] ) ) {
-			$url = $base . $addon_sets[ $page ];
-		} else {
-			$url = $base . 'aegis/plugin/aegis-dash/';
-		}
+		$url = $base . ( $pages[ $page ] ?? 'dash' ) . '/';
 
 		return (string) apply_filters( 'aegis_admin_docs_url', $url, $page );
 	}

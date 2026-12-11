@@ -309,6 +309,9 @@ body.aegis-shell #wpcontent :is(a, button):focus-visible {
 }
 
 body.aegis-no-topbar .aegis-app-links a {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
 	color: var(--aegis-chrome-muted);
 	text-decoration: none;
 }
