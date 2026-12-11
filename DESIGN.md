@@ -200,3 +200,7 @@ Settings rows (`.aegis-ui-fields > .aegis-ui-setting`) have no card around them:
 - **Block editor controls** use WordPress components and their variables, not these tokens.
 - **Front-end block output** follows the theme's design system, including blocks that ship in a plugin.
 - **Text contrast** is at least 4.5:1 against the surface it sits on.
+
+## Charts
+
+Use `window.aegisChart.render()` for any figure over time and `window.aegisChart.period()` to choose the dates (`assets/admin/src/js/admin-chart.js`, styles in `admin-chart.css`). Both load with `aegis-admin-ui`. Labelled bars: `aegis-ui-progress aegis-ui-progress--labeled` with `data-label` on the fill.

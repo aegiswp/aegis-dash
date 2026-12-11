@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Charts:** a shared area chart with hover figures, Day/Week/Month grouping, a figures table and a period picker (recent days, month, year or two dates), plus labelled progress bars. Add-ons call `window.aegisChart`.
 ### Changed
 
 - **New admin layout** on every Aegis Dash screen: a bar across the top with the version, breadcrumbs and links, an icon rail, a section list, a title and note, and a light or dark appearance, matching Aegis Ads and Aegis Press. It replaces the dark top bar.

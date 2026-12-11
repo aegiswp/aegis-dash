@@ -336,17 +336,30 @@ class Menu {
 
 		// Tokens come from aegis-admin-shell, registered in enqueue_assets(); WordPress
 		// resolves the dependency when styles print.
+		// Charts load with the kit, so any screen using it can call window.aegisChart.
+		foreach ( array( 'css', 'js' ) as $type ) {
+			$chart   = 'assets/admin/src/' . $type . '/admin-chart.' . $type;
+			$version = file_exists( $plugin_dir . $chart ) ? (string) filemtime( $plugin_dir . $chart ) : \Aegis\Plugin\VERSION;
+			$url     = plugins_url( $chart, \Aegis\Plugin\FILE );
+
+			if ( 'css' === $type ) {
+				wp_register_style( 'aegis-admin-chart', $url, array( 'aegis-admin-shell' ), $version );
+			} else {
+				wp_register_script( 'aegis-admin-chart', $url, array(), $version, true );
+			}
+		}
+
 		wp_register_style(
 			UI::STYLE_HANDLE,
 			plugins_url( 'assets/admin/src/css/admin-ui.css', \Aegis\Plugin\FILE ),
-			array( 'aegis-admin-shell', 'dashicons' ),
+			array( 'aegis-admin-shell', 'dashicons', 'aegis-admin-chart' ),
 			file_exists( $css ) ? (string) filemtime( $css ) : \Aegis\Plugin\VERSION
 		);
 
 		wp_register_script(
 			UI::SCRIPT_HANDLE,
 			plugins_url( 'assets/admin/src/js/admin-ui.js', \Aegis\Plugin\FILE ),
-			array(),
+			array( 'aegis-admin-chart' ),
 			file_exists( $js ) ? (string) filemtime( $js ) : \Aegis\Plugin\VERSION,
 			true
 		);
