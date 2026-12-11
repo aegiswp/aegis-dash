@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **New admin layout** on every Aegis Dash screen: an icon rail, a section list, breadcrumbs with the page's links, a title and note, and a light or dark appearance, matching Aegis Ads and Aegis Press. It replaces the dark top bar.
+- **New admin layout** on every Aegis Dash screen: a bar across the top with the version, breadcrumbs and links, an icon rail, a section list, a title and note, and a light or dark appearance, matching Aegis Ads and Aegis Press. It replaces the dark top bar.
 - **For add-ons:** a screen joins the layout through the new `aegis_admin_shell_screens` filter. Add-ons that do not use it keep the top bar and look as before; the `aegis-admin-ui` kit is unchanged.
 
 ## [1.1.0] - 2026-11-20

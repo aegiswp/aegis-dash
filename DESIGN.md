@@ -138,7 +138,7 @@ Use an existing component before writing new CSS. If a new one is needed by more
 
 ## Workspace shell
 
-The newer layout: an icon rail, a section list, breadcrumbs, a page title and a note, with light and dark. It replaces the dark top bar, and it is opt-in so that add-ons written for the top bar do not change when Aegis Dash updates.
+The newer layout: a bar across the top (mark, version, Pro badge, breadcrumbs, links), an icon rail, a section list, a page title and a note, with light and dark. It replaces the dark top bar, and it is opt-in so that add-ons written for the top bar do not change when Aegis Dash updates.
 
 | Part | Where |
 |------|-------|
@@ -163,7 +163,7 @@ public function shell_screens( array $screens ): array {
 | `area` | `home`, `build`, `settings` or `plugins` (default). The rail icon the page sits under. |
 | `label` | Name in the section list, for a page without a menu item. |
 | `icon` | A 24 by 24 outline path. |
-| `frame` | `dash` (default): Aegis Dash draws the shell. `own`: the plugin draws its own rail and header, and Dash only leaves out the top bar and adds `aegis-no-topbar` to `<body>`. |
+| `frame` | `dash` (default): Aegis Dash draws the shell. `own`: the plugin draws its own rail and breadcrumbs, and Dash adds only the new top bar and `aegis-no-topbar` on `<body>`. |
 
 Nothing else is needed. The title, note and links come from the same `aegis_admin_*` filters as the top bar. Older versions of Aegis Dash ignore the filter, so an updated add-on keeps the top bar there.
 
@@ -171,7 +171,7 @@ Settings rows (`.aegis-ui-fields > .aegis-ui-setting`) have no card around them:
 
 ### Compatibility rules
 
-- Every rule in `admin-app.css` hangs on `body.aegis-shell`. Do not change what `admin-ui.css` or the top-bar tokens render.
+- Every rule in `admin-app.css` hangs on `body.aegis-shell` or `body.aegis-no-topbar`. Do not change what `admin-ui.css` or the top-bar tokens render.
 - The `aegis-admin-ui` handle, the `aegis-ui-*` classes and the `--aegis-*` variables stay. Inside the shell the variables take the new values, so kit components follow without markup changes.
 - Appearance is shared by every Aegis screen, in `localStorage`: `aegisAdminTheme` (`dark` or `light`) and `aegisAdminNavClosed` (`1` or empty).
 

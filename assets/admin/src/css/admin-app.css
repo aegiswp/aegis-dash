@@ -1,9 +1,9 @@
 /**
  * Aegis workspace shell — icon rail, section list, breadcrumbs, light and dark.
  *
- * Every rule hangs on body.aegis-shell, which only screens listed in
- * `aegis_admin_shell_screens` get. Nothing here reaches a screen that still uses
- * the top bar. Tokens (--aegis-app-* and the overrides of --aegis-*) are set in
+ * Every rule hangs on body.aegis-shell or body.aegis-no-topbar, which only screens
+ * listed in `aegis_admin_shell_screens` get. Nothing here reaches a screen that
+ * still uses the old top bar. Tokens (--aegis-app-* and the overrides of --aegis-*) are set in
  * admin-shell.css under the same class.
  *
  * @package Aegis
@@ -15,8 +15,10 @@ body.aegis-shell {
 }
 
 body.aegis-shell #wpcontent {
-	display: flex;
-	align-items: stretch;
+	display: grid;
+	grid-template-columns: auto auto minmax(0, 1fr);
+	grid-template-rows: auto 1fr;
+	align-content: stretch;
 	min-height: calc(100vh - 32px);
 	padding-left: 0;
 	background: var(--aegis-app-bg);
@@ -24,8 +26,84 @@ body.aegis-shell #wpcontent {
 }
 
 body.aegis-shell #wpbody {
-	flex: 1;
+	grid-column: 3;
+	grid-row: 2;
 	min-width: 0;
+}
+
+/* The bar across the top. Its colours are its own, so it works beside any screen. */
+
+body.aegis-no-topbar {
+	--aegis-bar-bg: #fff;
+	--aegis-bar-line: #e4e4e7;
+	--aegis-bar-text: #18181b;
+	--aegis-bar-muted: #6b6b73;
+	--aegis-bar-hover: #f4f4f5;
+}
+
+body.aegis-shell.is-dark,
+body.aegis-no-topbar:has(.aegis-press.is-dark, .aad-shell.is-dark) {
+	--aegis-bar-bg: #1f1f21;
+	--aegis-bar-line: #303033;
+	--aegis-bar-text: #f4f4f5;
+	--aegis-bar-muted: #a1a1aa;
+	--aegis-bar-hover: #2a2a2d;
+}
+
+.aegis-app-bar {
+	box-sizing: border-box;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px;
+	min-height: 48px;
+	padding: 6px 20px;
+	border-bottom: 1px solid var(--aegis-bar-line);
+	background: var(--aegis-bar-bg);
+	color: var(--aegis-bar-muted);
+	font-weight: 500;
+}
+
+body.aegis-shell .aegis-app-bar {
+	grid-column: 1 / -1;
+	grid-row: 1;
+}
+
+/* A plugin's own frame sits in the padded content column. */
+body.aegis-no-topbar:not(.aegis-shell) .aegis-app-bar {
+	margin-inline-start: -20px;
+}
+
+body.aegis-no-topbar:not(.aegis-shell) .aegis-press {
+	min-height: calc(100vh - 80px);
+}
+
+/* The bar carries the mark and the breadcrumbs, so the frame below does not repeat them. */
+body.aegis-no-topbar :is(.aad-logo, .aegis-press__logo, .aad-crumbs, .aegis-press__crumbs) {
+	display: none;
+}
+
+body.aegis-no-topbar .aegis-app-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--aegis-bar-text);
+	text-decoration: none;
+}
+
+.aegis-app-brand span {
+	color: var(--aegis-bar-muted);
+	font-size: 12px;
+}
+
+.aegis-app-badge {
+	padding: 1px 8px;
+	border: 1px solid var(--aegis-bar-line);
+	border-radius: 99px;
+	color: var(--aegis-bar-text);
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
 }
 
 body.aegis-shell #wpbody-content {
@@ -53,16 +131,13 @@ body.aegis-shell #adminmenu > li.current > a.current::after {
 
 .aegis-app-rail {
 	display: flex;
-	flex: 0 0 62px;
+	grid-column: 1;
+	grid-row: 2;
+	width: 62px;
 	flex-direction: column;
 	align-items: center;
 	gap: 8px;
 	padding: 16px 0;
-}
-
-.aegis-app-logo {
-	margin-bottom: 14px;
-	color: var(--aegis-text);
 }
 
 .aegis-app-icon {
@@ -107,7 +182,9 @@ body.aegis-shell.is-dark .aegis-app-sun {
 }
 
 .aegis-app-nav {
-	flex: 0 0 230px;
+	grid-column: 2;
+	grid-row: 2;
+	width: 230px;
 	padding: 16px 12px;
 }
 
@@ -134,7 +211,7 @@ body.aegis-shell.is-dark .aegis-app-sun {
 }
 
 body.aegis-shell.is-nav-closed .aegis-app-nav {
-	flex-basis: 61px;
+	width: 61px;
 }
 
 body.aegis-shell.is-nav-closed .aegis-app-navhead {
@@ -161,17 +238,7 @@ body.aegis-shell #wpcontent :is(a, button):focus-visible {
 	box-shadow: none;
 }
 
-/* Header: breadcrumbs and links, title, note. */
-
-.aegis-app-topline {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	align-items: center;
-	gap: 10px;
-	color: var(--aegis-app-muted);
-	font-weight: 500;
-}
+/* Breadcrumbs and links in the bar; title and note above the page. */
 
 .aegis-app-crumbs {
 	display: flex;
@@ -196,8 +263,8 @@ body.aegis-shell #wpcontent :is(a, button):focus-visible {
 .aegis-app-crumbs li[aria-current="page"] {
 	padding: 3px 9px;
 	border-radius: 6px;
-	background: var(--aegis-app-hover);
-	color: var(--aegis-text);
+	background: var(--aegis-bar-hover);
+	color: var(--aegis-bar-text);
 }
 
 .aegis-app-crumbs li[aria-current="page"]::before {
@@ -207,19 +274,20 @@ body.aegis-shell #wpcontent :is(a, button):focus-visible {
 .aegis-app-links {
 	display: flex;
 	gap: 16px;
+	margin-inline-start: auto;
 }
 
-body.aegis-shell .aegis-app-links a {
-	color: var(--aegis-app-muted);
+body.aegis-no-topbar .aegis-app-links a {
+	color: var(--aegis-bar-muted);
 	text-decoration: none;
 }
 
-body.aegis-shell .aegis-app-links a:hover {
-	color: var(--aegis-text);
+body.aegis-no-topbar .aegis-app-links a:hover {
+	color: var(--aegis-bar-text);
 }
 
 .aegis-app-title {
-	margin: 26px 0 18px;
+	margin: 6px 0 18px;
 	font-size: 22px;
 	font-weight: 700;
 	line-height: 1.3;
@@ -405,26 +473,22 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
 
 @media (max-width: 782px) {
 	body.aegis-shell #wpcontent {
-		flex-direction: column;
+		display: block;
 		min-height: 0;
 		padding-top: 0;
 	}
 
 	.aegis-app-rail {
-		flex-basis: auto;
+		width: auto;
 		flex-direction: row;
 		padding: 8px 12px;
 		border-bottom: 1px solid var(--aegis-app-line);
 		border-inline-end: 0;
 	}
 
-	.aegis-app-logo {
-		margin: 0 8px 0 0;
-	}
-
 	.aegis-app-nav,
 	body.aegis-shell.is-nav-closed .aegis-app-nav {
-		flex-basis: auto;
+		width: auto;
 		border-bottom: 1px solid var(--aegis-app-line);
 		border-inline-end: 0;
 	}
@@ -435,5 +499,9 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
 
 	body.aegis-shell #wpbody-content {
 		padding: 16px;
+	}
+
+	body.aegis-no-topbar:not(.aegis-shell) .aegis-app-bar {
+		margin-inline-start: -10px;
 	}
 }

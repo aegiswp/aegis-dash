@@ -73,11 +73,6 @@ final class Shell {
 	);
 
 	/**
-	 * The Aegis mark.
-	 */
-	private const MARK = 'M10.06 7.75 L12.02 3.87 L13.95 7.72 L16.65 9.29 L12.03 0 L7.34 9.3 L10.06 7.75 Z M18.37 12.72 L18.2 12.36 L15.5 10.79 L17.02 13.68 L20.05 18.61 L12.02 15.17 L3.98 18.62 L6.96 13.68 L8.39 10.81 L5.67 12.39 L5.5 12.71 L0 22.87 L12.01 16.87 L24 22.94 L18.37 12.72 Z';
-
-	/**
 	 * Renderer, for the header's text and links.
 	 *
 	 * @var Renderer
@@ -97,6 +92,7 @@ final class Shell {
 	 * Hooks.
 	 */
 	public function init(): void {
+		add_action( 'in_admin_header', array( $this, 'render_bar' ), 15 );
 		add_action( 'in_admin_header', array( $this, 'render_nav' ), 20 );
 		add_action( 'all_admin_notices', array( $this, 'render_head' ), PHP_INT_MIN );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
@@ -193,6 +189,44 @@ final class Shell {
 	}
 
 	/**
+	 * The bar across the top, on every screen on the new header.
+	 */
+	public function render_bar(): void {
+		$screen = self::current();
+
+		if ( null === $screen ) {
+			return;
+		}
+
+		$data = $this->renderer->header_data( self::page() );
+		?>
+		<div class="aegis-app-bar">
+			<a class="aegis-app-brand" href="<?php echo esc_url( self::url( 'aegis-dashboard' ) ); ?>">
+				<?php Renderer::render_brand_icon( 20 ); ?>
+				<strong><?php esc_html_e( 'Aegis', 'aegis-dash' ); ?></strong>
+				<span><?php echo esc_html( \Aegis\Plugin\VERSION ); ?></span>
+			</a>
+			<?php if ( '' === $data['get_pro_url'] ) : ?>
+				<span class="aegis-app-badge"><?php esc_html_e( 'Pro', 'aegis-dash' ); ?></span>
+			<?php endif; ?>
+			<ol class="aegis-app-crumbs">
+				<li><?php esc_html_e( 'Aegis', 'aegis-dash' ); ?></li>
+				<li aria-current="page"><?php echo esc_html( $data['label'] ); ?></li>
+			</ol>
+			<div class="aegis-app-links">
+				<?php if ( $data['get_pro_url'] !== '' ) : ?>
+					<a href="<?php echo esc_url( $data['get_pro_url'] ); ?>"><?php esc_html_e( 'Get Pro', 'aegis-dash' ); ?></a>
+				<?php endif; ?>
+				<?php if ( $data['settings_url'] !== '' ) : ?>
+					<a href="<?php echo esc_url( $data['settings_url'] ); ?>"><?php esc_html_e( 'Settings', 'aegis-dash' ); ?></a>
+				<?php endif; ?>
+				<a href="<?php echo esc_url( $data['docs_url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Documentation', 'aegis-dash' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'aegis-dash' ); ?></span></a>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
 	 * Icon rail and section list, printed beside the page body.
 	 */
 	public function render_nav(): void {
@@ -234,7 +268,6 @@ final class Shell {
 		wp_print_inline_script_tag( 'try{var s=localStorage,c=document.body.classList;c.toggle("is-dark","dark"===s.getItem("aegisAdminTheme"));c.toggle("is-nav-closed","1"===s.getItem("aegisAdminNavClosed"))}catch(e){}' );
 		?>
 		<div class="aegis-app-rail">
-			<span class="aegis-app-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="<?php echo esc_attr( self::MARK ); ?>"/></svg></span>
 			<?php foreach ( $areas as $key => $name ) : ?>
 				<?php
 				if ( empty( $items[ $key ] ) ) {
@@ -264,7 +297,7 @@ final class Shell {
 	}
 
 	/**
-	 * Breadcrumbs, title and note, printed above the notices and the page.
+	 * Title and note, printed above the notices and the page.
 	 */
 	public function render_head(): void {
 		if ( ! self::is_shell() ) {
@@ -275,21 +308,6 @@ final class Shell {
 		$data = $this->renderer->header_data( $page );
 		?>
 		<div class="aegis-app-head">
-			<div class="aegis-app-topline">
-				<ol class="aegis-app-crumbs">
-					<li><?php esc_html_e( 'Aegis', 'aegis-dash' ); ?></li>
-					<li aria-current="page"><?php echo esc_html( $data['label'] ); ?></li>
-				</ol>
-				<div class="aegis-app-links">
-					<?php if ( $data['get_pro_url'] !== '' ) : ?>
-						<a href="<?php echo esc_url( $data['get_pro_url'] ); ?>"><?php esc_html_e( 'Get Pro', 'aegis-dash' ); ?></a>
-					<?php endif; ?>
-					<?php if ( $data['settings_url'] !== '' ) : ?>
-						<a href="<?php echo esc_url( $data['settings_url'] ); ?>"><?php esc_html_e( 'Settings', 'aegis-dash' ); ?></a>
-					<?php endif; ?>
-					<a href="<?php echo esc_url( $data['docs_url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Documentation', 'aegis-dash' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'aegis-dash' ); ?></span></a>
-				</div>
-			</div>
 			<p class="aegis-app-title" role="heading" aria-level="1"><?php echo esc_html( $data['label'] ); ?></p>
 			<?php if ( $data['description'] !== '' ) : ?>
 				<div class="aegis-app-banner">

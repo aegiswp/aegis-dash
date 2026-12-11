@@ -384,7 +384,7 @@ class Menu {
 		wp_enqueue_style( UI::STYLE_HANDLE );
 		wp_enqueue_script( UI::SCRIPT_HANDLE );
 
-		if ( Shell::is_shell() ) {
+		if ( null !== Shell::current() ) {
 			wp_enqueue_style( Shell::HANDLE );
 			wp_enqueue_script( Shell::HANDLE );
 		}
