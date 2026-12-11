@@ -31,7 +31,7 @@ body.aegis-shell #wpbody {
 	min-width: 0;
 }
 
-/* The bar and the side navigation are dark in both appearances; the page follows the light or dark switch. */
+/* The bar and the icon rail are dark in both appearances; the section list and page follow the switch. */
 
 body.aegis-no-topbar {
 	--aegis-chrome-bg: #141415;
@@ -113,7 +113,7 @@ body.aegis-no-topbar .aegis-app-brand {
 body.aegis-shell #wpbody-content {
 	box-sizing: border-box;
 	float: none;
-	padding: 20px 40px 60px;
+	padding: 20px 40px 24px;
 }
 
 /* The footer would otherwise lie over the foot of the screen, and the menu's pointer would show against dark. */
@@ -134,10 +134,10 @@ body.aegis-shell #adminmenu > li.current > a.current::after {
 }
 
 /*
- * Dark side navigation, here and in the frames Aegis Ads and Aegis Press draw themselves.
- * The tokens are set again on the navigation itself, so everything inside it follows.
+ * Dark icon rail, here and in the frames Aegis Ads and Aegis Press draw themselves.
+ * The tokens are set again on the rail itself, so everything inside it follows.
  */
-body.aegis-no-topbar :is(.aegis-app-rail, .aegis-app-nav, .aad-rail, .aad-nav, .aegis-press__rail, .aegis-press__nav) {
+body.aegis-no-topbar :is(.aegis-app-rail, .aad-rail, .aegis-press__rail) {
 	--aegis-app-bg: var(--aegis-chrome-bg);
 	--aegis-app-bg-2: var(--aegis-chrome-bg);
 	--aegis-app-line: var(--aegis-chrome-line);
@@ -156,7 +156,7 @@ body.aegis-no-topbar :is(.aegis-app-rail, .aegis-app-nav, .aad-rail, .aad-nav, .
 	color: var(--aegis-chrome-text);
 }
 
-body.aegis-shell #wpcontent :is(.aegis-app-rail, .aegis-app-nav) :is(a, button):focus-visible {
+body.aegis-shell #wpcontent .aegis-app-rail :is(a, button):focus-visible {
 	outline-color: var(--aegis-chrome-text);
 }
 
@@ -289,6 +289,15 @@ body.aegis-shell #wpcontent :is(a, button):focus-visible {
 .aegis-app-crumbs li + li::before {
 	content: "\203A";
 	margin-inline-end: 10px;
+}
+
+body.aegis-no-topbar .aegis-app-crumbs a {
+	color: inherit;
+	text-decoration: none;
+}
+
+body.aegis-no-topbar .aegis-app-crumbs a:hover {
+	color: var(--aegis-chrome-text);
 }
 
 .aegis-app-crumbs li[aria-current="page"] {
@@ -502,6 +511,51 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
 	body.aegis-shell .aegis-ui-body.has-panel {
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: 16px;
+	}
+}
+
+/* The bar and both side columns stay in view while the page scrolls under the admin bar. */
+@media (min-width: 783px) {
+	/* The WordPress menu can be taller than the screen; the shell stretches to match it. */
+	body.aegis-shell #wpwrap {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	body.aegis-shell :is(#adminmenumain, #wpcontent) {
+		grid-area: 1 / 1;
+	}
+
+	body.aegis-shell #adminmenumain {
+		justify-self: start;
+	}
+
+	body.aegis-no-topbar .aegis-app-bar {
+		position: sticky;
+		top: 32px;
+		z-index: 100;
+	}
+
+	/* Lists and panels inside a page follow the scroll too; a clipping frame would stop them. */
+	body.aegis-shell .aegis-ui-frame {
+		overflow: visible;
+	}
+
+	body.aegis-shell .wrap :is(.aegis-ui-subnav, .aegis-ui-panel) {
+		position: sticky;
+		top: 105px;
+		align-self: start;
+		max-height: calc(100vh - 121px);
+		overflow-y: auto;
+	}
+
+	body.aegis-shell :is(.aegis-app-rail, .aegis-app-nav),
+	body.aegis-no-topbar :is(.aad-rail, .aad-nav, .aegis-press__rail, .aegis-press__nav) {
+		position: sticky;
+		top: 89px;
+		align-self: start;
+		height: calc(100vh - 89px);
+		overflow-y: auto;
 	}
 }
 

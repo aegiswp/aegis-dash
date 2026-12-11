@@ -32,6 +32,14 @@ final class Shell {
 	public const HANDLE = 'aegis-admin-app';
 
 	/**
+	 * Screens that belong to another one: they are left out of the menus and
+	 * listed under their parent in the breadcrumbs.
+	 */
+	public const PARENTS = array(
+		'aegis-global-styles' => 'aegis-blocks',
+	);
+
+	/**
 	 * Outline icons, as 24px paths.
 	 */
 	private const ICONS = array(
@@ -138,7 +146,16 @@ final class Shell {
 		 *
 		 * @param array<string, array<string, string>> $screens Entries keyed by page slug.
 		 */
-		return (array) apply_filters( 'aegis_admin_shell_screens', $screens );
+		$screens = (array) apply_filters( 'aegis_admin_shell_screens', $screens );
+
+		// A child screen sits in its parent's section, whatever area its plugin named.
+		foreach ( self::PARENTS as $child => $parent ) {
+			if ( isset( $screens[ $child ], $screens[ $parent ] ) ) {
+				$screens[ $child ]['area'] = $screens[ $parent ]['area'];
+			}
+		}
+
+		return $screens;
 	}
 
 	/**
@@ -201,21 +218,33 @@ final class Shell {
 			return;
 		}
 
-		$data = $this->renderer->header_data( self::page() );
+		$page   = self::page();
+		$data   = $this->renderer->header_data( $page );
+		$parent = self::PARENTS[ $page ] ?? '';
+		$areas  = $this->area_names();
+		$area   = (string) ( $screen['area'] ?? 'plugins' );
+		$labels = $this->menu_labels();
 		?>
 		<div class="aegis-app-bar">
 			<a class="aegis-app-brand" href="<?php echo esc_url( self::url( 'aegis-dashboard' ) ); ?>">
 				<?php Renderer::render_brand_icon( 20 ); ?>
-				<strong><?php esc_html_e( 'Aegis', 'aegis-dash' ); ?></strong>
-				<span><?php echo esc_html( \Aegis\Plugin\VERSION ); ?></span>
+				<span class="screen-reader-text"><?php esc_html_e( 'Aegis dashboard', 'aegis-dash' ); ?></span>
 			</a>
-			<?php if ( $data['is_pro'] ) : ?>
-				<span class="aegis-app-badge"><?php esc_html_e( 'Pro', 'aegis-dash' ); ?></span>
-			<?php endif; ?>
-			<ol class="aegis-app-crumbs">
-				<li><?php esc_html_e( 'Aegis', 'aegis-dash' ); ?></li>
-				<li aria-current="page"><?php echo esc_html( $data['label'] ); ?></li>
-			</ol>
+			<span class="aegis-app-badge"><?php echo esc_html( $data['is_pro'] ? __( 'Pro', 'aegis-dash' ) : __( 'Free', 'aegis-dash' ) ); ?></span>
+			<nav class="aegis-app-trail" aria-label="<?php esc_attr_e( 'Breadcrumbs', 'aegis-dash' ); ?>">
+				<ol class="aegis-app-crumbs">
+					<?php if ( 'aegis-dashboard' !== $page ) : ?>
+						<li><a href="<?php echo esc_url( self::url( 'aegis-dashboard' ) ); ?>"><?php esc_html_e( 'Dashboard', 'aegis-dash' ); ?></a></li>
+						<?php if ( isset( $areas[ $area ] ) && 'home' !== $area ) : ?>
+							<li><?php echo esc_html( $areas[ $area ] ); ?></li>
+						<?php endif; ?>
+						<?php if ( '' !== $parent && isset( $labels[ $parent ] ) ) : ?>
+							<li><a href="<?php echo esc_url( self::url( $parent ) ); ?>"><?php echo esc_html( $labels[ $parent ] ); ?></a></li>
+						<?php endif; ?>
+					<?php endif; ?>
+					<li aria-current="page"><?php echo esc_html( $data['label'] ); ?></li>
+				</ol>
+			</nav>
 			<div class="aegis-app-links">
 				<?php if ( $data['get_pro_url'] !== '' ) : ?>
 					<a href="<?php echo esc_url( $data['get_pro_url'] ); ?>"><?php esc_html_e( 'Get Pro', 'aegis-dash' ); ?></a>
@@ -246,19 +275,15 @@ final class Shell {
 		$page    = self::page();
 		$screens = self::screens();
 		$labels  = $this->menu_labels();
-		$areas   = array(
-			'home'     => __( 'Overview', 'aegis-dash' ),
-			'build'    => __( 'Build', 'aegis-dash' ),
-			'settings' => __( 'Settings', 'aegis-dash' ),
-			'plugins'  => __( 'Plugins', 'aegis-dash' ),
-		);
+		$areas   = $this->area_names();
+		$active  = self::PARENTS[ $page ] ?? $page;
 
 		// Pages in menu order, then those without a menu item.
 		$order = array_unique( array_merge( array_keys( $labels ), array_keys( $screens ) ) );
 		$items = array();
 
 		foreach ( $order as $slug ) {
-			if ( ! isset( $screens[ $slug ] ) ) {
+			if ( ! isset( $screens[ $slug ] ) || isset( self::PARENTS[ $slug ] ) ) {
 				continue;
 			}
 
@@ -296,7 +321,7 @@ final class Shell {
 				<button type="button" class="aegis-app-tool" data-aegis-app="nav" aria-expanded="true" aria-label="<?php esc_attr_e( 'Show section names', 'aegis-dash' ); ?>"><?php self::icon( 'panel' ); ?></button>
 			</div>
 			<?php foreach ( $items[ $current ] ?? array() as $slug => $label ) : ?>
-				<a class="aegis-app-link" href="<?php echo esc_url( self::url( (string) $slug ) ); ?>" title="<?php echo esc_attr( $label ); ?>"<?php echo $slug === $page ? ' aria-current="page"' : ''; ?>>
+				<a class="aegis-app-link" href="<?php echo esc_url( self::url( (string) $slug ) ); ?>" title="<?php echo esc_attr( $label ); ?>"<?php echo $slug === $active ? ' aria-current="page"' : ''; ?>>
 					<?php self::icon( 'page', (string) ( $screens[ $slug ]['icon'] ?? self::PAGE_ICONS[ $slug ] ?? '' ) ); ?>
 					<span><?php echo esc_html( $label ); ?></span>
 				</a>
@@ -326,6 +351,20 @@ final class Shell {
 			<?php endif; ?>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Names of the sections in the side navigation and the breadcrumbs.
+	 *
+	 * @return array<string, string>
+	 */
+	private function area_names(): array {
+		return array(
+			'home'     => __( 'Overview', 'aegis-dash' ),
+			'build'    => __( 'Build', 'aegis-dash' ),
+			'settings' => __( 'Settings', 'aegis-dash' ),
+			'plugins'  => __( 'Plugins', 'aegis-dash' ),
+		);
 	}
 
 	/**

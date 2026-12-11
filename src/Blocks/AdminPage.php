@@ -619,7 +619,10 @@ final class AdminPage {
 		
 									<!-- Utilities Section -->
 									<section id="global-styles" class="aegis-ui-section">
-										<?php $this->renderer()->render_section_header( __( 'Block Utilities', 'aegis-dash' ), __( 'Utility CSS classes for consistent styling across blocks.', 'aegis-dash' ), true, 'screenoptions' ); ?>
+										<?php $this->renderer()->render_section_header( __( 'Utilities', 'aegis-dash' ), __( 'Utility CSS classes for consistent styling across blocks.', 'aegis-dash' ), true, 'screenoptions' ); ?>
+										<?php if ( '' !== menu_page_url( 'aegis-global-styles', false ) ) : ?>
+											<p><a class="button aegis-ui-btn" href="<?php echo esc_url( menu_page_url( 'aegis-global-styles', false ) ); ?>"><?php esc_html_e( 'Manage classes', 'aegis-dash' ); ?></a></p>
+										<?php endif; ?>
 										<div class="aegis-ui-stack">
 											<div class="aegis-ui-card aegis-ui-fields">
 												<?php $this->renderer()->render_block_feature_toggle( 'global_styles_spacing', __( 'Spacing Classes', 'aegis-dash' ), __( 'Padding, margin, and gap utilities.', 'aegis-dash' ), $options, 'editor-expand' ); ?>

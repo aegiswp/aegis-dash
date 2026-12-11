@@ -24,10 +24,7 @@ use function current_user_can;
 use function esc_html__;
 use function file_exists;
 use function filemtime;
-use function array_filter;
-use function array_key_first;
 use function array_keys;
-use function count;
 use function get_current_user_id;
 use function is_array;
 use function plugins_url;
@@ -191,42 +188,21 @@ class Menu {
 			unset( $items_by_slug['aegis-dashboard'] );
 		}
 
-		// Aegis > Plugins > [Plugin]. Submenus are one level deep, so "Plugins" and each
-		// multi-screen plugin are submenu rows with an inert link; the fifth field becomes
-		// the li class. A plugin with a single screen is just that screen's link.
-		$heading_added = false;
-
-		foreach ( $plugins as $plugin => $pages ) {
-			$pages = array_filter(
-				$pages,
-				static fn ( string $slug ): bool => isset( $items_by_slug[ $slug ] ),
-				ARRAY_FILTER_USE_KEY
-			);
-
-			if ( array() === $pages ) {
-				continue;
-			}
-
-			if ( ! $heading_added ) {
-				$reordered[]   = array( esc_html__( 'Plugins', 'aegis-dash' ), 'read', '#aegis-plugins', '', 'aegis-menu-heading' );
-				$heading_added = true;
-			}
-
-			if ( count( $pages ) === 1 ) {
-				$slug        = (string) array_key_first( $pages );
-				$single      = $items_by_slug[ $slug ];
-				$single[4]   = 'aegis-menu-plugin aegis-menu-plugin-link';
-				$reordered[] = $single;
-				unset( $items_by_slug[ $slug ] );
-				continue;
-			}
-
-			$reordered[] = array( AdminTabs::plugin_label( (string) $plugin, (string) $plugin ), 'read', '#aegis-plugin-' . $plugin, '', 'aegis-menu-plugin' );
-
+		// Every screen is one flat row, with each plugin's screens kept together.
+		foreach ( $plugins as $pages ) {
 			foreach ( array_keys( $pages ) as $slug ) {
-				$child       = $items_by_slug[ $slug ];
-				$child[4]    = 'aegis-menu-child';
-				$reordered[] = $child;
+				if ( ! isset( $items_by_slug[ $slug ] ) ) {
+					continue;
+				}
+
+				$item = $items_by_slug[ $slug ];
+
+				// Reached from inside another screen. It stays registered so its page still opens.
+				if ( isset( Shell::PARENTS[ $slug ] ) ) {
+					$item[4] = 'aegis-menu-hidden';
+				}
+
+				$reordered[] = $item;
 				unset( $items_by_slug[ $slug ] );
 			}
 		}
@@ -317,11 +293,9 @@ class Menu {
 		wp_enqueue_style( 'aegis-admin-menu' );
 		wp_add_inline_style(
 			'aegis-admin-menu',
-			'#adminmenu .wp-submenu li.aegis-menu-heading { margin-top: 6px; }'
-			. '#adminmenu .wp-submenu li.aegis-menu-heading > a { pointer-events: none; padding-top: 6px; padding-bottom: 2px; opacity: 0.7; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }'
-			. '#adminmenu .wp-submenu li.aegis-menu-plugin > a { padding-top: 6px; padding-bottom: 2px; font-weight: 600; }'
-			. '#adminmenu .wp-submenu li.aegis-menu-plugin:not(.aegis-menu-plugin-link) > a { pointer-events: none; }'
-			. '#adminmenu .wp-submenu li.aegis-menu-child > a { padding-left: 20px; }'
+			// The Aegis menu item already opens the dashboard, so its own row is not repeated.
+			'#adminmenu #toplevel_page_aegis-dashboard .wp-submenu li.wp-first-item,'
+			. '#adminmenu .wp-submenu li.aegis-menu-hidden { display: none; }'
 		);
 	}
 
