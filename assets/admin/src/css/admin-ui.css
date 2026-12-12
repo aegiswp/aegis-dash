@@ -2012,3 +2012,8 @@ body.is-dark .aegis-ui-toast {
 .aegis-ui-table.aegis-presets-table td:last-child {
 	text-align: right;
 }
+
+/* Text buttons in cards and checklists keep a 24px target (WCAG 2.5.8). */
+:is(.aegis-ui-card, .aegis-ui-steps) .button-link {
+	min-height: 24px;
+}

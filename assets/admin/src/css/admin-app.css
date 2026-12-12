@@ -621,3 +621,17 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
 		margin-inline-start: -10px;
 	}
 }
+
+/*
+ * Phones: core clears the admin bar with padding on #wpbody, which sits under the Aegis bar,
+ * so the space has to go above the bar instead.
+ */
+@media (max-width: 600px) {
+	body.aegis-no-topbar #wpcontent {
+		padding-top: var(--wp-admin--admin-bar--height, 46px);
+	}
+
+	body.aegis-no-topbar #wpbody {
+		padding-top: 0;
+	}
+}
