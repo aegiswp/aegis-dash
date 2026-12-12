@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Charts:** a shared area chart with hover figures, Day/Week/Month grouping, a figures table and a period picker (recent days, month, year or two dates), plus labelled progress bars. Add-ons call `window.aegisChart`.
 ### Changed
 
+- **Menus:** the Tools and "More" menus follow the keyboard menu pattern. Opening one moves focus to its first item, Up and Down move between items and wrap, Home and End jump to the first and last, Tab and Escape close it and return focus to the button, and Up or Down on the closed button opens it.
 - **New admin layout** on every Aegis Dash screen: a bar across the top with the version, breadcrumbs and links, an icon rail, a section list, a title and note, and a light or dark appearance, matching Aegis Ads and Aegis Press. It replaces the dark top bar.
 - **Bar links:** Docs opens the page for the screen you are on; Support opens support tickets with a Pro licence and the community group without; Donate shows only without a Pro licence.
 - **Navigation:** the bar shows breadcrumbs and Free or Pro; the section list is light; the bar and side columns stay in view. The page scrolls inside the Aegis panel, so the WordPress menu stays put. The Aegis menu is one flat list, and Block Utilities opens from Blocks → Utilities.

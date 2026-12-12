@@ -292,34 +292,115 @@
 			} );
 	}
 
+	// The items a menu offers, in order.
+	function menuItems( list ) {
+		return list
+			? Array.from( list.querySelectorAll( '[role="menuitem"]' ) ).filter(
+					( item ) => ! item.disabled
+				)
+			: [];
+	}
+
+	function openMenu( menuToggle, which ) {
+		const list = menuToggle.nextElementSibling;
+		closeMenus( menuToggle );
+		menuToggle.setAttribute( 'aria-expanded', 'true' );
+		if ( list ) {
+			list.hidden = false;
+			const items = menuItems( list );
+			const target =
+				'last' === which ? items[ items.length - 1 ] : items[ 0 ];
+			if ( target ) {
+				target.focus();
+			}
+		}
+	}
+
 	document.addEventListener( 'click', ( e ) => {
 		const menuToggle = e.target.closest( '[data-ui-menu]' );
 
 		if ( menuToggle ) {
-			const list = menuToggle.nextElementSibling;
-			const open = menuToggle.getAttribute( 'aria-expanded' ) !== 'true';
-			closeMenus( menuToggle );
-			menuToggle.setAttribute( 'aria-expanded', String( open ) );
-			if ( list ) {
-				list.hidden = ! open;
+			if ( menuToggle.getAttribute( 'aria-expanded' ) === 'true' ) {
+				closeMenus();
+			} else {
+				openMenu( menuToggle );
 			}
 			return;
 		}
 
-		// A chosen item, or a click anywhere else, closes open menus.
+		// A chosen item, or a click anywhere else, closes open menus. Choosing
+		// with the keyboard hands focus back to the button that opened the menu.
+		const chosen = e.target.closest( '.aegis-ui-menu [role="menuitem"]' );
+		const opener = chosen
+			? chosen.closest( '.aegis-ui-menu' ).previousElementSibling
+			: null;
 		closeMenus();
+		if ( opener && 0 === e.detail && opener.isConnected ) {
+			opener.focus();
+		}
 	} );
 
 	document.addEventListener( 'keydown', ( e ) => {
-		if ( e.key !== 'Escape' ) {
+		const button = e.target.closest
+			? e.target.closest( '[data-ui-menu]' )
+			: null;
+		const list = e.target.closest
+			? e.target.closest( '.aegis-ui-menu' )
+			: null;
+
+		// On the button: the arrow keys open the menu, as in the WAI-ARIA menu button pattern.
+		if (
+			button &&
+			button.getAttribute( 'aria-expanded' ) !== 'true' &&
+			( 'ArrowDown' === e.key || 'ArrowUp' === e.key )
+		) {
+			e.preventDefault();
+			openMenu( button, 'ArrowUp' === e.key ? 'last' : 'first' );
 			return;
 		}
-		const open = document.querySelector(
-			'[data-ui-menu][aria-expanded="true"]'
-		);
-		if ( open ) {
+
+		if ( 'Escape' === e.key ) {
+			const open = document.querySelector(
+				'[data-ui-menu][aria-expanded="true"]'
+			);
+			if ( open ) {
+				closeMenus();
+				open.focus();
+			}
+			return;
+		}
+
+		if ( ! list || list.hidden ) {
+			return;
+		}
+
+		const opener = list.previousElementSibling;
+
+		if ( 'Tab' === e.key ) {
 			closeMenus();
-			open.focus();
+			if ( opener ) {
+				opener.focus();
+			}
+			return;
+		}
+
+		const items = menuItems( list );
+		const index = items.indexOf( e.target.ownerDocument.activeElement );
+		let next = null;
+
+		if ( 'ArrowDown' === e.key ) {
+			next = items[ ( index + 1 ) % items.length ];
+		} else if ( 'ArrowUp' === e.key ) {
+			next = items[ ( index - 1 + items.length ) % items.length ];
+		} else if ( 'Home' === e.key ) {
+			next = items[ 0 ];
+		} else if ( 'End' === e.key ) {
+			next = items[ items.length - 1 ];
+		}
+
+		if ( next ) {
+			e.preventDefault();
+			next.focus();
 		}
 	} );
 
