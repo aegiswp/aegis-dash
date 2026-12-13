@@ -411,7 +411,7 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: flex-end;
-	gap: var(--aegis-ui-space-2);
+	gap: var(--aegis-ui-space-3);
 	white-space: nowrap;
 }
 
@@ -1005,8 +1005,8 @@ a.aegis-ui-stat:focus-visible {
 	display: flex;
 	align-items: flex-start;
 	gap: 10px;
-	padding-block: var(--aegis-ui-space-3);
-	padding-inline: 14px;
+	padding-block: var(--aegis-ui-space-4);
+	padding-inline: var(--aegis-ui-space-4);
 	border: 1px solid var(--aegis-info-border);
 	border-radius: var(--aegis-ui-radius-tile);
 	background: var(--aegis-info-bg);
@@ -1202,7 +1202,7 @@ a.aegis-ui-stat:focus-visible {
 
 .aegis-ui-table th,
 .aegis-ui-table td {
-	padding-block: 9px;
+	padding-block: var(--aegis-ui-space-3);
 	padding-inline: var(--aegis-ui-space-2);
 	border-bottom: 1px solid var(--aegis-border-subtle);
 	text-align: end;
@@ -1251,7 +1251,7 @@ a.aegis-ui-stat:focus-visible {
 	display: flex;
 	align-items: center;
 	gap: var(--aegis-ui-space-4);
-	padding-block: var(--aegis-ui-space-3);
+	padding-block: var(--aegis-ui-space-4);
 	padding-inline: var(--aegis-ui-space-4);
 	border-bottom: 1px solid var(--aegis-border-subtle);
 }
@@ -1326,7 +1326,7 @@ a.aegis-ui-stat:focus-visible {
 }
 
 .aegis-ui-setting-text p {
-	margin-block: 2px 0;
+	margin-block: var(--aegis-ui-space-1) 0;
 	margin-inline: 0;
 	color: var(--aegis-ui-text-secondary);
 	font-size: var(--aegis-ui-font-base);

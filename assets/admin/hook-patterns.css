@@ -60,7 +60,7 @@
 .aegis-hook-pattern-settings input[type="number"]:focus {
 	border-color: var(--aegis-accent);
 	box-shadow: 0 0 0 1px var(--aegis-accent);
-	outline: none;
+	outline: 2px solid transparent;
 }
 
 .aegis-hook-pattern-settings .description {
@@ -303,7 +303,7 @@
 .aegis-cond-field input[type="text"]:focus {
 	border-color: var(--aegis-accent);
 	box-shadow: 0 0 0 1px var(--aegis-accent);
-	outline: none;
+	outline: 2px solid transparent;
 }
 
 .aegis-cond-field--checkbox label {
@@ -360,7 +360,7 @@
 .aegis-dt-input:focus {
 	border-color: var(--aegis-accent);
 	box-shadow: 0 0 0 1px var(--aegis-accent);
-	outline: none;
+	outline: 2px solid transparent;
 }
 
 .aegis-dt-hours,
@@ -432,7 +432,7 @@
 .aegis-dt-month:focus {
 	border-color: var(--aegis-accent);
 	box-shadow: 0 0 0 1px var(--aegis-accent);
-	outline: none;
+	outline: 2px solid transparent;
 }
 
 .aegis-dt-year {
@@ -472,7 +472,7 @@
 .aegis-cond-rule-input:focus {
 	border-color: var(--aegis-accent) !important;
 	box-shadow: 0 0 0 1px var(--aegis-accent) !important;
-	outline: none;
+	outline: 2px solid transparent;
 }
 
 .aegis-cond-rule-remove {
@@ -546,7 +546,7 @@
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
-	gap: var(--aegis-ui-space-3);
+	gap: var(--aegis-ui-space-4);
 	padding-block: var(--aegis-ui-space-3);
 	padding-inline: var(--aegis-ui-space-4);
 	border-bottom: 1px solid var(--aegis-border-subtle);
@@ -1368,7 +1368,7 @@
 
 .aegis-tag-chips-input {
 	border: 0;
-	outline: none;
+	outline: 2px solid transparent;
 	flex: 1;
 	min-width: 80px;
 	font-size: 13px;
@@ -1642,4 +1642,16 @@ body.aegis-snippet-fullscreen-open {
 	font-size: 12px;
 	font-weight: 400;
 	line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.aegis-field--toggle .aegis-toggle-track,
+	.aegis-field--toggle .aegis-toggle-track::before,
+	.aegis-cond-chevron,
+	.aegis-snippets-folder-header .aegis-ui-caret,
+	.aegis-snippet-location-group summary .aegis-ui-caret,
+	.aegis-smart-conditions-enable .aegis-toggle-slider,
+	.aegis-smart-conditions-enable .aegis-toggle-slider::before {
+		transition: none;
+	}
 }
