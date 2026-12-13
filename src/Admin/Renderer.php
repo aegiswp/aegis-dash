@@ -62,45 +62,16 @@ class Renderer {
 	}
 
 	/**
-	 * Absolute URL for a third-party brand SVG, or empty when missing.
-	 *
-	 * Files live in assets/admin/images/plugins/ or assets/admin/images/services/.
-	 *
-	 * @param string $brand Brand.
-	 */
-	public static function get_plugin_brand_icon_url( string $brand ): string {
-		$brand = sanitize_file_name( $brand );
-
-		if ( $brand === '' || $brand === '.' || $brand === '..' ) {
-			return '';
-		}
-
-		foreach ( array( 'plugins', 'services' ) as $folder ) {
-			$relative = 'assets/admin/images/' . $folder . '/' . $brand . '.svg';
-			$path     = \Aegis\Plugin\DIR . $relative;
-
-			if ( is_readable( $path ) ) {
-				return plugins_url( $relative, \Aegis\Plugin\FILE );
-			}
-		}
-
-		return '';
-	}
-
-	/**
-	 * Output a dashicon or masked plugin brand mark (currentColor).
+	 * Output a dashicon or a plugin's line-art brand mark (currentColor).
 	 *
 	 * @param string $icon  Dashicon slug fallback.
-	 * @param string $brand Optional brand file slug (without .svg).
+	 * @param string $brand Optional brand name, as in the registry without `brand-`.
 	 */
 	public function render_ui_icon( string $icon = '', string $brand = '' ): void {
-		$url = $brand !== '' ? self::get_plugin_brand_icon_url( $brand ) : '';
+		$mark = $brand !== '' ? aegis_icon( 'brand-' . $brand ) : '';
 
-		if ( $url !== '' ) {
-			printf(
-				'<span class="aegis-plugin-icon" style="-webkit-mask-image:url(%1$s);mask-image:url(%1$s)" aria-hidden="true"></span>',
-				esc_url( $url )
-			);
+		if ( $mark !== '' ) {
+			echo '<span class="aegis-plugin-icon" aria-hidden="true">' . $mark . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Passed through wp_kses().
 			return;
 		}
 
@@ -708,7 +679,7 @@ class Renderer {
 	 * @param string $plugin_check Plugin check identifier.
 	 * @param string $icon         Dashicon name.
 	 * @param string $option_name  Option name to read defaults from.
-	 * @param string $brand        Optional brand SVG slug under assets/admin/images/plugins/.
+	 * @param string $brand        Optional brand name, as in the icon registry without `brand-`.
 	 * @return void
 	 */
 	public function render_integration_toggle( string $key, string $label, string $desc, array $options, string $plugin_check = '', string $icon = 'admin-plugins', string $option_name = SettingsRepository::INTEGRATIONS_OPTION, string $brand = '' ): void {

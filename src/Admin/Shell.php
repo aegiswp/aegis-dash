@@ -17,6 +17,8 @@ declare( strict_types=1 );
 
 namespace Aegis\Plugin\Admin;
 
+use Aegis\Plugin\Icons\Registry;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -40,47 +42,29 @@ final class Shell {
 	);
 
 	/**
-	 * Outline icons, as 24px paths.
-	 */
-	private const ICONS = array(
-		'donate'   => 'M12 20s-8-4.7-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6.3-8 11-8 11z',
-		'support'  => 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9',
-		'docs'     => 'M12 6C10 4.5 7 4.5 4 5v13c3-.5 6-.5 8 1 2-1.5 5-1.5 8-1V5c-3-.5-6-.5-8 1zM12 6v13',
-		'home'     => 'M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z',
-		'build'    => 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
-		'settings' => 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',
-		'plugins'  => 'M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4',
-		'page'     => 'M6 3h9l4 4v14H6zM14 3v5h5',
-		'panel'    => 'M4 5h16v14H4zM9 5v14',
-		'moon'     => 'M20 14A8 8 0 019.5 4 8 8 0 1020 14z',
-		'sun'      => 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19',
-		'info'     => 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v5M12 8v.01',
-	);
-
-	/**
-	 * Section list icons of Aegis Dash's own pages.
+	 * Section list icons of Aegis Dash's own pages, by registry name.
 	 */
 	private const PAGE_ICONS = array(
-		'aegis-ads'                => 'M3 10v4h4l8 5V5l-8 5zM18 9a4 4 0 010 6',
-		'aegis-press'              => 'M5 4h11v16H5zM16 8h3v12h-3M8 8h5M8 12h5M8 16h3',
-		'aegis-docs'               => 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6',
-		'aegis-forms'              => 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h4',
-		'aegis-audio'              => 'M9 18V5l10-2v13M9 18a3 3 0 11-3-3 3 3 0 013 3zM19 16a3 3 0 11-3-3 3 3 0 013 3z',
-		'aegis-video'              => 'M3 6h12v12H3zM15 10l6-3v10l-6-3',
-		'aegis-global-styles'      => 'M12 3a9 9 0 100 18c2 0 1-3 3-3h3c2 0 3-3 3-6a9 9 0 00-9-9zM7 11v.01M10 7v.01M15 7v.01',
-		'aegis-video-analytics'    => 'M4 20V10M10 20V4M16 20v-7M20 20H3',
-		'aegis-dashboard'          => 'M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z',
-		'aegis-blocks'             => 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
-		'aegis-modals'             => 'M3 5h18v14H3zM3 9h18M16 13l3 3M19 13l-3 3',
-		'aegis-hook-patterns'      => 'M12 3v11a4 4 0 11-8 0M12 3l-3 3M12 3l3 3',
-		'aegis-snippets'           => 'M9 7l-5 5 5 5M15 7l5 5-5 5',
-		'aegis-visibility-presets' => 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z',
-		'aegis-settings'           => 'M6 3v12M6 15a3 3 0 103 3M18 3v6a6 6 0 01-6 6H9',
-		'aegis-integrations'       => 'M7 8h13l-4-4M17 16H4l4 4',
-		'aegis-connectors'         => 'M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4',
-		'aegis-performance'        => 'M4 18a8 8 0 1116 0M12 18l4-6',
-		'aegis-general-settings'   => 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',
-		'aegis-license'            => 'M12 3l8 3v6c0 4.5-3.3 7.9-8 9-4.7-1.1-8-4.5-8-9V6zM9 12l2 2 4-4',
+		'aegis-ads'                => 'advertising',
+		'aegis-press'              => 'newspaper',
+		'aegis-docs'               => 'documentation',
+		'aegis-forms'              => 'form',
+		'aegis-audio'              => 'music',
+		'aegis-video'              => 'camera-video',
+		'aegis-global-styles'      => 'palette',
+		'aegis-video-analytics'    => 'analytics',
+		'aegis-dashboard'          => 'home',
+		'aegis-blocks'             => 'build',
+		'aegis-modals'             => 'modal',
+		'aegis-hook-patterns'      => 'hook',
+		'aegis-snippets'           => 'code',
+		'aegis-visibility-presets' => 'eye',
+		'aegis-settings'           => 'branch',
+		'aegis-integrations'       => 'swap',
+		'aegis-connectors'         => 'plugins',
+		'aegis-performance'        => 'gauge',
+		'aegis-general-settings'   => 'settings',
+		'aegis-license'            => 'shield-check',
 	);
 
 	/**
@@ -322,7 +306,7 @@ final class Shell {
 			</div>
 			<?php foreach ( $items[ $current ] ?? array() as $slug => $label ) : ?>
 				<a class="aegis-app-link" href="<?php echo esc_url( self::url( (string) $slug ) ); ?>" title="<?php echo esc_attr( $label ); ?>"<?php echo $slug === $active ? ' aria-current="page"' : ''; ?>>
-					<?php self::icon( 'page', (string) ( $screens[ $slug ]['icon'] ?? self::PAGE_ICONS[ $slug ] ?? '' ) ); ?>
+					<?php self::icon( (string) ( $screens[ $slug ]['icon'] ?? self::PAGE_ICONS[ $slug ] ?? 'page' ) ); ?>
 					<span><?php echo esc_html( $label ); ?></span>
 				</a>
 			<?php endforeach; ?>
@@ -422,12 +406,22 @@ final class Shell {
 	/**
 	 * Print an outline icon.
 	 *
-	 * @param string $name Icon name.
-	 * @param string $path Path that replaces the named one.
+	 * @param string $name Registry name, or path data an add-on passed for its page.
 	 */
-	private static function icon( string $name, string $path = '' ): void {
-		?>
-		<svg class="aegis-app-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="<?php echo esc_attr( '' !== $path ? $path : ( self::ICONS[ $name ] ?? '' ) ); ?>"/></svg>
-		<?php
+	private static function icon( string $name ): void {
+		$drawing = Registry::get( $name );
+
+		// Add-ons may give a page its own path data instead of a registry name.
+		if ( '' === $drawing && str_starts_with( $name, 'M' ) ) {
+			$drawing = $name;
+		}
+
+		$args = array(
+			'class' => 'aegis-app-icon',
+			'size'  => 18,
+		);
+		$svg  = Registry::svg( '' !== $drawing ? $drawing : Registry::get( 'page' ), $args );
+
+		echo $svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Passed through wp_kses().
 	}
 }

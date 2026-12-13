@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Icons:** admin screens use one set of line icons, including our own line-art marks for integrations, in place of Dashicons and vendor logos.
+- **For add-ons:** `aegis_icon()`, `aegis_the_icon()` and the `aegis_icons_registry` filter.
 - **Spacing:** admin screens have more room around page headers, notices, setting rows, table cells and row actions.
 - **For add-ons:** the `aegis-dash-ui` style handle, `aegis_dash_enqueue_ui()` and the `aegis_dash_ui_registered` action.
 - **Accessibility:** form fields keep a focus outline in forced-colours mode, and more transitions respect reduced motion.
