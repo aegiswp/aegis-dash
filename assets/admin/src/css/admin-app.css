@@ -20,7 +20,7 @@ body.aegis-shell #wpcontent {
 	grid-template-rows: auto 1fr;
 	align-content: stretch;
 	min-height: calc(100vh - 32px);
-	padding-left: 0;
+	padding-inline-start: 0;
 	background: var(--aegis-app-bg);
 	color: var(--aegis-text);
 }
@@ -48,7 +48,8 @@ body.aegis-no-topbar {
 	align-items: center;
 	gap: 12px;
 	min-height: 56px;
-	padding: 8px 24px 8px 13px;
+	padding-block: 8px;
+	padding-inline: 13px 24px;
 	border-bottom: 1px solid var(--aegis-chrome-line);
 	background: var(--aegis-chrome-bg);
 	color: var(--aegis-chrome-muted);
@@ -222,7 +223,7 @@ body.aegis-shell.is-dark .aegis-app-sun {
 	justify-content: space-between;
 	align-items: center;
 	min-height: 36px;
-	margin-bottom: 14px;
+	margin-block-end: 14px;
 	padding-inline-start: 8px;
 	font-weight: 600;
 }
@@ -231,7 +232,7 @@ body.aegis-shell.is-dark .aegis-app-sun {
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	margin-bottom: 2px;
+	margin-block-end: 2px;
 	padding: 9px 10px;
 	border-radius: 8px;
 	color: var(--aegis-app-muted);
@@ -337,7 +338,7 @@ body.aegis-no-topbar .aegis-app-links a:hover {
 .aegis-app-banner {
 	display: flex;
 	gap: 11px;
-	margin-bottom: 20px;
+	margin-block-end: 20px;
 	padding: 13px 16px;
 	border: 1px solid var(--aegis-app-line);
 	border-radius: 10px;
@@ -360,7 +361,7 @@ body.aegis-shell .wrap {
 }
 
 body.aegis-shell .wrap.aegis-ui-page {
-	margin-right: 0;
+	margin-inline-end: 0;
 }
 
 /* The shell already names the page. The heading stays for screen readers. */
@@ -379,7 +380,7 @@ body.aegis-shell :is(.wrap, .aegis-ui-frame, .aegis-ui-card, dialog) :is(h2, h3,
 
 body.aegis-shell .aegis-ui-frame {
 	min-height: 0;
-	margin-top: 0;
+	margin-block-start: 0;
 	border: 0;
 	border-radius: 0;
 	box-shadow: none;
@@ -402,7 +403,7 @@ body.aegis-shell .aegis-ui-body.has-panel {
 
 body.aegis-shell .aegis-ui-panel {
 	align-self: start;
-	margin-top: 20px;
+	margin-block-start: 20px;
 	border: 1px solid var(--aegis-app-line);
 	border-radius: 10px;
 	background: var(--aegis-app-bg-2);
@@ -591,7 +592,7 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
 	body.aegis-shell #wpcontent {
 		display: block;
 		min-height: 0;
-		padding-top: 0;
+		padding-block-start: 0;
 	}
 
 	.aegis-app-rail {
@@ -628,10 +629,10 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
  */
 @media (max-width: 600px) {
 	body.aegis-no-topbar #wpcontent {
-		padding-top: var(--wp-admin--admin-bar--height, 46px);
+		padding-block-start: var(--wp-admin--admin-bar--height, 46px);
 	}
 
 	body.aegis-no-topbar #wpbody {
-		padding-top: 0;
+		padding-block-start: 0;
 	}
 }

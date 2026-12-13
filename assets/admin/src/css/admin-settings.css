@@ -292,7 +292,8 @@ body.aegis-plugin-admin .aegis-top-bar .button .dashicons::before {
 .aegis-top-bar-link--pro:hover,
 .aegis-top-bar-link--pro:focus {
 	gap: 5px;
-	padding: 6px 11px 6px 9px;
+	padding-block: 6px;
+	padding-inline: 9px 11px;
 	border-radius: 4px;
 	background: var(--aegis-accent, #3858e9);
 	color: var(--aegis-on-accent, #fff);
@@ -401,7 +402,8 @@ body.aegis-plugin-admin .aegis-top-bar .button .dashicons::before {
 .aegis-page-tab {
 	display: inline-flex;
 	align-items: center;
-	margin: 0 4px -1px 0;
+	margin-block: 0 -1px;
+	margin-inline: 0 4px;
 	padding: 5px 14px;
 	color: var(--aegis-accent);
 	text-decoration: none;
@@ -423,7 +425,7 @@ body.aegis-plugin-admin .aegis-top-bar .button .dashicons::before {
 .aegis-page-tab.active,
 .aegis-page-tab.active:hover,
 .aegis-page-tab.active:focus {
-	margin-bottom: -1px;
+	margin-block-end: -1px;
 	color: var(--aegis-text);
 	background: var(--aegis-page);
 	border-bottom: 1px solid var(--aegis-page);
@@ -495,7 +497,7 @@ body.aegis-plugin-admin.wp-core-ui .aegis-admin-page .button .dashicons::before 
 	text-transform: uppercase;
 	letter-spacing: 0.5px;
 	border-radius: 0;
-	margin-left: 8px;
+	margin-inline-start: 8px;
 	white-space: nowrap;
 }
 
