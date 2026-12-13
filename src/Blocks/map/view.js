@@ -114,11 +114,6 @@
 
 		var unionSrc = buildUnionMapsSrc( src );
 
-		// The address comes from the page's markup, so only Google's own script may run.
-		if ( unionSrc.indexOf( 'https://maps.googleapis.com/maps/api/js?' ) !== 0 ) {
-			return;
-		}
-
 		if ( document.querySelector( 'script[data-aegis-maps-api="1"]' ) ) {
 			var attempts = 0;
 			var timer = setInterval( function () {
@@ -134,7 +129,15 @@
 		}
 
 		var script = document.createElement( 'script' );
-		script.src = unionSrc;
+		// The address comes from the page's markup, so only its key and libraries are used.
+		var asked = new URL( unionSrc, window.location.href ).searchParams;
+		var query = new URLSearchParams();
+		[ 'key', 'libraries' ].forEach( function ( name ) {
+			if ( asked.get( name ) ) {
+				query.set( name, asked.get( name ) );
+			}
+		} );
+		script.src = 'https://maps.googleapis.com/maps/api/js?' + query.toString();
 		script.async = true;
 		script.defer = true;
 		script.dataset.aegisMapsApi = '1';
