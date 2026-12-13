@@ -36,7 +36,8 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 16px;
-	padding: 20px 24px 12px;
+	padding-block: 20px 12px;
+	padding-inline: 24px;
 }
 
 .aegis-feedback-head h2 {
@@ -73,7 +74,8 @@
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
-	padding: 0 24px 20px;
+	padding-block: 0 20px;
+	padding-inline: 24px;
 	overflow-y: auto;
 }
 
@@ -100,11 +102,13 @@
 .aegis-feedback-reason input[type="radio"],
 .aegis-feedback-options input[type="checkbox"] {
 	flex: none;
-	margin: 1px 0 0;
+	margin-block: 1px 0;
+	margin-inline: 0;
 }
 
 .aegis-feedback-reason textarea {
-	margin: 8px 0 0 24px;
+	margin-block: 8px 0;
+	margin-inline: 24px 0;
 	width: calc(100% - 24px);
 	min-height: 64px;
 	resize: vertical;
@@ -114,12 +118,12 @@
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
-	padding-top: 16px;
+	padding-block-start: 16px;
 	border-top: 1px solid var(--aegis-border-subtle, #f0f0f0);
 }
 
 .aegis-feedback-options input[type="email"] {
-	margin-left: 24px;
+	margin-inline-start: 24px;
 	width: calc(100% - 24px);
 	max-width: 320px;
 }
@@ -134,7 +138,8 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 8px;
-	padding: 16px 24px;
+	padding-block: 16px;
+	padding-inline: 24px;
 	border-top: 1px solid var(--aegis-border-subtle, #f0f0f0);
 }
 

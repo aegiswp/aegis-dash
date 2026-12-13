@@ -85,7 +85,8 @@ body.aegis-plugin-admin,
 	box-shadow: none;
 	border-radius: 0;
 	padding: 0;
-	margin: 0 0 12px;
+	margin-block: 0 12px;
+	margin-inline: 0;
 }
 
 .aegis-admin-page .aegis-settings-header h1 {

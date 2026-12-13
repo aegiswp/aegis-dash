@@ -34,11 +34,11 @@
 }
 
 .aegis-hook-pattern-settings .aegis-field {
-	margin-bottom: 16px;
+	margin-block-end: 16px;
 }
 
 .aegis-hook-pattern-settings .aegis-field:last-child {
-	margin-bottom: 0;
+	margin-block-end: 0;
 }
 
 .aegis-hook-pattern-settings > .aegis-field > label {
@@ -46,7 +46,7 @@
 	font-size: 13px;
 	font-weight: 600;
 	color: var(--aegis-text);
-	margin-bottom: 4px;
+	margin-block-end: 4px;
 }
 
 .aegis-hook-pattern-settings select,
@@ -60,13 +60,13 @@
 .aegis-hook-pattern-settings input[type="number"]:focus {
 	border-color: var(--aegis-accent);
 	box-shadow: 0 0 0 1px var(--aegis-accent);
-	outline: none;
+	outline: 2px solid transparent;
 }
 
 .aegis-hook-pattern-settings .description {
 	font-size: 12px;
 	color: var(--aegis-text-muted);
-	margin-top: 8px;
+	margin-block-start: 8px;
 	font-style: normal;
 }
 
@@ -75,7 +75,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding-top: 12px;
+	padding-block-start: 12px;
 	border-top: 1px solid var(--aegis-border);
 }
 
@@ -161,7 +161,8 @@
 
 .aegis-hook-status {
 	display: inline-block;
-	padding: 3px 10px;
+	padding-block: 3px;
+	padding-inline: 10px;
 	border-radius: 10px;
 	font-size: 11px;
 	font-weight: 600;
@@ -184,12 +185,14 @@
    ========================================================================== */
 
 .aegis-conditions-ui {
-	margin: 0 -12px -12px;
+	margin-block: 0 -12px;
+	margin-inline: -12px;
 	overflow: hidden;
 }
 
 .edit-post-sidebar .aegis-conditions-ui {
-	margin: 0 -16px -16px;
+	margin-block: 0 -16px;
+	margin-inline: -16px;
 }
 
 .aegis-conditions-ui > .description {
@@ -197,7 +200,8 @@
 	color: var(--aegis-text-muted);
 	font-style: italic;
 	margin: 0;
-	padding: 12px 16px;
+	padding-block: 12px;
+	padding-inline: 16px;
 }
 
 /* Section — matches WP components-panel__body */
@@ -209,7 +213,8 @@
 	display: flex;
 	align-items: center;
 	width: 100%;
-	padding: 12px 16px;
+	padding-block: 12px;
+	padding-inline: 16px;
 	background: none;
 	border: none;
 	cursor: pointer;
@@ -250,7 +255,8 @@
 }
 
 .aegis-cond-section-body {
-	padding: 0 16px 16px;
+	padding-block: 0 16px;
+	padding-inline: 16px;
 	box-sizing: border-box;
 }
 
@@ -260,11 +266,11 @@
 
 /* Fields */
 .aegis-cond-field {
-	margin-bottom: 12px;
+	margin-block-end: 12px;
 }
 
 .aegis-cond-field:last-child {
-	margin-bottom: 0;
+	margin-block-end: 0;
 }
 
 .aegis-cond-field > label {
@@ -272,7 +278,7 @@
 	font-size: 13px;
 	font-weight: 600;
 	color: var(--aegis-text);
-	margin-bottom: 4px;
+	margin-block-end: 4px;
 }
 
 .aegis-cond-field select,
@@ -281,7 +287,8 @@
 	max-width: 100%;
 	font-size: 13px;
 	min-height: 32px;
-	padding: 4px 8px;
+	padding-block: 4px;
+	padding-inline: 8px;
 	border: 1px solid var(--aegis-border);
 	border-radius: 2px;
 	background: var(--aegis-surface);
@@ -296,7 +303,7 @@
 .aegis-cond-field input[type="text"]:focus {
 	border-color: var(--aegis-accent);
 	box-shadow: 0 0 0 1px var(--aegis-accent);
-	outline: none;
+	outline: 2px solid transparent;
 }
 
 .aegis-cond-field--checkbox label {
@@ -317,7 +324,7 @@
 
 /* Date & Time picker (WP Publish style) */
 .aegis-dt-picker > label {
-	margin-bottom: 8px;
+	margin-block-end: 8px;
 }
 
 .aegis-dt-label {
@@ -326,20 +333,21 @@
 	color: var(--aegis-text-muted);
 	text-transform: uppercase;
 	letter-spacing: 0.02em;
-	margin-bottom: 4px;
+	margin-block-end: 4px;
 }
 
 .aegis-dt-time-row {
 	display: flex;
 	align-items: center;
 	gap: 4px;
-	margin-bottom: 12px;
+	margin-block-end: 12px;
 }
 
 .aegis-dt-input {
 	font-size: 13px;
 	min-height: 32px;
-	padding: 4px 6px;
+	padding-block: 4px;
+	padding-inline: 6px;
 	border: 1px solid var(--aegis-border);
 	border-radius: 2px;
 	background: var(--aegis-surface);
@@ -352,7 +360,7 @@
 .aegis-dt-input:focus {
 	border-color: var(--aegis-accent);
 	box-shadow: 0 0 0 1px var(--aegis-accent);
-	outline: none;
+	outline: 2px solid transparent;
 }
 
 .aegis-dt-hours,
@@ -372,11 +380,12 @@
 	border: 1px solid var(--aegis-border);
 	border-radius: 2px;
 	overflow: hidden;
-	margin-left: 4px;
+	margin-inline-start: 4px;
 }
 
 .aegis-dt-ampm {
-	padding: 4px 8px;
+	padding-block: 4px;
+	padding-inline: 8px;
 	font-size: 12px;
 	font-weight: 500;
 	border: none;
@@ -410,7 +419,8 @@
 	min-width: 0;
 	font-size: 13px;
 	min-height: 32px;
-	padding: 4px 6px;
+	padding-block: 4px;
+	padding-inline: 6px;
 	border: 1px solid var(--aegis-border);
 	border-radius: 2px;
 	background: var(--aegis-surface);
@@ -422,7 +432,7 @@
 .aegis-dt-month:focus {
 	border-color: var(--aegis-accent);
 	box-shadow: 0 0 0 1px var(--aegis-accent);
-	outline: none;
+	outline: 2px solid transparent;
 }
 
 .aegis-dt-year {
@@ -431,18 +441,19 @@
 
 /* Rule rows */
 .aegis-cond-rules {
-	margin: 8px 0;
+	margin-block: 8px;
+	margin-inline: 0;
 }
 
 .aegis-cond-rule-row {
 	display: flex;
 	gap: 4px;
 	align-items: center;
-	margin-bottom: 6px;
+	margin-block-end: 6px;
 }
 
 .aegis-cond-rule-row:last-child {
-	margin-bottom: 0;
+	margin-block-end: 0;
 }
 
 .aegis-cond-rule-input {
@@ -450,7 +461,8 @@
 	min-width: 0;
 	font-size: 12px !important;
 	min-height: 32px;
-	padding: 2px 6px !important;
+	padding-block: 2px !important;
+	padding-inline: 6px !important;
 	border: 1px solid var(--aegis-border) !important;
 	border-radius: 2px !important;
 	box-shadow: none !important;
@@ -460,7 +472,7 @@
 .aegis-cond-rule-input:focus {
 	border-color: var(--aegis-accent) !important;
 	box-shadow: 0 0 0 1px var(--aegis-accent) !important;
-	outline: none;
+	outline: 2px solid transparent;
 }
 
 .aegis-cond-rule-remove {
@@ -485,9 +497,10 @@
 }
 
 .aegis-cond-add-rule {
-	margin-top: 8px;
+	margin-block-start: 8px;
 	font-size: 12px !important;
-	padding: 4px 12px !important;
+	padding-block: 4px !important;
+	padding-inline: 12px !important;
 }
 
 /* ==========================================================================
@@ -533,13 +546,14 @@
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
-	gap: var(--aegis-ui-space-3);
-	padding: var(--aegis-ui-space-3) var(--aegis-ui-space-4);
+	gap: var(--aegis-ui-space-4);
+	padding-block: var(--aegis-ui-space-3);
+	padding-inline: var(--aegis-ui-space-4);
 	border-bottom: 1px solid var(--aegis-border-subtle);
 }
 
 .aegis-snippets-type-filters .count {
-	margin-left: 4px;
+	margin-inline-start: 4px;
 	color: var(--aegis-ui-text-secondary);
 	font-variant-numeric: tabular-nums;
 }
@@ -570,7 +584,7 @@
 }
 
 .aegis-snippets-search .aegis-ui-input {
-	padding-left: 30px;
+	padding-inline-start: 30px;
 }
 
 .aegis-snippets-hide-inactive {
@@ -598,7 +612,7 @@
 }
 
 .aegis-snippets-table td:last-child {
-	padding-right: var(--aegis-ui-space-4);
+	padding-inline-end: var(--aegis-ui-space-4);
 }
 
 .aegis-snippets-table td:first-child {
@@ -618,7 +632,7 @@
 }
 
 .aegis-snippets-table .aegis-ui-pill + .aegis-ui-pill {
-	margin-left: 4px;
+	margin-inline-start: 4px;
 }
 
 .aegis-snippet-item.has-error td:first-child {
@@ -655,7 +669,8 @@
 	align-items: center;
 	gap: var(--aegis-ui-space-2);
 	width: 100%;
-	padding: var(--aegis-ui-space-3) var(--aegis-ui-space-4);
+	padding-block: var(--aegis-ui-space-3);
+	padding-inline: var(--aegis-ui-space-4);
 	border: 0;
 	background: var(--aegis-surface-muted);
 	color: var(--aegis-text);
@@ -669,7 +684,7 @@
 }
 
 .aegis-snippets-folder-header .aegis-ui-caret {
-	margin-left: auto;
+	margin-inline-start: auto;
 	transition: transform 0.15s ease;
 }
 
@@ -682,7 +697,8 @@
 }
 
 .aegis-snippets-hidden-count {
-	padding: var(--aegis-ui-space-3) var(--aegis-ui-space-4);
+	padding-block: var(--aegis-ui-space-3);
+	padding-inline: var(--aegis-ui-space-4);
 	border-top: 1px solid var(--aegis-border-subtle);
 }
 
@@ -695,7 +711,7 @@
 }
 
 .aegis-safe-mode-panel .aegis-ui-setting small + small {
-	margin-top: 6px;
+	margin-block-start: 6px;
 	color: var(--aegis-warning-text, var(--aegis-text));
 }
 
@@ -708,7 +724,8 @@
 
 .aegis-safe-mode-url-row code,
 .aegis-safe-mode-constant {
-	padding: 6px 10px;
+	padding-block: 6px;
+	padding-inline: 10px;
 	border: 1px solid var(--aegis-border);
 	border-radius: var(--aegis-ui-radius-control);
 	background: var(--aegis-surface-muted);
@@ -739,7 +756,8 @@
 	display: flex;
 	align-items: center;
 	gap: var(--aegis-ui-space-2);
-	padding: var(--aegis-ui-space-3) var(--aegis-ui-space-4);
+	padding-block: var(--aegis-ui-space-3);
+	padding-inline: var(--aegis-ui-space-4);
 	cursor: pointer;
 	list-style: none;
 }
@@ -753,7 +771,7 @@
 }
 
 .aegis-snippet-location-group summary .aegis-ui-caret {
-	margin-left: auto;
+	margin-inline-start: auto;
 	transform: rotate(-90deg);
 	transition: transform 0.15s ease;
 }
@@ -817,7 +835,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: var(--aegis-ui-space-2);
-	margin-right: var(--aegis-ui-space-2);
+	margin-inline-end: var(--aegis-ui-space-2);
 	font-weight: 600;
 	cursor: pointer;
 }
@@ -854,7 +872,8 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
-	padding: 8px 12px;
+	padding-block: 8px;
+	padding-inline: 12px;
 	border-bottom: 1px solid #2d2d2d;
 	background: #252526;
 	color: #cccccc;
@@ -872,7 +891,8 @@
 .aegis-snippet-type-badge {
 	display: inline-flex;
 	align-items: center;
-	padding: 2px 8px;
+	padding-block: 2px;
+	padding-inline: 8px;
 	border-radius: 999px;
 	background: #1b4332;
 	color: #b7f7c8;
@@ -895,11 +915,13 @@
 
 .aegis-snippet-type-hint {
 	margin: 0;
-	padding: 8px 12px;
+	padding-block: 8px;
+	padding-inline: 12px;
 }
 
 .aegis-snippet-run select.aegis-ui-input {
-	margin: 0 0 var(--aegis-ui-space-3);
+	margin-block: 0 var(--aegis-ui-space-3);
+	margin-inline: 0;
 }
 
 .aegis-snippet-location-cards {
@@ -965,21 +987,23 @@
 }
 
 .aegis-snippet-shortcode-row {
-	margin-top: var(--aegis-ui-space-3);
+	margin-block-start: var(--aegis-ui-space-3);
 	padding: var(--aegis-ui-space-4);
 	border-radius: var(--aegis-ui-radius-tile);
 	background: var(--aegis-surface-muted);
 }
 
 .aegis-snippet-shortcode-row p {
-	margin: 0 0 10px;
+	margin-block: 0 10px;
+	margin-inline: 0;
 }
 
 .aegis-snippet-shortcode-copy {
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	padding: 6px 6px 6px 12px;
+	padding-block: 6px;
+	padding-inline: 12px 6px;
 	border: 1px solid var(--aegis-border);
 	border-radius: var(--aegis-ui-radius-control);
 	background: var(--aegis-surface);
@@ -1129,7 +1153,8 @@
 }
 
 .aegis-smart-conditions {
-	padding: 0 20px 20px;
+	padding-block: 0 20px;
+	padding-inline: 20px;
 	border-top: 1px solid var(--aegis-border-subtle);
 }
 
@@ -1138,7 +1163,8 @@
 	align-items: center;
 	justify-content: space-between;
 	width: 100%;
-	padding: 14px 0;
+	padding-block: 14px;
+	padding-inline: 0;
 	border: 0;
 	background: transparent;
 	cursor: pointer;
@@ -1155,7 +1181,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	margin-bottom: 12px;
+	margin-block-end: 12px;
 	font-size: 13px;
 	font-weight: 600;
 }
@@ -1217,7 +1243,7 @@
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	margin-bottom: 12px;
+	margin-block-end: 12px;
 	font-size: 13px;
 }
 
@@ -1230,7 +1256,7 @@
 	border: 1px solid var(--aegis-border);
 	border-radius: 4px;
 	padding: 12px;
-	margin-bottom: 12px;
+	margin-block-end: 12px;
 }
 
 .aegis-smart-group-or {
@@ -1238,7 +1264,8 @@
 	font-size: 11px;
 	font-weight: 700;
 	color: var(--aegis-text-muted);
-	margin: 8px 0;
+	margin-block: 8px;
+	margin-inline: 0;
 	text-transform: uppercase;
 	border-top: 1px dashed var(--aegis-border);
 	line-height: 0;
@@ -1252,7 +1279,7 @@
 	display: grid;
 	grid-template-columns: 1fr 1fr 1fr auto;
 	gap: 8px;
-	margin-bottom: 8px;
+	margin-block-end: 8px;
 	align-items: center;
 }
 
@@ -1281,24 +1308,26 @@
 .aegis-smart-group-actions {
 	display: flex;
 	gap: 8px;
-	margin-top: 8px;
+	margin-block-start: 8px;
 }
 
 /* Same size as the kit's small buttons (24px). */
 .aegis-smart-add-rule,
 .aegis-smart-add-group {
 	font-size: 12px !important;
-	padding: 0 8px !important;
+	padding-block: 0 !important;
+	padding-inline: 8px !important;
 	min-height: 24px !important;
 }
 
 .aegis-basic-info {
-	padding: 0 20px 16px;
+	padding-block: 0 16px;
+	padding-inline: 20px;
 	border-top: 1px solid var(--aegis-border-subtle);
 }
 
 .aegis-basic-info .aegis-field {
-	margin-bottom: 12px;
+	margin-block-end: 12px;
 }
 
 .aegis-tag-chips {
@@ -1307,7 +1336,8 @@
 	gap: 6px;
 	align-items: center;
 	min-height: 32px;
-	padding: 3px 8px;
+	padding-block: 3px;
+	padding-inline: 8px;
 	border: 1px solid var(--aegis-border);
 	border-radius: 2px;
 	background: var(--aegis-surface);
@@ -1318,7 +1348,8 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
-	padding: 2px 8px;
+	padding-block: 2px;
+	padding-inline: 8px;
 	background: var(--aegis-page);
 	border-radius: 3px;
 	font-size: 12px;
@@ -1337,7 +1368,7 @@
 
 .aegis-tag-chips-input {
 	border: 0;
-	outline: none;
+	outline: 2px solid transparent;
 	flex: 1;
 	min-width: 80px;
 	font-size: 13px;
@@ -1384,7 +1415,7 @@
 
 .aegis-hooks-meta {
 	display: block;
-	margin-top: 2px;
+	margin-block-start: 2px;
 	font-size: 12px;
 	color: var(--aegis-text-muted, #707070);
 }
@@ -1393,7 +1424,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
-	margin-top: 4px;
+	margin-block-start: 4px;
 	padding: 0;
 	border: 0;
 	background: none;
@@ -1447,7 +1478,8 @@ a.aegis-hooks-conditional:focus-visible {
 /* Snippet editor: extras */
 .aegis-snippet-type-desc {
 	flex: 1 1 auto;
-	margin: 0 12px;
+	margin-block: 0;
+	margin-inline: 12px;
 	color: var(--aegis-text-muted);
 	font-size: 12px;
 }
@@ -1487,17 +1519,19 @@ body.aegis-snippet-fullscreen-open {
 .aegis-snippet-priority-presets {
 	display: inline-flex;
 	gap: 6px;
-	margin: 6px 0;
+	margin-block: 6px;
+	margin-inline: 0;
 }
 
 .aegis-snippet-note-count {
 	display: block;
-	margin-top: 4px;
+	margin-block-start: 4px;
 	text-align: right;
 }
 
 .aegis-snippet-revision-list {
-	margin: 0 0 8px;
+	margin-block: 0 8px;
+	margin-inline: 0;
 	padding: 0;
 	list-style: none;
 }
@@ -1507,7 +1541,8 @@ body.aegis-snippet-fullscreen-open {
 	align-items: center;
 	justify-content: space-between;
 	gap: 8px;
-	padding: 6px 0;
+	padding-block: 6px;
+	padding-inline: 0;
 	border-bottom: 1px solid var(--aegis-border-subtle);
 	font-size: 12px;
 }
@@ -1526,7 +1561,8 @@ body.aegis-snippet-fullscreen-open {
 
 .aegis-snippet-location-card,
 .wp-core-ui button.aegis-snippet-location-card {
-	padding: 10px 12px;
+	padding-block: 10px;
+	padding-inline: 12px;
 	border: 1px solid var(--aegis-border-subtle);
 	border-radius: 6px;
 	background: var(--aegis-surface, #fff);
@@ -1564,7 +1600,8 @@ body.aegis-snippet-fullscreen-open {
 }
 
 .aegis-snippet-templates-list h4 {
-	margin: 16px 0 6px;
+	margin-block: 16px 6px;
+	margin-inline: 0;
 	color: var(--aegis-text-muted);
 	font-size: 11px;
 	font-weight: 600;
@@ -1579,8 +1616,10 @@ body.aegis-snippet-fullscreen-open {
 	align-items: flex-start;
 	gap: 2px;
 	width: 100%;
-	margin: 0 0 6px;
-	padding: 10px 12px;
+	margin-block: 0 6px;
+	margin-inline: 0;
+	padding-block: 10px;
+	padding-inline: 12px;
 	border: 1px solid var(--aegis-border-subtle);
 	border-radius: 6px;
 	background: transparent;
@@ -1603,4 +1642,16 @@ body.aegis-snippet-fullscreen-open {
 	font-size: 12px;
 	font-weight: 400;
 	line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.aegis-field--toggle .aegis-toggle-track,
+	.aegis-field--toggle .aegis-toggle-track::before,
+	.aegis-cond-chevron,
+	.aegis-snippets-folder-header .aegis-ui-caret,
+	.aegis-snippet-location-group summary .aegis-ui-caret,
+	.aegis-smart-conditions-enable .aegis-toggle-slider,
+	.aegis-smart-conditions-enable .aegis-toggle-slider::before {
+		transition: none;
+	}
 }

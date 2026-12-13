@@ -34,7 +34,7 @@
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 2px;
-	margin-top: 4px;
+	margin-block-start: 4px;
 }
 
 .aegis-modals-copy {
@@ -150,4 +150,10 @@
 	opacity: 0.55;
 	cursor: not-allowed;
 	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.aegis-modals-starter {
+		transition: none;
+	}
 }

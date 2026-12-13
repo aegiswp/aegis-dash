@@ -357,6 +357,16 @@ class Menu {
 			file_exists( $app_js ) ? (string) filemtime( $app_js ) : \Aegis\Plugin\VERSION,
 			true
 		);
+
+		// The public name for add-ons; `aegis-admin-ui` stays for those already listing it.
+		wp_register_style( 'aegis-dash-ui', false, array( UI::STYLE_HANDLE ), \Aegis\Plugin\VERSION );
+
+		/**
+		 * Fires after the shared admin UI handles are registered.
+		 *
+		 * @since 1.2.0
+		 */
+		do_action( 'aegis_dash_ui_registered' );
 	}
 
 	/**

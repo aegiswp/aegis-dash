@@ -65,7 +65,8 @@ body.admin-color-sunrise.aegis-plugin-admin .aegis-top-bar {
 	gap: 12px;
 	flex-wrap: wrap;
 	min-height: 48px;
-	padding: 6px 20px;
+	padding-block: 6px;
+	padding-inline: 20px;
 	box-sizing: border-box;
 }
 
@@ -142,7 +143,8 @@ body.admin-color-sunrise.aegis-plugin-admin .aegis-top-bar {
 .aegis-top-bar-badge {
 	display: inline-flex;
 	align-items: center;
-	padding: 1px 6px;
+	padding-block: 1px;
+	padding-inline: 6px;
 	border-radius: 2px;
 	background: var(--wp-admin-theme-color, #3858e9);
 	color: var(--aegis-on-accent, #fff);
@@ -203,7 +205,8 @@ body.admin-color-sunrise.aegis-plugin-admin {
 }
 
 .aegis-page-lede {
-	padding: 10px 20px;
+	padding-block: 10px;
+	padding-inline: 20px;
 	color: var(--aegis-lede-fg);
 	background: var(--aegis-lede-bg);
 	border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -265,7 +268,8 @@ body.aegis-plugin-admin .aegis-top-bar .button .dashicons::before {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
-	padding: 6px 10px;
+	padding-block: 6px;
+	padding-inline: 10px;
 	color: var(--aegis-topbar-fg);
 	text-decoration: none;
 	font-size: 13px;
@@ -338,7 +342,8 @@ body.aegis-plugin-admin .aegis-top-bar .button .dashicons::before {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
-	padding: 6px 10px;
+	padding-block: 6px;
+	padding-inline: 10px;
 	border-radius: 2px;
 	color: var(--aegis-topbar-fg);
 	font-size: 13px;
@@ -384,7 +389,8 @@ body.aegis-plugin-admin .aegis-top-bar .button .dashicons::before {
 	}
 
 	.aegis-top-bar-inner {
-		padding: 6px 12px;
+		padding-block: 6px;
+		padding-inline: 12px;
 	}
 }
 
@@ -394,7 +400,8 @@ body.aegis-plugin-admin .aegis-top-bar .button .dashicons::before {
 	flex-wrap: wrap;
 	align-items: flex-end;
 	gap: 0;
-	padding: 9px 20px 0;
+	padding-block: 9px 0;
+	padding-inline: 20px;
 	background: var(--aegis-page);
 	border-bottom: 1px solid var(--aegis-border);
 }
@@ -404,7 +411,8 @@ body.aegis-plugin-admin .aegis-top-bar .button .dashicons::before {
 	align-items: center;
 	margin-block: 0 -1px;
 	margin-inline: 0 4px;
-	padding: 5px 14px;
+	padding-block: 5px;
+	padding-inline: 14px;
 	color: var(--aegis-accent);
 	text-decoration: none;
 	font-size: 13px;
@@ -488,7 +496,8 @@ body.aegis-plugin-admin.wp-core-ui .aegis-admin-page .button .dashicons::before 
 	display: inline-flex;
 	align-items: center;
 	gap: 3px;
-	padding: 2px 6px;
+	padding-block: 2px;
+	padding-inline: 6px;
 	background: var(--aegis-warning-bg);
 	color: var(--aegis-warning-text);
 	border: 1px solid var(--aegis-warning-border);
@@ -552,7 +561,8 @@ body.aegis-plugin-admin.wp-core-ui .aegis-admin-page .button .dashicons::before 
 }
 
 .aegis-dashboard-addon p {
-	margin: 4px 0 var(--aegis-ui-space-3);
+	margin-block: 4px var(--aegis-ui-space-3);
+	margin-inline: 0;
 	color: var(--aegis-ui-text-secondary);
 }
 
