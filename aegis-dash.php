@@ -118,6 +118,7 @@ add_action(
 
 // Updates are registered before the theme check, so a site can still receive plugin fixes without the Aegis theme active.
 require_once DIR . 'src/autoload.php';
+require_once DIR . 'src/functions.php';
 
 /*
  * The Aegis theme framework asks this plugin for settings and integration state through this filter instead

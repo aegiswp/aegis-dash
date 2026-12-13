@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Spacing:** admin screens have more room around page headers, notices, setting rows, table cells and row actions.
+- **For add-ons:** the `aegis-dash-ui` style handle, `aegis_dash_enqueue_ui()` and the `aegis_dash_ui_registered` action.
+- **Accessibility:** form fields keep a focus outline in forced-colours mode, and more transitions respect reduced motion.
 - **Charts:** a shared area chart with hover figures, Day/Week/Month grouping, a figures table and a period picker (recent days, month, year or two dates), plus labelled progress bars. Add-ons call `window.aegisChart`.
 ### Added
 
