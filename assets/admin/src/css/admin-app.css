@@ -442,7 +442,7 @@ body.aegis-shell.is-dark :is(.wrap, dialog) :is(select, textarea) {
 	color: #f4f4f5;
 }
 
-:is(body.aegis-shell.is-dark, #aegis-ads-app.is-dark, body:has(#aegis-ads-app.is-dark) dialog.aad-dialog) :is(.aegis-ui-tab.is-active, .aegis-ui-subnav-item.is-active) {
+:is(body.aegis-shell.is-dark, #aegis-ads-app.is-dark, body:has(#aegis-ads-app.is-dark) dialog.aad-dialog) :is(.aegis-ui-tab.is-active, .aegis-ui-subnav-item.is-active, .aegis-ui-panel-tab.is-active, .aegis-ui-filter.is-active) {
 	color: #f4f4f5;
 }
 
