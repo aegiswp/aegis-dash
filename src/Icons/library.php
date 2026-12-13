@@ -192,6 +192,8 @@ return array(
 		'arrow-down'                   => 'M12 5v14M6 13l6 6 6-6',
 		'color-picker'                 => 'M14 4l6 6-3 1-7 7-4 2 2-4 7-7zM4 21v.01',
 		'widgets'                      => 'M5 4h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1zM5 13h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1zM14 7h6M17 4v6M14 13h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1z',
+		'smiley'                       => 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM8 14c1 1.5 2.3 2 4 2s3-.5 4-2M9 9.5v.01M15 9.5v.01',
+		'forward'                      => 'M4 6l8 6-8 6zM12 6l8 6-8 6z',
 		'brand-woocommerce'            => 'M4 5h16a2 2 0 012 2v8a2 2 0 01-2 2h-6l1 3-6-3H4a2 2 0 01-2-2V7a2 2 0 012-2zM5 9l2 5 2-3 2 3 1-5M13.5 11.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM19 9.5v4',
 		'brand-google-analytics'       => 'M18 3h0a2.5 2.5 0 0 1 2.5 2.5v13a2.5 2.5 0 0 1 -2.5 2.5h-0a2.5 2.5 0 0 1 -2.5 -2.5v-13a2.5 2.5 0 0 1 2.5 -2.5zM12 10h0a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1 -2.5 2.5h-0a2.5 2.5 0 0 1 -2.5 -2.5v-6a2.5 2.5 0 0 1 2.5 -2.5zM3.5 18.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z',
 		'brand-google-tag-manager'     => 'M12 2.5l9.5 9.5-9.5 9.5L2.5 12zM12 8l4 4-4 4M12 18.5v.01',
@@ -215,6 +217,7 @@ return array(
 	),
 	// Dashicon names that are drawn under another name.
 	'aliases' => array(
+		'controls-forward'      => 'forward',
 		'admin-home'            => 'home',
 		'align-pull-left'       => 'align-left',
 		'arrow-down-alt'        => 'arrow-down',
