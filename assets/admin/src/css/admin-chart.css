@@ -146,7 +146,7 @@ stop.aegis-ui-chart-stop:first-child {
 
 /* <span class="aegis-ui-progress aegis-ui-progress--labeled"><i style="width: 70%" data-label="70%"></i></span> */
 .aegis-ui-progress.aegis-ui-progress--labeled {
-	margin-top: var(--aegis-ui-space-5);
+	margin-block-start: var(--aegis-ui-space-5);
 	overflow: visible;
 }
 
@@ -185,5 +185,5 @@ stop.aegis-ui-chart-stop:first-child {
 }
 
 .aegis-ui-chart-table table {
-	margin-top: var(--aegis-ui-space-3);
+	margin-block-start: var(--aegis-ui-space-3);
 }

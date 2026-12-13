@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 - **Charts:** a shared area chart with hover figures, Day/Week/Month grouping, a figures table and a period picker (recent days, month, year or two dates), plus labelled progress bars. Add-ons call `window.aegisChart`.
+### Added
+
+- **For add-ons:** the `aegis-admin-ui` kit gains a dialog, picker, drop zone, file line, choice cards, prefixed input, table scroll and unknown-length progress.
+
 ### Changed
 
 - **Dark appearance:** the active side panel tab and filter use light text, which passes WCAG AA contrast.
@@ -18,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Navigation:** the bar shows breadcrumbs and Free or Pro; the section list is light; the bar and side columns stay in view. The page scrolls inside the Aegis panel, so the WordPress menu stays put. The Aegis menu is one flat list, and Block Utilities opens from Blocks → Utilities.
 - **Look:** Buttons, fields, switches, page titles and save notices follow the current WordPress admin; labels are in Title Case; the mark in the bar has no tile.
 - **For add-ons:** a screen joins the layout through the new `aegis_admin_shell_screens` filter. Add-ons that do not use it keep the top bar and look as before; the `aegis-admin-ui` kit is unchanged.
+
+### Fixed
+
+- **Right-to-left languages:** the shared admin kit's spacing, borders, alignment and switches now mirror.
 
 ## [1.1.0] - 2026-11-20
 

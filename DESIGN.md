@@ -120,6 +120,7 @@ Admin screens use the WordPress admin font stack. Sizes are fixed, not fluid.
 |-------|-------|-----|
 | `--aegis-ui-shadow-card` | `0 1px 2px rgba(107, 114, 128, 0.12)` | Cards, the app frame |
 | `--aegis-ui-shadow-float` | `0 4px 16px rgba(107, 114, 128, 0.18)` | Menus, toasts, popovers |
+| `--aegis-backdrop` | `rgba(0, 0, 0, 0.45)` | Behind a dialog |
 
 `--aegis-shadow-xs` and `--aegis-shadow-sm` are the older shell shadows. Use the `--aegis-ui-shadow-*` tokens in new code.
 
@@ -132,11 +133,20 @@ Every admin screen is built from the same parts, defined in `admin-ui.css`.
 | Group | Classes |
 |-------|---------|
 | Frame | `aegis-ui-page`, `aegis-ui-frame`, `aegis-ui-toolbar`, `aegis-ui-body`, `aegis-ui-canvas`, `aegis-ui-panel`, `aegis-ui-savebar` |
-| Navigation | `aegis-ui-tabs`, `aegis-ui-tab`, `aegis-ui-subnav`, `aegis-ui-menu`, `aegis-ui-steps`, `aegis-ui-step` |
+| Navigation | `aegis-ui-tabs`, `aegis-ui-tab`, `aegis-ui-subnav`, `aegis-ui-menu`, `aegis-ui-picker-toggle`, `aegis-ui-steps`, `aegis-ui-step` |
 | Layout | `aegis-ui-head`, `aegis-ui-section`, `aegis-ui-sections`, `aegis-ui-grid`, `aegis-ui-stack`, `aegis-ui-split`, `aegis-ui-row`, `aegis-ui-inline`, `aegis-ui-group`, `aegis-ui-nested` |
-| Content | `aegis-ui-card`, `aegis-ui-tile`, `aegis-ui-tiles`, `aegis-ui-list`, `aegis-ui-item`, `aegis-ui-table`, `aegis-ui-stat`, `aegis-ui-stats`, `aegis-ui-trend`, `aegis-ui-progress`, `aegis-ui-palette`, `aegis-ui-icon` |
-| Forms | `aegis-ui-field`, `aegis-ui-fields`, `aegis-ui-input`, `aegis-ui-check`, `aegis-ui-checks`, `aegis-ui-switch`, `aegis-ui-segmented`, `aegis-ui-setting`, `aegis-ui-unit`, `aegis-ui-hint`, `aegis-ui-filter`, `aegis-ui-filters`, `aegis-ui-scope` |
-| Actions and feedback | `aegis-ui-btn`, `aegis-ui-link`, `aegis-ui-notice`, `aegis-ui-toast`, `aegis-ui-status`, `aegis-ui-pill`, `aegis-ui-empty`, `aegis-ui-loading`, `aegis-ui-locked`, `aegis-ui-muted` |
+| Content | `aegis-ui-card`, `aegis-ui-tile`, `aegis-ui-tiles`, `aegis-ui-list`, `aegis-ui-item`, `aegis-ui-table`, `aegis-ui-table-scroll`, `aegis-ui-stat`, `aegis-ui-stats`, `aegis-ui-trend`, `aegis-ui-progress`, `aegis-ui-palette`, `aegis-ui-icon` |
+| Forms | `aegis-ui-field`, `aegis-ui-fields`, `aegis-ui-input`, `aegis-ui-check`, `aegis-ui-checks`, `aegis-ui-switch`, `aegis-ui-segmented`, `aegis-ui-setting`, `aegis-ui-unit`, `aegis-ui-input-group`, `aegis-ui-choices`, `aegis-ui-drop`, `aegis-ui-file`, `aegis-ui-hint`, `aegis-ui-filter`, `aegis-ui-filters`, `aegis-ui-scope` |
+| Actions and feedback | `aegis-ui-btn`, `aegis-ui-link`, `aegis-ui-dialog`, `aegis-ui-notice`, `aegis-ui-toast`, `aegis-ui-status`, `aegis-ui-pill`, `aegis-ui-empty`, `aegis-ui-loading`, `aegis-ui-locked`, `aegis-ui-muted` |
+
+| Component | Markup |
+|-----------|--------|
+| Dialog | `<dialog class="aegis-ui-dialog">` (`--sm` for short ones) with an `-frame` (usually the `<form>`) holding `-head`, `-body` and `-foot`. Open with `showModal()`. Print it inside `.aegis-admin-page`, or on an Aegis screen, so it gets the tokens. |
+| Picker | Inside `aegis-ui-menu-wrap`: `aegis-ui-picker-toggle` with `data-ui-menu`, then `aegis-ui-menu aegis-ui-menu--start` with an `aegis-ui-menu-list` of `role="menuitem"` buttons. A picker with a search field opens its menu with its own script, because `data-ui-menu` closes on any click that is not an item. |
+| Drop zone | `aegis-ui-drop`; add `is-dragging` and `has-file` from JavaScript. The chosen file goes in `aegis-ui-file` with `-text`. |
+| Choice cards | `aegis-ui-choices` of `<label class="aegis-ui-choice"><input type="radio"><span class="aegis-ui-choice-box">`. |
+| Prefixed input | `aegis-ui-input-group` with `aegis-ui-input-addon` before or after `aegis-ui-input`. |
+| Unknown progress | `aegis-ui-progress is-indeterminate` with an empty `<i>`. |
 
 Use an existing component before writing new CSS. If a new one is needed by more than one plugin, add it to `admin-ui.css`, not to the plugin's own stylesheet.
 
@@ -198,6 +208,7 @@ Settings rows (`.aegis-ui-fields > .aegis-ui-setting`) have no card around them:
 
 ## Conventions
 
+- **Writing direction.** Use logical properties (`margin-inline-start`, `inset-inline-end`, `text-align: start`). Transforms and offsets set from JavaScript are physical, so they need a `[dir="rtl"]` rule.
 - **No raw colour values in admin CSS.** Use an `--aegis-*` token. A hex value is allowed only as the last fallback inside `var()`, or in the token definitions in `admin-shell.css`.
 - **No theme tokens in admin CSS.** `--wp--preset--*` is not defined in wp-admin outside the editor.
 - **No raw spacing, radius or font-size values** where a token exists.

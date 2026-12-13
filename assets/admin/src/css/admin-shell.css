@@ -57,6 +57,7 @@ body.aegis-plugin-admin,
 	--aegis-ui-text-secondary: #646970;
 	--aegis-ui-shadow-card: 0 1px 2px rgba(107, 114, 128, 0.12);
 	--aegis-ui-shadow-float: 0 4px 16px rgba(107, 114, 128, 0.18);
+	--aegis-backdrop: rgba(0, 0, 0, 0.45);
 	--aegis-ui-font-sm: 12px;
 	--aegis-ui-font-base: 13px;
 	--aegis-ui-font-md: 14px;
