@@ -414,9 +414,9 @@ body.aegis-shell .aegis-ui-canvas {
 	background: transparent;
 }
 
-body.aegis-shell #wpbody-content > .notice {
-	margin-block: 0 var(--aegis-ui-space-2);
-	margin-inline: 0;
+/* WordPress moves notices into the page frame, so they are not direct children of the content area. */
+body.aegis-shell :is(.aegis-ui-frame, .wrap.aegis-admin-page) > .notice {
+	margin-block: var(--aegis-ui-space-2) var(--aegis-ui-space-4);
 }
 
 body.aegis-shell .aegis-ui-body.has-panel {
