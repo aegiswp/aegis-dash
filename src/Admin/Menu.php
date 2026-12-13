@@ -324,10 +324,19 @@ class Menu {
 			}
 		}
 
+		$icons_css = $plugin_dir . 'assets/admin/src/css/admin-icons.css';
+
+		wp_register_style(
+			'aegis-admin-icons',
+			plugins_url( 'assets/admin/src/css/admin-icons.css', \Aegis\Plugin\FILE ),
+			array( 'dashicons' ),
+			file_exists( $icons_css ) ? (string) filemtime( $icons_css ) : \Aegis\Plugin\VERSION
+		);
+
 		wp_register_style(
 			UI::STYLE_HANDLE,
 			plugins_url( 'assets/admin/src/css/admin-ui.css', \Aegis\Plugin\FILE ),
-			array( 'aegis-admin-shell', 'dashicons', 'aegis-admin-chart' ),
+			array( 'aegis-admin-shell', 'dashicons', 'aegis-admin-chart', 'aegis-admin-icons' ),
 			file_exists( $css ) ? (string) filemtime( $css ) : \Aegis\Plugin\VERSION
 		);
 

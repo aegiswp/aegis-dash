@@ -451,13 +451,12 @@ body.aegis-plugin-admin .aegis-top-bar .button .dashicons::before {
 	width: 20px;
 	height: 20px;
 	vertical-align: middle;
-	background-color: currentColor;
-	-webkit-mask-repeat: no-repeat;
-	-webkit-mask-position: center;
-	-webkit-mask-size: contain;
-	mask-repeat: no-repeat;
-	mask-position: center;
-	mask-size: contain;
+}
+
+.aegis-plugin-icon > svg {
+	display: block;
+	width: 100%;
+	height: 100%;
 }
 
 .aegis-ui-setting-icon .aegis-plugin-icon {
