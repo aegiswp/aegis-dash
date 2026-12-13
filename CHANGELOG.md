@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Charts:** a shared area chart with hover figures, Day/Week/Month grouping, a figures table and a period picker (recent days, month, year or two dates), plus labelled progress bars. Add-ons call `window.aegisChart`.
 ### Added
 
+- **For add-ons:** screens that draw their own frame (`'frame' => 'own'`) get the workspace colour tokens with `aegis-app-tokens` on their root, plus `is-dark` for dark.
 - **For add-ons:** the `aegis-admin-ui` kit gains a dialog, picker, drop zone, file line, choice cards, prefixed input, table scroll and unknown-length progress.
 
 ### Changed
