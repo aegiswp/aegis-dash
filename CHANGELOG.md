@@ -32,6 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Right-to-left languages:** the shared admin kit's spacing, borders, alignment and switches now mirror.
+- Saving **Aegis → Connectors** no longer switches off the pattern and template options chosen on **Aegis → Integrations**.
+- **Analytics:** a Plausible domain is saved again. It was dropped with a PHP warning.
 
 ## [1.1.0] - 2026-11-20
 

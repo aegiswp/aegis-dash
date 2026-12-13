@@ -50,12 +50,15 @@ final class SettingsController {
 
 		update_option( Settings::OPTION, $sanitized );
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-		$pattern = isset( $_POST['pattern_control'] ) ? wp_unslash( $_POST['pattern_control'] ) : array();
-		update_option(
-			Settings::PATTERN_CONTROL_OPTION,
-			Settings::sanitize_pattern_control( is_array( $pattern ) ? $pattern : array() )
-		);
+		// Screens without pattern toggles (Connectors) share this action and must not reset them.
+		if ( isset( $_POST['has_pattern_control'] ) || isset( $_POST['pattern_control'] ) ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			$pattern = isset( $_POST['pattern_control'] ) ? wp_unslash( $_POST['pattern_control'] ) : array();
+			update_option(
+				Settings::PATTERN_CONTROL_OPTION,
+				Settings::sanitize_pattern_control( is_array( $pattern ) ? $pattern : array() )
+			);
+		}
 
 		Settings::flush_cache();
 

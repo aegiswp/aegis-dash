@@ -913,14 +913,22 @@
 			const analyticsSettings = collectAnalyticsSettings( $form );
 			const conditionalSettings = collectConditionalSettings( $form );
 
-			const requests = [
-				$.post( aegisAdmin.ajaxUrl, {
-					action: 'aegis_save_integrations',
-					nonce: aegisAdmin.nonce,
-					settings: integrationSettings,
-					pattern_control: patternSettings,
-				} ),
-			];
+			const integrationsData = {
+				action: 'aegis_save_integrations',
+				nonce: aegisAdmin.nonce,
+				settings: integrationSettings,
+				pattern_control: patternSettings,
+			};
+
+			// Only a form with pattern toggles may change them. The marker is
+			// needed because jQuery drops the object when all are disabled.
+			if (
+				$form.find( 'input[name^="aegis_pattern_control["]' ).length
+			) {
+				integrationsData.has_pattern_control = '1';
+			}
+
+			const requests = [ $.post( aegisAdmin.ajaxUrl, integrationsData ) ];
 
 			if ( Object.keys( analyticsSettings ).length ) {
 				requests.push(
