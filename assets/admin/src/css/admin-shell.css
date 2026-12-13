@@ -104,12 +104,14 @@ body.aegis-plugin-admin,
 }
 
 /*
- * Workspace shell (admin-app.css), for screens that opted in. Only body.aegis-shell
- * gets these; the tokens above stay as they are for every other screen.
+ * Workspace shell (admin-app.css), for screens that opted in, and screens that draw
+ * their own frame and put .aegis-app-tokens on their root (with .is-dark for dark).
+ * The tokens above stay as they are for every other screen.
  */
 /* .aegis-admin-page sets the tokens again, so it is listed too. */
 body.aegis-shell,
-body.aegis-shell .aegis-admin-page {
+body.aegis-shell .aegis-admin-page,
+body.aegis-no-topbar .aegis-app-tokens {
 	--aegis-app-bg: #fff;
 	--aegis-app-bg-2: #fafafa;
 	--aegis-app-line: #e4e4e7;
@@ -127,7 +129,8 @@ body.aegis-shell .aegis-admin-page {
 }
 
 body.aegis-shell.is-dark,
-body.aegis-shell.is-dark .aegis-admin-page {
+body.aegis-shell.is-dark .aegis-admin-page,
+body.aegis-no-topbar .aegis-app-tokens.is-dark {
 	--aegis-app-bg: #161617;
 	--aegis-app-bg-2: #1f1f21;
 	--aegis-app-line: #303033;

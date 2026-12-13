@@ -161,7 +161,7 @@ The newer layout: a bar across the top (mark, Pro or Free badge, breadcrumbs, li
 | Markup and screen registry | `src/Admin/Shell.php` |
 | Styles | `assets/admin/src/css/admin-app.css` (handle `aegis-admin-app`, depends on `aegis-admin-ui`) |
 | Appearance and section list | `assets/admin/src/js/admin-app.js` |
-| Tokens | `admin-shell.css`, under `body.aegis-shell` |
+| Tokens | `admin-shell.css`, under `body.aegis-shell`; an own-frame screen takes them with `.aegis-app-tokens` (and `.is-dark`) on its root |
 
 ### Opting a screen in
 
