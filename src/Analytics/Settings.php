@@ -143,7 +143,7 @@ final class Settings {
 
 			// Allow pasting full URLs per host (including comma-separated lists).
 			$part = (string) preg_replace( '#^https?://#i', '', $part );
-			$part = (string) preg_replace( '#[/?#].*$#', '', $part );
+			$part = (string) preg_replace( '~[/?#].*$~', '', $part );
 			$part = strtolower( rtrim( $part, '/' ) );
 
 			if ( str_starts_with( $part, 'www.' ) ) {
