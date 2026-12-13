@@ -24,8 +24,10 @@ body.aegis-injection-preview-active {
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
-	margin: 4px 0;
-	padding: 8px 14px;
+	margin-block: 4px;
+	margin-inline: 0;
+	padding-block: 8px;
+	padding-inline: 14px;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 	font-size: 12px;
 	line-height: 1.35;
@@ -100,5 +102,5 @@ body.aegis-injection-preview-active {
 	display: block;
 	width: 20px;
 	height: 20px;
-	margin-top: 2px;
+	margin-block-start: 2px;
 }

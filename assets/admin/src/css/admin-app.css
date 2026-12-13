@@ -100,7 +100,8 @@ body.aegis-no-topbar .aegis-app-brand {
 }
 
 .aegis-app-badge {
-	padding: 1px 8px;
+	padding-block: 1px;
+	padding-inline: 8px;
 	border: 1px solid var(--aegis-chrome-line);
 	border-radius: 99px;
 	color: var(--aegis-chrome-text);
@@ -112,7 +113,8 @@ body.aegis-no-topbar .aegis-app-brand {
 body.aegis-shell #wpbody-content {
 	box-sizing: border-box;
 	float: none;
-	padding: 20px 40px 24px;
+	padding-block: 20px 24px;
+	padding-inline: 40px;
 }
 
 /* The footer would otherwise lie over the foot of the screen, and the menu's pointer would show against dark. */
@@ -167,7 +169,8 @@ body.aegis-shell #wpcontent .aegis-app-rail :is(a, button):focus-visible {
 	flex-direction: column;
 	align-items: center;
 	gap: 8px;
-	padding: 16px 0;
+	padding-block: 16px;
+	padding-inline: 0;
 }
 
 .aegis-app-icon {
@@ -215,7 +218,8 @@ body.aegis-shell.is-dark .aegis-app-sun {
 	grid-column: 2;
 	grid-row: 2;
 	width: 230px;
-	padding: 16px 12px;
+	padding-block: 16px;
+	padding-inline: 12px;
 }
 
 .aegis-app-navhead {
@@ -233,7 +237,8 @@ body.aegis-shell.is-dark .aegis-app-sun {
 	align-items: center;
 	gap: 10px;
 	margin-block-end: 2px;
-	padding: 9px 10px;
+	padding-block: 9px;
+	padding-inline: 10px;
 	border-radius: 8px;
 	color: var(--aegis-app-muted);
 	font-weight: 500;
@@ -282,7 +287,8 @@ body.aegis-shell #wpcontent :is(a, button):focus-visible {
 
 .aegis-app-crumbs li {
 	margin: 0;
-	padding: 3px 0;
+	padding-block: 3px;
+	padding-inline: 0;
 }
 
 .aegis-app-crumbs li + li::before {
@@ -300,7 +306,8 @@ body.aegis-no-topbar .aegis-app-crumbs a:hover {
 }
 
 .aegis-app-crumbs li[aria-current="page"] {
-	padding: 3px 9px;
+	padding-block: 3px;
+	padding-inline: 9px;
 	border-radius: 6px;
 	background: var(--aegis-chrome-hover);
 	color: var(--aegis-chrome-text);
@@ -329,7 +336,8 @@ body.aegis-no-topbar .aegis-app-links a:hover {
 }
 
 .aegis-app-title {
-	margin: 6px 0 18px;
+	margin-block: 6px 18px;
+	margin-inline: 0;
 	font-size: 23px;
 	font-weight: 400;
 	line-height: 1.3;
@@ -339,7 +347,8 @@ body.aegis-no-topbar .aegis-app-links a:hover {
 	display: flex;
 	gap: 11px;
 	margin-block-end: 20px;
-	padding: 13px 16px;
+	padding-block: 13px;
+	padding-inline: 16px;
 	border: 1px solid var(--aegis-app-line);
 	border-radius: 10px;
 	background: var(--aegis-app-bg-2);
@@ -393,7 +402,8 @@ body.aegis-shell .aegis-ui-toolbar {
 }
 
 body.aegis-shell .aegis-ui-canvas {
-	padding: 20px 0 0;
+	padding-block: 20px 0;
+	padding-inline: 0;
 	background: transparent;
 }
 
@@ -410,7 +420,8 @@ body.aegis-shell .aegis-ui-panel {
 }
 
 body.aegis-shell .aegis-ui-stat {
-	padding: 13px 16px;
+	padding-block: 13px;
+	padding-inline: 16px;
 	background: var(--aegis-app-bg-2);
 }
 
@@ -470,7 +481,8 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting {
 	align-items: center;
 	gap: 12px 30px;
 	margin: 0;
-	padding: 20px 0;
+	padding-block: 20px;
+	padding-inline: 0;
 	border: 0;
 	border-top: 2px dotted var(--aegis-app-line);
 }
@@ -598,7 +610,8 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
 	.aegis-app-rail {
 		width: auto;
 		flex-direction: row;
-		padding: 8px 12px;
+		padding-block: 8px;
+		padding-inline: 12px;
 		border-bottom: 1px solid var(--aegis-app-line);
 		border-inline-end: 0;
 	}
