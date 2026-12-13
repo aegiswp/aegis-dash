@@ -114,6 +114,11 @@
 
 		var unionSrc = buildUnionMapsSrc( src );
 
+		// The address comes from the page's markup, so only Google's own script may run.
+		if ( unionSrc.indexOf( 'https://maps.googleapis.com/maps/api/js?' ) !== 0 ) {
+			return;
+		}
+
 		if ( document.querySelector( 'script[data-aegis-maps-api="1"]' ) ) {
 			var attempts = 0;
 			var timer = setInterval( function () {
