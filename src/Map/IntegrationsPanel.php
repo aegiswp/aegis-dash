@@ -157,6 +157,7 @@ final class IntegrationsPanel {
 					<div class="aegis-ui-setting-control">
 						<input
 							type="password"
+							autocomplete="new-password"
 							name="<?php echo esc_attr( Settings::OPTION_KEY . '[browser_api_key]' ); ?>"
 							value="<?php echo esc_attr( Secrets::mask( $google_maps_settings['browser_api_key'] ) ); ?>"
 							class="aegis-google-maps-field"
@@ -178,6 +179,7 @@ final class IntegrationsPanel {
 					<div class="aegis-ui-setting-control">
 						<input
 							type="password"
+							autocomplete="new-password"
 							name="<?php echo esc_attr( Settings::OPTION_KEY . '[server_api_key]' ); ?>"
 							value="<?php echo esc_attr( Secrets::mask( $google_maps_settings['server_api_key'] ) ); ?>"
 							class="aegis-google-maps-field"
@@ -194,19 +196,14 @@ final class IntegrationsPanel {
 				</div>
 
 				<div class="aegis-ui-card-foot">
-					<?php
-					$has_browser_key = ( $google_maps_settings['browser_api_key'] ?? '' ) !== '';
-					$has_server_key  = ( $google_maps_settings['server_api_key'] ?? '' ) !== '';
-					$has_any_key     = $has_browser_key || $has_server_key;
-					?>
-					<button type="button" class="button button-primary aegis-save-google-maps" <?php disabled( ! $has_any_key ); ?>>
-						<span class="dashicons dashicons-saved"></span>
-						<span class="aegis-button-label"><?php esc_html_e( 'Save API Settings', 'aegis-dash' ); ?></span>
-					</button>
+					<?php $has_server_key = ( $google_maps_settings['server_api_key'] ?? '' ) !== ''; ?>
 					<button type="button" class="button aegis-test-google-maps" <?php disabled( ! $has_server_key ); ?>>
 						<span class="dashicons dashicons-yes-alt"></span>
 						<span class="aegis-button-label"><?php esc_html_e( 'Test Connection', 'aegis-dash' ); ?></span>
 					</button>
+					<?php if ( $has_server_key || ( $google_maps_settings['browser_api_key'] ?? '' ) !== '' ) : ?>
+						<button type="button" class="button-link aegis-remove-keys" data-action="aegis_save_google_maps" data-fields=".aegis-google-maps-field" data-confirm="<?php esc_attr_e( 'Remove the stored Google Maps keys? This cannot be undone.', 'aegis-dash' ); ?>"><?php esc_html_e( 'Remove Keys', 'aegis-dash' ); ?></button>
+					<?php endif; ?>
 				</div>
 				</div>
 			</div>
@@ -224,6 +221,16 @@ final class IntegrationsPanel {
 
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'aegis-dash' ) ) );
+		}
+
+		if ( isset( $_POST['remove'] ) ) {
+			Settings::reset();
+
+			if ( class_exists( '\Aegis\Plugin\Settings\Repository' ) ) {
+				\Aegis\Plugin\Settings\Repository::flush_cache();
+			}
+
+			wp_send_json_success( array( 'message' => __( 'Keys removed.', 'aegis-dash' ) ) );
 		}
 
 		$settings = isset( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput

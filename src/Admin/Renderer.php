@@ -1073,6 +1073,28 @@ class Renderer {
 	}
 
 	/**
+	 * Separate integrations whose switches work on this site from those that cannot yet.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param array<int, array{plugin_check: string}> $integrations Rows from the Integrations Registry.
+	 *
+	 * @return array{0: array<int, array<string, mixed>>, 1: array<int, array<string, mixed>>} Available, then unavailable.
+	 */
+	public function split_by_availability( array $integrations ): array {
+		$split = array( array(), array() );
+
+		foreach ( $integrations as $integration ) {
+			$check = $integration['plugin_check'];
+			$ready = '' === $check || 'active' === $this->get_plugin_status( $check )['class'];
+
+			$split[ $ready ? 0 : 1 ][] = $integration;
+		}
+
+		return $split;
+	}
+
+	/**
 	 * Get plugin status.
 	 *
 	 * @param string $plugin_check Plugin check identifier.

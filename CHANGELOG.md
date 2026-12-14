@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Integrations:** each tab shows the integrations you can use first. Those whose plugin is
+  not installed or inactive are folded into one list below; search and direct links open it.
+- **Connectors:** **Save Settings** now saves the Google Maps and BunnyCDN keys as well, so the
+  separate **Save API Settings** button is gone. Add-ons can check the new
+  `aegis_connectors_single_save` filter.
+- **Connectors:** **Remove Keys** deletes the stored Google Maps or BunnyCDN keys.
 - **Security:** the Map block only loads its interactive script from Google's Maps address.
 - **Icons:** admin screens use one set of line icons, including our own line-art marks for integrations, in place of Dashicons and vendor logos.
 - **For add-ons:** `aegis_icon()`, `aegis_the_icon()` and the `aegis_icons_registry` filter.

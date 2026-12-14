@@ -464,10 +464,27 @@ body.aegis-plugin-admin .aegis-top-bar .button .dashicons::before {
 	height: 18px;
 }
 
-.aegis-plugin-stack {
+.aegis-plugin-stack,
+.aegis-ui-unavailable-list {
 	display: flex;
 	flex-direction: column;
 	gap: var(--aegis-ui-space-4);
+}
+
+.aegis-ui-unavailable > summary {
+	padding-block: var(--aegis-ui-space-2);
+	color: var(--aegis-text-muted);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.aegis-ui-unavailable > summary:focus-visible {
+	outline: 2px solid var(--aegis-accent);
+	outline-offset: 2px;
+}
+
+.aegis-ui-unavailable[open] > summary {
+	margin-block-end: var(--aegis-ui-space-3);
 }
 
 .aegis-admin-page .button {
