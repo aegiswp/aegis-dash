@@ -11,6 +11,10 @@ This directory is the local install path in WordPress Studio; the GitHub repo is
 [![CI](https://github.com/aegiswp/aegis-dash/actions/workflows/ci.yml/badge.svg)](https://github.com/aegiswp/aegis-dash/actions/workflows/ci.yml)
 [![Spelling](https://github.com/aegiswp/aegis-dash/actions/workflows/spelling.yml/badge.svg)](https://github.com/aegiswp/aegis-dash/actions/workflows/spelling.yml)
 [![Release](https://github.com/aegiswp/aegis-dash/actions/workflows/release.yml/badge.svg)](https://github.com/aegiswp/aegis-dash/actions/workflows/release.yml)
+[![CodeQL](https://github.com/aegiswp/aegis-dash/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/aegiswp/aegis-dash/actions/workflows/github-code-scanning/codeql)
+![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)
+![Requires WordPress 7.0+](https://img.shields.io/badge/WordPress-7.0%2B-21759b)
+![Requires PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777bb4)
 
 ##### Table of Contents
 
