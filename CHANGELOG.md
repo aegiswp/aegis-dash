@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Security:** the Map block only loads its interactive script from Google's Maps address.
 - **Layout:** each screen's description now sits in a strip under the top bar, not in a box above the settings.
 - **Navigation:** the current screen's sub-tabs are listed under it in the sidebar, with a chevron to fold them.
 - **Switches:** on/off switches are larger.

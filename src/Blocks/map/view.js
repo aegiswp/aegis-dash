@@ -313,7 +313,15 @@
 		}
 
 		const script = document.createElement( 'script' );
-		script.src = unionSrc;
+		// The address comes from the page's markup, so only its key and libraries are used.
+		const asked = new URL( unionSrc, window.location.href ).searchParams;
+		const query = new URLSearchParams();
+		[ 'key', 'libraries' ].forEach( function ( name ) {
+			if ( asked.get( name ) ) {
+				query.set( name, asked.get( name ) );
+			}
+		} );
+		script.src = 'https://maps.googleapis.com/maps/api/js?' + query.toString();
 		script.async = true;
 		script.defer = true;
 		script.dataset.aegisMapsApi = '1';
