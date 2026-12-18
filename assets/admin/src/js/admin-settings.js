@@ -1584,6 +1584,7 @@
 
 			if ( ! query ) {
 				$cards.show();
+				$( '.aegis-ui-sections .aegis-plugin-stack' ).show();
 				// Close only the lists the search itself opened.
 				$( '.aegis-ui-unavailable' )
 					.show()
@@ -1663,16 +1664,28 @@
 			// Show/hide sections based on visible cards
 			$( '.aegis-ui-sections > .aegis-ui-section' ).each( function () {
 				const $section = $( this );
-				const visibleCards = $section.find(
-					'.aegis-ui-setting:visible'
-				).length;
+				// Not :visible, which is false for every card in an inactive section.
+				const matches = $section
+					.find( '.aegis-ui-setting' )
+					.toArray()
+					.filter( ( card ) => card.style.display !== 'none' ).length;
 				const sectionId = $section.attr( 'id' );
 				const $navItem = $(
 					'.aegis-ui-subnav-item[href="#' + sectionId + '"]'
 				);
 
-				if ( visibleCards > 0 ) {
-					$section.show();
+				$section.find( '.aegis-plugin-stack' ).each( function () {
+					$( this ).toggle(
+						$( this )
+							.find( '.aegis-ui-setting' )
+							.toArray()
+							.some( ( card ) => card.style.display !== 'none' )
+					);
+				} );
+
+				$section.css( 'display', matches > 0 ? 'flex' : 'none' );
+
+				if ( matches > 0 ) {
 					$navItem
 						.addClass( 'has-results' )
 						.removeClass( 'no-results' );
