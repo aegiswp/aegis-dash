@@ -17,7 +17,7 @@ body.aegis-shell {
 body.aegis-shell #wpcontent {
 	display: grid;
 	grid-template-columns: auto auto minmax(0, 1fr);
-	grid-template-rows: auto 1fr;
+	grid-template-rows: auto auto 1fr;
 	align-content: stretch;
 	min-height: calc(100vh - 32px);
 	padding-inline-start: 0;
@@ -27,7 +27,7 @@ body.aegis-shell #wpcontent {
 
 body.aegis-shell #wpbody {
 	grid-column: 3;
-	grid-row: 2;
+	grid-row: 3;
 	min-width: 0;
 }
 
@@ -171,7 +171,7 @@ body.aegis-shell #wpcontent .aegis-app-rail :is(a, button):focus-visible {
 .aegis-app-rail {
 	display: flex;
 	grid-column: 1;
-	grid-row: 2;
+	grid-row: 3;
 	width: 62px;
 	flex-direction: column;
 	align-items: center;
@@ -223,7 +223,7 @@ body.aegis-shell.is-dark .aegis-app-sun {
 
 .aegis-app-nav {
 	grid-column: 2;
-	grid-row: 2;
+	grid-row: 3;
 	width: 230px;
 	padding-block: 16px;
 	padding-inline: 12px;
@@ -280,7 +280,7 @@ body.aegis-shell #wpcontent :is(a, button):focus-visible {
 	box-shadow: none;
 }
 
-/* Breadcrumbs and links in the bar; title and note above the page. */
+/* Breadcrumbs and links in the bar, the note under it, the title above the page. */
 
 .aegis-app-crumbs {
 	display: flex;
@@ -352,21 +352,208 @@ body.aegis-no-topbar .aegis-app-links a:hover {
 
 .aegis-app-banner {
 	display: flex;
+	grid-column: 1 / -1;
+	grid-row: 2;
 	gap: 11px;
-	margin-block-end: 20px;
-	padding-block: 13px;
-	padding-inline: 16px;
-	border: 1px solid var(--aegis-app-line);
-	border-radius: 10px;
-	background: var(--aegis-app-bg-2);
+	/* Overlaps the bar, so that no seam shows where the bar's height is a fraction of a pixel. */
+	margin-block-start: -1px;
+	padding-block: 3px 12px;
+	padding-inline: 23px;
+	border-bottom: 1px solid var(--aegis-chrome-line);
+	background: var(--aegis-chrome-bg);
+	color: var(--aegis-chrome-muted);
+}
+
+.aegis-app-banner[hidden] {
+	display: none;
+}
+
+/* The note reads as the second line of the bar, so no rule runs between them. */
+body.aegis-no-topbar .aegis-app-bar:has(+ .aegis-app-banner:not([hidden])) {
+	border-bottom-color: transparent;
+}
+
+/* A frame that is not a grid starts its content 20px in. */
+body.aegis-no-topbar:not(.aegis-shell) .aegis-app-banner {
+	margin-inline-start: -20px;
+}
+
+/* WordPress halves that inset on a phone. */
+@media (max-width: 782px) {
+	body.aegis-no-topbar:not(.aegis-shell) .aegis-app-banner {
+		margin-inline-start: -10px;
+	}
 }
 
 .aegis-app-banner p {
 	margin: 0;
 }
 
-body.aegis-shell .aegis-app-banner a {
-	color: inherit;
+.aegis-app-banner strong {
+	margin-inline-end: 6px;
+	color: var(--aegis-chrome-text);
+	font-weight: 600;
+}
+
+.aegis-app-banner > svg {
+	flex: none;
+}
+
+body.aegis-no-topbar .aegis-app-banner a {
+	color: var(--aegis-chrome-text);
+	text-decoration: underline;
+}
+
+/* The current screen's sub-tabs, under its entry in the section list. */
+
+.aegis-app-item {
+	position: relative;
+}
+
+.aegis-app-item .aegis-app-subtoggle {
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-end: 4px;
+	width: 28px;
+	height: 28px;
+	transform: translateY(-50%);
+}
+
+.aegis-app-subtoggle[hidden] {
+	display: none;
+}
+
+.aegis-app-subtoggle .aegis-app-icon {
+	transform: rotate(-90deg);
+	transition: transform 0.2s ease;
+}
+
+.aegis-app-subtoggle[aria-expanded="true"] .aegis-app-icon {
+	transform: none;
+}
+
+.aegis-app-sub {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin-block: 2px 8px;
+	margin-inline-start: 19px;
+	padding-inline-start: 9px;
+	border-inline-start: 1px solid var(--aegis-app-line);
+}
+
+.aegis-app-sub[hidden],
+.aegis-app-sub.is-closed,
+.aegis-app-sublink[hidden] {
+	display: none;
+}
+
+.aegis-app-sublink {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding-block: 7px;
+	padding-inline: 9px;
+	border-radius: 8px;
+	color: var(--aegis-app-muted);
+	text-decoration: none;
+}
+
+.aegis-app-sublink > .aegis-app-subicon {
+	display: inline-flex;
+	flex: none;
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+.aegis-app-subicon svg {
+	width: 16px;
+	height: 16px;
+}
+
+.aegis-app-sublink > span {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.aegis-app-sublink:hover,
+.aegis-app-sublink:focus,
+.aegis-app-sublink.is-active {
+	background: var(--aegis-app-hover);
+	color: var(--aegis-text);
+}
+
+.aegis-app-sublink.is-active,
+.aegis-app-sublink.has-results {
+	font-weight: 600;
+}
+
+.aegis-app-sublink.no-results {
+	opacity: 0.5;
+}
+
+@media (min-width: 783px) {
+	body.aegis-shell .aegis-ui-subnav.is-in-sidebar {
+		display: none;
+	}
+}
+
+/* On a phone the section list is stacked above the page, so the screen keeps its own row of tabs. */
+@media (max-width: 782px) {
+	body.aegis-shell .aegis-app-sub,
+	body.aegis-shell .aegis-app-item .aegis-app-subtoggle {
+		display: none;
+	}
+
+	body.aegis-shell .aegis-app-item .aegis-app-link {
+		padding-inline-end: 10px;
+	}
+}
+
+body.aegis-shell .aegis-ui-split.has-sidebar-nav {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+/* With the list narrowed to icons the sub-tabs stay reachable, as icons. */
+body.aegis-shell.is-nav-closed .aegis-app-subtoggle {
+	display: none;
+}
+
+body.aegis-shell.is-nav-closed .aegis-app-sub:not([hidden]) {
+	display: flex;
+	margin-inline-start: 0;
+	padding-inline-start: 0;
+	border: 0;
+}
+
+body.aegis-shell.is-nav-closed .aegis-app-sublink {
+	justify-content: center;
+}
+
+body.aegis-shell.is-nav-closed .aegis-app-sublink > span {
+	position: absolute;
+	overflow: hidden;
+	width: 1px;
+	height: 1px;
+	clip-path: inset(50%);
+}
+
+body.aegis-shell .aegis-app-item:has(.aegis-app-subtoggle:not([hidden])) .aegis-app-link {
+	padding-inline-end: 36px;
+}
+
+body.aegis-shell.is-nav-closed .aegis-app-item:has(.aegis-app-subtoggle) .aegis-app-link {
+	padding-inline-end: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.aegis-app-subtoggle .aegis-app-icon {
+		transition: none;
+	}
 }
 
 /* Page content: one surface, no second title, no outer boxes. */
@@ -550,13 +737,26 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
 		flex-wrap: nowrap;
 	}
 
-	body.aegis-no-topbar #wpbody {
+	body.aegis-no-topbar:not(.aegis-shell) #wpcontent {
 		position: sticky;
-		top: 88px;
+		top: 32px;
 		align-self: start;
-		height: calc(100vh - 88px);
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		height: calc(100vh - 32px);
+	}
+
+	body.aegis-no-topbar:not(.aegis-shell) #wpcontent > * {
+		flex: none;
+	}
+
+	body.aegis-no-topbar:not(.aegis-shell) #wpbody {
+		flex: 1;
+		min-height: 0;
 		overflow-y: auto;
 		overscroll-behavior: contain;
+		container-type: size;
 	}
 
 	/* A plugin's own frame reaches into the content padding, which the scroll area would clip. */
@@ -573,12 +773,26 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
 		height: 1px;
 	}
 
-	body.aegis-shell :is(.aegis-app-rail, .aegis-app-nav) {
+	/*
+	 * The whole frame stays put and the last grid row takes what the bar and the note leave,
+	 * so the note can wrap to any height.
+	 */
+	body.aegis-shell #wpcontent {
 		position: sticky;
-		top: 88px;
+		top: 32px;
 		align-self: start;
-		height: calc(100vh - 88px);
+		grid-template-rows: auto auto minmax(0, 1fr);
+		height: calc(100vh - 32px);
+		min-height: 0;
+	}
+
+	body.aegis-shell :is(.aegis-app-rail, .aegis-app-nav, #wpbody) {
+		min-height: 0;
 		overflow-y: auto;
+	}
+
+	body.aegis-shell #wpbody {
+		overscroll-behavior: contain;
 	}
 
 	/* Columns, lists and panels inside a page follow its scroll; a clipping frame would stop them. */
@@ -595,7 +809,7 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
 		position: sticky;
 		top: 0;
 		align-self: start;
-		height: calc(100vh - 88px);
+		height: 100cqh;
 		overflow-y: auto;
 	}
 
@@ -603,7 +817,7 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
 		position: sticky;
 		top: 16px;
 		align-self: start;
-		max-height: calc(100vh - 121px);
+		max-height: calc(100vh - 164px);
 		overflow-y: auto;
 	}
 

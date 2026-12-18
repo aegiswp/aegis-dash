@@ -5,7 +5,7 @@
  * following the link. Skip follows the link; Send posts the answer, then follows
  * the link whether or not the send worked. Bulk deactivation is left alone.
  *
- * @package Aegis\Plugin
+ * @package
  * @since   1.0.3
  */
 
@@ -28,7 +28,9 @@
 	let current = null;
 
 	function selectedReason() {
-		const checked = form.querySelector( 'input[name="aegis_feedback_reason"]:checked' );
+		const checked = form.querySelector(
+			'input[name="aegis_feedback_reason"]:checked'
+		);
 		return checked ? checked.value : '';
 	}
 
@@ -50,7 +52,10 @@
 	function open( basename, href ) {
 		current = { basename, href };
 		reset();
-		title.textContent = config.title.replace( '%s', config.plugins[ basename ] );
+		title.textContent = config.title.replace(
+			'%s',
+			config.plugins[ basename ]
+		);
 		dialog.showModal();
 	}
 
@@ -62,12 +67,20 @@
 		const basename = row.getAttribute( 'data-plugin' );
 		const link = row.querySelector( '.deactivate a' );
 
-		if ( ! link || ! Object.prototype.hasOwnProperty.call( config.plugins, basename ) ) {
+		if (
+			! link ||
+			! Object.prototype.hasOwnProperty.call( config.plugins, basename )
+		) {
 			return;
 		}
 
 		link.addEventListener( 'click', ( event ) => {
-			if ( event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0 ) {
+			if (
+				event.metaKey ||
+				event.ctrlKey ||
+				event.shiftKey ||
+				event.button !== 0
+			) {
 				return;
 			}
 
@@ -81,11 +94,15 @@
 		const target = event.target;
 
 		if ( target.name === 'aegis_feedback_reason' ) {
-			form.querySelectorAll( 'textarea[data-reason]' ).forEach( ( area ) => {
-				area.hidden = area.dataset.reason !== target.value;
-			} );
+			form.querySelectorAll( 'textarea[data-reason]' ).forEach(
+				( area ) => {
+					area.hidden = area.dataset.reason !== target.value;
+				}
+			);
 
-			const area = form.querySelector( `textarea[data-reason="${ target.value }"]` );
+			const area = form.querySelector(
+				`textarea[data-reason="${ target.value }"]`
+			);
 
 			if ( area ) {
 				area.focus();
@@ -130,7 +147,9 @@
 			return;
 		}
 
-		const area = form.querySelector( `textarea[data-reason="${ reason }"]` );
+		const area = form.querySelector(
+			`textarea[data-reason="${ reason }"]`
+		);
 		const body = new window.URLSearchParams();
 
 		body.set( 'action', 'aegis_deactivation_feedback' );
@@ -138,8 +157,14 @@
 		body.set( 'plugin', current.basename );
 		body.set( 'reason', reason );
 		body.set( 'details', area ? area.value : '' );
-		body.set( 'site', form.elements.aegis_feedback_site.checked ? '1' : '' );
-		body.set( 'contact', form.elements.aegis_feedback_contact.checked ? '1' : '' );
+		body.set(
+			'site',
+			form.elements.aegis_feedback_site.checked ? '1' : ''
+		);
+		body.set(
+			'contact',
+			form.elements.aegis_feedback_contact.checked ? '1' : ''
+		);
 		body.set( 'email', email.value );
 
 		send.dataset.label = send.textContent;
@@ -152,10 +177,13 @@
 			.fetch( config.ajaxUrl, {
 				method: 'POST',
 				credentials: 'same-origin',
-				headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+				headers: {
+					'Content-Type':
+						'application/x-www-form-urlencoded; charset=UTF-8',
+				},
 				body: body.toString(),
 			} )
 			.catch( () => null )
 			.then( deactivate );
 	} );
-}() );
+} )();

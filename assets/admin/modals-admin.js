@@ -1,13 +1,14 @@
 /**
  * Modals admin list: enable/disable, delete, copy ID / shortcode.
  *
- * @package Aegis
+ * @param $
+ * @package
  * @since   1.0.0
  */
 ( function ( $ ) {
 	'use strict';
 
-	var copyTimer = null;
+	let copyTimer = null;
 
 	function config() {
 		return window.aegisModalsList || {};
@@ -19,7 +20,7 @@
 		}
 
 		return new Promise( function ( resolve, reject ) {
-			var input = document.createElement( 'textarea' );
+			const input = document.createElement( 'textarea' );
 			input.value = text;
 			input.setAttribute( 'readonly', '' );
 			input.style.position = 'absolute';
@@ -38,13 +39,20 @@
 		} );
 	}
 
-	function statusMarkup( enabled, triggerEnabled, postStatusLabel, published ) {
-		var strings = config();
+	function statusMarkup(
+		enabled,
+		triggerEnabled,
+		postStatusLabel,
+		published
+	) {
+		const strings = config();
 
 		if ( ! enabled ) {
 			return (
 				'<span class="aegis-ui-pill">' +
-				$( '<div>' ).text( strings.disabledLabel || 'Disabled' ).html() +
+				$( '<div>' )
+					.text( strings.disabledLabel || 'Disabled' )
+					.html() +
 				'</span>'
 			);
 		}
@@ -52,13 +60,17 @@
 		if ( ! triggerEnabled ) {
 			return (
 				'<span class="aegis-ui-pill aegis-ui-pill--warn">' +
-				$( '<div>' ).text( strings.triggerOffLabel || 'Trigger off' ).html() +
+				$( '<div>' )
+					.text( strings.triggerOffLabel || 'Trigger off' )
+					.html() +
 				'</span>'
 			);
 		}
 
 		return (
-			'<span class="aegis-ui-pill aegis-ui-pill--' + ( published ? 'ok' : 'warn' ) + '">' +
+			'<span class="aegis-ui-pill aegis-ui-pill--' +
+			( published ? 'ok' : 'warn' ) +
+			'">' +
 			$( '<div>' ).text( postStatusLabel ).html() +
 			'</span>'
 		);
@@ -78,10 +90,10 @@
 	}
 
 	$( document ).on( 'click', '.aegis-modals-copy', function () {
-		var $button = $( this );
-		var text = $button.attr( 'data-copy' ) || '';
-		var defaultLabel = $button.attr( 'data-copy-label' ) || '';
-		var strings = config();
+		const $button = $( this );
+		const text = $button.attr( 'data-copy' ) || '';
+		const defaultLabel = $button.attr( 'data-copy-label' ) || '';
+		const strings = config();
 
 		if ( ! text ) {
 			return;
@@ -89,7 +101,7 @@
 
 		copyText( text )
 			.then( function () {
-				var $icon = $button.find( '.dashicons' );
+				const $icon = $button.find( '.dashicons' );
 				$button.addClass( 'is-copied' );
 				$button.attr( 'title', strings.copied || 'Copied' );
 				$icon
@@ -114,10 +126,10 @@
 	} );
 
 	$( document ).on( 'change', '.aegis-modal-enabled-toggle', function () {
-		var $toggle = $( this );
-		var $row = $toggle.closest( 'tr' );
-		var enabled = $toggle.is( ':checked' );
-		var strings = config();
+		const $toggle = $( this );
+		const $row = $toggle.closest( 'tr' );
+		const enabled = $toggle.is( ':checked' );
+		const strings = config();
 
 		if ( ! strings.nonce ) {
 			return;
@@ -140,7 +152,11 @@
 					return;
 				}
 
-				notify( $toggle[ 0 ], enabled ? strings.enabled : strings.disabled, 'success' );
+				notify(
+					$toggle[ 0 ],
+					enabled ? strings.enabled : strings.disabled,
+					'success'
+				);
 				$row.find( '.aegis-modals-status' ).html(
 					statusMarkup(
 						enabled,
@@ -160,9 +176,9 @@
 	} );
 
 	$( document ).on( 'click', '.aegis-modal-delete', function () {
-		var $button = $( this );
-		var $row = $button.closest( 'tr' );
-		var strings = config();
+		const $button = $( this );
+		const $row = $button.closest( 'tr' );
+		const strings = config();
 
 		if ( ! strings.nonce ) {
 			return;
@@ -170,8 +186,7 @@
 
 		if (
 			! window.confirm(
-				strings.confirmDelete ||
-					'Delete this modal from the page?'
+				strings.confirmDelete || 'Delete this modal from the page?'
 			)
 		) {
 			return;
@@ -215,7 +230,7 @@
 	}
 
 	function closeChooser() {
-		var dialog = chooser();
+		const dialog = chooser();
 
 		if ( dialog && dialog.open ) {
 			dialog.close();
@@ -223,7 +238,7 @@
 	}
 
 	$( document ).on( 'click', '.aegis-modals-add-new', function ( event ) {
-		var dialog = chooser();
+		const dialog = chooser();
 
 		if ( ! dialog || typeof dialog.showModal !== 'function' ) {
 			return;
@@ -233,14 +248,18 @@
 		dialog.showModal();
 	} );
 
-	$( document ).on( 'click', '.aegis-modals-chooser-close', function ( event ) {
-		event.preventDefault();
-		closeChooser();
-	} );
+	$( document ).on(
+		'click',
+		'.aegis-modals-chooser-close',
+		function ( event ) {
+			event.preventDefault();
+			closeChooser();
+		}
+	);
 
 	$( document ).on( 'click', '#aegis-modals-chooser', function ( event ) {
 		if ( event.target === this ) {
 			closeChooser();
 		}
 	} );
-}( jQuery ) );
+} )( jQuery );

@@ -71,6 +71,8 @@ final class AdminPage {
 	 * @return void
 	 */
 	public function init(): void {
+		// Tells add-ons that Save Settings on Connectors saves their credentials too.
+		add_filter( 'aegis_connectors_single_save', '__return_true' );
 		add_action( 'admin_menu', array( $this, 'register_menu' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'wp_ajax_aegis_save_integrations', array( $this->controller, 'ajax_save_integrations' ) );

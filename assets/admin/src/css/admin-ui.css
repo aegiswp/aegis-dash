@@ -1426,13 +1426,13 @@ a.aegis-ui-stat:focus-visible {
 
 /* Switch */
 
-/* The WordPress form toggle: 32 by 16, outlined when off, theme colour when on. */
+/* The WordPress form toggle, drawn larger: 40 by 22, outlined when off, theme colour when on. */
 .aegis-ui-switch {
 	position: relative;
 	display: inline-flex;
 	flex: none;
-	width: 32px;
-	height: 16px;
+	width: 40px;
+	height: 22px;
 }
 
 .aegis-ui-switch input {
@@ -1459,10 +1459,10 @@ a.aegis-ui-stat:focus-visible {
 .aegis-ui-switch span::after {
 	content: "";
 	position: absolute;
-	top: 1px;
-	inset-inline-start: 1px;
-	width: 12px;
-	height: 12px;
+	top: 2px;
+	inset-inline-start: 2px;
+	width: 16px;
+	height: 16px;
 	border-radius: 50%;
 	background: var(--aegis-text, #1e1e1e);
 	transition: transform 0.2s ease;
@@ -1475,11 +1475,11 @@ a.aegis-ui-stat:focus-visible {
 
 .aegis-ui-switch input:checked + span::after {
 	background: var(--aegis-on-accent, #fff);
-	transform: translateX(16px);
+	transform: translateX(18px);
 }
 
 [dir="rtl"] .aegis-ui-switch input:checked + span::after {
-	transform: translateX(-16px);
+	transform: translateX(-18px);
 }
 
 .aegis-ui-switch input:focus-visible + span {

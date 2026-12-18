@@ -246,6 +246,20 @@ final class Shell {
 			</div>
 		</div>
 		<?php
+		// The screen's note sits under the bar, outside the panel, so that it does not compete with the settings.
+		if ( ! self::is_shell() ) :
+			// A plugin that draws its own frame puts its note in this slot.
+			?>
+			<div class="aegis-app-banner" data-aegis-note hidden></div>
+			<?php
+		elseif ( '' !== $data['description'] ) :
+			?>
+			<div class="aegis-app-banner">
+				<?php self::icon( 'info' ); ?>
+				<p><?php echo wp_kses( $data['description'], array( 'a' => array( 'href' => true ) ) ); ?></p>
+			</div>
+			<?php
+		endif;
 	}
 
 	/**
@@ -305,17 +319,25 @@ final class Shell {
 				<button type="button" class="aegis-app-tool" data-aegis-app="nav" aria-expanded="true" aria-label="<?php esc_attr_e( 'Show Section Names', 'aegis-dash' ); ?>"><?php self::icon( 'panel' ); ?></button>
 			</div>
 			<?php foreach ( $items[ $current ] ?? array() as $slug => $label ) : ?>
-				<a class="aegis-app-link" href="<?php echo esc_url( self::url( (string) $slug ) ); ?>" title="<?php echo esc_attr( $label ); ?>"<?php echo $slug === $active ? ' aria-current="page"' : ''; ?>>
-					<?php self::icon( (string) ( $screens[ $slug ]['icon'] ?? self::PAGE_ICONS[ $slug ] ?? 'page' ) ); ?>
-					<span><?php echo esc_html( $label ); ?></span>
-				</a>
+				<div class="aegis-app-item">
+					<a class="aegis-app-link" href="<?php echo esc_url( self::url( (string) $slug ) ); ?>" title="<?php echo esc_attr( $label ); ?>"<?php echo $slug === $active ? ' aria-current="page"' : ''; ?>>
+						<?php self::icon( (string) ( $screens[ $slug ]['icon'] ?? self::PAGE_ICONS[ $slug ] ?? 'page' ) ); ?>
+						<span><?php echo esc_html( $label ); ?></span>
+					</a>
+					<?php if ( $slug === $active ) : ?>
+						<button type="button" class="aegis-app-tool aegis-app-subtoggle" data-aegis-app="sub" aria-controls="aegis-app-sub" aria-expanded="true" aria-label="<?php esc_attr_e( 'Show Subsections', 'aegis-dash' ); ?>" hidden><?php self::icon( 'chevron-down' ); ?></button>
+					<?php endif; ?>
+				</div>
+				<?php if ( $slug === $active ) : ?>
+					<div class="aegis-app-sub" id="aegis-app-sub" hidden></div>
+				<?php endif; ?>
 			<?php endforeach; ?>
 		</nav>
 		<?php
 	}
 
 	/**
-	 * Title and note, printed above the notices and the page.
+	 * Screen title, printed above the notices and the page.
 	 */
 	public function render_head(): void {
 		if ( ! self::is_shell() ) {
@@ -327,12 +349,6 @@ final class Shell {
 		?>
 		<div class="aegis-app-head">
 			<p class="aegis-app-title" role="heading" aria-level="1"><?php echo esc_html( $data['label'] ); ?></p>
-			<?php if ( $data['description'] !== '' ) : ?>
-				<div class="aegis-app-banner">
-					<?php self::icon( 'info' ); ?>
-					<p><?php echo wp_kses( $data['description'], array( 'a' => array( 'href' => true ) ) ); ?></p>
-				</div>
-			<?php endif; ?>
 		</div>
 		<?php
 	}

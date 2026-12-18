@@ -100,3 +100,4 @@ webpack.blocks.config.js
 *.temp
 *.bak
 *.backup
+.wordpress-org/

@@ -413,6 +413,28 @@ final class Settings {
 	}
 
 	/**
+	 * Delete the stored BunnyCDN keys and keep the other BunnyCDN settings.
+	 *
+	 * The option is deleted first because saving an empty key keeps the stored one.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @return void
+	 */
+	public static function remove_bunnycdn_keys(): void {
+		$kept = self::get_bunnycdn_settings();
+
+		foreach ( self::BUNNYCDN_SECRET_KEYS as $key ) {
+			$kept[ $key ] = '';
+		}
+
+		delete_option( self::BUNNYCDN_OPTION );
+		self::flush_cache();
+		update_option( self::BUNNYCDN_OPTION, $kept, false );
+		self::flush_cache();
+	}
+
+	/**
 	 * Encrypt BunnyCDN secrets saved in plain text by earlier versions.
 	 */
 	public static function encrypt_stored_secrets(): void {

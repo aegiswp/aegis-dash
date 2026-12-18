@@ -1,7 +1,8 @@
 /**
  * Shared Aegis code editor (CodeMirror via wp.codeEditor).
  *
- * @package Aegis\Admin
+ * @param wp
+ * @package
  */
 ( function ( wp ) {
 	'use strict';
@@ -21,7 +22,11 @@
 	};
 
 	function starters() {
-		return ( window.aegisSnippetEditor && window.aegisSnippetEditor.starters ) || {};
+		return (
+			( window.aegisSnippetEditor &&
+				window.aegisSnippetEditor.starters ) ||
+			{}
+		);
 	}
 
 	function normalizeStarter( text ) {
@@ -65,7 +70,10 @@
 
 	function updateTypeBadge( type ) {
 		const badge = document.getElementById( 'aegis-snippet-type-badge' );
-		const badges = ( window.aegisSnippetEditor && window.aegisSnippetEditor.typeBadges ) || {};
+		const badges =
+			( window.aegisSnippetEditor &&
+				window.aegisSnippetEditor.typeBadges ) ||
+			{};
 
 		if ( badge ) {
 			badge.textContent = badges[ type ] || type;
@@ -76,7 +84,9 @@
 
 	function getType( config ) {
 		if ( config.typeInputName ) {
-			const checked = document.querySelector( 'input[name="' + config.typeInputName + '"]:checked' );
+			const checked = document.querySelector(
+				'input[name="' + config.typeInputName + '"]:checked'
+			);
 			if ( checked ) {
 				return checked.value;
 			}
@@ -94,9 +104,13 @@
 
 	function onTypeChange( config, handler ) {
 		if ( config.typeInputName ) {
-			document.querySelectorAll( 'input[name="' + config.typeInputName + '"]' ).forEach( function ( input ) {
-				input.addEventListener( 'change', handler );
-			} );
+			document
+				.querySelectorAll(
+					'input[name="' + config.typeInputName + '"]'
+				)
+				.forEach( function ( input ) {
+					input.addEventListener( 'change', handler );
+				} );
 			return;
 		}
 
@@ -111,7 +125,11 @@
 	function phpLintAsync( text, updateLinting, options, cm ) {
 		const editorConfig = window.aegisSnippetEditor || {};
 
-		if ( typeof updateLinting !== 'function' || ! editorConfig.ajaxUrl || ! editorConfig.lintNonce ) {
+		if (
+			typeof updateLinting !== 'function' ||
+			! editorConfig.ajaxUrl ||
+			! editorConfig.lintNonce
+		) {
 			if ( typeof updateLinting === 'function' ) {
 				updateLinting( [] );
 			}
@@ -125,29 +143,48 @@
 			body.append( '_ajax_nonce', editorConfig.lintNonce );
 			body.append( 'code', text );
 
-			window.fetch( editorConfig.ajaxUrl, {
-				method: 'POST',
-				credentials: 'same-origin',
-				headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
-				body: body.toString(),
-			} ).then( function ( response ) {
-				return response.json();
-			} ).then( function ( payload ) {
-				const errors = ( payload && payload.success && payload.data && payload.data.errors ) ? payload.data.errors : [];
-				const annotations = errors.map( function ( error ) {
-					const line = Math.max( 0, ( parseInt( error.line, 10 ) || 1 ) - 1 );
-					const CM = ( window.wp && window.wp.CodeMirror ) ? window.wp.CodeMirror : window.CodeMirror;
-					return {
-						from: CM.Pos( line, 0 ),
-						to: CM.Pos( line, 200 ),
-						message: error.message || 'Parse error',
-						severity: error.severity || 'error',
-					};
+			window
+				.fetch( editorConfig.ajaxUrl, {
+					method: 'POST',
+					credentials: 'same-origin',
+					headers: {
+						'Content-Type':
+							'application/x-www-form-urlencoded; charset=UTF-8',
+					},
+					body: body.toString(),
+				} )
+				.then( function ( response ) {
+					return response.json();
+				} )
+				.then( function ( payload ) {
+					const errors =
+						payload &&
+						payload.success &&
+						payload.data &&
+						payload.data.errors
+							? payload.data.errors
+							: [];
+					const annotations = errors.map( function ( error ) {
+						const line = Math.max(
+							0,
+							( parseInt( error.line, 10 ) || 1 ) - 1
+						);
+						const CM =
+							window.wp && window.wp.CodeMirror
+								? window.wp.CodeMirror
+								: window.CodeMirror;
+						return {
+							from: CM.Pos( line, 0 ),
+							to: CM.Pos( line, 200 ),
+							message: error.message || 'Parse error',
+							severity: error.severity || 'error',
+						};
+					} );
+					updateLinting( annotations );
+				} )
+				.catch( function () {
+					updateLinting( [] );
 				} );
-				updateLinting( annotations );
-			} ).catch( function () {
-				updateLinting( [] );
-			} );
 		}, 400 );
 	}
 
@@ -178,7 +215,10 @@
 
 		cm.setOption( 'mode', mime );
 		cm.setOption( 'lint', lintOptionForType( type ) );
-		cm.setOption( 'gutters', [ 'CodeMirror-lint-markers', 'CodeMirror-linenumbers' ] );
+		cm.setOption( 'gutters', [
+			'CodeMirror-lint-markers',
+			'CodeMirror-linenumbers',
+		] );
 		cm.setOption( 'matchBrackets', true );
 		cm.setOption( 'autoCloseBrackets', true );
 		cm.setOption( 'indentUnit', 4 );
@@ -195,7 +235,10 @@
 	function sniffType( text ) {
 		const trimmed = ( text || '' ).trim();
 
-		if ( trimmed.indexOf( '<?php' ) === 0 || trimmed.indexOf( '<?=' ) === 0 ) {
+		if (
+			trimmed.indexOf( '<?php' ) === 0 ||
+			trimmed.indexOf( '<?=' ) === 0
+		) {
 			return 'php';
 		}
 
@@ -203,7 +246,11 @@
 			return 'content';
 		}
 
-		if ( trimmed.indexOf( '{' ) !== -1 && trimmed.indexOf( ':' ) !== -1 && trimmed.indexOf( '<' ) === -1 ) {
+		if (
+			trimmed.indexOf( '{' ) !== -1 &&
+			trimmed.indexOf( ':' ) !== -1 &&
+			trimmed.indexOf( '<' ) === -1
+		) {
 			return 'css';
 		}
 
@@ -212,7 +259,9 @@
 
 	function showTypeHint( suggested ) {
 		const hint = document.getElementById( 'aegis-snippet-type-hint' );
-		const i18n = ( window.aegisSnippetEditor && window.aegisSnippetEditor.i18n ) || {};
+		const i18n =
+			( window.aegisSnippetEditor && window.aegisSnippetEditor.i18n ) ||
+			{};
 
 		if ( ! hint || ! suggested ) {
 			return;
@@ -225,14 +274,18 @@
 		};
 
 		hint.innerHTML = '';
-		hint.appendChild( document.createTextNode( messages[ suggested ] || '' ) );
+		hint.appendChild(
+			document.createTextNode( messages[ suggested ] || '' )
+		);
 
 		const switchBtn = document.createElement( 'button' );
 		switchBtn.type = 'button';
 		switchBtn.className = 'button button-small';
 		switchBtn.textContent = i18n.switchType || 'Switch type';
 		switchBtn.addEventListener( 'click', function () {
-			const radio = document.querySelector( 'input[name="snippet_type"][value="' + suggested + '"]' );
+			const radio = document.querySelector(
+				'input[name="snippet_type"][value="' + suggested + '"]'
+			);
 			if ( radio ) {
 				radio.checked = true;
 				radio.dispatchEvent( new Event( 'change', { bubbles: true } ) );
@@ -282,7 +335,9 @@
 
 		const initialType = getType( config );
 		const mime = MIME_BY_TYPE[ initialType ] || 'text/html';
-		const editorSettings = wp.codeEditor.defaultSettings ? wp.codeEditor.defaultSettings : {};
+		const editorSettings = wp.codeEditor.defaultSettings
+			? wp.codeEditor.defaultSettings
+			: {};
 		const settings = Object.assign( {}, editorSettings, {
 			codemirror: Object.assign( {}, editorSettings.codemirror || {}, {
 				mode: mime,
@@ -293,7 +348,10 @@
 				matchBrackets: true,
 				autoCloseBrackets: true,
 				lint: lintOptionForType( initialType ),
-				gutters: [ 'CodeMirror-lint-markers', 'CodeMirror-linenumbers' ],
+				gutters: [
+					'CodeMirror-lint-markers',
+					'CodeMirror-linenumbers',
+				],
 			} ),
 		} );
 
@@ -343,11 +401,11 @@
 	}
 
 	window.AegisCodeEditor = {
-		init: init,
-		get: function ( id ) {
+		init,
+		get( id ) {
 			return editors[ id ] || null;
 		},
-		applyMode: applyMode,
+		applyMode,
 	};
 
 	document.addEventListener( 'DOMContentLoaded', function () {
@@ -356,4 +414,4 @@
 			init( auto );
 		}
 	} );
-}( window.wp ) );
+} )( window.wp );

@@ -2,16 +2,23 @@
  * Google Maps API settings (Connectors → Google Maps).
  *
  * Depends on theme aegisAdmin localized on aegis-admin-settings.
+ * @param $
  */
 ( function ( $ ) {
 	'use strict';
 
 	function showNotice( message, type ) {
-		const host = document.querySelector( '.aegis-admin-page .aegis-ui-frame' );
+		const host = document.querySelector(
+			'.aegis-admin-page .aegis-ui-frame'
+		);
 		const text = $( '<div>' ).html( message ).text();
 
 		if ( window.aegisUI && host ) {
-			window.aegisUI.toast( host, text, type === 'error' ? 'error' : 'success' );
+			window.aegisUI.toast(
+				host,
+				text,
+				type === 'error' ? 'error' : 'success'
+			);
 		} else if ( type === 'error' ) {
 			window.alert( text ); // eslint-disable-line no-alert
 		}
@@ -22,14 +29,10 @@
 	}
 
 	function syncGoogleMapsActionButtons() {
-		const browserFilled = secretFilled(
-			$( 'input[name="aegis_google_maps[browser_api_key]"]' ).val()
-		);
 		const serverFilled = secretFilled(
 			$( 'input[name="aegis_google_maps[server_api_key]"]' ).val()
 		);
 
-		$( '.aegis-save-google-maps' ).prop( 'disabled', ! ( browserFilled || serverFilled ) );
 		$( '.aegis-test-google-maps' ).prop( 'disabled', ! serverFilled );
 	}
 
@@ -41,73 +44,36 @@
 		syncGoogleMapsActionButtons
 	);
 
-	$( document ).on( 'click', '.aegis-save-google-maps', function ( e ) {
-		e.preventDefault();
-		const $btn = $( this );
+	$( document ).on( 'aegis:connectors-save', function ( e, requests ) {
+		const fields = $( '.aegis-google-maps-field' ).toArray();
 
-		if ( typeof aegisAdmin === 'undefined' || $btn.prop( 'disabled' ) ) {
+		// Untouched credentials are not written again.
+		if ( fields.every( ( el ) => el.value === el.defaultValue ) ) {
 			return;
-		}
-
-		const browserFilled = secretFilled(
-			$( 'input[name="aegis_google_maps[browser_api_key]"]' ).val()
-		);
-		const serverFilled = secretFilled(
-			$( 'input[name="aegis_google_maps[server_api_key]"]' ).val()
-		);
-
-		if ( ! browserFilled && ! serverFilled ) {
-			syncGoogleMapsActionButtons();
-			return;
-		}
-
-		const originalHtml = $btn.html();
-		const $label = $btn.find( '.aegis-button-label' );
-		$btn.prop( 'disabled', true );
-
-		if ( $label.length ) {
-			$label.text( aegisAdmin.saving );
-		} else {
-			$btn.text( aegisAdmin.saving );
 		}
 
 		const settings = {};
 
-		$( '.aegis-google-maps-field' ).each( function () {
-			const name = $( this ).attr( 'name' );
-			const match = name.match( /aegis_google_maps\[(\w+)\]/ );
+		fields.forEach( ( el ) => {
+			const match = el.name.match( /aegis_google_maps\[(\w+)\]/ );
 
 			if ( match ) {
-				const value = $( this ).val();
-
 				// Always include the field so the server can preserve masked secrets.
-				settings[ match[ 1 ] ] = value || '';
+				settings[ match[ 1 ] ] = el.value || '';
 			}
 		} );
 
-		$.ajax( {
-			url: aegisAdmin.ajaxUrl,
-			type: 'POST',
-			data: {
+		requests.push(
+			$.post( aegisAdmin.ajaxUrl, {
 				action: 'aegis_save_google_maps',
 				nonce: aegisAdmin.nonce,
-				settings: settings,
-			},
-			success( response ) {
+				settings,
+			} ).done( function ( response ) {
 				if ( response.success ) {
-					showNotice( aegisAdmin.saved, 'success' );
-				} else {
-					showNotice( response.data.message || aegisAdmin.error, 'error' );
+					fields.forEach( ( el ) => ( el.defaultValue = el.value ) );
 				}
-			},
-			error() {
-				showNotice( aegisAdmin.error, 'error' );
-			},
-			complete() {
-				$btn.html( originalHtml );
-				syncGoogleMapsActionButtons();
-			},
-		} );
+			} )
+		);
 	} );
 
 	$( document ).on( 'click', '.aegis-test-google-maps', function ( e ) {
@@ -148,7 +114,10 @@
 				if ( response.success ) {
 					showNotice( response.data.message, 'success' );
 				} else {
-					showNotice( response.data.message || aegisAdmin.error, 'error' );
+					showNotice(
+						response.data.message || aegisAdmin.error,
+						'error'
+					);
 				}
 			},
 			error() {
@@ -160,4 +129,4 @@
 			},
 		} );
 	} );
-}( jQuery ) );
+} )( jQuery );

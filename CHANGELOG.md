@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 - **Security:** the Map block only loads its interactive script from Google's Maps address.
+- **Layout:** each screen's description now sits in a strip under the top bar, not in a box above the settings.
+- **Navigation:** the current screen's sub-tabs are listed under it in the sidebar, with a chevron to fold them.
+- **Switches:** on/off switches are larger.
+- **Integrations:** each tab shows the integrations you can use first. Those whose plugin is
+  not installed or inactive are folded into one list below; search and direct links open it.
+- **Connectors:** **Save Settings** now saves the Google Maps and BunnyCDN keys as well, so the
+  separate **Save API Settings** button is gone. Add-ons can check the new
+  `aegis_connectors_single_save` filter.
+- **Connectors:** **Remove Keys** deletes the stored Google Maps or BunnyCDN keys.
 - **Icons:** admin screens use one set of line icons, including our own line-art marks for integrations, in place of Dashicons and vendor logos.
 - **For add-ons:** `aegis_icon()`, `aegis_the_icon()` and the `aegis_icons_registry` filter.
 - **Spacing:** admin screens have more room around page headers, notices, setting rows, table cells and row actions.
@@ -16,8 +25,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Charts:** a shared area chart with hover figures, Day/Week/Month grouping, a figures table and a period picker (recent days, month, year or two dates), plus labelled progress bars. Add-ons call `window.aegisChart`.
 ### Added
 
+- **Countdown:** text shadow can be set on WordPress 7.2.
 - **For add-ons:** screens that draw their own frame (`'frame' => 'own'`) get the workspace colour tokens with `aegis-app-tokens` on their root, plus `is-dark` for dark.
 - **For add-ons:** the `aegis-admin-ui` kit gains a dialog, picker, drop zone, file line, choice cards, prefixed input, table scroll and unknown-length progress.
+- **Code block:** editor sidebar panels (**Code**, **Code lines**, **Code header and footer**, **Code size and buttons**). Per block: line numbers with a starting number, wrap, syntax highlighting with a language field, language label, tab size, remove padding, copy button text; with Aegis Pro also highlighted and blurred lines (blur can lift on hover), header style and text, file name, footer text and link, maximum height, collapse after N lines with its own labels, download button, and copy button position. A block's own setting wins over the site default. Aegis Pro options show only while Aegis Pro is active.
+- **Code block editor = front end.** A Code block that is not selected now shows the exact HTML the front end produces, rendered by the same PHP (the theme's renderer and syntax highlighter) through a new `POST /aegis-dash/v1/code-preview` route (editors only), and styled by the theme's own Code block stylesheets loaded in the editor. Select the block to edit it; the editable version keeps an approximate preview.
+- **Code block editable preview:** the editor now shows line numbers (with the starting number), syntax colours, highlighted and blurred lines, the language or file name header, footer text, wrap, tab size, padding, maximum height and the collapse cut-off as you change the settings. The copy and download buttons show as icons, a collapsed block shows a Show more label, and highlight-on-hover and blur-reveal work on hover. Only what the buttons do is front-end only. Syntax colours need a browser with the CSS Custom Highlight API (current Chrome, Edge, Safari and Firefox).
+- **Code block buttons:** the copy and download buttons now line up in the header bar (the download button was dropping below it).
+- **Code block languages** are listed alphabetically in the toolbar menu and the sidebar, and now include Mermaid and React.
+- **Header style** is a visual picker (None, Plain, Dots, Pill) instead of a drop-down, and the language menu lists each language on its own and scrolls.
+- **Code block toolbar:** a language button that switches the block between the supported languages (or plain text) and turns syntax highlighting on.
+- **Blocks → Code:** a **Syntax Highlighting** site default. Every Code setting, including **Copy Button**, now starts off on a fresh install. Existing sites keep what they saved.
+- **Header style → None** now removes the header bar, including header text and file name, when switching from another style. A block with header text or a file name and no style set shows as Plain.
 
 ### Changed
 
@@ -32,7 +51,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Funnel Thank You pattern:** the check icon shows again, in the editor as well as on the site.
+- **WordPress 7.2:** new Slide blocks no longer use a deprecated paragraph setting, and the admin screens no longer call deprecated jQuery functions.
 - **Right-to-left languages:** the shared admin kit's spacing, borders, alignment and switches now mirror.
+- Pro-only Blocks settings (such as Code → Collapse, Download and Filename) stayed off on sites with an active Aegis Pro licence: the Pro check ran once, before Aegis Pro had loaded, and the result was cached. It now runs on every read.
 - Saving **Aegis → Connectors** no longer switches off the pattern and template options chosen on **Aegis → Integrations**.
 - **Analytics:** a Plausible domain is saved again. It was dropped with a PHP warning.
 

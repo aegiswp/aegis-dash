@@ -5,7 +5,8 @@
  *
  * Runs after the framework editor script registers the variation.
  *
- * @package Aegis
+ * @param wp
+ * @package
  * @since   1.0.3
  */
 ( function ( wp ) {

@@ -206,10 +206,11 @@ final class Settings {
 		'image_compare_smoothing' => false,
 		'image_compare_fluid' => false,
 		// Code block defaults. The copy button has always been on, so it stays on until switched off.
-		'code_copy_button' => true,
+		'code_copy_button' => false,
 		'code_line_numbers' => false,
 		'code_wrap_lines' => false,
 		'code_language_label' => false,
+		'code_syntax_highlight' => false,
 		'code_collapse' => false,
 		'code_filename' => false,
 		'code_highlight_lines' => false,
@@ -348,8 +349,10 @@ final class Settings {
 	 * @return array<string, bool>
 	 */
 	public static function get_settings(): array {
+		// The cache holds the stored values; the Pro gate runs on every read, because Aegis Pro may
+		// define AEGIS_PRO_VERSION after the first read.
 		if ( self::$cache !== null ) {
-			return self::$cache;
+			return self::apply_pro_performance_gates( self::$cache );
 		}
 
 		$options = get_option( self::OPTION, array() );
@@ -359,9 +362,9 @@ final class Settings {
 			$merged[ $key ] = isset( $options[ $key ] ) ? (bool) $options[ $key ] : $default;
 		}
 
-		self::$cache = self::apply_pro_performance_gates( $merged );
+		self::$cache = $merged;
 
-		return self::$cache;
+		return self::apply_pro_performance_gates( self::$cache );
 	}
 
 	/**
