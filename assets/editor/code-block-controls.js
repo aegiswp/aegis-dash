@@ -1050,10 +1050,9 @@
 			}
 			if ( on( 'showLineNumbers' ) ) {
 				classes.push( 'show-line-numbers' );
-				const text = String( a.content || '' )
-					.replace( /<br\s*\/?>/gi, '\n' )
-					.replace( /<[^>]+>/g, '' );
-				const count = Math.min( text.split( '\n' ).length, 500 );
+				const lines = String( a.content || '' )
+					.split( /<br\s*\/?>|\n/i ).length;
+				const count = Math.min( lines, 500 );
 				const start =
 					Number( a.startingLine ) > 1 ? Number( a.startingLine ) : 1;
 				style[ '--aegis-code-gutter' ] =
