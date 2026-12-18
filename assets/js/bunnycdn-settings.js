@@ -3,6 +3,7 @@
  *
  * Keeps Save / Test disabled until an Account API Key is present.
  * Depends on theme aegisAdmin localized on aegis-admin-settings.
+ * @param $
  */
 ( function ( $ ) {
 	'use strict';
@@ -45,4 +46,4 @@
 			syncBunnycdnActionButtons();
 		}
 	} );
-}( jQuery ) );
+} )( jQuery );

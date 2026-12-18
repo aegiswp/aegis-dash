@@ -51,7 +51,9 @@ function Edit() {
 							[
 								'core/paragraph',
 								{
-									align: 'center',
+									style: {
+										typography: { textAlign: 'center' },
+									},
 									placeholder: 'Slide content…',
 								},
 							],

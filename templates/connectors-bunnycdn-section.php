@@ -120,7 +120,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 											</div>
 										</div>
 										<div class="aegis-ui-setting-control">
-											<input type="password" 
+											<input type="password" autocomplete="new-password" 
 												name="<?php echo esc_attr( Settings::BUNNYCDN_OPTION . '[api_key]' ); ?>" 
 												value="<?php echo esc_attr( Secrets::mask( $bunnycdn_settings['api_key'] ) ); ?>" 
 												class="aegis-bunnycdn-field"
@@ -191,7 +191,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 											</div>
 										</div>
 										<div class="aegis-ui-setting-control">
-											<input type="password" 
+											<input type="password" autocomplete="new-password" 
 												name="<?php echo esc_attr( Settings::BUNNYCDN_OPTION . '[cdn_token_auth_key]' ); ?>" 
 												value="<?php echo esc_attr( Secrets::mask( $bunnycdn_settings['cdn_token_auth_key'] ?? '' ) ); ?>" 
 												class="aegis-bunnycdn-field"
@@ -241,7 +241,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 											</div>
 										</div>
 										<div class="aegis-ui-setting-control">
-											<input type="password" 
+											<input type="password" autocomplete="new-password" 
 												name="<?php echo esc_attr( Settings::BUNNYCDN_OPTION . '[stream_api_key]' ); ?>" 
 												value="<?php echo esc_attr( Secrets::mask( $bunnycdn_settings['stream_api_key'] ) ); ?>" 
 												class="aegis-bunnycdn-field"
@@ -262,7 +262,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 											</div>
 										</div>
 										<div class="aegis-ui-setting-control">
-											<input type="password" 
+											<input type="password" autocomplete="new-password" 
 												name="<?php echo esc_attr( Settings::BUNNYCDN_OPTION . '[webhook_secret]' ); ?>" 
 												value="<?php echo esc_attr( Secrets::mask( $bunnycdn_settings['webhook_secret'] ?? '' ) ); ?>" 
 												class="aegis-bunnycdn-field"
@@ -275,14 +275,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 									<div class="aegis-ui-card-foot">
 										<?php if ( $has_pro ) : ?>
 											<?php $has_api_key = ( $bunnycdn_settings['api_key'] ?? '' ) !== ''; ?>
-										<button type="button" class="button button-primary aegis-save-bunnycdn" <?php disabled( ! $has_api_key ); ?>>
-											<span class="dashicons dashicons-saved"></span>
-											<span class="aegis-button-label"><?php esc_html_e( 'Save API Settings', 'aegis-dash' ); ?></span>
-										</button>
 										<button type="button" class="button aegis-test-bunnycdn" <?php disabled( ! $has_api_key ); ?>>
 											<span class="dashicons dashicons-yes-alt"></span>
 											<span class="aegis-button-label"><?php esc_html_e( 'Test Connection', 'aegis-dash' ); ?></span>
 										</button>
+											<?php if ( array_filter( array_intersect_key( $bunnycdn_settings, array_flip( array( 'api_key', 'stream_api_key', 'cdn_token_auth_key', 'storage_api_key', 'webhook_secret' ) ) ) ) ) : ?>
+												<button type="button" class="button-link aegis-remove-keys" data-action="aegis_save_bunnycdn" data-fields=".aegis-bunnycdn-field" data-confirm="<?php esc_attr_e( 'Remove the stored BunnyCDN keys? This cannot be undone.', 'aegis-dash' ); ?>"><?php esc_html_e( 'Remove Keys', 'aegis-dash' ); ?></button>
+											<?php endif; ?>
 										<?php else : ?>
 										<div class="aegis-ui-locked">
 											<span class="dashicons dashicons-lock"></span>

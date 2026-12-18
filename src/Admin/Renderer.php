@@ -428,41 +428,6 @@ class Renderer {
 	}
 
 	/**
-	 * Render horizontal page tabs (legacy — shell sidebar replaces this UI).
-	 *
-	 * @param string $active_tab The currently active tab.
-	 * @deprecated 1.1.0 Use render_admin_chrome().
-	 */
-	public function render_page_tabs_legacy( string $active_tab = 'dashboard' ): void {
-		$tabs = array(
-			'dashboard' => array(
-				'label' => __( 'Dashboard', 'aegis-dash' ),
-				'url'   => admin_url( 'admin.php?page=aegis-dashboard' ),
-			),
-		);
-
-		$tabs = apply_filters( 'aegis_admin_tabs', $tabs );
-
-		?>
-		<div class="aegis-page-tabs" role="tablist">
-			<?php foreach ( $tabs as $tab_key => $tab ) : ?>
-				<?php
-				if ( ! is_array( $tab ) || ! isset( $tab['url'], $tab['label'] ) ) {
-					continue;
-				}
-				?>
-				<a href="<?php echo esc_url( $tab['url'] ); ?>"
-					class="aegis-page-tab <?php echo $active_tab === $tab_key ? 'active' : ''; ?>"
-					role="tab"
-					aria-selected="<?php echo $active_tab === $tab_key ? 'true' : 'false'; ?>">
-					<?php echo esc_html( $tab['label'] ); ?>
-				</a>
-			<?php endforeach; ?>
-		</div>
-		<?php
-	}
-
-	/**
 	 * Render a toggle control.
 	 *
 	 * @param string $group   Settings group.
@@ -1070,6 +1035,28 @@ class Renderer {
 		</div>
 			<?php
 		endforeach;
+	}
+
+	/**
+	 * Separate integrations whose switches work on this site from those that cannot yet.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param array<int, array{plugin_check: string}> $integrations Rows from the Integrations Registry.
+	 *
+	 * @return array{0: array<int, array<string, mixed>>, 1: array<int, array<string, mixed>>} Available, then unavailable.
+	 */
+	public function split_by_availability( array $integrations ): array {
+		$split = array( array(), array() );
+
+		foreach ( $integrations as $integration ) {
+			$check = $integration['plugin_check'];
+			$ready = '' === $check || 'active' === $this->get_plugin_status( $check )['class'];
+
+			$split[ $ready ? 0 : 1 ][] = $integration;
+		}
+
+		return $split;
 	}
 
 	/**

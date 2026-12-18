@@ -50,7 +50,7 @@ Aegis Dash is the **dashboard and block toolkit** for the [Aegis block theme](ht
 
 The plugin **requires the Aegis theme**. It will not bootstrap on other themes — activate the theme before the plugin.
 
-For WordPress.org-style packaging notes and external-service disclosures, see [readme.txt](readme.txt). Full feature docs live at [atmostfear-entertainment.com/docs/aegis-dash](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/).
+For WordPress.org-style packaging notes and external-service disclosures, see [readme.txt](readme.txt). Full feature docs live at [atmostfear-entertainment.com/docs/aegis/plugins/dash/](https://www.atmostfear-entertainment.com/docs/aegis/plugins/dash/).
 
 ## What it includes
 

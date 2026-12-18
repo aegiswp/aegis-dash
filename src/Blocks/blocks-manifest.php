@@ -46,6 +46,7 @@ return array (
       ),
       'typography' => 
       array (
+        'textShadow' => true,
         'fontSize' => true,
         'lineHeight' => true,
       ),

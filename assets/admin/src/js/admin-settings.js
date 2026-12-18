@@ -605,6 +605,14 @@
 		const params = new URLSearchParams( window.location.search );
 		let hash = settingsTabHash();
 
+		// A link to one integration must not land on a closed list.
+		const linked = hash ? document.getElementById( hash ) : null;
+		const folded = linked ? linked.closest( 'details' ) : null;
+
+		if ( folded ) {
+			folded.open = true;
+		}
+
 		if ( params.get( 'page' ) === 'aegis-integrations' && hash ) {
 			hash = normalizeIntegrationsHash( hash );
 		}
@@ -930,6 +938,12 @@
 
 			const requests = [ $.post( aegisAdmin.ajaxUrl, integrationsData ) ];
 
+			/**
+			 * Lets each credential card on Connectors add its own save request.
+			 * Listeners push a promise that resolves to a wp_send_json response.
+			 */
+			$( document ).trigger( 'aegis:connectors-save', [ requests ] );
+
 			if ( Object.keys( analyticsSettings ).length ) {
 				requests.push(
 					$.post( aegisAdmin.ajaxUrl, {
@@ -1214,7 +1228,62 @@
 			}
 		);
 
-		// Handle BunnyCDN API settings save
+		/**
+		 * Send the BunnyCDN credential fields.
+		 *
+		 * @return {Object} jqXHR.
+		 */
+		function postBunnycdnSettings() {
+			const settings = {};
+			const maskChar = '\u2022';
+
+			$( '.aegis-bunnycdn-field' ).each( function () {
+				const name = $( this ).attr( 'name' );
+				const match = name && name.match( /aegis_bunnycdn\[(\w+)\]/ );
+
+				if ( match ) {
+					const value = $( this ).val();
+
+					if (
+						$( this ).attr( 'type' ) === 'password' &&
+						value &&
+						value.indexOf( maskChar ) !== -1
+					) {
+						return;
+					}
+
+					settings[ match[ 1 ] ] = value;
+				}
+			} );
+
+			return $.post( aegisAdmin.ajaxUrl, {
+				action: 'aegis_save_bunnycdn',
+				nonce: aegisAdmin.nonce,
+				settings,
+			} );
+		}
+
+		$( document ).on( 'aegis:connectors-save', function ( e, requests ) {
+			const fields = $( '.aegis-bunnycdn-field' ).toArray();
+
+			// Untouched credentials are not written again.
+			if ( fields.every( ( el ) => el.value === el.defaultValue ) ) {
+				return;
+			}
+
+			requests.push(
+				postBunnycdnSettings().done( function ( response ) {
+					if ( response.success ) {
+						fields.forEach(
+							( el ) => ( el.defaultValue = el.value )
+						);
+						syncConnectorTestButtons();
+					}
+				} )
+			);
+		} );
+
+		// Older copies of Aegis Video still print their own save button.
 		$( document ).on( 'click', '.aegis-save-bunnycdn', function ( e ) {
 			e.preventDefault();
 
@@ -1239,38 +1308,8 @@
 
 			setConnectorButtonBusy( $btn, true, aegisAdmin.saving );
 
-			// Collect BunnyCDN settings
-			const settings = {};
-			const maskChar = '\u2022';
-
-			$( '.aegis-bunnycdn-field' ).each( function () {
-				const name = $( this ).attr( 'name' );
-				const match = name && name.match( /aegis_bunnycdn\[(\w+)\]/ );
-
-				if ( match ) {
-					const value = $( this ).val();
-
-					if (
-						$( this ).attr( 'type' ) === 'password' &&
-						value &&
-						value.indexOf( maskChar ) !== -1
-					) {
-						return;
-					}
-
-					settings[ match[ 1 ] ] = value;
-				}
-			} );
-
-			$.ajax( {
-				url: aegisAdmin.ajaxUrl,
-				type: 'POST',
-				data: {
-					action: 'aegis_save_bunnycdn',
-					nonce: aegisAdmin.nonce,
-					settings,
-				},
-				success( response ) {
+			postBunnycdnSettings()
+				.done( function ( response ) {
 					if ( response.success ) {
 						showNotice( aegisAdmin.saved, 'success' );
 					} else {
@@ -1279,15 +1318,55 @@
 							'error'
 						);
 					}
-				},
-				error() {
+				} )
+				.fail( function () {
 					showNotice( aegisAdmin.error, 'error' );
-				},
-				complete() {
+				} )
+				.always( function () {
 					setConnectorButtonBusy( $btn, false );
 					syncConnectorTestButtons();
-				},
-			} );
+				} );
+		} );
+
+		// Remove the stored keys of one credential card.
+		$( document ).on( 'click', '.aegis-remove-keys', function () {
+			const $btn = $( this );
+
+			// eslint-disable-next-line no-alert
+			if ( ! window.confirm( $btn.data( 'confirm' ) ) ) {
+				return;
+			}
+
+			$btn.prop( 'disabled', true );
+
+			$.post( aegisAdmin.ajaxUrl, {
+				action: $btn.data( 'action' ),
+				nonce: aegisAdmin.nonce,
+				remove: '1',
+			} )
+				.done( function ( response ) {
+					if ( ! response.success ) {
+						showNotice(
+							response.data.message || aegisAdmin.error,
+							'error'
+						);
+						$btn.prop( 'disabled', false );
+						return;
+					}
+
+					// Only the secrets are deleted; other fields keep their values.
+					$( $btn.data( 'fields' ) )
+						.filter( '[type="password"]' )
+						.val( '' )
+						.prop( 'defaultValue', '' )
+						.trigger( 'change' );
+					$btn.remove();
+					showNotice( response.data.message, 'success' );
+				} )
+				.fail( function () {
+					showNotice( aegisAdmin.error, 'error' );
+					$btn.prop( 'disabled', false );
+				} );
 		} );
 
 		// Handle BunnyCDN test connection
@@ -1505,6 +1584,12 @@
 
 			if ( ! query ) {
 				$cards.show();
+				// Close only the lists the search itself opened.
+				$( '.aegis-ui-unavailable' )
+					.show()
+					.filter( '.is-search-open' )
+					.removeClass( 'is-search-open' )
+					.prop( 'open', false );
 				$hookRows.show();
 				$hookListRows.show();
 				$snippetItems.show();
@@ -1558,6 +1643,21 @@
 			$hookListRows.each( function () {
 				const $row = $( this );
 				$row.toggle( $row.text().toLowerCase().includes( query ) );
+			} );
+
+			// Opened before counting: cards in a closed list are not :visible.
+			$( '.aegis-ui-unavailable' ).each( function () {
+				const $list = $( this );
+				const hasMatch = $list
+					.find( '.aegis-ui-setting' )
+					.toArray()
+					.some( ( card ) => card.style.display !== 'none' );
+
+				$list.toggle( hasMatch );
+
+				if ( hasMatch && ! $list.prop( 'open' ) ) {
+					$list.addClass( 'is-search-open' ).prop( 'open', true );
+				}
 			} );
 
 			// Show/hide sections based on visible cards

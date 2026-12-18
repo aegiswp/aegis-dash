@@ -1,85 +1,267 @@
 /**
  * Map block frontend: Google Maps facade → interactive map.
  *
- * @package Aegis\Plugin
+ * @package
  */
 ( function () {
 	'use strict';
 
-	var INIT_ATTR = 'data-aegis-map-init';
+	const INIT_ATTR = 'data-aegis-map-init';
 
-	var STYLE_PRESETS = {
+	const STYLE_PRESETS = {
 		default: [],
 		silver: [
 			{ elementType: 'geometry', stylers: [ { color: '#f5f5f5' } ] },
 			{ elementType: 'labels.icon', stylers: [ { visibility: 'off' } ] },
-			{ elementType: 'labels.text.fill', stylers: [ { color: '#616161' } ] },
-			{ elementType: 'labels.text.stroke', stylers: [ { color: '#f5f5f5' } ] },
-			{ featureType: 'administrative.land_parcel', elementType: 'labels.text.fill', stylers: [ { color: '#bdbdbd' } ] },
-			{ featureType: 'poi', elementType: 'geometry', stylers: [ { color: '#eeeeee' } ] },
-			{ featureType: 'poi', elementType: 'labels.text.fill', stylers: [ { color: '#757575' } ] },
-			{ featureType: 'road', elementType: 'geometry', stylers: [ { color: '#ffffff' } ] },
-			{ featureType: 'road.arterial', elementType: 'labels.text.fill', stylers: [ { color: '#757575' } ] },
-			{ featureType: 'road.highway', elementType: 'geometry', stylers: [ { color: '#dadada' } ] },
-			{ featureType: 'water', elementType: 'geometry', stylers: [ { color: '#c9c9c9' } ] },
-			{ featureType: 'water', elementType: 'labels.text.fill', stylers: [ { color: '#9e9e9e' } ] },
+			{
+				elementType: 'labels.text.fill',
+				stylers: [ { color: '#616161' } ],
+			},
+			{
+				elementType: 'labels.text.stroke',
+				stylers: [ { color: '#f5f5f5' } ],
+			},
+			{
+				featureType: 'administrative.land_parcel',
+				elementType: 'labels.text.fill',
+				stylers: [ { color: '#bdbdbd' } ],
+			},
+			{
+				featureType: 'poi',
+				elementType: 'geometry',
+				stylers: [ { color: '#eeeeee' } ],
+			},
+			{
+				featureType: 'poi',
+				elementType: 'labels.text.fill',
+				stylers: [ { color: '#757575' } ],
+			},
+			{
+				featureType: 'road',
+				elementType: 'geometry',
+				stylers: [ { color: '#ffffff' } ],
+			},
+			{
+				featureType: 'road.arterial',
+				elementType: 'labels.text.fill',
+				stylers: [ { color: '#757575' } ],
+			},
+			{
+				featureType: 'road.highway',
+				elementType: 'geometry',
+				stylers: [ { color: '#dadada' } ],
+			},
+			{
+				featureType: 'water',
+				elementType: 'geometry',
+				stylers: [ { color: '#c9c9c9' } ],
+			},
+			{
+				featureType: 'water',
+				elementType: 'labels.text.fill',
+				stylers: [ { color: '#9e9e9e' } ],
+			},
 		],
 		dark: [
 			{ elementType: 'geometry', stylers: [ { color: '#212121' } ] },
 			{ elementType: 'labels.icon', stylers: [ { visibility: 'off' } ] },
-			{ elementType: 'labels.text.fill', stylers: [ { color: '#757575' } ] },
-			{ elementType: 'labels.text.stroke', stylers: [ { color: '#212121' } ] },
-			{ featureType: 'administrative', elementType: 'geometry', stylers: [ { color: '#757575' } ] },
-			{ featureType: 'poi', elementType: 'geometry', stylers: [ { color: '#181818' } ] },
-			{ featureType: 'road', elementType: 'geometry.fill', stylers: [ { color: '#2c2c2c' } ] },
-			{ featureType: 'road', elementType: 'geometry.stroke', stylers: [ { color: '#212121' } ] },
-			{ featureType: 'road.highway', elementType: 'geometry', stylers: [ { color: '#3c3c3c' } ] },
-			{ featureType: 'water', elementType: 'geometry', stylers: [ { color: '#000000' } ] },
-			{ featureType: 'water', elementType: 'labels.text.fill', stylers: [ { color: '#3d3d3d' } ] },
+			{
+				elementType: 'labels.text.fill',
+				stylers: [ { color: '#757575' } ],
+			},
+			{
+				elementType: 'labels.text.stroke',
+				stylers: [ { color: '#212121' } ],
+			},
+			{
+				featureType: 'administrative',
+				elementType: 'geometry',
+				stylers: [ { color: '#757575' } ],
+			},
+			{
+				featureType: 'poi',
+				elementType: 'geometry',
+				stylers: [ { color: '#181818' } ],
+			},
+			{
+				featureType: 'road',
+				elementType: 'geometry.fill',
+				stylers: [ { color: '#2c2c2c' } ],
+			},
+			{
+				featureType: 'road',
+				elementType: 'geometry.stroke',
+				stylers: [ { color: '#212121' } ],
+			},
+			{
+				featureType: 'road.highway',
+				elementType: 'geometry',
+				stylers: [ { color: '#3c3c3c' } ],
+			},
+			{
+				featureType: 'water',
+				elementType: 'geometry',
+				stylers: [ { color: '#000000' } ],
+			},
+			{
+				featureType: 'water',
+				elementType: 'labels.text.fill',
+				stylers: [ { color: '#3d3d3d' } ],
+			},
 		],
 		retro: [
 			{ elementType: 'geometry', stylers: [ { color: '#ebe3cd' } ] },
-			{ elementType: 'labels.text.fill', stylers: [ { color: '#523735' } ] },
-			{ elementType: 'labels.text.stroke', stylers: [ { color: '#f5f1e6' } ] },
-			{ featureType: 'administrative', elementType: 'geometry.stroke', stylers: [ { color: '#c9b2a6' } ] },
-			{ featureType: 'poi', elementType: 'geometry', stylers: [ { color: '#dfd2ae' } ] },
-			{ featureType: 'road', elementType: 'geometry', stylers: [ { color: '#f5f1e6' } ] },
-			{ featureType: 'road.highway', elementType: 'geometry', stylers: [ { color: '#f8c967' } ] },
-			{ featureType: 'road.highway', elementType: 'geometry.stroke', stylers: [ { color: '#e9bc62' } ] },
-			{ featureType: 'water', elementType: 'geometry.fill', stylers: [ { color: '#b9d3c2' } ] },
+			{
+				elementType: 'labels.text.fill',
+				stylers: [ { color: '#523735' } ],
+			},
+			{
+				elementType: 'labels.text.stroke',
+				stylers: [ { color: '#f5f1e6' } ],
+			},
+			{
+				featureType: 'administrative',
+				elementType: 'geometry.stroke',
+				stylers: [ { color: '#c9b2a6' } ],
+			},
+			{
+				featureType: 'poi',
+				elementType: 'geometry',
+				stylers: [ { color: '#dfd2ae' } ],
+			},
+			{
+				featureType: 'road',
+				elementType: 'geometry',
+				stylers: [ { color: '#f5f1e6' } ],
+			},
+			{
+				featureType: 'road.highway',
+				elementType: 'geometry',
+				stylers: [ { color: '#f8c967' } ],
+			},
+			{
+				featureType: 'road.highway',
+				elementType: 'geometry.stroke',
+				stylers: [ { color: '#e9bc62' } ],
+			},
+			{
+				featureType: 'water',
+				elementType: 'geometry.fill',
+				stylers: [ { color: '#b9d3c2' } ],
+			},
 		],
 		night: [
 			{ elementType: 'geometry', stylers: [ { color: '#242f3e' } ] },
-			{ elementType: 'labels.text.fill', stylers: [ { color: '#746855' } ] },
-			{ elementType: 'labels.text.stroke', stylers: [ { color: '#242f3e' } ] },
-			{ featureType: 'administrative.locality', elementType: 'labels.text.fill', stylers: [ { color: '#d59563' } ] },
-			{ featureType: 'poi', elementType: 'labels.text.fill', stylers: [ { color: '#d59563' } ] },
-			{ featureType: 'road', elementType: 'geometry', stylers: [ { color: '#38414e' } ] },
-			{ featureType: 'road', elementType: 'geometry.stroke', stylers: [ { color: '#212a37' } ] },
-			{ featureType: 'road.highway', elementType: 'geometry', stylers: [ { color: '#746855' } ] },
-			{ featureType: 'transit', elementType: 'geometry', stylers: [ { color: '#2f3948' } ] },
-			{ featureType: 'water', elementType: 'geometry', stylers: [ { color: '#17263c' } ] },
-			{ featureType: 'water', elementType: 'labels.text.fill', stylers: [ { color: '#515c6d' } ] },
+			{
+				elementType: 'labels.text.fill',
+				stylers: [ { color: '#746855' } ],
+			},
+			{
+				elementType: 'labels.text.stroke',
+				stylers: [ { color: '#242f3e' } ],
+			},
+			{
+				featureType: 'administrative.locality',
+				elementType: 'labels.text.fill',
+				stylers: [ { color: '#d59563' } ],
+			},
+			{
+				featureType: 'poi',
+				elementType: 'labels.text.fill',
+				stylers: [ { color: '#d59563' } ],
+			},
+			{
+				featureType: 'road',
+				elementType: 'geometry',
+				stylers: [ { color: '#38414e' } ],
+			},
+			{
+				featureType: 'road',
+				elementType: 'geometry.stroke',
+				stylers: [ { color: '#212a37' } ],
+			},
+			{
+				featureType: 'road.highway',
+				elementType: 'geometry',
+				stylers: [ { color: '#746855' } ],
+			},
+			{
+				featureType: 'transit',
+				elementType: 'geometry',
+				stylers: [ { color: '#2f3948' } ],
+			},
+			{
+				featureType: 'water',
+				elementType: 'geometry',
+				stylers: [ { color: '#17263c' } ],
+			},
+			{
+				featureType: 'water',
+				elementType: 'labels.text.fill',
+				stylers: [ { color: '#515c6d' } ],
+			},
 		],
 		aubergine: [
 			{ elementType: 'geometry', stylers: [ { color: '#1d2c4d' } ] },
-			{ elementType: 'labels.text.fill', stylers: [ { color: '#8ec3b9' } ] },
-			{ elementType: 'labels.text.stroke', stylers: [ { color: '#1a3646' } ] },
-			{ featureType: 'administrative.country', elementType: 'geometry.stroke', stylers: [ { color: '#4b6878' } ] },
-			{ featureType: 'land_parcel', elementType: 'labels.text.fill', stylers: [ { color: '#64779e' } ] },
-			{ featureType: 'poi', elementType: 'geometry', stylers: [ { color: '#283d6a' } ] },
-			{ featureType: 'road', elementType: 'geometry', stylers: [ { color: '#304a7d' } ] },
-			{ featureType: 'road', elementType: 'geometry.stroke', stylers: [ { color: '#255763' } ] },
-			{ featureType: 'road.highway', elementType: 'geometry', stylers: [ { color: '#2c6675' } ] },
-			{ featureType: 'transit', elementType: 'geometry', stylers: [ { color: '#182d57' } ] },
-			{ featureType: 'water', elementType: 'geometry', stylers: [ { color: '#0e1626' } ] },
-			{ featureType: 'water', elementType: 'labels.text.fill', stylers: [ { color: '#4e6d70' } ] },
+			{
+				elementType: 'labels.text.fill',
+				stylers: [ { color: '#8ec3b9' } ],
+			},
+			{
+				elementType: 'labels.text.stroke',
+				stylers: [ { color: '#1a3646' } ],
+			},
+			{
+				featureType: 'administrative.country',
+				elementType: 'geometry.stroke',
+				stylers: [ { color: '#4b6878' } ],
+			},
+			{
+				featureType: 'land_parcel',
+				elementType: 'labels.text.fill',
+				stylers: [ { color: '#64779e' } ],
+			},
+			{
+				featureType: 'poi',
+				elementType: 'geometry',
+				stylers: [ { color: '#283d6a' } ],
+			},
+			{
+				featureType: 'road',
+				elementType: 'geometry',
+				stylers: [ { color: '#304a7d' } ],
+			},
+			{
+				featureType: 'road',
+				elementType: 'geometry.stroke',
+				stylers: [ { color: '#255763' } ],
+			},
+			{
+				featureType: 'road.highway',
+				elementType: 'geometry',
+				stylers: [ { color: '#2c6675' } ],
+			},
+			{
+				featureType: 'transit',
+				elementType: 'geometry',
+				stylers: [ { color: '#182d57' } ],
+			},
+			{
+				featureType: 'water',
+				elementType: 'geometry',
+				stylers: [ { color: '#0e1626' } ],
+			},
+			{
+				featureType: 'water',
+				elementType: 'labels.text.fill',
+				stylers: [ { color: '#4e6d70' } ],
+			},
 		],
 	};
 
 	function parseConfig( wrapper ) {
-		var markers = [];
-		var raw = wrapper.getAttribute( 'data-markers' );
+		let markers = [];
+		const raw = wrapper.getAttribute( 'data-markers' );
 
 		if ( raw ) {
 			try {
@@ -96,9 +278,11 @@
 			mapType: wrapper.getAttribute( 'data-map-type' ) || 'roadmap',
 			mapStyle: wrapper.getAttribute( 'data-map-style' ) || 'default',
 			provider: wrapper.getAttribute( 'data-provider' ) || 'google',
-			markers: markers,
-			zoomControl: wrapper.getAttribute( 'data-zoom-control' ) !== 'false',
-			mapTypeControl: wrapper.getAttribute( 'data-map-type-control' ) === 'true',
+			markers,
+			zoomControl:
+				wrapper.getAttribute( 'data-zoom-control' ) !== 'false',
+			mapTypeControl:
+				wrapper.getAttribute( 'data-map-type-control' ) === 'true',
 			streetView: wrapper.getAttribute( 'data-street-view' ) === 'true',
 			fullscreen: wrapper.getAttribute( 'data-fullscreen' ) === 'true',
 			scrollWheel: wrapper.getAttribute( 'data-scroll-wheel' ) === 'true',
@@ -112,10 +296,10 @@
 			return;
 		}
 
-		var unionSrc = buildUnionMapsSrc( src );
+		const unionSrc = buildUnionMapsSrc( src );
 
 		if ( document.querySelector( 'script[data-aegis-maps-api="1"]' ) ) {
-			var attempts = 0;
+			let attempts = 0;
 			var timer = setInterval( function () {
 				attempts += 1;
 				if ( typeof google !== 'undefined' && google.maps ) {
@@ -128,7 +312,7 @@
 			return;
 		}
 
-		var script = document.createElement( 'script' );
+		const script = document.createElement( 'script' );
 		script.src = unionSrc;
 		script.async = true;
 		script.defer = true;
@@ -144,19 +328,19 @@
 	 * @return {string}
 	 */
 	function buildUnionMapsSrc( preferredSrc ) {
-		var templates = document.querySelectorAll( '.aegis-map__api-src' );
-		var key = '';
-		var libs = {};
-		var i;
+		const templates = document.querySelectorAll( '.aegis-map__api-src' );
+		let key = '';
+		const libs = {};
+		let i;
 
 		for ( i = 0; i < templates.length; i++ ) {
-			var raw = templates[ i ].getAttribute( 'data-src' ) || '';
+			const raw = templates[ i ].getAttribute( 'data-src' ) || '';
 			if ( ! raw ) {
 				continue;
 			}
 
 			try {
-				var url = new URL( raw, window.location.href );
+				const url = new URL( raw, window.location.href );
 				if ( ! key ) {
 					key = url.searchParams.get( 'key' ) || '';
 				}
@@ -174,7 +358,7 @@
 		}
 
 		try {
-			var preferred = new URL( preferredSrc, window.location.href );
+			const preferred = new URL( preferredSrc, window.location.href );
 			if ( ! key ) {
 				key = preferred.searchParams.get( 'key' ) || '';
 			}
@@ -187,13 +371,16 @@
 					}
 				} );
 
-			var libKeys = Object.keys( libs );
+			const libKeys = Object.keys( libs );
 			preferred.searchParams.delete( 'libraries' );
 			if ( key ) {
 				preferred.searchParams.set( 'key', key );
 			}
 			if ( libKeys.length ) {
-				preferred.searchParams.set( 'libraries', libKeys.sort().join( ',' ) );
+				preferred.searchParams.set(
+					'libraries',
+					libKeys.sort().join( ',' )
+				);
 			}
 			return preferred.toString();
 		} catch ( err ) {
@@ -210,21 +397,27 @@
 	}
 
 	function createMarkers( map, items ) {
-		var instances = [];
+		const instances = [];
 
 		items.forEach( function ( item ) {
-			var marker = new google.maps.Marker( {
+			const marker = new google.maps.Marker( {
 				position: { lat: item.lat, lng: item.lng },
-				map: map,
+				map,
 				title: item.title || '',
 			} );
 
 			if ( item.title || item.description ) {
-				var info = new google.maps.InfoWindow( {
+				const info = new google.maps.InfoWindow( {
 					content:
 						'<div class="aegis-map-info-window">' +
-						( item.title ? '<strong>' + escapeHtml( item.title ) + '</strong>' : '' ) +
-						( item.description ? '<p>' + escapeHtml( item.description ) + '</p>' : '' ) +
+						( item.title
+							? '<strong>' +
+								escapeHtml( item.title ) +
+								'</strong>'
+							: '' ) +
+						( item.description
+							? '<p>' + escapeHtml( item.description ) + '</p>'
+							: '' ) +
 						'</div>',
 				} );
 				marker.addListener( 'click', function () {
@@ -239,7 +432,7 @@
 	}
 
 	function activateMap( canvas, config ) {
-		var options = {
+		const options = {
 			center: { lat: config.lat, lng: config.lng },
 			zoom: config.zoom,
 			mapTypeId: config.mapType,
@@ -253,8 +446,8 @@
 			styles: STYLE_PRESETS[ config.mapStyle ] || [],
 		};
 
-		var map = new google.maps.Map( canvas, options );
-		var markers = createMarkers( map, config.markers );
+		const map = new google.maps.Map( canvas, options );
+		const markers = createMarkers( map, config.markers );
 
 		canvas._aegisMap = map;
 		canvas.__gm_map = map;
@@ -270,22 +463,22 @@
 
 		wrapper.setAttribute( INIT_ATTR, '' );
 
-		var config = parseConfig( wrapper );
+		const config = parseConfig( wrapper );
 
 		if ( config.provider !== 'google' ) {
 			return;
 		}
 
-		var facade = wrapper.querySelector( '.aegis-map__facade' );
-		var canvas = wrapper.querySelector( '.aegis-map__canvas' );
-		var activate = wrapper.querySelector( '.aegis-map__activate' );
-		var apiSrc = wrapper.querySelector( '.aegis-map__api-src' );
+		const facade = wrapper.querySelector( '.aegis-map__facade' );
+		const canvas = wrapper.querySelector( '.aegis-map__canvas' );
+		const activate = wrapper.querySelector( '.aegis-map__activate' );
+		const apiSrc = wrapper.querySelector( '.aegis-map__api-src' );
 
 		if ( ! facade || ! canvas || ! activate || ! apiSrc ) {
 			return;
 		}
 
-		var src = apiSrc.getAttribute( 'data-src' );
+		const src = apiSrc.getAttribute( 'data-src' );
 
 		if ( ! src ) {
 			return;
@@ -308,7 +501,9 @@
 	}
 
 	function initAll() {
-		document.querySelectorAll( '.aegis-map:not([' + INIT_ATTR + '])' ).forEach( initWrapper );
+		document
+			.querySelectorAll( '.aegis-map:not([' + INIT_ATTR + '])' )
+			.forEach( initWrapper );
 	}
 
 	if ( document.readyState === 'loading' ) {

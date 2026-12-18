@@ -1,0 +1,253 @@
+/*
+ * Editor preview of the Code block settings.
+ *
+ * The editor shows the code as one editable text area, so syntax colours,
+ * highlighted and blurred lines, and the collapse button are front-end only.
+ * Everything else is previewed here from the data attributes and classes
+ * set by code-block-controls.js.
+ */
+.wp-block-code.aegis-code-preview {
+	position: relative;
+}
+
+.wp-block-code.aegis-code-preview.has-header {
+	padding-top: calc(44px + 0.5em);
+}
+
+.wp-block-code.aegis-code-preview.has-header::before {
+	content: attr(data-header);
+	position: absolute;
+	top: 0;
+	right: 0;
+	left: 0;
+	box-sizing: border-box;
+	height: 44px;
+	display: flex;
+	align-items: center;
+	padding: 0 1em;
+	border-bottom: 1px solid color-mix(in srgb, currentcolor 20%, transparent);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	line-height: 1.2;
+	opacity: 0.8;
+	pointer-events: none;
+}
+
+.wp-block-code.aegis-code-preview.has-header-dots::before {
+	content: "● ● ●  " attr(data-header);
+}
+
+.wp-block-code.aegis-code-preview.has-footer {
+	padding-bottom: 3em;
+}
+
+.wp-block-code.aegis-code-preview.has-footer::after {
+	content: attr(data-footer);
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	box-sizing: border-box;
+	padding: 0.6em 1em;
+	border-top: 1px solid color-mix(in srgb, currentcolor 20%, transparent);
+	font-size: 12px;
+	opacity: 0.8;
+	pointer-events: none;
+}
+
+.wp-block-code.aegis-code-preview.show-line-numbers {
+	padding-left: 3.5em;
+}
+
+.wp-block-code.aegis-code-preview.show-line-numbers > code {
+	position: relative;
+}
+
+.wp-block-code.aegis-code-preview.show-line-numbers > code::before {
+	content: var(--aegis-code-gutter, "");
+	position: absolute;
+	top: 0;
+	left: -3em;
+	width: 2.25em;
+	white-space: pre;
+	text-align: end;
+	opacity: 0.5;
+	pointer-events: none;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.wp-block-code.aegis-code-preview.nowrap-lines {
+	overflow-x: auto;
+}
+
+.wp-block-code.aegis-code-preview.nowrap-lines > code {
+	white-space: pre;
+	overflow-wrap: normal;
+}
+
+.wp-block-code.aegis-code-preview.show-line-numbers > code {
+	white-space: pre;
+	overflow-wrap: normal;
+}
+
+.wp-block-code.aegis-code-preview.has-max-height {
+	overflow: auto;
+}
+
+.wp-block-code.aegis-code-preview.padding-disabled {
+	padding: 0;
+}
+
+.wp-block-code.aegis-code-preview.padding-disabled.has-header {
+	padding-top: calc(44px + 0.5em);
+}
+
+.wp-block-code.aegis-code-preview.padding-disabled.has-footer {
+	padding-bottom: 3em;
+}
+
+.wp-block-code.aegis-code-preview.padding-disabled.show-line-numbers {
+	padding-left: 3.5em;
+}
+
+/* Colours painted by the CSS Custom Highlight API (see paintHighlights). */
+::highlight(aegis-tok-comment) {
+	color: var(--wp--preset--color--neutral-500);
+}
+
+::highlight(aegis-tok-string),
+::highlight(aegis-tok-inserted) {
+	color: var(--wp--preset--color--success-600);
+}
+
+::highlight(aegis-tok-number),
+::highlight(aegis-tok-attr) {
+	color: var(--wp--preset--color--info-600);
+}
+
+::highlight(aegis-tok-keyword) {
+	color: var(--wp--preset--color--primary-600);
+}
+
+::highlight(aegis-tok-variable),
+::highlight(aegis-tok-type) {
+	color: var(--wp--preset--color--warning-600);
+}
+
+::highlight(aegis-tok-tag),
+::highlight(aegis-tok-deleted) {
+	color: var(--wp--preset--color--error-600);
+}
+
+::highlight(aegis-hl) {
+	background-color: color-mix(in srgb, currentcolor 18%, transparent);
+}
+
+::highlight(aegis-blur) {
+	color: color-mix(in srgb, currentcolor 35%, transparent);
+}
+
+/* Collapse preview: cut off after the set number of lines until selected. */
+.wp-block-code.aegis-code-preview.is-collapse-preview:not(.is-selected) {
+	max-height: calc(var(--aegis-code-lines, 20) * 1.6em + 2em);
+	overflow: hidden;
+}
+
+/* Pill header: the text sits in a rounded tag. */
+.wp-block-code.aegis-code-preview.has-header-pill::before {
+	right: auto;
+	left: 1em;
+	top: 10px;
+	height: 24px;
+	padding: 0 0.8em;
+	border: 0;
+	border-radius: 999px;
+	background: color-mix(in srgb, currentcolor 15%, transparent);
+}
+
+/* Header height, shared by the number gutter. */
+.wp-block-code.aegis-code-preview.has-header {
+	--aegis-code-header: 44px;
+}
+
+/*
+ * Background layers: number gutter, copy icon, download icon. Each layer is
+ * transparent until its class turns it on.
+ */
+.wp-block-code.aegis-code-preview {
+	--aegis-layer-gutter: linear-gradient(transparent, transparent);
+	--aegis-layer-copy: linear-gradient(transparent, transparent);
+	--aegis-layer-download: linear-gradient(transparent, transparent);
+
+	background-image:
+		var(--aegis-layer-gutter),
+		var(--aegis-layer-copy),
+		var(--aegis-layer-download);
+	background-position:
+		0 100%,
+		right 13px top 9px,
+		right 45px top 9px;
+	background-size:
+		3.1em calc(100% - var(--aegis-code-header, 0px)),
+		26px 26px,
+		26px 26px;
+	background-repeat: no-repeat;
+}
+
+.wp-block-code.aegis-code-preview.show-line-numbers {
+	--aegis-layer-gutter: linear-gradient(rgb(0 0 0 / 10%), rgb(0 0 0 / 10%));
+}
+
+.wp-block-code.aegis-code-preview.has-icon-copy {
+	--aegis-layer-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='gray' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='.75' y='.75' width='30.5' height='30.5' rx='7' opacity='.4'/%3E%3Cpath d='M13 10.75h-1.25a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h8.5a2 2 0 0 0 2-2v-8.5a2 2 0 0 0-2-2H19M14 12.25h4a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v1.5a1 1 0 0 0 1 1z'/%3E%3C/svg%3E");
+}
+
+.wp-block-code.aegis-code-preview.has-icon-download {
+	--aegis-layer-download: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='gray' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='.75' y='.75' width='30.5' height='30.5' rx='7' opacity='.4'/%3E%3Cpath d='M16 9v10M12 16l4 4 4-4M10 23h12'/%3E%3C/svg%3E");
+}
+
+/* Hover effects. */
+.wp-block-code.aegis-code-preview.has-highlight-hover:not(:hover)::highlight(aegis-hl) {
+	background-color: transparent;
+}
+
+.wp-block-code.aegis-code-preview.has-blur-reveal:hover::highlight(aegis-blur) {
+	color: currentcolor;
+}
+
+/* Show more label on a collapsed block. */
+.wp-block-code.aegis-code-preview.is-collapse-preview:not(.is-selected):not(.has-footer)::after {
+	content: "Show more";
+	position: absolute;
+	bottom: 0.5em;
+	left: 50%;
+	padding: 0.25em 0.75em;
+	border: 1px solid currentcolor;
+	border-radius: 4px;
+	background: inherit;
+	font-size: 12px;
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+/*
+ * The unselected block is the real front-end markup inside this wrapper.
+ * The wrapper itself must not add a second box around it.
+ */
+.block-editor-block-list__block.wp-block-code.aegis-code-rendered {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	overflow: visible;
+	pointer-events: auto;
+}
+
+.aegis-code-rendered .copy-to-clipboard,
+.aegis-code-rendered .code-download,
+.aegis-code-rendered .code-toggle {
+	pointer-events: none;
+}

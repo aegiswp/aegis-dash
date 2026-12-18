@@ -94,6 +94,16 @@ final class SettingsController {
 			wp_send_json_error( array( 'message' => __( 'BunnyCDN API configuration requires Aegis Pro.', 'aegis-dash' ) ) );
 		}
 
+		if ( isset( $_POST['remove'] ) ) {
+			Settings::remove_bunnycdn_keys();
+
+			if ( class_exists( '\Aegis\Plugin\Settings\Repository' ) ) {
+				\Aegis\Plugin\Settings\Repository::flush_cache();
+			}
+
+			wp_send_json_success( array( 'message' => __( 'Keys removed.', 'aegis-dash' ) ) );
+		}
+
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		$settings  = isset( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : array();
 		$sanitized = Settings::sanitize_bunnycdn( is_array( $settings ) ? $settings : array() );
