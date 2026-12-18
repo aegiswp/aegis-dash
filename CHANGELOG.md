@@ -51,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Settings search** finds matches in every section, not only the one you are on.
 - **Funnel Thank You pattern:** the check icon shows again, in the editor as well as on the site.
 - **WordPress 7.2:** new Slide blocks no longer use a deprecated paragraph setting, and the admin screens no longer call deprecated jQuery functions.
 - **Right-to-left languages:** the shared admin kit's spacing, borders, alignment and switches now mirror.
