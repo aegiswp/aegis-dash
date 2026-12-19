@@ -8,7 +8,7 @@
 import { registerBlockType } from '@wordpress/blocks';
 import { SVG, Path } from '@wordpress/primitives';
 
-import Edit from './edit';
+import Edit, { TEMPLATE } from './edit';
 import type { SliderAttributes } from './edit';
 import save from './save';
 import type { BlockConfiguration } from '@wordpress/blocks';
@@ -28,5 +28,7 @@ registerBlockType< SliderAttributes >(
 		icon,
 		edit: Edit,
 		save,
+		// Read by WordPress 7.2 in place of the `template` prop.
+		template: TEMPLATE,
 	}
 );

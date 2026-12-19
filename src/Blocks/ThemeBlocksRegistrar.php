@@ -95,6 +95,7 @@ final class ThemeBlocksRegistrar {
 		add_action( 'init', array( self::class, 'register_splide_assets' ), 8 );
 		add_action( 'init', array( self::class, 'register' ), 9 );
 		add_action( 'init', array( self::class, 'bind_slider_view_dependencies' ), 20 );
+		add_action( 'enqueue_block_editor_assets', array( self::class, 'flag_type_templates' ) );
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'localize_related_posts_features' ) );
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'localize_slider_features' ) );
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'localize_countdown_features' ) );
@@ -296,6 +297,21 @@ final class ThemeBlocksRegistrar {
 				'imageRatio'     => Repository::is_block_enabled( 'related_posts_image_ratio' ),
 			)
 		);
+	}
+
+	/**
+	 * Tell the block scripts that WordPress reads templates from the block type.
+	 *
+	 * Without the flag they keep passing the `template` prop, which is deprecated in 7.2.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @return void
+	 */
+	public static function flag_type_templates(): void {
+		if ( is_wp_version_compatible( '7.2' ) ) {
+			wp_add_inline_script( 'wp-blocks', 'window.aegisTypeTemplates = true;' );
+		}
 	}
 
 	/**

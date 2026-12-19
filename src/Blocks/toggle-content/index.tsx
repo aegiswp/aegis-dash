@@ -6,7 +6,6 @@
  */
 
 import { registerBlockType, store as blocksStore } from '@wordpress/blocks';
-import { __ } from '@wordpress/i18n';
 import {
 	useBlockProps,
 	InnerBlocks,
@@ -61,17 +60,6 @@ function Edit( { attributes, context }: EditProps ) {
 	const innerBlocksProps = useInnerBlocksProps( blockProps, {
 		allowedBlocks,
 		templateLock: false,
-		template: [
-			[
-				'core/paragraph',
-				{
-					placeholder:
-						slot === 'b'
-							? __( 'Second view…', 'aegis-dash' )
-							: __( 'First view…', 'aegis-dash' ),
-				},
-			],
-		],
 	} );
 
 	return <div { ...innerBlocksProps } />;

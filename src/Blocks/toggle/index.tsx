@@ -14,7 +14,11 @@ import {
 	useRef,
 	useState,
 } from '@wordpress/element';
-import { registerBlockType, createBlock } from '@wordpress/blocks';
+import {
+	registerBlockType,
+	createBlock,
+	synchronizeBlocksWithTemplate,
+} from '@wordpress/blocks';
 import { __ } from '@wordpress/i18n';
 import {
 	useBlockProps,
@@ -30,6 +34,7 @@ import type { BlockConfiguration, BlockSupports } from '@wordpress/blocks';
 import type { BlockEditorSelectors } from '../../types/block-editor';
 import metadata from './block.json';
 import './style.scss';
+import { innerTemplate } from '../inner-template';
 
 export type ToggleAttributes = {
 	switchStyle: string;
@@ -73,9 +78,28 @@ declare global {
 
 const ALLOWED_BLOCKS = [ 'aegis/toggle-content' ];
 
-const TEMPLATE: [ string, Record< string, unknown > ][] = [
-	[ 'aegis/toggle-content', { slot: 'a' } ],
-	[ 'aegis/toggle-content', { slot: 'b' } ],
+// The paragraphs are listed here, not on Toggle Content: a block type's template cannot read the panel's slot.
+const TEMPLATE: [ string, Record< string, unknown >, unknown[] ][] = [
+	[
+		'aegis/toggle-content',
+		{ slot: 'a' },
+		[
+			[
+				'core/paragraph',
+				{ placeholder: __( 'First view…', 'aegis-dash' ) },
+			],
+		],
+	],
+	[
+		'aegis/toggle-content',
+		{ slot: 'b' },
+		[
+			[
+				'core/paragraph',
+				{ placeholder: __( 'Second view…', 'aegis-dash' ) },
+			],
+		],
+	],
 ];
 
 function toggleFeatures(): ToggleFeatures {
@@ -303,13 +327,13 @@ function Edit( { attributes, setAttributes, clientId }: EditProps ) {
 			)
 		);
 
-		if ( ! next[ 0 ] ) {
-			next[ 0 ] = createBlock( 'aegis/toggle-content', { slot: 'a' } );
-		}
-
-		if ( ! next[ 1 ] ) {
-			next[ 1 ] = createBlock( 'aegis/toggle-content', { slot: 'b' } );
-		}
+		// A missing panel starts from the template, so it has its paragraph.
+		synchronizeBlocksWithTemplate(
+			[],
+			TEMPLATE as Parameters< typeof synchronizeBlocksWithTemplate >[ 1 ]
+		).forEach( ( panel, index ) => {
+			next[ index ] ??= panel;
+		} );
 
 		replaceInnerBlocks( clientId, next, false );
 	}, [ clientId, innerBlocks, replaceInnerBlocks, slotSignature ] );
@@ -398,7 +422,7 @@ function Edit( { attributes, setAttributes, clientId }: EditProps ) {
 		{ className: 'aegis-toggle__panels' },
 		{
 			allowedBlocks: ALLOWED_BLOCKS,
-			template: TEMPLATE,
+			template: innerTemplate( TEMPLATE ),
 			templateLock: false,
 			renderAppender: false,
 		}
@@ -666,5 +690,7 @@ registerBlockType< ToggleAttributes >(
 		edit: Edit,
 		save,
 		deprecated,
+		// Read by WordPress 7.2 in place of the `template` prop.
+		template: TEMPLATE,
 	}
 );
