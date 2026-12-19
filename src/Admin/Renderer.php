@@ -28,6 +28,15 @@ class Renderer {
 	private const UNPUBLISHED_DOCS = array( 'aegis-audio', 'aegis-docs', 'aegis-forms', 'aegis-press', 'aegis-video' );
 
 	/**
+	 * Path of the brand mark on a 24px grid.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @var string
+	 */
+	public const BRAND_ICON_PATH = 'M10.06 7.75 L12.02 3.87 L13.95 7.72 L16.65 9.29 L12.03 0 L7.34 9.3 L10.06 7.75 Z M18.37 12.72 L18.2 12.36 L15.5 10.79 L17.02 13.68 L20.05 18.61 L12.02 15.17 L3.98 18.62 L6.96 13.68 L8.39 10.81 L5.67 12.39 L5.5 12.71 L0 22.87 L12.01 16.87 L24 22.94 L18.37 12.72 Z';
+
+	/**
 	 * Aegis brand mark as a data URI for wp-admin menu registration.
 	 */
 	public const BRAND_ICON_DATA_URI = 'data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMC4wNiA3Ljc1IEwxMi4wMiAzLjg3IEwxMy45NSA3LjcyIEwxNi42NSA5LjI5IEwxMi4wMyAwIEw3LjM0IDkuMyBMMTAuMDYgNy43NSBaIE0xOC4zNyAxMi43MiBMMTguMiAxMi4zNiBMMTUuNSAxMC43OSBMMTcuMDIgMTMuNjggTDIwLjA1IDE4LjYxIEwxMi4wMiAxNS4xNyBMMy45OCAxOC42MiBMNi45NiAxMy42OCBMOC4zOSAxMC44MSBMNS42NyAxMi4zOSBMNS41IDEyLjcxIEwwIDIyLjg3IEwxMi4wMSAxNi44NyBMMjQgMjIuOTQgTDE4LjM3IDEyLjcyIFoiLz48L3N2Zz4=';
@@ -36,6 +45,40 @@ class Renderer {
 	 * User meta key: dashboard Getting Started section has been dismissed.
 	 */
 	public const GETTING_STARTED_DISMISSED_META = 'aegis_dashboard_getting_started_dismissed';
+
+	/**
+	 * Brand mark as a registered icon, for the admin menu and admin bar of WordPress 7.2.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @return string Icon name, or an empty string on older WordPress versions.
+	 */
+	public static function admin_icon_name(): string {
+		if ( ! is_wp_version_compatible( '7.2' ) ) {
+			return '';
+		}
+
+		$name = 'aegis-dash/aegis';
+
+		if ( ! \WP_Icons_Registry::get_instance()->is_registered( $name ) ) {
+			wp_register_icon_collection(
+				'aegis-dash',
+				array(
+					'label'  => __( 'Aegis', 'aegis-dash' ),
+					'public' => false,
+				)
+			);
+			wp_register_icon(
+				$name,
+				array(
+					'label'   => __( 'Aegis', 'aegis-dash' ),
+					'content' => '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="' . self::BRAND_ICON_PATH . '"/></svg>',
+				)
+			);
+		}
+
+		return $name;
+	}
 
 	/**
 	 * Output the inline Aegis brand mark SVG.
@@ -55,9 +98,10 @@ class Renderer {
 	 */
 	public static function get_brand_icon_html( int $size = 24, string $class = 'aegis-brand-icon' ): string {
 		return sprintf(
-			'<span class="%2$s" aria-hidden="true"><svg viewBox="0 0 24 24" width="%1$d" height="%1$d" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10.06 7.75 L12.02 3.87 L13.95 7.72 L16.65 9.29 L12.03 0 L7.34 9.3 L10.06 7.75 Z M18.37 12.72 L18.2 12.36 L15.5 10.79 L17.02 13.68 L20.05 18.61 L12.02 15.17 L3.98 18.62 L6.96 13.68 L8.39 10.81 L5.67 12.39 L5.5 12.71 L0 22.87 L12.01 16.87 L24 22.94 L18.37 12.72 Z"/></svg></span>',
+			'<span class="%2$s" aria-hidden="true"><svg viewBox="0 0 24 24" width="%1$d" height="%1$d" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="%3$s"/></svg></span>',
 			$size,
-			esc_attr( $class )
+			esc_attr( $class ),
+			self::BRAND_ICON_PATH
 		);
 	}
 

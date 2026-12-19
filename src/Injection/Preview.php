@@ -135,7 +135,9 @@ final class Preview {
 		$snippet_count = $this->count_active_snippets();
 		$total         = $hook_count + $snippet_count;
 
-		$icon  = Renderer::get_brand_icon_html( 20, 'ab-icon' );
+		// WordPress 7.2 prints the icon itself; older versions take it as part of the title.
+		$icon_name = Renderer::admin_icon_name();
+		$icon      = '' === $icon_name ? Renderer::get_brand_icon_html( 20, 'ab-icon' ) : '';
 		$label = esc_html(
 			sprintf(
 				/* translators: %s: number of active hook patterns and snippets */
@@ -147,6 +149,7 @@ final class Preview {
 		$admin_bar->add_node(
 			array(
 				'id'    => 'aegis-injection-preview',
+				'icon'  => $icon_name,
 				'title' => $icon . '<span class="ab-label">' . $label . '</span>',
 				'href'  => admin_url( 'admin.php?page=aegis-snippets' ),
 				'meta'  => array(
