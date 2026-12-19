@@ -23,6 +23,7 @@ import {
 } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { useEffect, useRef } from '@wordpress/element';
+import { innerTemplate } from '../inner-template';
 
 export type SliderAttributes = {
 	type: string;
@@ -67,7 +68,7 @@ declare global {
 
 const ALLOWED_BLOCKS = [ 'aegis/slide' ];
 
-const TEMPLATE: [ string, Record< string, unknown > ][] = [
+export const TEMPLATE: [ string, Record< string, unknown > ][] = [
 	[ 'aegis/slide', {} ],
 	[ 'aegis/slide', {} ],
 	[ 'aegis/slide', {} ],
@@ -159,7 +160,7 @@ export default function Edit( {
 		{ className: 'aegis-slider-editor__list', ref: listRef },
 		{
 			allowedBlocks: ALLOWED_BLOCKS,
-			template: TEMPLATE,
+			template: innerTemplate( TEMPLATE ),
 			orientation: 'horizontal',
 			renderAppender: InnerBlocks.ButtonBlockAppender,
 		}

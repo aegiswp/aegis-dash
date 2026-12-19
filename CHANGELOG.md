@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **WordPress 7.2:** the Slider, Slide, Toggle and Toggle Content blocks no longer log a deprecation warning in the editor.
 - **Revisions:** restoring a revision now restores the content's conditions.
 - **Admin icons:** on WordPress 7.2 the Aegis menu and admin bar items use the registered icon system.
 - **Security:** the Map block only loads its interactive script from Google's Maps address.

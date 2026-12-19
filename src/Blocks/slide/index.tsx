@@ -11,6 +11,7 @@ import { SVG, Path } from '@wordpress/primitives';
 
 import type { BlockConfiguration } from '@wordpress/blocks';
 import metadata from './block.json';
+import { innerTemplate } from '../inner-template';
 import './style.scss';
 
 /**
@@ -23,6 +24,36 @@ const icon = (
 	</SVG>
 );
 
+const TEMPLATE: [ string, Record< string, unknown >, unknown[] ][] = [
+	[
+		'core/group',
+		{
+			layout: { type: 'constrained' },
+			style: {
+				spacing: {
+					padding: {
+						top: '24px',
+						bottom: '24px',
+						left: '24px',
+						right: '24px',
+					},
+				},
+			},
+		},
+		[
+			[
+				'core/paragraph',
+				{
+					style: {
+						typography: { textAlign: 'center' },
+					},
+					placeholder: 'Slide content…',
+				},
+			],
+		],
+	],
+];
+
 function Edit() {
 	const blockProps = useBlockProps( {
 		className: 'aegis-slide splide__slide',
@@ -31,35 +62,7 @@ function Edit() {
 	return (
 		<div { ...blockProps }>
 			<InnerBlocks
-				template={ [
-					[
-						'core/group',
-						{
-							layout: { type: 'constrained' },
-							style: {
-								spacing: {
-									padding: {
-										top: '24px',
-										bottom: '24px',
-										left: '24px',
-										right: '24px',
-									},
-								},
-							},
-						},
-						[
-							[
-								'core/paragraph',
-								{
-									style: {
-										typography: { textAlign: 'center' },
-									},
-									placeholder: 'Slide content…',
-								},
-							],
-						],
-					],
-				] }
+				template={ innerTemplate( TEMPLATE ) }
 				templateLock={ false }
 			/>
 		</div>
@@ -111,4 +114,6 @@ registerBlockType( metadata as BlockConfiguration, {
 	edit: Edit,
 	save,
 	deprecated,
+	// Read by WordPress 7.2 in place of the `template` prop.
+	template: TEMPLATE,
 } );
