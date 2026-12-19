@@ -260,7 +260,8 @@ class Menu {
 	 * Register admin menu.
 	 */
 	public function register_menu(): void {
-		$icon = Renderer::BRAND_ICON_DATA_URI;
+		$icon_name = Renderer::admin_icon_name();
+		$icon      = '' === $icon_name ? Renderer::BRAND_ICON_DATA_URI : $icon_name;
 
 		add_menu_page(
 			esc_html__( 'Aegis', 'aegis-dash' ),
