@@ -20,6 +20,9 @@ use function defined;
 use function esc_textarea;
 use function get_post;
 use function get_post_meta;
+use function wp_slash;
+use function metadata_exists;
+use function add_metadata;
 use function get_post_type_object;
 use function is_array;
 use function json_decode;
@@ -85,6 +88,8 @@ final class PatternsManager {
 	 */
 	public function init(): void {
 		$this->register_conditions_meta();
+		// Before core restores revisioned meta at priority 10.
+		add_action( 'wp_restore_post_revision', array( $this, 'keep_unrevisioned_meta' ), 9, 2 );
 		$this->register_admin_hooks();
 	}
 
@@ -96,16 +101,38 @@ final class PatternsManager {
 			'',
 			'_aegis_conditions',
 			array(
-				'type'          => 'string',
-				'description'   => __( 'JSON-encoded conditional logic rules.', 'aegis-dash' ),
-				'single'        => true,
-				'show_in_rest'  => true,
-				'default'       => '',
-				'auth_callback' => static function ( $allowed, $meta_key, $post_id ) {
+				'type'              => 'string',
+				'description'       => __( 'JSON-encoded conditional logic rules.', 'aegis-dash' ),
+				'single'            => true,
+				'show_in_rest'      => true,
+				'revisions_enabled' => true,
+				'default'           => '',
+				'auth_callback'     => static function ( $allowed, $meta_key, $post_id ) {
 					return current_user_can( 'edit_post', $post_id );
 				},
 			)
 		);
+	}
+
+	/**
+	 * Keep live settings when restoring a revision that never stored them.
+	 *
+	 * WordPress deletes each revisioned meta key before copying it from the revision,
+	 * so a revision saved before these keys were revisioned would erase them.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param int $post_id     Post being restored.
+	 * @param int $revision_id Revision being restored.
+	 *
+	 * @return void
+	 */
+	public function keep_unrevisioned_meta( int $post_id, int $revision_id ): void {
+		foreach ( array( '_aegis_conditions' ) as $key ) {
+			if ( metadata_exists( 'post', $post_id, $key ) && ! metadata_exists( 'post', $revision_id, $key ) ) {
+				add_metadata( 'post', $revision_id, $key, wp_slash( get_post_meta( $post_id, $key, true ) ) );
+			}
+		}
 	}
 
 	/**
