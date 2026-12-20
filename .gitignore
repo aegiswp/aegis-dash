@@ -51,3 +51,6 @@ coverage.xml
 
 # Design notes stay on the maintainer's machine.
 DESIGN.md
+
+# End-to-end test output
+/artifacts/

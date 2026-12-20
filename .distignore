@@ -65,6 +65,7 @@ scripts/
 bin/
 .nyc_output/
 coverage/
+artifacts/
 coverage.xml
 .phpunit.result.cache
 .phpunit.cache/

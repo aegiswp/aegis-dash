@@ -34,6 +34,7 @@
     "@wordpress/compose": "^8.10.0",
     "@wordpress/data": "^10.57.0",
     "@wordpress/date": "^5.57.0",
+    "@wordpress/e2e-test-utils-playwright": "^3.5.1",
     "@wordpress/element": "^9.0.0",
     "@wordpress/hooks": "^4.57.0",
     "@wordpress/i18n": "^6.30.0",
@@ -81,6 +82,7 @@
     "lint:blocks": "wp-scripts lint-js \"src/Blocks/**/*.{ts,tsx}\"",
     "lint:types": "tsc --noEmit -p tsconfig.json",
     "lint:pkg-json": "wp-scripts lint-pkg-json",
+    "test:e2e": "wp-scripts test-playwright --config tests/e2e/playwright.config.js",
     "lint": "npm run lint:js && npm run lint:blocks && npm run lint:types && npm run lint:pkg-json"
   }
 }
