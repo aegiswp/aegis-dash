@@ -172,6 +172,9 @@ test.describe( 'Editor controls', () => {
 			}
 
 			await expect(
+				editor.canvas.locator( `[data-block="${ ids[ 0 ] }"]` )
+			).toBeAttached();
+			await expect(
 				editor.canvas.getByText( 'This block has encountered an error' )
 			).toHaveCount( 0 );
 			expect( messages ).toEqual( [] );
