@@ -86,6 +86,11 @@
 	max-width: 36em;
 }
 
+/* The editor wrapper grows with the chosen map height and any notice above the preview. */
+.aegis-map-editor.wp-block-aegis-map {
+	height: auto;
+}
+
 .aegis-map-editor,
 .aegis-map-editor__canvas {
 	width: 100%;
@@ -94,6 +99,12 @@
 
 .aegis-map-info-window {
 	max-width: 280px;
+}
+
+/* Google's popup is white in every colour mode, so its text and close icon must not follow dark mode. */
+.wp-block-aegis-map .gm-style-iw-c {
+	color: black;
+	color-scheme: light;
 }
 
 .aegis-map-info-window p {

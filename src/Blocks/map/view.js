@@ -486,6 +486,18 @@
 			return;
 		}
 
+		// Google refuses the preview image for keys without the Static Maps API.
+		const preview = wrapper.querySelector( '.aegis-map__static' );
+		if ( preview ) {
+			if ( preview.complete && ! preview.naturalWidth ) {
+				preview.remove();
+			} else {
+				preview.addEventListener( 'error', function () {
+					preview.remove();
+				} );
+			}
+		}
+
 		const src = apiSrc.getAttribute( 'data-src' );
 
 		if ( ! src ) {
