@@ -95,12 +95,12 @@
 			document.body.style.overflow = 'hidden';
 		}
 
-		// Safari's Tab skips links without a tabindex, which lets focus walk out of the dialog.
-		dialog
-			.querySelectorAll( 'a[href]:not([tabindex])' )
-			.forEach( function ( link ) {
-				link.tabIndex = 0;
-			} );
+		// Safari's Tab skips links and buttons without a tabindex, which lets focus walk out of the dialog.
+		focusable( dialog ).forEach( function ( item ) {
+			if ( ! item.hasAttribute( 'tabindex' ) ) {
+				item.tabIndex = 0;
+			}
+		} );
 
 		requestAnimationFrame( function () {
 			const items = focusable( dialog );
