@@ -319,7 +319,7 @@
 	}
 
 	function loadGoogleMaps( key, onReady ) {
-		if ( typeof window.google !== 'undefined' && window.google.maps ) {
+		if ( window.google && window.google.maps && window.google.maps.Map ) {
 			onReady();
 			return;
 		}
@@ -328,23 +328,30 @@
 			'script[data-aegis-map-editor-api]'
 		);
 		if ( existing ) {
-			if ( typeof window.google !== 'undefined' && window.google.maps ) {
+			if ( window.google && window.google.maps && window.google.maps.Map ) {
 				onReady();
 				return;
 			}
-			existing.addEventListener( 'load', onReady );
+			const waiting = window.aegisMapsEditorReady;
+			window.aegisMapsEditorReady = function () {
+				if ( waiting ) {
+					waiting();
+				}
+				onReady();
+			};
 			return;
 		}
 
+		// With async loading the classes are ready at Google's callback, not at the load event.
+		window.aegisMapsEditorReady = onReady;
 		const script = document.createElement( 'script' );
 		script.src =
 			'https://maps.googleapis.com/maps/api/js?key=' +
 			encodeURIComponent( key ) +
-			'&libraries=places';
+			'&libraries=places&loading=async&callback=aegisMapsEditorReady';
 		script.async = true;
 		script.defer = true;
 		script.dataset.aegisMapEditorApi = '1';
-		script.onload = onReady;
 		document.head.appendChild( script );
 	}
 
