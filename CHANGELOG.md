@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Map:** marker popups are readable on dark pages, the editor preview follows the chosen height, and a preview image Google refuses is no longer shown as broken.
 - **Modal:** in Safari, pressing Tab now reaches the links and buttons in a modal and focus stays inside it.
 - **Accessibility:** keyboard focus stays on the dark mode toggle after switching, and its buttons are named.
 - **WordPress 7.2:** the Slider, Slide, Toggle and Toggle Content blocks no longer log a deprecation warning in the editor.
