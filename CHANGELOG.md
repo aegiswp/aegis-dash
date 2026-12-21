@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Modal:** in Safari, pressing Tab now reaches the links in a modal and focus stays inside it.
 - **Accessibility:** keyboard focus stays on the dark mode toggle after switching, and its buttons are named.
 - **WordPress 7.2:** the Slider, Slide, Toggle and Toggle Content blocks no longer log a deprecation warning in the editor.
 - **Revisions:** restoring a revision now restores the content's conditions.
