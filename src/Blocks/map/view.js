@@ -291,7 +291,7 @@
 	}
 
 	function loadGoogleMaps( src, onReady ) {
-		if ( typeof google !== 'undefined' && google.maps ) {
+		if ( typeof google !== 'undefined' && google.maps && google.maps.Map ) {
 			onReady();
 			return;
 		}
@@ -302,7 +302,11 @@
 			let attempts = 0;
 			var timer = setInterval( function () {
 				attempts += 1;
-				if ( typeof google !== 'undefined' && google.maps ) {
+				if (
+					typeof google !== 'undefined' &&
+					google.maps &&
+					google.maps.Map
+				) {
 					clearInterval( timer );
 					onReady();
 				} else if ( attempts > 50 ) {
@@ -321,11 +325,14 @@
 				query.set( name, asked.get( name ) );
 			}
 		} );
+		// With async loading the classes are ready at Google's callback, not at the load event.
+		query.set( 'loading', 'async' );
+		query.set( 'callback', 'aegisMapsReady' );
+		window.aegisMapsReady = onReady;
 		script.src = 'https://maps.googleapis.com/maps/api/js?' + query.toString();
 		script.async = true;
 		script.defer = true;
 		script.dataset.aegisMapsApi = '1';
-		script.onload = onReady;
 		document.head.appendChild( script );
 	}
 

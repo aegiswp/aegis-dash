@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 ?>
 <!-- wp:group {"style":{"border":{"color":"var:preset|color|neutral-200","width":"1px","radius":"4px"},"spacing":{"padding":{"top":"var:preset|spacing|sm","bottom":"var:preset|spacing|sm","left":"var:preset|spacing|sm","right":"var:preset|spacing|sm"},"blockGap":"var:preset|spacing|xs"}},"backgroundColor":"neutral-0","layout":{"type":"constrained"}} -->
-<div class="wp-block-group has-neutral-0-background-color has-background" style="border-color:var(--wp--preset--color--neutral-200);border-width:1px;border-radius:4px;padding-top:var(--wp--preset--spacing--sm);padding-right:var(--wp--preset--spacing--sm);padding-bottom:var(--wp--preset--spacing--sm);padding-left:var(--wp--preset--spacing--sm)">
+<div class="wp-block-group has-border-color has-neutral-0-background-color has-background" style="border-color:var(--wp--preset--color--neutral-200);border-width:1px;border-radius:4px;padding-top:var(--wp--preset--spacing--sm);padding-right:var(--wp--preset--spacing--sm);padding-bottom:var(--wp--preset--spacing--sm);padding-left:var(--wp--preset--spacing--sm)">
 	<!-- wp:paragraph {"style":{"typography":{"fontFamily":"var:preset|font-family|plus-jakarta-sans","fontSize":"0.6875rem","fontWeight":"700","letterSpacing":"0.12em","textTransform":"uppercase"}},"textColor":"zinc-500"} -->
 	<p class="has-zinc-500-color has-text-color" style="font-family:var(--wp--preset--font-family--plus-jakarta-sans);font-size:0.6875rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase"><?php echo esc_html__( 'From the bookshop', 'aegis-dash' ); ?></p>
 	<!-- /wp:paragraph -->
