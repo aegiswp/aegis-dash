@@ -115,10 +115,15 @@ jobs:
           test ! -e "$PLUGIN_SLUG/package.json"
 
           echo "Files in dist: $(find "$PLUGIN_SLUG" -type f | wc -l)"
-          zip -r "${PLUGIN_SLUG}.zip" "$PLUGIN_SLUG"
-          unzip -l "${PLUGIN_SLUG}.zip" | head -n 20 | grep -q "aegis-dash/aegis-dash.php"
+          rm -rf "$PLUGIN_SLUG"
 
-          sha256sum "${PLUGIN_SLUG}.zip" > "${PLUGIN_SLUG}.zip.sha256"
+          # One tree, two packages: the GitHub zip keeps the updater, the WordPress.org zip leaves it out.
+          php tools/build-zips.php .
+          unzip -l "${PLUGIN_SLUG}.zip" | head -n 20 | grep -q "aegis-dash/aegis-dash.php"
+          unzip -l "${PLUGIN_SLUG}-org.zip" | head -n 20 | grep -q "aegis-dash/aegis-dash.php"
+          ! unzip -l "${PLUGIN_SLUG}-org.zip" | grep -q "GitHubUpdater"
+
+          sha256sum "${PLUGIN_SLUG}.zip" "${PLUGIN_SLUG}-org.zip" > "${PLUGIN_SLUG}.zip.sha256"
           cat "${PLUGIN_SLUG}.zip.sha256"
 
           echo "zip_path=${PLUGIN_SLUG}.zip" >> $GITHUB_OUTPUT
@@ -129,6 +134,7 @@ jobs:
         with:
           files: |
             aegis-dash.zip
+            aegis-dash-org.zip
             aegis-dash.zip.sha256
           draft: true
           generate_release_notes: true
@@ -138,7 +144,7 @@ jobs:
             **Status**: Draft (awaiting review)
 
             ### Install
-            Download `aegis-dash.zip`, upload via **Plugins → Add New → Upload Plugin**, or unzip to `wp-content/plugins/aegis-dash/`.
+            Download `aegis-dash.zip` (`aegis-dash-org.zip` is the WordPress.org package, without the GitHub updater), upload via **Plugins → Add New → Upload Plugin**, or unzip to `wp-content/plugins/aegis-dash/`.
             Requires the [Aegis theme](https://github.com/aegiswp/aegis).
 
             ### Package notes
