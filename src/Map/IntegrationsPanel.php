@@ -26,7 +26,6 @@ use function file_exists;
 use function is_wp_error;
 use function plugins_url;
 use function sanitize_text_field;
-use function str_starts_with;
 use function wp_enqueue_script;
 use function wp_remote_get;
 use function wp_remote_retrieve_body;

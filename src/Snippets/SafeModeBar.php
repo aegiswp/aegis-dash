@@ -16,7 +16,6 @@ use function add_action;
 use function admin_url;
 use function current_user_can;
 use function esc_html__;
-use function esc_url;
 use function is_admin_bar_showing;
 use function wp_nonce_url;
 

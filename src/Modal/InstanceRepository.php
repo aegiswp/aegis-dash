@@ -14,7 +14,6 @@ use Aegis\Plugin\Blocks\Settings as BlocksSettings;
 use function __;
 use function add_action;
 use function array_fill;
-use function array_filter;
 use function array_merge;
 use function array_unique;
 use function array_values;
@@ -157,24 +156,6 @@ final class InstanceRepository {
 	 */
 	public static function count(): int {
 		return count( self::get_instances() );
-	}
-
-	/**
-	 * Actives feature count.
-	 *
-	 * @return int
-	 */
-	public static function active_feature_count(): int {
-		$settings = BlocksSettings::get_settings();
-
-		return count(
-			array_filter(
-				self::FEATURE_KEYS,
-				static function ( string $key ) use ( $settings ): bool {
-					return ! empty( $settings[ $key ] );
-				}
-			)
-		);
 	}
 
 	/**

@@ -11,7 +11,6 @@ declare( strict_types=1 );
 namespace Aegis\Plugin\General;
 
 use function get_option;
-use function is_array;
 use function update_option;
 
 if ( ! defined( 'ABSPATH' ) ) {

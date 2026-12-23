@@ -69,15 +69,6 @@ final class Storage {
 	}
 
 	/**
-	 * Public URL base (not directly web-accessible; for admin reference only).
-	 */
-	public static function get_url(): string {
-		$upload = wp_upload_dir();
-
-		return rtrim( (string) $upload['baseurl'], '/\\' ) . '/aegis-snippets';
-	}
-
-	/**
 	 * Ensure storage directory exists with protection files.
 	 */
 	public static function ensure_directory(): bool {

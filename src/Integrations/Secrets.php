@@ -15,7 +15,6 @@ use function base64_encode;
 use function hash;
 use function is_string;
 use function openssl_decrypt;
-use function openssl_encrypt;
 use function str_repeat;
 use function strlen;
 use function substr;

@@ -23,7 +23,6 @@ use function is_numeric;
 use function is_string;
 use function timezone_identifiers_list;
 use function trim;
-use function update_option;
 use const FILTER_VALIDATE_BOOLEAN;
 
 if ( ! defined( 'ABSPATH' ) ) {

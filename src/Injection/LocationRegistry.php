@@ -84,24 +84,6 @@ final class LocationRegistry {
 	}
 
 	/**
-	 * Get locations for a specific integration key.
-	 *
-	 * @param string $key Integration registry key.
-	 * @return array<string, array{label: string, scope: string, requires: string|null}>
-	 */
-	public static function get_for_integration( string $key ): array {
-		$all = self::get_all();
-		$integration_hooks = $all['integrations'] ?? array();
-
-		return array_filter(
-			$integration_hooks,
-			static function ( array $location ) use ( $key ): bool {
-				return ( $location['requires'] ?? null ) === $key;
-			}
-		);
-	}
-
-	/**
 	 * Whether a hook is registered and available in the current environment.
 	 *
 	 * @param string $hook_name Hook name.
@@ -158,20 +140,6 @@ final class LocationRegistry {
 			static function ( array $hooks ): bool {
 				return $hooks !== array();
 			}
-		);
-	}
-
-	/**
-	 * Theme hooks only (backward compatibility for Pro).
-	 *
-	 * @return array<string, array<string, string>>
-	 */
-	public static function get_theme_hooks(): array {
-		$grouped = self::get_grouped_for_select();
-
-		return array(
-			'template-parts' => $grouped['template-parts'] ?? array(),
-			'content'        => $grouped['content'] ?? array(),
 		);
 	}
 

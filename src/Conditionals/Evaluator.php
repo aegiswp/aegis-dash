@@ -115,7 +115,7 @@ class Evaluator {
 		}
 
 		if ( ! empty( $conditions['smartLogic']['enabled'] ) ) {
-			$smart = ( new SmartConditionsEvaluator( $this ) )->should_render( $conditions );
+			$smart = ( new SmartConditionsEvaluator() )->should_render( $conditions );
 			if ( ! $smart ) {
 				return false;
 			}
