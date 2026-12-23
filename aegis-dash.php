@@ -5,7 +5,7 @@
  * Description:  The settings dashboard and block toolkit for the Aegis theme — Map, Modal, Slider, Toggle, Countdown and Related Posts blocks, conditionals, hooks, analytics, and integrations. Requires the Aegis theme.
  * Author:       Atmostfear Entertainment
  * Author URI:   https://www.atmostfear-entertainment.com/
- * Version:      1.1.0
+ * Version:      1.2.0
  * License:      GPL-2.0-or-later
  * License URI:  https://www.gnu.org/licenses/gpl-2.0.html
  * Requires at least: 7.0
@@ -106,7 +106,7 @@ add_action(
 
 const DIR               = __DIR__ . DIRECTORY_SEPARATOR;
 const FILE              = __FILE__;
-const VERSION           = '1.1.0';
+const VERSION           = '1.2.0';
 const MIN_THEME_VERSION = '1.0.0';
 
 add_action(

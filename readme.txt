@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, integrations, woocommerce, seo
 Requires at least: 7.0
 Tested up to: 7.1.4
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,18 @@ BunnyCDN Stream settings can be stored in this plugin’s integrations screen, b
 
 == Changelog ==
 
+= 1.2.0 - 2026-12-23 =
+* Added: a new admin layout on every Aegis Dash screen: a bar across the top with the version, breadcrumbs and links, an icon rail, a section list, a title and note, and a light or dark appearance.
+* Added: Code block editor panels and toolbar (line numbers, wrap, syntax highlighting, language label, highlighted and blurred lines, header style, file name, footer, maximum height, collapse, copy and download buttons), with an editor preview that matches the front end. A Syntax Highlighting site default is under Blocks, Code.
+* Added: one set of line icons for admin screens, a shared area chart, more components in the admin UI kit, and the aegis-dash-ui style handle for add-ons.
+* Added: Remove Keys on Connectors, and a text shadow setting for Countdown on WordPress 7.2.
+* Changed: Connectors has one Save Settings button that also saves the Google Maps and BunnyCDN keys. Integrations lists usable integrations first and folds the rest into one list.
+* Changed: more room around page headers, notices and setting rows, larger switches, keyboard-friendly menus and bigger tap targets on phones.
+* Fixed: Google Maps loads asynchronously, marker popups are readable on dark pages, and the editor preview follows the chosen height.
+* Fixed: Tab reaches the buttons in a Modal in Safari, keyboard focus stays on the dark mode toggle, and form fields keep a focus outline in forced-colours mode.
+* Fixed: WordPress 7.2 deprecation warnings, restoring a revision now restores its conditions, and settings search finds matches in every section.
+* Fixed: Pro-only Blocks settings stayed off with an active Aegis Pro licence, saving Connectors no longer switches off Integrations options, and a Plausible domain is saved again.
+
 = 1.1.0 - 2026-11-20 =
 * Added: a framework bridge on the new aegis_framework_companion filter, so the Aegis theme asks Dash for integration, block-setting and conditional-visibility answers instead of looking for Dash classes by name. Behaviour is unchanged; it needs Aegis theme 1.1.0 or newer.
 * Changed: the plugin is now called Aegis Dash. The folder is aegis-dash, the text domain is aegis-dash, and the download installs without renaming a folder. Settings, blocks and add-ons are unchanged. Install and activate Aegis Dash to replace the old Aegis plugin; it keeps your settings and deactivates the old copy.
@@ -142,6 +154,9 @@ BunnyCDN Stream settings can be stored in this plugin’s integrations screen, b
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+New admin layout on every Aegis Dash screen, Code block settings with a matching editor preview, one set of admin icons, and fixes for Maps, Modal, revisions and Pro settings. Add-ons keep working; the old top bar stays for screens that do not join the new layout.
 
 = 1.1.0 =
 Aegis is now Aegis Dash: install and activate it, and it replaces the old Aegis plugin with all settings kept. The Slider, Toggle, Countdown and Related Posts blocks now come from this plugin. Update the plugin before updating the Aegis theme to a release that removes them. Extras marked Pro (such as slider autoplay and lazy load) need Aegis Pro; they are off on sites that used them through the theme alone.

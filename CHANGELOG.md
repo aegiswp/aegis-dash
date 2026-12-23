@@ -7,31 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-- **Map:** Google Maps now loads asynchronously, which removes Google's loading warning from the browser console.
-- **Map:** marker popups are readable on dark pages, the editor preview follows the chosen height, and a preview image Google refuses is no longer shown as broken.
-- **Modal:** in Safari, pressing Tab now reaches the links and buttons in a modal and focus stays inside it.
-- **Accessibility:** keyboard focus stays on the dark mode toggle after switching, and its buttons are named.
-- **WordPress 7.2:** the Slider, Slide, Toggle and Toggle Content blocks no longer log a deprecation warning in the editor.
-- **Revisions:** restoring a revision now restores the content's conditions.
-- **Admin icons:** on WordPress 7.2 the Aegis menu and admin bar items use the registered icon system.
-- **Security:** the Map block only loads its interactive script from Google's Maps address.
-- **Layout:** each screen's description now sits in a strip under the top bar, not in a box above the settings.
-- **Navigation:** the current screen's sub-tabs are listed under it in the sidebar, with a chevron to fold them.
-- **Switches:** on/off switches are larger.
-- **Integrations:** each tab shows the integrations you can use first. Those whose plugin is
-  not installed or inactive are folded into one list below; search and direct links open it.
-- **Connectors:** **Save Settings** now saves the Google Maps and BunnyCDN keys as well, so the
-  separate **Save API Settings** button is gone. Add-ons can check the new
-  `aegis_connectors_single_save` filter.
+## [1.2.0] - 2026-12-23
+
+### Added
+
 - **Connectors:** **Remove Keys** deletes the stored Google Maps or BunnyCDN keys.
 - **Icons:** admin screens use one set of line icons, including our own line-art marks for integrations, in place of Dashicons and vendor logos.
 - **For add-ons:** `aegis_icon()`, `aegis_the_icon()` and the `aegis_icons_registry` filter.
-- **Spacing:** admin screens have more room around page headers, notices, setting rows, table cells and row actions.
 - **For add-ons:** the `aegis-dash-ui` style handle, `aegis_dash_enqueue_ui()` and the `aegis_dash_ui_registered` action.
-- **Accessibility:** form fields keep a focus outline in forced-colours mode, and more transitions respect reduced motion.
 - **Charts:** a shared area chart with hover figures, Day/Week/Month grouping, a figures table and a period picker (recent days, month, year or two dates), plus labelled progress bars. Add-ons call `window.aegisChart`.
-### Added
-
 - **Countdown:** text shadow can be set on WordPress 7.2.
 - **For add-ons:** screens that draw their own frame (`'frame' => 'own'`) get the workspace colour tokens with `aegis-app-tokens` on their root, plus `is-dark` for dark.
 - **For add-ons:** the `aegis-admin-ui` kit gains a dialog, picker, drop zone, file line, choice cards, prefixed input, table scroll and unknown-length progress.
@@ -47,6 +31,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Admin icons:** on WordPress 7.2 the Aegis menu and admin bar items use the registered icon system.
+- **Layout:** each screen's description now sits in a strip under the top bar, not in a box above the settings.
+- **Navigation:** the current screen's sub-tabs are listed under it in the sidebar, with a chevron to fold them.
+- **Switches:** on/off switches are larger.
+- **Integrations:** each tab shows the integrations you can use first. Those whose plugin is
+  not installed or inactive are folded into one list below; search and direct links open it.
+- **Connectors:** **Save Settings** now saves the Google Maps and BunnyCDN keys as well, so the
+  separate **Save API Settings** button is gone. Add-ons can check the new
+  `aegis_connectors_single_save` filter.
+- **Spacing:** admin screens have more room around page headers, notices, setting rows, table cells and row actions.
 - **Dark appearance:** the active side panel tab and filter use light text, which passes WCAG AA contrast.
 - **Phones:** the Aegis header sits below the admin bar instead of behind it, without the empty band above the section list, and the text buttons and chart group buttons are at least 24px to tap.
 - **Menus:** the Tools and "More" menus follow the keyboard menu pattern. Opening one moves focus to its first item, Up and Down move between items and wrap, Home and End jump to the first and last, Tab and Escape close it and return focus to the button, and Up or Down on the closed button opens it.
@@ -58,6 +52,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Map:** Google Maps now loads asynchronously, which removes Google's loading warning from the browser console.
+- **Map:** marker popups are readable on dark pages, the editor preview follows the chosen height, and a preview image Google refuses is no longer shown as broken.
+- **Modal:** in Safari, pressing Tab now reaches the links and buttons in a modal and focus stays inside it.
+- **Accessibility:** keyboard focus stays on the dark mode toggle after switching, and its buttons are named.
+- **WordPress 7.2:** the Slider, Slide, Toggle and Toggle Content blocks no longer log a deprecation warning in the editor.
+- **Revisions:** restoring a revision now restores the content's conditions.
+- **Accessibility:** form fields keep a focus outline in forced-colours mode, and more transitions respect reduced motion.
 - **Settings search** finds matches in every section, not only the one you are on.
 - **Funnel Thank You pattern:** the check icon shows again, in the editor as well as on the site.
 - **WordPress 7.2:** new Slide blocks no longer use a deprecated paragraph setting, and the admin screens no longer call deprecated jQuery functions.
