@@ -442,9 +442,15 @@
 							: '' ) +
 						'</div>',
 				} );
-				marker.addListener( 'click', function () {
+				// Advanced markers warn when given the classic click listener.
+				const open = function () {
 					info.open( { map, anchor: marker } );
-				} );
+				};
+				if ( advanced ) {
+					marker.addEventListener( 'gmp-click', open );
+				} else {
+					marker.addListener( 'click', open );
+				}
 			}
 
 			instances.push( marker );
