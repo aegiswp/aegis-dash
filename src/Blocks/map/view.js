@@ -278,6 +278,10 @@
 			mapType: wrapper.getAttribute( 'data-map-type' ) || 'roadmap',
 			mapStyle: wrapper.getAttribute( 'data-map-style' ) || 'default',
 			provider: wrapper.getAttribute( 'data-provider' ) || 'google',
+			// Aegis Pro's marker features call the classic Marker methods, so its maps keep classic markers.
+			mapId: wrapper.hasAttribute( 'data-map-pro' )
+				? ''
+				: wrapper.getAttribute( 'data-map-id' ) || '',
 			markers,
 			zoomControl:
 				wrapper.getAttribute( 'data-zoom-control' ) !== 'false',
@@ -411,15 +415,18 @@
 			.replace( /"/g, '&quot;' );
 	}
 
-	function createMarkers( map, items ) {
+	function createMarkers( map, items, advanced ) {
 		const instances = [];
 
 		items.forEach( function ( item ) {
-			const marker = new google.maps.Marker( {
+			const options = {
 				position: { lat: item.lat, lng: item.lng },
 				map,
 				title: item.title || '',
-			} );
+			};
+			const marker = advanced
+				? new google.maps.marker.AdvancedMarkerElement( options )
+				: new google.maps.Marker( options );
 
 			if ( item.title || item.description ) {
 				const info = new google.maps.InfoWindow( {
@@ -436,7 +443,7 @@
 						'</div>',
 				} );
 				marker.addListener( 'click', function () {
-					info.open( map, marker );
+					info.open( { map, anchor: marker } );
 				} );
 			}
 
@@ -458,11 +465,23 @@
 			scrollwheel: config.scrollWheel,
 			draggable: config.draggable,
 			gestureHandling: config.scrollWheel ? 'auto' : 'cooperative',
-			styles: STYLE_PRESETS[ config.mapStyle ] || [],
 		};
 
+		// Google ignores JSON styles on a map with a Map ID and warns about them, so send only one of the two.
+		const advanced = !! (
+			config.mapId &&
+			google.maps.marker &&
+			google.maps.marker.AdvancedMarkerElement
+		);
+
+		if ( advanced ) {
+			options.mapId = config.mapId;
+		} else {
+			options.styles = STYLE_PRESETS[ config.mapStyle ] || [];
+		}
+
 		const map = new google.maps.Map( canvas, options );
-		const markers = createMarkers( map, config.markers );
+		const markers = createMarkers( map, config.markers, advanced );
 
 		canvas._aegisMap = map;
 		canvas.__gm_map = map;

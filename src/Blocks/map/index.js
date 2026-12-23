@@ -348,25 +348,60 @@
 		script.src =
 			'https://maps.googleapis.com/maps/api/js?key=' +
 			encodeURIComponent( key ) +
-			'&libraries=places&loading=async&callback=aegisMapsEditorReady';
+			'&libraries=places' +
+			( editorMapId() ? ',marker' : '' ) +
+			'&loading=async&callback=aegisMapsEditorReady';
 		script.async = true;
 		script.defer = true;
 		script.dataset.aegisMapEditorApi = '1';
 		document.head.appendChild( script );
 	}
 
+	/**
+	 * The Map ID to draw the editor map with, or '' for classic markers and style presets.
+	 *
+	 * @return {string} Map ID.
+	 */
+	function editorMapId() {
+		return ( window.aegisMapEditor && window.aegisMapEditor.mapId ) || '';
+	}
+
+	/**
+	 * Whether the loaded Maps script can draw advanced markers for the configured Map ID.
+	 *
+	 * @return {boolean} True when advanced markers are available.
+	 */
+	function useAdvancedMarkers() {
+		const maps = window.google && window.google.maps;
+		return !! (
+			editorMapId() &&
+			maps &&
+			maps.marker &&
+			maps.marker.AdvancedMarkerElement
+		);
+	}
+
 	function syncMarkers( map, markerRefs, items ) {
 		markerRefs.current.forEach( function ( marker ) {
-			marker.setMap( null );
+			if ( marker.setMap ) {
+				marker.setMap( null );
+			} else {
+				marker.map = null;
+			}
 		} );
 		markerRefs.current = [];
 
+		const advanced = useAdvancedMarkers();
+
 		( items || [] ).forEach( function ( item ) {
-			const marker = new window.google.maps.Marker( {
+			const options = {
 				position: { lat: item.lat, lng: item.lng },
 				map,
 				title: item.title || '',
-			} );
+			};
+			const marker = advanced
+				? new window.google.maps.marker.AdvancedMarkerElement( options )
+				: new window.google.maps.Marker( options );
 
 			if ( item.title || item.description ) {
 				const info = new window.google.maps.InfoWindow( {
@@ -383,7 +418,7 @@
 						'</div>',
 				} );
 				marker.addListener( 'click', function () {
-					info.open( map, marker );
+					info.open( { map, anchor: marker } );
 				} );
 			}
 
@@ -469,13 +504,20 @@
 						return;
 					}
 
+					// Google ignores JSON styles on a map with a Map ID and warns about them.
+					const advanced = useAdvancedMarkers();
 					const map = new window.google.maps.Map( canvasRef.current, {
 						center: { lat: attributes.lat, lng: attributes.lng },
 						zoom: attributes.zoom,
 						mapTypeId: attributes.mapType,
-						styles: feat.styles
-							? STYLE_PRESETS[ attributes.mapStyle ] || []
-							: [],
+						...( advanced
+							? { mapId: editorMapId() }
+							: {
+									styles: feat.styles
+										? STYLE_PRESETS[ attributes.mapStyle ] ||
+										  []
+										: [],
+							  } ),
 						zoomControl: feat.controls
 							? attributes.showZoomControl
 							: true,
@@ -540,9 +582,13 @@
 				}
 				mapRef.current.setMapTypeId( attributes.mapType );
 				mapRef.current.setOptions( {
-					styles: feat.styles
-						? STYLE_PRESETS[ attributes.mapStyle ] || []
-						: [],
+					...( useAdvancedMarkers()
+						? {}
+						: {
+								styles: feat.styles
+									? STYLE_PRESETS[ attributes.mapStyle ] || []
+									: [],
+						  } ),
 					zoomControl: feat.controls
 						? attributes.showZoomControl
 						: true,

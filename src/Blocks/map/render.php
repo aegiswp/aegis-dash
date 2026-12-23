@@ -19,6 +19,7 @@ use Aegis\Plugin\Map\Styles;
 defined( 'ABSPATH' ) || exit;
 
 $api_key = Settings::get_browser_api_key();
+$map_id  = Settings::get_map_id();
 $has_key = $api_key !== '' && \Aegis\Plugin\Integrations\Settings::is_integration_enabled( 'google_maps' );
 
 $address           = $attributes['address'] ?? '';
@@ -100,6 +101,7 @@ if ( $use_google ) :
 			'data-zoom'             => esc_attr( (string) $zoom ),
 			'data-map-type'         => esc_attr( $map_type ),
 			'data-map-style'        => esc_attr( $map_style ),
+			'data-map-id'           => esc_attr( $map_id ),
 			'data-provider'         => 'google',
 			'data-zoom-control'     => $show_zoom_control ? 'true' : 'false',
 			'data-map-type-control' => $show_map_type ? 'true' : 'false',
@@ -141,6 +143,11 @@ if ( $use_google ) :
 			)
 		)
 	);
+
+	// Advanced markers live in the marker library, which a filter must not be able to drop.
+	if ( $map_id !== '' && ! in_array( 'marker', $libraries, true ) ) {
+		$libraries[] = 'marker';
+	}
 
 	$api_query = array(
 		'key' => $api_key,
