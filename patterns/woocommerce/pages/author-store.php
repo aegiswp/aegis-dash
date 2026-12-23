@@ -19,12 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <!-- wp:group {"align":"full","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull">
-	<!-- wp:pattern {"slug":"hero-featured-novel"} /-->
-	<!-- wp:pattern {"slug":"testimonial-praise"} /-->
 	<!-- wp:pattern {"slug":"product-works-live"} /-->
-	<!-- wp:pattern {"slug":"team-author"} /-->
 	<!-- wp:pattern {"slug":"product-desk-live"} /-->
-	<!-- wp:pattern {"slug":"event-readings"} /-->
-	<!-- wp:pattern {"slug":"cta-dispatch"} /-->
 </div>
 <!-- /wp:group -->

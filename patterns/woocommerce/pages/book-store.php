@@ -21,8 +21,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wp-block-group alignfull">
 	<!-- wp:pattern {"slug":"product-book-buy"} /-->
 	<!-- wp:pattern {"slug":"featured-book-excerpt"} /-->
-	<!-- wp:pattern {"slug":"featured-book-notes"} /-->
 	<!-- wp:pattern {"slug":"product-book-related"} /-->
-	<!-- wp:pattern {"slug":"cta-slipcase"} /-->
 </div>
 <!-- /wp:group -->
