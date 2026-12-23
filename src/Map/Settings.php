@@ -36,11 +36,6 @@ final class Settings {
 	public const OPTION_KEY = 'aegis_google_maps';
 
 	/**
-	 * One-shot migration flag for legacy `api_key` / Fieldify leftovers.
-	 */
-	public const MIGRATION_FLAG = 'aegis_google_maps_migrated_v1';
-
-	/**
 	 * Default settings.
 	 *
 	 * @var array<string, string>
@@ -75,10 +70,7 @@ final class Settings {
 			self::SECRET_KEYS
 		);
 
-		return array_intersect_key(
-			self::migrate_legacy_api_key( $merged ),
-			self::DEFAULTS
-		);
+		return array_intersect_key( $merged, self::DEFAULTS );
 	}
 
 	/**
@@ -174,68 +166,5 @@ final class Settings {
 	 */
 	public static function reset(): void {
 		delete_option( self::OPTION_KEY );
-	}
-
-	/**
-	 * Persist legacy `api_key` and Fieldify `aegis[googleMaps]` into Connectors keys once.
-	 */
-	public static function migrate_legacy_options(): void {
-		if ( \Aegis\Plugin\Settings\Migration::is_done( self::MIGRATION_FLAG ) ) {
-			return;
-		}
-
-		$stored = get_option( self::OPTION_KEY, array() );
-		if ( ! is_array( $stored ) ) {
-			$stored = array();
-		}
-
-		$changed = false;
-
-		if ( ! empty( $stored['api_key'] ) && empty( $stored['browser_api_key'] ) ) {
-			$stored['browser_api_key'] = sanitize_text_field( (string) $stored['api_key'] );
-			$changed                  = true;
-		}
-
-		if ( array_key_exists( 'api_key', $stored ) ) {
-			unset( $stored['api_key'] );
-			$changed = true;
-		}
-
-		$aegis = get_option( 'aegis', array() );
-		if ( is_array( $aegis ) && array_key_exists( 'googleMaps', $aegis ) ) {
-			$legacy = sanitize_text_field( (string) $aegis['googleMaps'] );
-			if ( $legacy !== '' && empty( $stored['browser_api_key'] ) ) {
-				$stored['browser_api_key'] = $legacy;
-				$changed                  = true;
-			}
-			unset( $aegis['googleMaps'] );
-			update_option( 'aegis', $aegis, false );
-		}
-
-		if ( $changed ) {
-			$clean = array_intersect_key(
-				array_merge( self::DEFAULTS, $stored ),
-				self::DEFAULTS
-			);
-			update_option( self::OPTION_KEY, Secrets::encrypt_keys( $clean, self::SECRET_KEYS ), false );
-		}
-
-		\Aegis\Plugin\Settings\Migration::mark_done( self::MIGRATION_FLAG );
-	}
-
-	/**
-	 * Migrate legacy single api_key to browser_api_key (in-memory fallback).
-	 *
-	 * @param array<string, string> $settings Stored settings.
-	 * @return array<string, string>
-	 */
-	private static function migrate_legacy_api_key( array $settings ): array {
-		if ( ! empty( $settings['api_key'] ) && empty( $settings['browser_api_key'] ) ) {
-			$settings['browser_api_key'] = $settings['api_key'];
-		}
-
-		unset( $settings['api_key'] );
-
-		return $settings;
 	}
 }

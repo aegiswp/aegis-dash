@@ -1567,7 +1567,6 @@ class Renderer {
 			array( __( 'Theme Version', 'aegis-dash' ), (string) $theme->get( 'Version' ) ),
 			array( __( 'Aegis Pro', 'aegis-dash' ), $pro_active ? (string) AEGIS_PRO_VERSION : ( defined( 'Aegis\\Pro\\VERSION' ) ? __( 'Installed, not licensed', 'aegis-dash' ) : __( 'Not Active', 'aegis-dash' ) ) ),
 			array( __( 'Block Settings Turned On', 'aegis-dash' ), (string) count( array_filter( $blocks_option ) ) . ' / ' . (string) count( $blocks_option ) ),
-			array( __( 'Blocks Migration', 'aegis-dash' ), \Aegis\Plugin\Settings\Migration::is_done( 'aegis_theme_blocks_v2' ) ? __( 'Done', 'aegis-dash' ) : __( 'Not Run', 'aegis-dash' ) ),
 		);
 
 		// Plugins.
