@@ -120,7 +120,7 @@ BunnyCDN Stream settings can be stored in this plugin’s integrations screen, b
 
 == Changelog ==
 
-= 1.2.0 - 2026-12-23 =
+= 1.2.0 - Unreleased =
 * Added: a new admin layout on every Aegis Dash screen: a bar across the top with the version, breadcrumbs and links, an icon rail, a section list, a title and note, and a light or dark appearance.
 * Added: Code block editor panels and toolbar (line numbers, wrap, syntax highlighting, language label, highlighted and blurred lines, header style, file name, footer, maximum height, collapse, copy and download buttons), with an editor preview that matches the front end. A Syntax Highlighting site default is under Blocks, Code.
 * Added: one set of line icons for admin screens, a shared area chart, more components in the admin UI kit, and the aegis-dash-ui style handle for add-ons.
