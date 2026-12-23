@@ -194,11 +194,9 @@ class Tracker {
 	/**
 	 * Get the script type attribute for Complianz integration.
 	 *
-	 * @param string $service Complianz service name.
-	 *
 	 * @return string 'text/javascript' or 'text/plain' when Complianz manages consent.
 	 */
-	private function get_script_type( string $service = 'statistics' ): string {
+	private function get_script_type(): string {
 		if ( $this->is_complianz_active() && ! empty( $this->get_settings()['gdpr_consent_required'] ) ) {
 			return 'text/plain';
 		}

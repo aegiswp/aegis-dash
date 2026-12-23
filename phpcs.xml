@@ -50,7 +50,6 @@
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="aegis-dash"/>
 				<element value="aegis"/>
 			</property>
 		</properties>
