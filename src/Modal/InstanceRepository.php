@@ -393,12 +393,12 @@ final class InstanceRepository {
 					$title = $modal_id !== '' ? $modal_id : (string) $post->post_title;
 				}
 
-				$modified     = get_post_timestamp( $post, 'modified' );
-				$published    = get_post_timestamp( $post );
-				$author_id    = (int) $post->post_author;
-				$author       = (string) ( get_the_author_meta( 'display_name', $author_id ) ? get_the_author_meta( 'display_name', $author_id ) : '—' );
-				$post_status  = (string) $post->post_status;
-				$view_url     = $post_status === 'publish' ? (string) get_permalink( $post ) : (string) get_preview_post_link( $post );
+				$modified    = get_post_timestamp( $post, 'modified' );
+				$published   = get_post_timestamp( $post );
+				$author_id   = (int) $post->post_author;
+				$author      = (string) ( get_the_author_meta( 'display_name', $author_id ) ? get_the_author_meta( 'display_name', $author_id ) : '—' );
+				$post_status = (string) $post->post_status;
+				$view_url    = $post_status === 'publish' ? (string) get_permalink( $post ) : (string) get_preview_post_link( $post );
 
 				if ( '0000-00-00 00:00:00' === (string) $post->post_date ) {
 					$date_display = __( 'Unpublished', 'aegis-dash' );

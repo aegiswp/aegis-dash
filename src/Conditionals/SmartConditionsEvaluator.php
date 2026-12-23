@@ -74,8 +74,8 @@ final class SmartConditionsEvaluator {
 			return true;
 		}
 
-		$any_group_matches  = false;
-		$had_enabled_rules  = false;
+		$any_group_matches = false;
+		$had_enabled_rules = false;
 
 		foreach ( $groups as $group ) {
 			if ( ! is_array( $group ) ) {

@@ -20,31 +20,31 @@ if ( isset( $attributes['isEnabled'] ) && ! $attributes['isEnabled'] ) {
 
 $modal_id = ! empty( $attributes['modalId'] ) ? $attributes['modalId'] : 'aegis-modal-' . wp_unique_id();
 
-$modal_type           = $attributes['modalType'] ?? 'popup';
-$trigger_type         = $attributes['triggerType'] ?? 'button';
-$trigger_text         = $attributes['triggerText'] ?? __( 'Open Modal', 'aegis-dash' );
-$trigger_icon         = $attributes['triggerIcon'] ?? '';
-$trigger_image_url    = $attributes['triggerImageUrl'] ?? '';
-$trigger_image_alt    = $attributes['triggerImageAlt'] ?? '';
-$modal_title          = $attributes['modalTitle'] ?? '';
-$animation            = $attributes['animation'] ?? 'fade';
-$animation_duration   = $attributes['animationDuration'] ?? 200;
-$close_on_esc         = $attributes['closeOnEsc'] ?? true;
-$close_on_overlay     = $attributes['closeOnOverlay'] ?? true;
-$show_close_button    = $attributes['showCloseButton'] ?? true;
-$close_button_pos     = $attributes['closeButtonPosition'] ?? 'outside';
-$prevent_body_scroll  = $attributes['preventBodyScroll'] ?? true;
-$focus_trap           = $attributes['focusTrap'] ?? true;
-$return_focus         = $attributes['returnFocus'] ?? true;
-$width                = $attributes['width'] ?? '500px';
-$max_width            = $attributes['maxWidth'] ?? '90vw';
-$height               = $attributes['height'] ?? 'auto';
-$max_height           = $attributes['maxHeight'] ?? '90vh';
-$overlay_color        = $attributes['overlayColor'] ?? '';
-$overlay_blur         = $attributes['overlayBlur'] ?? 0;
-$background_color     = $attributes['backgroundColor'] ?? '';
-$border_radius        = $attributes['borderRadius'] ?? '8px';
-$padding              = $attributes['padding'] ?? '24px';
+$modal_type          = $attributes['modalType'] ?? 'popup';
+$trigger_type        = $attributes['triggerType'] ?? 'button';
+$trigger_text        = $attributes['triggerText'] ?? __( 'Open Modal', 'aegis-dash' );
+$trigger_icon        = $attributes['triggerIcon'] ?? '';
+$trigger_image_url   = $attributes['triggerImageUrl'] ?? '';
+$trigger_image_alt   = $attributes['triggerImageAlt'] ?? '';
+$modal_title         = $attributes['modalTitle'] ?? '';
+$animation           = $attributes['animation'] ?? 'fade';
+$animation_duration  = $attributes['animationDuration'] ?? 200;
+$close_on_esc        = $attributes['closeOnEsc'] ?? true;
+$close_on_overlay    = $attributes['closeOnOverlay'] ?? true;
+$show_close_button   = $attributes['showCloseButton'] ?? true;
+$close_button_pos    = $attributes['closeButtonPosition'] ?? 'outside';
+$prevent_body_scroll = $attributes['preventBodyScroll'] ?? true;
+$focus_trap          = $attributes['focusTrap'] ?? true;
+$return_focus        = $attributes['returnFocus'] ?? true;
+$width               = $attributes['width'] ?? '500px';
+$max_width           = $attributes['maxWidth'] ?? '90vw';
+$height              = $attributes['height'] ?? 'auto';
+$max_height          = $attributes['maxHeight'] ?? '90vh';
+$overlay_color       = $attributes['overlayColor'] ?? '';
+$overlay_blur        = $attributes['overlayBlur'] ?? 0;
+$background_color    = $attributes['backgroundColor'] ?? '';
+$border_radius       = $attributes['borderRadius'] ?? '8px';
+$padding             = $attributes['padding'] ?? '24px';
 
 $scroll_trigger_percent  = $attributes['scrollTriggerPercent'] ?? 50;
 $scroll_trigger_once     = $attributes['scrollTriggerOnce'] ?? true;
@@ -115,7 +115,7 @@ if ( ! ServiceProvider::is_block_enabled( 'modal_device_visibility' ) ) {
 $overlay_value = is_string( $overlay_color ) ? trim( $overlay_color ) : '';
 $bg_value      = is_string( $background_color ) ? trim( $background_color ) : '';
 
-$legacy_overlays = array(
+$legacy_overlays    = array(
 	'',
 	'rgba(0, 0, 0, 0.5)',
 	'rgba(0,0,0,0.5)',
@@ -193,7 +193,7 @@ if ( ! empty( $attributes['align'] ) ) {
 
 $wrapper_class = implode( ' ', $wrapper_classes );
 
-$close_button_svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
+$close_button_svg     = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
 $default_trigger_icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M18 4H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H6V6h12v12z"/></svg>';
 
 $allowed_svg = array(

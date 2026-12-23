@@ -102,7 +102,7 @@ final class Settings {
 	 * @return array<string, string>
 	 */
 	public static function sanitize( array $input ): array {
-		$existing  = self::get_settings();
+		$existing = self::get_settings();
 		// Already-encrypted values arrive when WordPress runs this callback a second time on save.
 		$input     = Secrets::decrypt_keys( $input, self::SECRET_KEYS );
 		$merged    = Secrets::merge_on_save( $existing, $input, self::SECRET_KEYS );
@@ -193,7 +193,7 @@ final class Settings {
 
 		if ( ! empty( $stored['api_key'] ) && empty( $stored['browser_api_key'] ) ) {
 			$stored['browser_api_key'] = sanitize_text_field( (string) $stored['api_key'] );
-			$changed                  = true;
+			$changed                   = true;
 		}
 
 		if ( array_key_exists( 'api_key', $stored ) ) {
@@ -206,7 +206,7 @@ final class Settings {
 			$legacy = sanitize_text_field( (string) $aegis['googleMaps'] );
 			if ( $legacy !== '' && empty( $stored['browser_api_key'] ) ) {
 				$stored['browser_api_key'] = $legacy;
-				$changed                  = true;
+				$changed                   = true;
 			}
 			unset( $aegis['googleMaps'] );
 			update_option( 'aegis', $aegis, false );

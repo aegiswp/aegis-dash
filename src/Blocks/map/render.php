@@ -54,11 +54,11 @@ if ( ! ServiceProvider::is_block_enabled( 'map_controls' ) ) {
 	$draggable         = true;
 }
 
-$want_google   = ( 'google' === $provider );
-$use_google    = $want_google && $has_key;
-$explicit_osm  = ( 'openstreetmap' === $provider );
-$osm_fallback  = ServiceProvider::is_block_enabled( 'map_osm_fallback' );
-$use_osm       = $explicit_osm || ( $want_google && ! $has_key && $osm_fallback );
+$want_google  = ( 'google' === $provider );
+$use_google   = $want_google && $has_key;
+$explicit_osm = ( 'openstreetmap' === $provider );
+$osm_fallback = ServiceProvider::is_block_enabled( 'map_osm_fallback' );
+$use_osm      = $explicit_osm || ( $want_google && ! $has_key && $osm_fallback );
 
 if ( empty( $markers ) ) {
 	$markers = array(
@@ -92,7 +92,7 @@ if ( $use_google ) :
 		)
 	);
 
-	$google_attrs = array_merge(
+	$google_attrs       = array_merge(
 		$shared_attrs,
 		array(
 			'data-lat'              => esc_attr( (string) $lat ),
@@ -188,8 +188,8 @@ if ( $use_google ) :
 	<?php
 elseif ( $use_osm ) :
 
-	$delta    = 0.01 / max( 1, $zoom / 10 );
-	$bbox     = implode(
+	$delta   = 0.01 / max( 1, $zoom / 10 );
+	$bbox    = implode(
 		'%2C',
 		array(
 			$lng - $delta,
@@ -198,14 +198,14 @@ elseif ( $use_osm ) :
 			$lat + $delta,
 		)
 	);
-	$osm_url  = sprintf(
+	$osm_url = sprintf(
 		'https://www.openstreetmap.org/export/embed.html?bbox=%s&layer=mapnik&marker=%s%%2C%s',
 		$bbox,
 		$lat,
 		$lng
 	);
 
-	$osm_attrs = array_merge(
+	$osm_attrs          = array_merge(
 		$shared_attrs,
 		array(
 			'data-provider' => 'openstreetmap',

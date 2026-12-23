@@ -363,8 +363,8 @@ class CoAuthorsPlus {
 		$should_load = false;
 
 		if ( $this->is_cap_singular() ) {
-			$post_id   = get_the_ID();
-			$coauthors = $post_id ? get_coauthors( $post_id ) : array();
+			$post_id     = get_the_ID();
+			$coauthors   = $post_id ? get_coauthors( $post_id ) : array();
 			$should_load = count( $coauthors ) > 1;
 		} else {
 			// Archive pages may render co-authors in query loops.

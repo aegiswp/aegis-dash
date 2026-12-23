@@ -53,7 +53,7 @@ final class Library {
 			$path = __DIR__ . '/' . $file;
 
 			if ( file_exists( $path ) ) {
-				$loaded = include $path;
+				$loaded  = include $path;
 				$entries = array_merge( $entries, is_array( $loaded ) ? $loaded : array() );
 			}
 		}

@@ -138,7 +138,7 @@ final class Preview {
 		// WordPress 7.2 prints the icon itself; older versions take it as part of the title.
 		$icon_name = Renderer::admin_icon_name();
 		$icon      = '' === $icon_name ? Renderer::get_brand_icon_html( 20, 'ab-icon' ) : '';
-		$label = esc_html(
+		$label     = esc_html(
 			sprintf(
 				/* translators: %s: number of active hook patterns and snippets */
 				_n( '%s Position', '%s Positions', $total, 'aegis-dash' ),
@@ -221,7 +221,7 @@ final class Preview {
 			return;
 		}
 
-		$toggle = sanitize_key( wp_unslash( (string) $_GET['aegis_preview_toggle'] ) );
+		$toggle  = sanitize_key( wp_unslash( (string) $_GET['aegis_preview_toggle'] ) );
 		$user_id = get_current_user_id();
 
 		if ( $toggle === 'hooks' ) {

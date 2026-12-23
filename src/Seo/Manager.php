@@ -34,11 +34,11 @@ final class Manager {
 	 * @var array<string, class-string<SeoAdapterInterface>>
 	 */
 	private const ADAPTERS = array(
-		'rank_math'  => RankMathAdapter::class,
-		'yoast_seo'  => YoastAdapter::class,
-		'aioseo'     => AioseoAdapter::class,
-		'seopress'   => SeopressAdapter::class,
-		'tsf'        => TsfAdapter::class,
+		'rank_math' => RankMathAdapter::class,
+		'yoast_seo' => YoastAdapter::class,
+		'aioseo'    => AioseoAdapter::class,
+		'seopress'  => SeopressAdapter::class,
+		'tsf'       => TsfAdapter::class,
 	);
 
 	/**

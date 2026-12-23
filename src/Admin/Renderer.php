@@ -263,7 +263,7 @@ class Renderer {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$is_new_snippet = isset( $_GET['edit'] ) && sanitize_key( wp_unslash( (string) $_GET['edit'] ) ) === 'new';
 			$label          = $is_new_snippet ? __( 'Add Snippet', 'aegis-dash' ) : __( 'Edit Snippet', 'aegis-dash' );
-			$description = __( 'Write the code, choose a type, and pick where it should run.', 'aegis-dash' );
+			$description    = __( 'Write the code, choose a type, and pick where it should run.', 'aegis-dash' );
 		} elseif ( $page === 'aegis-snippets' && $subtab === 'settings' ) {
 			$description = __( 'Control PHP snippets, Safe Mode, frontend previews, and custom injection locations.', 'aegis-dash' );
 		} elseif ( $page === 'aegis-hook-patterns' ) {
@@ -306,9 +306,9 @@ class Renderer {
 		}
 
 		$urls = array(
-			'aegis-modals'              => admin_url( 'admin.php?page=aegis-blocks#modal' ),
-			'aegis-hook-patterns'       => admin_url( 'admin.php?page=aegis-settings' ),
-			'aegis-visibility-presets'  => admin_url( 'admin.php?page=aegis-settings' ),
+			'aegis-modals'             => admin_url( 'admin.php?page=aegis-blocks#modal' ),
+			'aegis-hook-patterns'      => admin_url( 'admin.php?page=aegis-settings' ),
+			'aegis-visibility-presets' => admin_url( 'admin.php?page=aegis-settings' ),
 		);
 
 		/**
@@ -379,9 +379,9 @@ class Renderer {
 			'aegis-connectors'         => 'connectors',
 			'aegis-performance'        => 'performance',
 			'aegis-general-settings'   => 'general-settings',
-			'aegis-license'          => 'license',
-			'aegis-video-analytics'  => 'video-analytics',
-			'aegis-global-styles'    => 'global-styles',
+			'aegis-license'            => 'license',
+			'aegis-video-analytics'    => 'video-analytics',
+			'aegis-global-styles'      => 'global-styles',
 		);
 
 		return $map[ $page ] ?? '';
@@ -422,17 +422,17 @@ class Renderer {
 	 */
 	private function get_tab_icon( string $tab_key ): string {
 		$icons = array(
-			'dashboard'         => 'dashboard',
-			'blocks'            => 'block-default',
-			'conditional-logic' => 'filter',
-			'integrations'      => 'admin-plugins',
-			'connectors'        => 'cloud',
+			'dashboard'          => 'dashboard',
+			'blocks'             => 'block-default',
+			'conditional-logic'  => 'filter',
+			'integrations'       => 'admin-plugins',
+			'connectors'         => 'cloud',
 			'hook-patterns'      => 'admin-links',
 			'snippets'           => 'editor-code',
 			'visibility-presets' => 'visibility',
-			'modals'            => 'welcome-widgets-menus',
-			'general-settings'  => 'admin-settings',
-			'license'           => 'awards',
+			'modals'             => 'welcome-widgets-menus',
+			'general-settings'   => 'admin-settings',
+			'license'            => 'awards',
 		);
 
 		return $icons[ $tab_key ] ?? 'admin-generic';
@@ -445,21 +445,21 @@ class Renderer {
 	 */
 	private function get_admin_page_description( string $tab_key ): string {
 		$descriptions = array(
-			'dashboard'         => __( 'Overview of your Aegis setup, quick actions, and system status.', 'aegis-dash' ),
-			'blocks'            => __( 'Enable or disable blocks enhancements provided by the framework.', 'aegis-dash' ),
-			'modals'            => __( 'Modals on this site. Feature flags stay on Blocks → Modal.', 'aegis-dash' ),
+			'dashboard'          => __( 'Overview of your Aegis setup, quick actions, and system status.', 'aegis-dash' ),
+			'blocks'             => __( 'Enable or disable blocks enhancements provided by the framework.', 'aegis-dash' ),
+			'modals'             => __( 'Modals on this site. Feature flags stay on Blocks → Modal.', 'aegis-dash' ),
 			'hook-patterns'      => __( 'Inject block layouts at theme and WordPress hooks.', 'aegis-dash' ),
 			'snippets'           => __( 'Add CSS, JavaScript, HTML, or PHP at injection locations across your site.', 'aegis-dash' ),
 			'visibility-presets' => __( 'Save reusable visibility rule sets for the block editor.', 'aegis-dash' ),
-			'conditional-logic' => __( 'Enable or disable conditional logic features for the block editor.', 'aegis-dash' ),
-			'integrations'      => __( 'Enable or disable third-party plugin integrations.', 'aegis-dash' ),
-			'connectors'        => __( 'Connect BunnyCDN, Google Maps, and analytics providers.', 'aegis-dash' ),
-			'performance'       => __( 'Site-wide frontend optimizations. WordPress already lazy-loads images and may prefetch in-viewport links.', 'aegis-dash' ),
-			'general-settings'  => __( 'Configure general theme settings and features.', 'aegis-dash' ),
-			'license'           => ( function_exists( 'aegis_pro_is_licensed' ) && aegis_pro_is_licensed() )
+			'conditional-logic'  => __( 'Enable or disable conditional logic features for the block editor.', 'aegis-dash' ),
+			'integrations'       => __( 'Enable or disable third-party plugin integrations.', 'aegis-dash' ),
+			'connectors'         => __( 'Connect BunnyCDN, Google Maps, and analytics providers.', 'aegis-dash' ),
+			'performance'        => __( 'Site-wide frontend optimizations. WordPress already lazy-loads images and may prefetch in-viewport links.', 'aegis-dash' ),
+			'general-settings'   => __( 'Configure general theme settings and features.', 'aegis-dash' ),
+			'license'            => ( function_exists( 'aegis_pro_is_licensed' ) && aegis_pro_is_licensed() )
 				? __( 'Your license key is active. Manage it here, or deactivate it to move it to another site.', 'aegis-dash' )
 				: __( 'Activate your license key to unlock Pro features and receive automatic updates.', 'aegis-dash' ),
-			'video-analytics'   => __( 'View video performance metrics, audience retention, and engagement data.', 'aegis-dash' ),
+			'video-analytics'    => __( 'View video performance metrics, audience retention, and engagement data.', 'aegis-dash' ),
 		);
 
 		/**
@@ -627,9 +627,9 @@ class Renderer {
 	 * @return void
 	 */
 	public function render_block_feature_toggle( string $key, string $label, string $desc, array $options, string $icon = 'admin-generic', bool $is_pro = false, bool $force_disabled = false, string $option_name = SettingsRepository::BLOCKS_OPTION ): void {
-		$name        = $option_name . "[{$key}]";
-		$defaults    = $this->get_blocks_defaults_for_option( $option_name );
-		$has_pro     = $this->is_aegis_pro_active();
+		$name     = $option_name . "[{$key}]";
+		$defaults = $this->get_blocks_defaults_for_option( $option_name );
+		$has_pro  = $this->is_aegis_pro_active();
 		// A Pro toggle stays off while Aegis Pro is missing, whatever an older save holds.
 		$checked     = ( $is_pro && ! $has_pro ) ? false : ( $options[ $key ] ?? $defaults[ $key ] ?? false );
 		$is_disabled = ( $is_pro && ! $has_pro ) || $force_disabled;
@@ -1430,10 +1430,10 @@ class Renderer {
 						<div class="aegis-blocks-grid">
 							<?php foreach ( \Aegis\Plugin\Blocks\Catalog::blocks() as $block_key => $block ) : ?>
 								<?php
-								$counts    = \Aegis\Plugin\Blocks\Catalog::counts( (string) $block_key );
-								$tier      = \Aegis\Plugin\Blocks\Catalog::tier( (string) $block_key );
-								$locked    = 'pro' === $tier && ! \Aegis\Plugin\Blocks\Catalog::pro_available();
-								$is_on     = $counts['on'] > 0;
+								$counts = \Aegis\Plugin\Blocks\Catalog::counts( (string) $block_key );
+								$tier   = \Aegis\Plugin\Blocks\Catalog::tier( (string) $block_key );
+								$locked = 'pro' === $tier && ! \Aegis\Plugin\Blocks\Catalog::pro_available();
+								$is_on  = $counts['on'] > 0;
 								if ( $locked ) {
 									$status = __( 'Needs Aegis Pro', 'aegis-dash' );
 								} elseif ( 0 === $counts['on'] ) {
@@ -1728,11 +1728,11 @@ class Renderer {
 		}
 
 		$sections = array(
-			''                                      => $overview,
-			__( 'Server', 'aegis-dash' )                 => $server,
-			__( 'WordPress', 'aegis-dash' )              => $wordpress_rows,
-			__( 'Aegis', 'aegis-dash' )                  => $aegis,
-			__( 'Active Plugins', 'aegis-dash' )         => $plugins,
+			''                                   => $overview,
+			__( 'Server', 'aegis-dash' )         => $server,
+			__( 'WordPress', 'aegis-dash' )      => $wordpress_rows,
+			__( 'Aegis', 'aegis-dash' )          => $aegis,
+			__( 'Active Plugins', 'aegis-dash' ) => $plugins,
 		);
 
 		if ( array() !== $must_use ) {
@@ -1821,7 +1821,7 @@ class Renderer {
 				? \Aegis\Pro\License\Settings::is_valid()
 				: get_option( 'aegis_pro_license_status', '' ) === 'valid';
 
-			$cards[] = wp_parse_args(
+			$cards[]                                  = wp_parse_args(
 				array(
 					'label'   => __( 'Aegis Pro', 'aegis-dash' ),
 					'icon'    => 'aegis',

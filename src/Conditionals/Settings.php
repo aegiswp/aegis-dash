@@ -46,7 +46,7 @@ final class Settings {
 	 * @var array<string, array<string, bool>>
 	 */
 	public const DEFAULTS = array(
-		'visibility'      => array(
+		'visibility'     => array(
 			'screen_size'        => false,
 			'custom_breakpoints' => false,
 			'page_type'          => false,
@@ -55,83 +55,83 @@ final class Settings {
 			'query_string'       => false,
 			'specific_users'     => false,
 		),
-		'accessibility'   => array(
-			'reduced_motion'      => false,
-			'screen_reader_only'  => false,
-			'color_scheme'        => false,
-			'high_contrast'       => false,
-			'forced_colors'       => false,
+		'accessibility'  => array(
+			'reduced_motion'     => false,
+			'screen_reader_only' => false,
+			'color_scheme'       => false,
+			'high_contrast'      => false,
+			'forced_colors'      => false,
 		),
-		'user'            => array(
+		'user'           => array(
 			'user_status'     => false,
 			'user_role'       => false,
 			'user_capability' => false,
 		),
-		'schedule'        => array(
-			'date_time'  => false,
+		'schedule'       => array(
+			'date_time'    => false,
 			'days_of_week' => false,
 			'time_range'   => false,
 			'timezone'     => false,
 		),
-		'pro_conditions'  => array(
-			'cookie'             => false,
-			'referral'           => false,
-			'acf_field'          => false,
-			'metabox_field'      => false,
-			'post_meta'          => false,
-			'user_meta'          => false,
-			'advanced_location'  => false,
+		'pro_conditions' => array(
+			'cookie'            => false,
+			'referral'          => false,
+			'acf_field'         => false,
+			'metabox_field'     => false,
+			'post_meta'         => false,
+			'user_meta'         => false,
+			'advanced_location' => false,
 		),
-		'woocommerce'     => array(
-			'woo_cart'      => false,
-			'woo_customer'  => false,
-			'woo_product'   => false,
+		'woocommerce'    => array(
+			'woo_cart'     => false,
+			'woo_customer' => false,
+			'woo_product'  => false,
 		),
-		'learndash'       => array(
+		'learndash'      => array(
 			'ld_enrollment' => false,
 			'ld_completion' => false,
 			'ld_progress'   => false,
 			'ld_quiz'       => false,
 			'ld_group'      => false,
 		),
-		'lifterlms'       => array(
+		'lifterlms'      => array(
 			'llms_enrollment' => false,
 			'llms_completion' => false,
 			'llms_progress'   => false,
 			'llms_membership' => false,
 		),
-		'sensei'          => array(
+		'sensei'         => array(
 			'sensei_enrollment' => false,
 			'sensei_completion' => false,
 			'sensei_progress'   => false,
 			'sensei_quiz'       => false,
 		),
-		'fluentforms'     => array(
+		'fluentforms'    => array(
 			'ff_submitted' => false,
 			'ff_count'     => false,
 			'ff_field'     => false,
 		),
-		'fluentbooking'   => array(
+		'fluentbooking'  => array(
 			'fb_has_booking' => false,
 			'fb_upcoming'    => false,
 			'fb_past'        => false,
 			'fb_status'      => false,
 		),
-		'wp_fusion'       => array(
+		'wp_fusion'      => array(
 			'tags'  => false,
 			'lists' => false,
 		),
-		'edd'             => array(
+		'edd'            => array(
 			'edd_cart'     => false,
 			'edd_customer' => false,
 			'edd_download' => false,
 		),
-		'affiliate_wp'    => array(
+		'affiliate_wp'   => array(
 			'affwp_referral'  => false,
 			'affwp_affiliate' => false,
 			'affwp_earnings'  => false,
 		),
-		'image_source'    => array(
+		'image_source'   => array(
 			'image_source_order' => false,
 			'acf'                => false,
 			'metabox'            => false,
@@ -337,8 +337,8 @@ final class Settings {
 	 * @return array<string, array<string, bool>>
 	 */
 	public static function sanitize( array $input ): array {
-		$stored = get_option( self::OPTION, array() );
-		$stored = is_array( $stored ) ? $stored : array();
+		$stored    = get_option( self::OPTION, array() );
+		$stored    = is_array( $stored ) ? $stored : array();
 		$sanitized = array();
 
 		foreach ( self::DEFAULTS as $group => $options ) {

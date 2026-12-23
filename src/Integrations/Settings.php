@@ -101,16 +101,16 @@ final class Settings {
 	 * @var array<string, string>
 	 */
 	public const BUNNYCDN_DEFAULTS = array(
-		'api_key'             => '',
-		'cdn_pullzone'        => '',
-		'cdn_hostname'        => '',
-		'cdn_token_auth_key'  => '',
-		'storage_zone'        => '',
-		'storage_api_key'     => '',
-		'storage_region'      => 'de',
-		'stream_library_id'   => '',
-		'stream_api_key'      => '',
-		'webhook_secret'      => '',
+		'api_key'            => '',
+		'cdn_pullzone'       => '',
+		'cdn_hostname'       => '',
+		'cdn_token_auth_key' => '',
+		'storage_zone'       => '',
+		'storage_api_key'    => '',
+		'storage_region'     => 'de',
+		'stream_library_id'  => '',
+		'stream_api_key'     => '',
+		'webhook_secret'     => '',
 	);
 
 	/**
@@ -299,8 +299,8 @@ final class Settings {
 	 * @return array<string, bool>
 	 */
 	public static function sanitize( array $input ): array {
-		$stored = get_option( self::OPTION, array() );
-		$stored = self::migrate_seo_settings( is_array( $stored ) ? $stored : array() );
+		$stored    = get_option( self::OPTION, array() );
+		$stored    = self::migrate_seo_settings( is_array( $stored ) ? $stored : array() );
 		$sanitized = array();
 
 		foreach ( self::INTEGRATION_DEFAULTS as $key => $default ) {
@@ -373,8 +373,8 @@ final class Settings {
 	public static function sanitize_bunnycdn( array $input ): array {
 		$existing = self::get_bunnycdn_settings();
 		// Already-encrypted values arrive when WordPress runs this callback a second time on save.
-		$input    = Secrets::decrypt_keys( $input, self::BUNNYCDN_SECRET_KEYS );
-		$merged   = Secrets::merge_on_save( $existing, $input, self::BUNNYCDN_SECRET_KEYS );
+		$input     = Secrets::decrypt_keys( $input, self::BUNNYCDN_SECRET_KEYS );
+		$merged    = Secrets::merge_on_save( $existing, $input, self::BUNNYCDN_SECRET_KEYS );
 		$sanitized = array();
 
 		foreach ( self::BUNNYCDN_DEFAULTS as $key => $default ) {
@@ -544,14 +544,14 @@ final class Settings {
 	 */
 	private static function extra_parent_map(): array {
 		return array(
-			'cap_author_schema'            => 'co_authors_plus',
-			'cap_social_links'             => 'co_authors_plus',
-			'cap_role_badges'              => 'co_authors_plus',
-			'bunny_cdn_stream_library'     => 'bunny_cdn',
-			'bunny_cdn_direct_upload'      => 'bunny_cdn',
-			'bunny_cdn_hls_streaming'      => 'bunny_cdn',
-			'bunny_cdn_ai_transcription'   => 'bunny_cdn',
-			'bunny_cdn_video_thumbnails'   => 'bunny_cdn',
+			'cap_author_schema'          => 'co_authors_plus',
+			'cap_social_links'           => 'co_authors_plus',
+			'cap_role_badges'            => 'co_authors_plus',
+			'bunny_cdn_stream_library'   => 'bunny_cdn',
+			'bunny_cdn_direct_upload'    => 'bunny_cdn',
+			'bunny_cdn_hls_streaming'    => 'bunny_cdn',
+			'bunny_cdn_ai_transcription' => 'bunny_cdn',
+			'bunny_cdn_video_thumbnails' => 'bunny_cdn',
 		);
 	}
 

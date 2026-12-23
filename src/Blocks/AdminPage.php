@@ -125,13 +125,13 @@ final class AdminPage {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'aegis_settings_nonce' ),
 				'i18n'    => array(
-					'off'     => __( 'Off', 'aegis-dash' ),
-					'needsPro' => __( 'Needs Aegis Pro', 'aegis-dash' ),
+					'off'        => __( 'Off', 'aegis-dash' ),
+					'needsPro'   => __( 'Needs Aegis Pro', 'aegis-dash' ),
 					/* translators: 1: features on, 2: features available */
-					'partial' => __( '%1$d of %2$d features on', 'aegis-dash' ),
+					'partial'    => __( '%1$d of %2$d features on', 'aegis-dash' ),
 					/* translators: %2$d: features available */
-					'all'     => __( 'All %2$d features on', 'aegis-dash' ),
-					'error'   => __( 'Could not change the block. Try again.', 'aegis-dash' ),
+					'all'        => __( 'All %2$d features on', 'aegis-dash' ),
+					'error'      => __( 'Could not change the block. Try again.', 'aegis-dash' ),
 					'addonError' => __( 'Could not change the add-on. Try again.', 'aegis-dash' ),
 				),
 			)
@@ -288,7 +288,7 @@ final class AdminPage {
 												<?php $this->renderer()->render_block_feature_toggle( 'accordion_icon', __( 'Toggle Icon', 'aegis-dash' ), __( 'Show expand/collapse icon indicator.', 'aegis-dash' ), $options, 'plus-alt' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'accordion_border', __( 'Border Separator', 'aegis-dash' ), __( 'Show border separator between title and content.', 'aegis-dash' ), $options, 'minus' ); ?>
 												<?php
-												$seo_faq = \Aegis\Plugin\Settings\Repository::is_schema_delegated_to_seo( 'faq' );
+												$seo_faq  = \Aegis\Plugin\Settings\Repository::is_schema_delegated_to_seo( 'faq' );
 												$faq_desc = $seo_faq
 													? $this->seo_delegation_description( 'faq' )
 													: __( 'Add FAQPage structured data markup for SEO.', 'aegis-dash' );
@@ -333,7 +333,7 @@ final class AdminPage {
 												<?php $this->renderer()->render_block_feature_toggle( 'countdown_expiry_message', __( 'Expiry Message', 'aegis-dash' ), __( 'Display a custom message when the countdown reaches zero.', 'aegis-dash' ), $options, 'warning' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'countdown_timezone', __( 'Timezone Control', 'aegis-dash' ), __( 'Choose between UTC and visitor local timezone.', 'aegis-dash' ), $options, 'admin-site-alt3' ); ?>
 												<?php
-												$seo_event = \Aegis\Plugin\Settings\Repository::is_schema_delegated_to_seo( 'event' );
+												$seo_event  = \Aegis\Plugin\Settings\Repository::is_schema_delegated_to_seo( 'event' );
 												$event_desc = $seo_event
 													? $this->seo_delegation_description( 'event' )
 													: __( 'Add Schema.org Event structured data for search engines.', 'aegis-dash' );
@@ -457,7 +457,7 @@ final class AdminPage {
 													<?php $this->renderer()->render_stack_header( __( 'Shared', 'aegis-dash' ), __( 'Extras that apply regardless of map provider.', 'aegis-dash' ), 'admin-generic' ); ?>
 													<?php $this->renderer()->render_block_feature_toggle( 'map_markers', __( 'Multiple Markers', 'aegis-dash' ), __( 'Add multiple markers with title and description info windows.', 'aegis-dash' ), $options, 'location-alt' ); ?>
 													<?php
-													$seo_local = \Aegis\Plugin\Settings\Repository::is_schema_delegated_to_seo( 'local_business' );
+													$seo_local  = \Aegis\Plugin\Settings\Repository::is_schema_delegated_to_seo( 'local_business' );
 													$local_desc = $seo_local
 														? $this->seo_delegation_description( 'local_business' )
 														: __( 'Auto-generate LocalBusiness structured data.', 'aegis-dash' );

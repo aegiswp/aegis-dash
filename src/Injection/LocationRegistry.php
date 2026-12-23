@@ -64,11 +64,11 @@ final class LocationRegistry {
 		}
 
 		$locations = array(
-			'global'   => self::get_global_locations(),
-			'admin'    => self::get_admin_locations(),
-			'login'    => self::get_login_locations(),
-			'editor'   => self::get_editor_locations(),
-			'theme'    => self::get_theme_locations(),
+			'global'       => self::get_global_locations(),
+			'admin'        => self::get_admin_locations(),
+			'login'        => self::get_login_locations(),
+			'editor'       => self::get_editor_locations(),
+			'theme'        => self::get_theme_locations(),
 			'integrations' => IntegrationLocations::get_available(),
 		);
 
@@ -90,7 +90,7 @@ final class LocationRegistry {
 	 * @return array<string, array{label: string, scope: string, requires: string|null}>
 	 */
 	public static function get_for_integration( string $key ): array {
-		$all = self::get_all();
+		$all               = self::get_all();
 		$integration_hooks = $all['integrations'] ?? array();
 
 		return array_filter(
@@ -182,22 +182,22 @@ final class LocationRegistry {
 	 */
 	private static function get_global_locations(): array {
 		return array(
-			'wp_head'             => array(
+			'wp_head'            => array(
 				'label'    => __( 'Document head', 'aegis-dash' ),
 				'scope'    => 'frontend',
 				'requires' => null,
 			),
-			'wp_body_open'        => array(
+			'wp_body_open'       => array(
 				'label'    => __( 'After body open', 'aegis-dash' ),
 				'scope'    => 'frontend',
 				'requires' => null,
 			),
-			'wp_footer'           => array(
+			'wp_footer'          => array(
 				'label'    => __( 'Document footer', 'aegis-dash' ),
 				'scope'    => 'frontend',
 				'requires' => null,
 			),
-			'wp_enqueue_scripts'  => array(
+			'wp_enqueue_scripts' => array(
 				'label'    => __( 'Enqueue scripts (frontend)', 'aegis-dash' ),
 				'scope'    => 'frontend',
 				'requires' => null,
@@ -212,17 +212,17 @@ final class LocationRegistry {
 	 */
 	private static function get_admin_locations(): array {
 		return array(
-			'admin_head'             => array(
+			'admin_head'            => array(
 				'label'    => __( 'Admin head', 'aegis-dash' ),
 				'scope'    => 'admin',
 				'requires' => null,
 			),
-			'admin_footer'           => array(
+			'admin_footer'          => array(
 				'label'    => __( 'Admin footer', 'aegis-dash' ),
 				'scope'    => 'admin',
 				'requires' => null,
 			),
-			'admin_enqueue_scripts'  => array(
+			'admin_enqueue_scripts' => array(
 				'label'    => __( 'Enqueue scripts (admin)', 'aegis-dash' ),
 				'scope'    => 'admin',
 				'requires' => null,

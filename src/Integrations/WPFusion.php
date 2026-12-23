@@ -158,7 +158,7 @@ final class WPFusion {
 	 * @return bool
 	 */
 	private static function resolve_list_membership( string $list_id ): bool {
-		$crm = ( function_exists( 'wp_fusion' ) && is_object( \wp_fusion() ) ) ? \wp_fusion()->crm : null;
+		$crm  = ( function_exists( 'wp_fusion' ) && is_object( \wp_fusion() ) ) ? \wp_fusion()->crm : null;
 		$slug = ( is_object( $crm ) && isset( $crm->slug ) ) ? (string) $crm->slug : '';
 
 		if ( is_object( $crm ) && method_exists( $crm, 'get_contact_lists' ) && function_exists( 'wpf_get_contact_id' ) ) {

@@ -224,10 +224,10 @@ final class Storage {
 
 		foreach ( $snippets as $index => $existing ) {
 			if ( ( $existing['id'] ?? '' ) === $id ) {
-				$snippet['id']       = $id;
-				$snippet['file']     = $file_name;
-				$snippets[ $index ]  = $snippet;
-				$found               = true;
+				$snippet['id']      = $id;
+				$snippet['file']    = $file_name;
+				$snippets[ $index ] = $snippet;
+				$found              = true;
 				break;
 			}
 		}
@@ -364,7 +364,7 @@ final class Storage {
 
 			$snippet['content'] = self::read_snippet_file( $snippet );
 			unset( $snippet['revisions'] );
-			$items[]            = $snippet;
+			$items[] = $snippet;
 		}
 
 		return array(
@@ -398,17 +398,17 @@ final class Storage {
 			$id = sanitize_file_name( (string) ( $row['id'] ?? '' ) );
 
 			if ( $id === '' ) {
-				$id         = self::unique_id_from_title( (string) ( $row['title'] ?? 'snippet' ) );
-				$row['id']  = $id;
+				$id        = self::unique_id_from_title( (string) ( $row['title'] ?? 'snippet' ) );
+				$row['id'] = $id;
 			}
 
-			$type = Locations::normalize_type( (string) ( $row['type'] ?? Locations::TYPE_CONTENT ) );
+			$type        = Locations::normalize_type( (string) ( $row['type'] ?? Locations::TYPE_CONTENT ) );
 			$row['type'] = $type;
 
 			if ( 'php' === self::extension_for_type( $type ) && ! Settings::user_can_manage_php() ) {
 				continue;
 			}
-			$row['id']   = $id;
+			$row['id'] = $id;
 
 			if ( self::save_snippet( $row ) && self::write_snippet_file( $id, $type, $content ) ) {
 				++$count;
@@ -533,7 +533,7 @@ final class Storage {
 
 		if ( ! file_exists( $path ) ) {
 			self::$manifest_cache = array(
-				'version' => 1,
+				'version'  => 1,
 				'snippets' => array(),
 			);
 			return self::$manifest_cache;
@@ -544,7 +544,7 @@ final class Storage {
 		self::$manifest_cache = is_array( $decoded )
 			? $decoded
 			: array(
-				'version' => 1,
+				'version'  => 1,
 				'snippets' => array(),
 			);
 

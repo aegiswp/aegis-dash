@@ -77,7 +77,7 @@ final class CoreTuning {
 		}
 
 		if ( isset( $input['speculation_eagerness'] ) ) {
-			$eager                       = sanitize_key( (string) $input['speculation_eagerness'] );
+			$eager                        = sanitize_key( (string) $input['speculation_eagerness'] );
 			$new['speculation_eagerness'] = in_array( $eager, array( 'auto', 'conservative', 'moderate', 'eager' ), true ) ? $eager : 'auto';
 		}
 

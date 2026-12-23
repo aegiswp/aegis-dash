@@ -358,7 +358,7 @@ final class Settings {
 			&& ! preg_match( '/^G-[A-Z0-9]+$/i', $sanitized['ga4_measurement_id'] )
 		) {
 			$sanitized['ga4_measurement_id'] = (string) ( $existing['ga4_measurement_id'] ?? '' );
-			$notes[] = __( 'Invalid GA4 Measurement ID was ignored. Use a G-XXXXXXXXXX value.', 'aegis-dash' );
+			$notes[]                         = __( 'Invalid GA4 Measurement ID was ignored. Use a G-XXXXXXXXXX value.', 'aegis-dash' );
 		}
 
 		if ( array_key_exists( 'gtm_container_id', $input )
@@ -366,7 +366,7 @@ final class Settings {
 			&& ! preg_match( '/^GTM-[A-Z0-9]+$/i', $sanitized['gtm_container_id'] )
 		) {
 			$sanitized['gtm_container_id'] = (string) ( $existing['gtm_container_id'] ?? '' );
-			$notes[] = __( 'Invalid GTM Container ID was ignored. Use a GTM-XXXXXXX value.', 'aegis-dash' );
+			$notes[]                       = __( 'Invalid GTM Container ID was ignored. Use a GTM-XXXXXXX value.', 'aegis-dash' );
 		}
 
 		if ( array_key_exists( 'clarity_project_id', $input ) ) {
@@ -379,7 +379,7 @@ final class Settings {
 					$sanitized['clarity_project_id'] = self::normalize_clarity_project_id(
 						(string) ( $existing['clarity_project_id'] ?? '' )
 					);
-					$notes[] = __( 'Invalid Clarity Project ID was ignored. Use 6–16 letters or digits from the Clarity dashboard.', 'aegis-dash' );
+					$notes[]                         = __( 'Invalid Clarity Project ID was ignored. Use 6–16 letters or digits from the Clarity dashboard.', 'aegis-dash' );
 				} else {
 					$sanitized['clarity_project_id'] = $clarity_id;
 				}
@@ -395,7 +395,7 @@ final class Settings {
 					$sanitized['plausible_domain'] = self::normalize_plausible_domain(
 						(string) ( $existing['plausible_domain'] ?? '' )
 					);
-					$notes[] = __( 'Invalid Plausible domain was ignored. Use a hostname like example.com (comma-separated for multiple).', 'aegis-dash' );
+					$notes[]                       = __( 'Invalid Plausible domain was ignored. Use a hostname like example.com (comma-separated for multiple).', 'aegis-dash' );
 				} else {
 					$sanitized['plausible_domain'] = $plausible_domain;
 				}
@@ -411,7 +411,7 @@ final class Settings {
 					$sanitized['plausible_script_url'] = self::normalize_plausible_script_url(
 						(string) ( $existing['plausible_script_url'] ?? '' )
 					);
-					$notes[] = __( 'Invalid Plausible script URL was ignored. Use an http(s) URL.', 'aegis-dash' );
+					$notes[]                           = __( 'Invalid Plausible script URL was ignored. Use an http(s) URL.', 'aegis-dash' );
 				} else {
 					$sanitized['plausible_script_url'] = $plausible_url;
 				}
@@ -427,7 +427,7 @@ final class Settings {
 					$sanitized['fathom_site_id'] = self::normalize_fathom_site_id(
 						(string) ( $existing['fathom_site_id'] ?? '' )
 					);
-					$notes[] = __( 'Invalid Fathom Site ID was ignored. Use 5–10 letters or digits from the Fathom dashboard (e.g. ABCDEFG).', 'aegis-dash' );
+					$notes[]                     = __( 'Invalid Fathom Site ID was ignored. Use 5–10 letters or digits from the Fathom dashboard (e.g. ABCDEFG).', 'aegis-dash' );
 				} else {
 					$sanitized['fathom_site_id'] = $fathom_id;
 				}
@@ -443,7 +443,7 @@ final class Settings {
 					$sanitized['fathom_script_url'] = self::normalize_fathom_script_url(
 						(string) ( $existing['fathom_script_url'] ?? '' )
 					);
-					$notes[] = __( 'Invalid Fathom script URL was ignored. Use an http(s) URL.', 'aegis-dash' );
+					$notes[]                        = __( 'Invalid Fathom script URL was ignored. Use an http(s) URL.', 'aegis-dash' );
 				} else {
 					$sanitized['fathom_script_url'] = $fathom_url;
 				}
@@ -459,7 +459,7 @@ final class Settings {
 					$sanitized['matomo_url'] = self::normalize_matomo_url(
 						(string) ( $existing['matomo_url'] ?? '' )
 					);
-					$notes[] = __( 'Invalid Matomo URL was ignored. Use an http(s) URL or host/path to your Matomo instance.', 'aegis-dash' );
+					$notes[]                 = __( 'Invalid Matomo URL was ignored. Use an http(s) URL or host/path to your Matomo instance.', 'aegis-dash' );
 				} else {
 					$sanitized['matomo_url'] = $matomo_url;
 				}
@@ -475,7 +475,7 @@ final class Settings {
 					$sanitized['matomo_site_id'] = self::normalize_matomo_site_id(
 						(string) ( $existing['matomo_site_id'] ?? '' )
 					);
-					$notes[] = __( 'Invalid Matomo Site ID was ignored. Use a positive integer from your Matomo dashboard.', 'aegis-dash' );
+					$notes[]                     = __( 'Invalid Matomo Site ID was ignored. Use a positive integer from your Matomo dashboard.', 'aegis-dash' );
 				} else {
 					$sanitized['matomo_site_id'] = $matomo_site_id;
 				}
@@ -491,7 +491,7 @@ final class Settings {
 					$sanitized['meta_pixel_id'] = self::normalize_meta_pixel_id(
 						(string) ( $existing['meta_pixel_id'] ?? '' )
 					);
-					$notes[] = __( 'Invalid Meta Pixel ID was ignored. Use the numeric Pixel ID from Meta Events Manager.', 'aegis-dash' );
+					$notes[]                    = __( 'Invalid Meta Pixel ID was ignored. Use the numeric Pixel ID from Meta Events Manager.', 'aegis-dash' );
 				} else {
 					$sanitized['meta_pixel_id'] = $meta_pixel_id;
 				}

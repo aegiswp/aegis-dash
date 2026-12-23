@@ -207,8 +207,8 @@ final class Loader {
 				add_shortcode(
 					$legacy,
 					function ( $atts, $content = null ) use ( $snippet ): string {
-						$atts         = is_array( $atts ) ? $atts : array();
-						$atts['id']   = (string) ( $snippet['id'] ?? '' );
+						$atts       = is_array( $atts ) ? $atts : array();
+						$atts['id'] = (string) ( $snippet['id'] ?? '' );
 
 						return ( new Shortcode() )->render( $atts, $content );
 					}

@@ -186,14 +186,14 @@ final class Repository {
 	 */
 	public static function is_schema_handled_by_rank_math( string $schema_key ): bool {
 		$legacy_map = array(
-			'rank_math_faq_schema'    => 'faq',
-			'rank_math_event_schema'  => 'event',
-			'rank_math_local_schema'  => 'local_business',
-			'rank_math_video_schema'  => 'video',
-			'seo_faq_schema'          => 'faq',
-			'seo_event_schema'        => 'event',
-			'seo_local_schema'        => 'local_business',
-			'seo_video_schema'        => 'video',
+			'rank_math_faq_schema'   => 'faq',
+			'rank_math_event_schema' => 'event',
+			'rank_math_local_schema' => 'local_business',
+			'rank_math_video_schema' => 'video',
+			'seo_faq_schema'         => 'faq',
+			'seo_event_schema'       => 'event',
+			'seo_local_schema'       => 'local_business',
+			'seo_video_schema'       => 'video',
 		);
 
 		if ( isset( $legacy_map[ $schema_key ] ) ) {

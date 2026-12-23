@@ -646,8 +646,8 @@ final class Migration {
 	 * @param array<int, string> $legacy_on_keys Keys that were on in the legacy settings.
 	 */
 	private function snapshot_legacy_enabled( string $option, array $legacy_on_keys ): void {
-		$saved = get_option( $option );
-		$saved = is_array( $saved ) ? $saved : array();
+		$saved   = get_option( $option );
+		$saved   = is_array( $saved ) ? $saved : array();
 		$updated = false;
 
 		foreach ( $legacy_on_keys as $key ) {
