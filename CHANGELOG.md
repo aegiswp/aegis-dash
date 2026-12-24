@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Admin shell:** the WordPress menu no longer paints over the left side of the admin bar (logo, site name, updates) on Aegis screens, including when the page is scrolled.
 - **Map:** Google Maps now loads asynchronously, which removes Google's loading warning from the browser console.
 - **Map:** marker popups are readable on dark pages, the editor preview follows the chosen height, and a preview image Google refuses is no longer shown as broken.
 - **Modal:** in Safari, pressing Tab now reaches the links and buttons in a modal and focus stays inside it.
