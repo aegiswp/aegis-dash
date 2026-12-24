@@ -99,9 +99,14 @@ final class Shell {
 	 * Each entry takes: `area` (home, build, settings or plugins), `label` (when
 	 * the page has no menu item), `icon` (a 24px outline path) and `frame`: `dash`
 	 * for the shell, or `own` when the plugin draws its own rail and header and
-	 * only needs the top bar gone.
+	 * only needs the top bar gone. A `dash` entry may also carry `sections` (a list
+	 * of `array{id: string, label: string, icon?: string, group?: string}`) and
+	 * `section`, the id shown first. The sections are listed under the page in the
+	 * section list, and the current one is the last breadcrumb.
 	 *
-	 * @return array<string, array<string, string>>
+	 * @since 1.2.0
+	 *
+	 * @return array<string, array<string, mixed>>
 	 */
 	public static function screens(): array {
 		$screens = array();
@@ -128,7 +133,7 @@ final class Shell {
 		 *
 		 * @since 1.2.0
 		 *
-		 * @param array<string, array<string, string>> $screens Entries keyed by page slug.
+		 * @param array<string, array<string, mixed>> $screens Entries keyed by page slug.
 		 */
 		$screens = (array) apply_filters( 'aegis_admin_shell_screens', $screens );
 
@@ -145,7 +150,9 @@ final class Shell {
 	/**
 	 * Current screen's entry, or null when it keeps the top bar.
 	 *
-	 * @return array<string, string>|null
+	 * @since 1.2.0
+	 *
+	 * @return array<string, mixed>|null
 	 */
 	public static function current(): ?array {
 		$page = self::page();
@@ -166,6 +173,63 @@ final class Shell {
 			'icon'  => '',
 			'frame' => 'dash',
 		);
+	}
+
+	/**
+	 * Sections an add-on page lists in the section list, cleaned up.
+	 *
+	 * Entries without a usable id or label are dropped, and the ids are made unique.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param array<string, mixed> $screen Screen entry.
+	 *
+	 * @return array<int, array{id: string, label: string, icon: string, group: string}>
+	 */
+	private static function sections( array $screen ): array {
+		if ( 'own' === ( $screen['frame'] ?? 'dash' ) || ! is_array( $screen['sections'] ?? null ) ) {
+			return array();
+		}
+
+		$sections = array();
+
+		foreach ( $screen['sections'] as $section ) {
+			$id    = is_array( $section ) ? sanitize_key( (string) ( $section['id'] ?? '' ) ) : '';
+			$label = is_array( $section ) ? trim( wp_strip_all_tags( (string) ( $section['label'] ?? '' ) ) ) : '';
+
+			if ( '' === $id || '' === $label || isset( $sections[ $id ] ) ) {
+				continue;
+			}
+
+			$sections[ $id ] = array(
+				'id'    => $id,
+				'label' => $label,
+				'icon'  => (string) ( $section['icon'] ?? '' ),
+				'group' => trim( wp_strip_all_tags( (string) ( $section['group'] ?? '' ) ) ),
+			);
+		}
+
+		return array_values( $sections );
+	}
+
+	/**
+	 * Id of the section shown first: the one the entry names, else the first.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param array<string, mixed>                                                      $screen   Screen entry.
+	 * @param array<int, array{id: string, label: string, icon: string, group: string}> $sections Cleaned sections.
+	 */
+	private static function first_section( array $screen, array $sections ): string {
+		$wanted = sanitize_key( (string) ( $screen['section'] ?? '' ) );
+
+		foreach ( $sections as $section ) {
+			if ( $section['id'] === $wanted ) {
+				return $wanted;
+			}
+		}
+
+		return $sections[0]['id'] ?? '';
 	}
 
 	/**
@@ -208,6 +272,16 @@ final class Shell {
 		$areas  = $this->area_names();
 		$area   = (string) ( $screen['area'] ?? 'plugins' );
 		$labels = $this->menu_labels();
+
+		$sections = self::is_shell() ? self::sections( $screen ) : array();
+		$first    = self::first_section( $screen, $sections );
+		$leaf     = '';
+
+		foreach ( $sections as $section ) {
+			if ( $section['id'] === $first ) {
+				$leaf = $section['label'];
+			}
+		}
 		?>
 		<div class="aegis-app-bar">
 			<a class="aegis-app-brand" href="<?php echo esc_url( self::url( 'aegis-dashboard' ) ); ?>">
@@ -226,7 +300,12 @@ final class Shell {
 							<li><a href="<?php echo esc_url( self::url( $parent ) ); ?>"><?php echo esc_html( $labels[ $parent ] ); ?></a></li>
 						<?php endif; ?>
 					<?php endif; ?>
-					<li aria-current="page"><?php echo esc_html( $data['label'] ); ?></li>
+					<?php if ( '' !== $leaf ) : ?>
+						<li><a href="<?php echo esc_url( self::url( $page ) ); ?>" data-aegis-crumb-page><?php echo esc_html( $data['label'] ); ?></a></li>
+						<li aria-current="page" data-aegis-crumb><?php echo esc_html( $leaf ); ?></li>
+					<?php else : ?>
+						<li aria-current="page"><?php echo esc_html( $data['label'] ); ?></li>
+					<?php endif; ?>
 				</ol>
 			</nav>
 			<div class="aegis-app-links">
@@ -293,7 +372,9 @@ final class Shell {
 			}
 		}
 
-		$current = (string) ( $screens[ $page ]['area'] ?? 'plugins' );
+		$current  = (string) ( $screens[ $page ]['area'] ?? 'plugins' );
+		$sections = self::sections( (array) ( $screens[ $page ] ?? array() ) );
+		$first    = self::first_section( (array) ( $screens[ $page ] ?? array() ), $sections );
 		?>
 		<?php
 		// Applied before the first paint, so that a dark screen does not flash light.
@@ -325,10 +406,28 @@ final class Shell {
 						<span><?php echo esc_html( $label ); ?></span>
 					</a>
 					<?php if ( $slug === $active ) : ?>
-						<button type="button" class="aegis-app-tool aegis-app-subtoggle" data-aegis-app="sub" aria-controls="aegis-app-sub" aria-expanded="true" aria-label="<?php esc_attr_e( 'Show Subsections', 'aegis-dash' ); ?>" hidden><?php self::icon( 'chevron-down' ); ?></button>
+						<button type="button" class="aegis-app-tool aegis-app-subtoggle<?php echo $sections ? ' has-sections' : ''; ?>" data-aegis-app="sub" aria-controls="aegis-app-sub" aria-expanded="true" aria-label="<?php esc_attr_e( 'Show Subsections', 'aegis-dash' ); ?>"<?php echo $sections ? '' : ' hidden'; ?>><?php self::icon( 'chevron-down' ); ?></button>
 					<?php endif; ?>
 				</div>
-				<?php if ( $slug === $active ) : ?>
+				<?php if ( $slug === $active && $sections ) : ?>
+					<div class="aegis-app-sub aegis-app-sub--sections" id="aegis-app-sub" data-aegis-page="<?php echo esc_attr( $page ); ?>" data-aegis-section="<?php echo esc_attr( $first ); ?>">
+						<?php
+						$group = '';
+						foreach ( $sections as $section ) :
+							if ( $section['group'] !== $group ) :
+								$group = $section['group'];
+								?>
+								<span class="aegis-app-subgroup"><?php echo esc_html( $group ); ?></span>
+							<?php endif; ?>
+							<a class="aegis-app-sublink<?php echo $section['id'] === $first ? ' is-active' : ''; ?>" href="<?php echo esc_url( self::url( $page ) . '#section=' . $section['id'] ); ?>" data-aegis-section-id="<?php echo esc_attr( $section['id'] ); ?>" title="<?php echo esc_attr( $section['label'] ); ?>"<?php echo $section['id'] === $first ? ' aria-current="true"' : ''; ?>>
+								<?php if ( '' !== $section['icon'] ) : ?>
+									<i class="aegis-app-subicon" aria-hidden="true"><?php self::icon( $section['icon'] ); ?></i>
+								<?php endif; ?>
+								<span><?php echo esc_html( $section['label'] ); ?></span>
+							</a>
+						<?php endforeach; ?>
+					</div>
+				<?php elseif ( $slug === $active ) : ?>
 					<div class="aegis-app-sub" id="aegis-app-sub" hidden></div>
 				<?php endif; ?>
 			<?php endforeach; ?>

@@ -75,8 +75,13 @@
 			'#wpbody-content .aegis-ui-subnav'
 		);
 
-		// Several lists on one screen belong to their own panels.
-		if ( ! list || ! toggle || 1 !== tabs.length ) {
+		// Several lists on one screen belong to their own panels; a page that names its own sections has them already.
+		if (
+			! list ||
+			! toggle ||
+			1 !== tabs.length ||
+			list.classList.contains( 'aegis-app-sub--sections' )
+		) {
 			return;
 		}
 
@@ -172,11 +177,173 @@
 		follow();
 	}
 
+	/*
+	 * Sections a page named in the `aegis_admin_shell_screens` filter. The address hash
+	 * (#section=id) is the source of truth, so a link or a reload lands on the same section.
+	 * A click, or a change of the hash, tells the page with an `aegis:section` event on
+	 * window: detail { page, id }. A page moves the highlight itself with
+	 * window.aegisShell.setSection( id ), which does not fire the event.
+	 */
+	function initSections() {
+		const list = document.getElementById( 'aegis-app-sub' );
+
+		if (
+			! list ||
+			! list.classList.contains( 'aegis-app-sub--sections' )
+		) {
+			return;
+		}
+
+		const toggle = document.querySelector( '[data-aegis-app="sub"]' );
+		const page = list.dataset.aegisPage || '';
+		const links = Array.from(
+			list.querySelectorAll( '[data-aegis-section-id]' )
+		);
+		const crumb = document.querySelector( '[data-aegis-crumb]' );
+		const ids = links.map( function ( link ) {
+			return link.dataset.aegisSectionId;
+		} );
+		let current = list.dataset.aegisSection || ids[ 0 ] || '';
+
+		function fromHash() {
+			const found = /(?:^#|&)section=([^&]+)/.exec(
+				window.location.hash
+			);
+			const id = found ? decodeURIComponent( found[ 1 ] ) : '';
+
+			return ids.includes( id ) ? id : '';
+		}
+
+		function show( id ) {
+			current = id;
+			list.dataset.aegisSection = id;
+			links.forEach( function ( link ) {
+				const on = link.dataset.aegisSectionId === id;
+
+				link.classList.toggle( 'is-active', on );
+				if ( on ) {
+					link.setAttribute( 'aria-current', 'true' );
+					if ( crumb ) {
+						crumb.textContent = link.title;
+					}
+				} else {
+					link.removeAttribute( 'aria-current' );
+				}
+			} );
+		}
+
+		function writeHash( id ) {
+			const next = '#section=' + encodeURIComponent( id );
+
+			if ( window.location.hash !== next ) {
+				window.history.replaceState( null, '', next );
+			}
+		}
+
+		function announce( id ) {
+			window.dispatchEvent(
+				new window.CustomEvent( 'aegis:section', {
+					detail: { page, id },
+				} )
+			);
+		}
+
+		links.forEach( function ( link ) {
+			link.addEventListener( 'click', function ( event ) {
+				const id = link.dataset.aegisSectionId;
+
+				// Let a modified click open the address in a new tab.
+				if (
+					event.defaultPrevented ||
+					event.metaKey ||
+					event.ctrlKey ||
+					event.shiftKey ||
+					event.altKey ||
+					0 !== event.button
+				) {
+					return;
+				}
+
+				event.preventDefault();
+				if ( id !== current ) {
+					show( id );
+					writeHash( id );
+					announce( id );
+				}
+			} );
+		} );
+
+		window.addEventListener( 'hashchange', function () {
+			const id = fromHash();
+
+			if ( id && id !== current ) {
+				show( id );
+				announce( id );
+			}
+		} );
+
+		window.aegisShell = Object.assign( window.aegisShell || {}, {
+			/**
+			 * Highlight a section and keep the address in step. Fires no event.
+			 *
+			 * @param {string} id Section id.
+			 * @return {boolean} False when the id is not one of the page's sections.
+			 */
+			setSection( id ) {
+				if ( ! ids.includes( id ) ) {
+					return false;
+				}
+				show( id );
+				writeHash( id );
+				return true;
+			},
+			/**
+			 * The section on display.
+			 *
+			 * @return {string} Section id.
+			 */
+			getSection() {
+				return current;
+			},
+		} );
+
+		const fromAddress = fromHash();
+		if ( fromAddress ) {
+			show( fromAddress );
+		}
+
+		if ( toggle ) {
+			const setOpen = function ( open ) {
+				toggle.setAttribute( 'aria-expanded', open );
+				list.classList.toggle( 'is-closed', ! open );
+			};
+
+			toggle.addEventListener( 'click', function () {
+				const open = 'true' !== toggle.getAttribute( 'aria-expanded' );
+				remember( 'aegisAdminSubClosed', open ? '' : '1' );
+				setOpen( open );
+			} );
+
+			let closed = false;
+			try {
+				closed =
+					'1' ===
+					window.localStorage.getItem( 'aegisAdminSubClosed' );
+			} catch {}
+			setOpen( ! closed );
+		}
+	}
+
 	sync();
 
-	if ( 'loading' === document.readyState ) {
-		document.addEventListener( 'DOMContentLoaded', initSubsections );
-	} else {
+	function init() {
 		initSubsections();
+		initSections();
+	}
+
+	if ( 'loading' === document.readyState ) {
+		document.addEventListener( 'DOMContentLoaded', init );
+	} else {
+		init();
 	}
 } )();

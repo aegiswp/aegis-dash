@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Admin shell:** an add-on page can list its own sections in the section list with the `sections` key of `aegis_admin_shell_screens`. Choosing one updates the breadcrumb and the `#section=` address and fires an `aegis:section` event, so the page can switch views without a reload.
 - **Map:** Google Maps now loads asynchronously, which removes Google's loading warning from the browser console.
 - **Map:** marker popups are readable on dark pages, the editor preview follows the chosen height, and a preview image Google refuses is no longer shown as broken.
 - **Modal:** in Safari, pressing Tab now reaches the links and buttons in a modal and focus stays inside it.
