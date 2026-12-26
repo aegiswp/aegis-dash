@@ -434,29 +434,6 @@ final class Settings {
 	}
 
 	/**
-	 * Encrypt BunnyCDN secrets saved in plain text by earlier versions.
-	 */
-	public static function encrypt_stored_secrets(): void {
-		$raw = get_option( self::BUNNYCDN_OPTION, array() );
-
-		if ( ! is_array( $raw ) ) {
-			return;
-		}
-
-		$encrypted = Secrets::encrypt_keys( $raw, self::BUNNYCDN_SECRET_KEYS );
-
-		if ( $encrypted !== $raw ) {
-			// Written straight to the table: the sanitize callback would decrypt and re-run its rules.
-			global $wpdb;
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time re-save of the same option.
-			$wpdb->update( $wpdb->options, array( 'option_value' => maybe_serialize( $encrypted ) ), array( 'option_name' => self::BUNNYCDN_OPTION ) );
-			wp_cache_delete( self::BUNNYCDN_OPTION, 'options' );
-			wp_cache_delete( 'alloptions', 'options' );
-			self::flush_cache();
-		}
-	}
-
-	/**
 	 * Force third-party integrations off when that plugin is not active.
 	 *
 	 * Connector keys (BunnyCDN, Google Maps) are not gated this way.

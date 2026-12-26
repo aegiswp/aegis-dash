@@ -141,27 +141,6 @@ final class Settings {
 	}
 
 	/**
-	 * Encrypt Google Maps keys saved in plain text by earlier versions.
-	 */
-	public static function encrypt_stored_secrets(): void {
-		$raw = get_option( self::OPTION_KEY, array() );
-
-		if ( ! is_array( $raw ) ) {
-			return;
-		}
-
-		$encrypted = Secrets::encrypt_keys( $raw, self::SECRET_KEYS );
-
-		if ( $encrypted !== $raw ) {
-			global $wpdb;
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time re-save of the same option.
-			$wpdb->update( $wpdb->options, array( 'option_value' => maybe_serialize( $encrypted ) ), array( 'option_name' => self::OPTION_KEY ) );
-			wp_cache_delete( self::OPTION_KEY, 'options' );
-			wp_cache_delete( 'alloptions', 'options' );
-		}
-	}
-
-	/**
 	 * Clear Connectors Google Maps API credentials.
 	 */
 	public static function reset(): void {
