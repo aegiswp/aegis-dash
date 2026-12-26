@@ -54,7 +54,8 @@ class Renderer {
 	 * @return string Icon name, or an empty string on older WordPress versions.
 	 */
 	public static function admin_icon_name(): string {
-		if ( ! is_wp_version_compatible( '7.2' ) ) {
+		// The registry functions arrived in WordPress 7.1; check for them instead of the version so 7.0 never calls them.
+		if ( ! is_wp_version_compatible( '7.2' ) || ! function_exists( 'wp_register_icon' ) || ! function_exists( 'wp_register_icon_collection' ) ) {
 			return '';
 		}
 
