@@ -48,6 +48,7 @@ final class Settings {
 	public const DEFAULTS = array(
 		'browser_api_key' => '',
 		'server_api_key'  => '',
+		'map_id'          => '',
 	);
 
 	/**
@@ -86,6 +87,20 @@ final class Settings {
 	 */
 	public static function get_browser_api_key(): string {
 		return (string) ( self::get_settings()['browser_api_key'] ?? '' );
+	}
+
+	/**
+	 * Get the Google Map ID.
+	 *
+	 * A Map ID switches the Map block to advanced markers. Google ignores JSON map styles on a map that
+	 * has one, so the style presets only apply while this is empty.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @return string Map ID, or an empty string when none is set.
+	 */
+	public static function get_map_id(): string {
+		return (string) ( self::get_settings()['map_id'] ?? '' );
 	}
 
 	/**

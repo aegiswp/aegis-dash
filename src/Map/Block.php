@@ -339,6 +339,7 @@ final class Block {
 				'isPro'            => class_exists( 'Aegis\\Pro\\Blocks\\Map' ),
 				'hasBrowserKey'    => $browser_key !== '',
 				'browserKey'       => $browser_key,
+				'mapId'            => $google_enabled && ! class_exists( 'Aegis\\Pro\\Blocks\\Map' ) ? Settings::get_map_id() : '',
 				'hasServerGeocode' => $server_key !== '',
 				'features'         => array(
 					'markers'         => ServiceProvider::is_block_enabled( 'map_markers' ),
