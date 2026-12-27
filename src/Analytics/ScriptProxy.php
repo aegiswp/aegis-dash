@@ -56,13 +56,6 @@ class ScriptProxy {
 	private const CRON_HOOK = 'aegis_analytics_refresh_scripts';
 
 	/**
-	 * Refresh interval in seconds (24 hours).
-	 *
-	 * @var int
-	 */
-	private const REFRESH_INTERVAL = DAY_IN_SECONDS;
-
-	/**
 	 * Stale threshold — fall back to CDN if file is older than this (48 hours).
 	 *
 	 * @var int

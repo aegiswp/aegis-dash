@@ -105,25 +105,6 @@ final class InstanceRepository {
 	}
 
 	/**
-	 * Enableds count.
-	 *
-	 * @param array $instances Instances.
-	 *
-	 * @return int
-	 */
-	public static function enabled_count( array $instances ): int {
-		$count = 0;
-
-		foreach ( $instances as $instance ) {
-			if ( ! empty( $instance['enabled'] ) ) {
-				++$count;
-			}
-		}
-
-		return $count;
-	}
-
-	/**
 	 * Sets enabled.
 	 *
 	 * @param int  $post_id Post ID.

@@ -36,22 +36,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class SmartConditionsEvaluator {
 
 	/**
-	 * Visibility condition evaluator.
-	 *
-	 * @var Evaluator
-	 */
-	private Evaluator $evaluator;
-
-	/**
-	 * Constructor.
-	 *
-	 * @param Evaluator|null $evaluator Evaluator.
-	 */
-	public function __construct( ?Evaluator $evaluator = null ) {
-		$this->evaluator = $evaluator ?? new Evaluator();
-	}
-
-	/**
 	 * Checks whether it should render.
 	 *
 	 * @param array<string, mixed> $conditions Raw conditions array.

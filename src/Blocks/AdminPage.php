@@ -27,7 +27,6 @@ use function file_exists;
 use function dirname;
 use function esc_html__;
 use function esc_html_e;
-use function get_option;
 use function register_setting;
 use function settings_fields;
 use function sprintf;

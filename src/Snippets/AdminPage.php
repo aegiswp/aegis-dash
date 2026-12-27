@@ -38,11 +38,9 @@ use function esc_html_e;
 use function esc_html__;
 use function esc_textarea;
 use function esc_url;
-use function escapeshellarg;
 use function exec;
 use function file_exists;
 use function filemtime;
-use function file_put_contents;
 use function implode;
 use function translate_user_role;
 use function number_format_i18n;
@@ -51,7 +49,6 @@ use function str_replace;
 use function in_array;
 use function max;
 use function plugins_url;
-use function preg_match;
 use function printf;
 use function sanitize_key;
 use function sanitize_text_field;
@@ -60,20 +57,15 @@ use function ksort;
 use function strtolower;
 use function strtotime;
 use function str_contains;
-use function str_starts_with;
-use function strcasecmp;
 use function trim;
-use function usort;
 use function selected;
 use function checked;
 use function disabled;
 use function submit_button;
 use function ucfirst;
 use function wp_die;
-use function wp_delete_file;
 use function wp_enqueue_script;
 use function wp_enqueue_style;
-use function wp_generate_uuid4;
 use function wp_nonce_field;
 use function wp_nonce_url;
 use function wp_register_script;
@@ -108,13 +100,6 @@ use const JSON_UNESCAPED_SLASHES;
  * Registers and renders the Code Snippets admin page.
  */
 final class AdminPage {
-
-	/**
-	 * Shared admin page renderer.
-	 *
-	 * @var \Aegis\Plugin\Admin\Renderer|null
-	 */
-	private $renderer = null;
 
 	/**
 	 * Settings controller.
@@ -176,19 +161,6 @@ final class AdminPage {
 			'aegis-snippets',
 			array( $this, 'render' )
 		);
-	}
-
-	/**
-	 * Renderers.
-	 *
-	 * @return \Aegis\Plugin\Admin\Renderer
-	 */
-	private function renderer(): \Aegis\Plugin\Admin\Renderer {
-		if ( null === $this->renderer ) {
-			$this->renderer = new \Aegis\Plugin\Admin\Renderer();
-		}
-
-		return $this->renderer;
 	}
 
 	/**

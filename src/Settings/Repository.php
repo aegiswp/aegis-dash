@@ -16,8 +16,6 @@ use Aegis\Plugin\Conditionals\Settings as ConditionalsSettings;
 use Aegis\Plugin\General\Settings as GeneralSettings;
 use Aegis\Plugin\Integrations\Settings as IntegrationsSettings;
 use Aegis\Plugin\Seo\Manager as SeoManager;
-use function class_exists;
-use function get_option;
 use function in_array;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -159,48 +157,6 @@ final class Repository {
 
 		return ! empty( $integrations[ $active_slug ] )
 			&& ! empty( $integrations[ $schema_keys[ $schema_type ] ] );
-	}
-
-	/**
-	 * Whether video sitemap output is delegated to the active SEO plugin.
-	 */
-	public static function is_video_sitemap_delegated_to_seo(): bool {
-		$active_slug = SeoManager::get_active_slug();
-
-		if ( $active_slug === null ) {
-			return false;
-		}
-
-		$integrations = self::get_integration_settings();
-
-		return ! empty( $integrations[ $active_slug ] )
-			&& ! empty( $integrations['seo_video_sitemap'] );
-	}
-
-	/**
-	 * Checks whether it is schema handled by rank math.
-	 *
-	 * @deprecated Use is_schema_delegated_to_seo() instead.
-	 *
-	 * @param string $schema_key Legacy rank_math_* or seo_* schema option key.
-	 */
-	public static function is_schema_handled_by_rank_math( string $schema_key ): bool {
-		$legacy_map = array(
-			'rank_math_faq_schema'    => 'faq',
-			'rank_math_event_schema'  => 'event',
-			'rank_math_local_schema'  => 'local_business',
-			'rank_math_video_schema'  => 'video',
-			'seo_faq_schema'          => 'faq',
-			'seo_event_schema'        => 'event',
-			'seo_local_schema'        => 'local_business',
-			'seo_video_schema'        => 'video',
-		);
-
-		if ( isset( $legacy_map[ $schema_key ] ) ) {
-			return self::is_schema_delegated_to_seo( $legacy_map[ $schema_key ] );
-		}
-
-		return false;
 	}
 
 	/**

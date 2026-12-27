@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Map:** an optional **Map ID** on **Aegis → Connectors**. With one, Google Maps use advanced markers, which ends Google's deprecation notice for the old marker. Google then styles the map from Cloud Console, so the block's style presets do not apply. Without a Map ID nothing changes. Maps that use Aegis Pro's marker features keep the classic markers for now.
+- **Upgrades:** the one-time steps that converted settings saved before 1.1.0 are gone. Sites on 1.1.0 or later are unaffected; update a 1.0.x site to 1.1.0 first.
+- **Security:** the Map block only loads its interactive script from Google's Maps address.
 - **Connectors:** **Remove Keys** deletes the stored Google Maps or BunnyCDN keys.
 - **Icons:** admin screens use one set of line icons, including our own line-art marks for integrations, in place of Dashicons and vendor logos.
 - **For add-ons:** `aegis_icon()`, `aegis_the_icon()` and the `aegis_icons_registry` filter.

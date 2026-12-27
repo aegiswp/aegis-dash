@@ -46,7 +46,6 @@ use function plugins_url;
 use function sanitize_key;
 use function sanitize_text_field;
 use function serialize_blocks;
-use function str_starts_with;
 use function substr;
 use function trim;
 use function update_option;

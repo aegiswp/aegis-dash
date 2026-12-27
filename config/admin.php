@@ -14,7 +14,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use Aegis\Plugin\General\AdminPage;
 use Aegis\Plugin\Settings\Controller;
-use Aegis\Plugin\Settings\Migration;
 
 $aegis_settings_controller = new Controller();
 
@@ -41,14 +40,6 @@ add_action(
 add_action(
 	'wp_ajax_aegis_save_performance',
 	array( $aegis_settings_controller, 'ajax_save_performance' )
-);
-
-add_action(
-	'plugins_loaded',
-	static function (): void {
-		( new Migration() )->run();
-	},
-	20
 );
 
 add_action(
