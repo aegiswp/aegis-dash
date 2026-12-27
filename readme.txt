@@ -2,7 +2,7 @@
 Contributors: atmostfear
 Tags: blocks, gutenberg, integrations, woocommerce, seo
 Requires at least: 7.0
-Tested up to: 7.1.4
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 1.2.0
 License: GPL-2.0-or-later
@@ -106,11 +106,23 @@ If you enable analytics under **Aegis → Connectors**, the plugin may load scri
 * [Matomo](https://matomo.org/) — self-hosted or [Matomo Cloud](https://matomo.org/matomo-cloud/)
 * [Meta Pixel](https://www.facebook.com/business/tools/meta-pixel) — [Privacy](https://www.facebook.com/privacy/policy/)
 
-= BunnyCDN (Aegis Pro only) =
+= BunnyCDN Stream =
 
-BunnyCDN Stream settings can be stored in this plugin’s integrations screen, but video upload and streaming API calls are handled by the separate Aegis Pro plugin when Pro is installed and BunnyCDN is enabled.
-
+* **What:** The **Test connection** button on **Aegis → Integrations** asks BunnyCDN whether your API key works. Video upload and streaming calls are handled by the separate Aegis Pro plugin.
+* **When:** Only when you save a BunnyCDN API key and press the button.
+* **Data sent:** Your BunnyCDN API key, to `api.bunny.net`.
 * **Service:** [Bunny.net](https://bunny.net/) — [Terms](https://bunny.net/terms), [Privacy](https://bunny.net/privacy)
+
+= Deactivation feedback =
+
+* **What:** When you deactivate the plugin, a dialog asks why. You can skip it.
+* **When:** Only if you pick a reason and press **Send**.
+* **Data sent:** The reason, your comment, the plugin name and version. Your site address, WordPress and PHP versions and locale are added only if you tick that box, and your email only if you ask for a reply.
+* **Service:** `www.atmostfear-entertainment.com` (this plugin's developer) — [Privacy](https://www.atmostfear-entertainment.com/legal/privacy-policy/)
+
+== Source code ==
+
+The compiled scripts and styles in `assets/*/build` and `src/Blocks` are built from the plugin's source files in the same package with `npm run build`. The full public source is at https://github.com/aegiswp/aegis-dash.
 
 == Screenshots ==
 
