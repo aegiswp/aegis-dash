@@ -56,5 +56,4 @@ final class Capabilities {
 	public static function current_user_can_manage(): bool {
 		return current_user_can( 'manage_options' );
 	}
-
 }

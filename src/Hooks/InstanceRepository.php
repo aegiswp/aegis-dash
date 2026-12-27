@@ -76,11 +76,11 @@ final class InstanceRepository {
 		$instances = array();
 
 		foreach ( $posts as $post ) {
-			$hook      = (string) get_post_meta( $post->ID, '_aegis_hook_name', true );
-			$priority  = (int) get_post_meta( $post->ID, '_aegis_priority', true );
-			$enabled   = (string) get_post_meta( $post->ID, '_aegis_enabled', true ) === '1';
+			$hook       = (string) get_post_meta( $post->ID, '_aegis_hook_name', true );
+			$priority   = (int) get_post_meta( $post->ID, '_aegis_priority', true );
+			$enabled    = (string) get_post_meta( $post->ID, '_aegis_enabled', true ) === '1';
 			$status_obj = get_post_status_object( (string) $post->post_status );
-			$author_id = (int) $post->post_author;
+			$author_id  = (int) $post->post_author;
 
 			$conditions = self::summarize_conditions( (string) get_post_meta( $post->ID, '_aegis_conditions', true ) );
 

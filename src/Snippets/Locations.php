@@ -78,8 +78,8 @@ final class Locations {
 	 * @return string
 	 */
 	public static function type_label( string $type ): string {
-		$type   = self::normalize_type( $type );
-		$types  = self::types();
+		$type  = self::normalize_type( $type );
+		$types = self::types();
 
 		return $types[ $type ] ?? $type;
 	}

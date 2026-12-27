@@ -150,7 +150,7 @@ class Tracker {
 		}
 
 		// Skip for admin users (unless Pro Debug Mode is on).
-		$s = $this->get_settings();
+		$s           = $this->get_settings();
 		$debug_admin = $this->is_pro_active()
 			&& ! empty( $s['gdpr_debug_mode'] )
 			&& current_user_can( 'manage_options' );
@@ -476,8 +476,8 @@ class Tracker {
 		$s   = $this->get_settings();
 		$url = $this->get_ga4_script_url();
 
-		$type   = $this->get_script_type();
-		$cmplz  = $this->get_complianz_attrs( 'google-analytics' );
+		$type  = $this->get_script_type();
+		$cmplz = $this->get_complianz_attrs( 'google-analytics' );
 
 		// External library — async.
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cmplz comes from get_complianz_attrs(), which escapes each attribute.

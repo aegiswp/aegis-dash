@@ -91,7 +91,7 @@ final class ContentExecutor {
 					'content' => $content,
 				)
 			);
-			$printed = (string) ob_get_clean();
+			$printed  = (string) ob_get_clean();
 
 			if ( trim( $printed ) !== '' ) {
 				return $printed;

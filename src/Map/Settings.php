@@ -109,7 +109,7 @@ final class Settings {
 	 * @return array<string, string>
 	 */
 	public static function sanitize( array $input ): array {
-		$existing  = self::get_settings();
+		$existing = self::get_settings();
 		// Already-encrypted values arrive when WordPress runs this callback a second time on save.
 		$input     = Secrets::decrypt_keys( $input, self::SECRET_KEYS );
 		$merged    = Secrets::merge_on_save( $existing, $input, self::SECRET_KEYS );

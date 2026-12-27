@@ -71,12 +71,12 @@ final class Settings {
 		$disabled = $stored['disabled_locations'] ?? array();
 
 		self::$cache = array(
-			'php_enabled'              => ! empty( $stored['php_enabled'] ),
-			'disabled_locations'       => is_array( $disabled ) ? array_values( array_unique( array_map( 'sanitize_key', $disabled ) ) ) : array(),
-			'safe_mode'                => ! empty( $stored['safe_mode'] ),
-			'safe_mode_admin_bar'      => ! empty( $stored['safe_mode_admin_bar'] ),
-			'auto_safe_mode_on_fatal'  => ! isset( $stored['auto_safe_mode_on_fatal'] ) || ! empty( $stored['auto_safe_mode_on_fatal'] ),
-			'safe_mode_token'          => self::normalize_token( (string) ( $stored['safe_mode_token'] ?? '' ) ),
+			'php_enabled'             => ! empty( $stored['php_enabled'] ),
+			'disabled_locations'      => is_array( $disabled ) ? array_values( array_unique( array_map( 'sanitize_key', $disabled ) ) ) : array(),
+			'safe_mode'               => ! empty( $stored['safe_mode'] ),
+			'safe_mode_admin_bar'     => ! empty( $stored['safe_mode_admin_bar'] ),
+			'auto_safe_mode_on_fatal' => ! isset( $stored['auto_safe_mode_on_fatal'] ) || ! empty( $stored['auto_safe_mode_on_fatal'] ),
+			'safe_mode_token'         => self::normalize_token( (string) ( $stored['safe_mode_token'] ?? '' ) ),
 		);
 
 		if ( self::$cache['safe_mode_token'] === '' ) {
@@ -269,7 +269,7 @@ final class Settings {
 		$token                     = self::generate_token();
 		$stored['safe_mode_token'] = $token;
 		update_option( self::OPTION, $stored );
-		self::$cache               = null;
+		self::$cache = null;
 
 		return $token;
 	}
