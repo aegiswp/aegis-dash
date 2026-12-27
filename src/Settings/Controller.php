@@ -23,7 +23,6 @@ use function check_ajax_referer;
 use function current_time;
 use function current_user_can;
 use function delete_option;
-use function get_option;
 use function is_array;
 use function json_decode;
 use function sanitize_text_field;

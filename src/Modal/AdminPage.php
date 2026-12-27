@@ -46,7 +46,6 @@ use function plugins_url;
 use function sanitize_key;
 use function sanitize_text_field;
 use function serialize_blocks;
-use function str_starts_with;
 use function substr;
 use function trim;
 use function update_option;
@@ -228,10 +227,10 @@ final class AdminPage {
 	public function render(): void {
 		$instances     = InstanceRepository::get_instances();
 		$modal_enabled = BlocksSettings::is_enabled( 'modal' );
-		$starters        = $this->starters();
-		$pro_active      = defined( 'AEGIS_PRO_VERSION' );
-		$error           = isset( $_GET['aegis_modal_error'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$template        = dirname( __DIR__, 2 ) . '/templates/modals-admin-page.php';
+		$starters      = $this->starters();
+		$pro_active    = defined( 'AEGIS_PRO_VERSION' );
+		$error         = isset( $_GET['aegis_modal_error'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$template      = dirname( __DIR__, 2 ) . '/templates/modals-admin-page.php';
 
 		?>
 		<div class="wrap aegis-admin-page aegis-ui-page">
@@ -255,7 +254,7 @@ final class AdminPage {
 			wp_die( esc_html__( 'You do not have permission to create pages.', 'aegis-dash' ) );
 		}
 
-		$starter = isset( $_GET['starter'] ) ? sanitize_key( wp_unslash( (string) $_GET['starter'] ) ) : 'blank';
+		$starter  = isset( $_GET['starter'] ) ? sanitize_key( wp_unslash( (string) $_GET['starter'] ) ) : 'blank';
 		$starters = $this->starters();
 
 		if ( ! isset( $starters[ $starter ] ) ) {
@@ -417,14 +416,14 @@ final class AdminPage {
 				'page_title'  => __( 'Newsletter Modal', 'aegis-dash' ),
 			),
 			'video'      => array(
-				'label'       => __( 'Video', 'aegis-dash' ),
-				'description' => __( 'Lightbox for an embedded video.', 'aegis-dash' ),
-				'icon'        => 'video-alt3',
-				'pattern'     => 'aegis/modal-video',
-				'feature'     => 'modal_click',
-				'enable'      => array( 'modal_animations' ),
-				'pro'         => false,
-				'page_title'  => __( 'Video Modal', 'aegis-dash' ),
+				'label'          => __( 'Video', 'aegis-dash' ),
+				'description'    => __( 'Lightbox for an embedded video.', 'aegis-dash' ),
+				'icon'           => 'video-alt3',
+				'pattern'        => 'aegis/modal-video',
+				'feature'        => 'modal_click',
+				'enable'         => array( 'modal_animations' ),
+				'pro'            => false,
+				'page_title'     => __( 'Video Modal', 'aegis-dash' ),
 				'requires_video' => true,
 			),
 			'cookie'     => array(
@@ -552,8 +551,8 @@ final class AdminPage {
 	 * @return void
 	 */
 	private function enable_feature( string $key ): void {
-		$stored = get_option( BlocksSettings::OPTION, array() );
-		$stored = is_array( $stored ) ? $stored : array();
+		$stored         = get_option( BlocksSettings::OPTION, array() );
+		$stored         = is_array( $stored ) ? $stored : array();
 		$stored[ $key ] = true;
 		update_option( BlocksSettings::OPTION, $stored );
 		BlocksSettings::flush_cache();

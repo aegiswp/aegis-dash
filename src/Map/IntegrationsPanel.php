@@ -26,7 +26,6 @@ use function file_exists;
 use function is_wp_error;
 use function plugins_url;
 use function sanitize_text_field;
-use function str_starts_with;
 use function wp_enqueue_script;
 use function wp_remote_get;
 use function wp_remote_retrieve_body;
@@ -184,6 +183,30 @@ final class IntegrationsPanel {
 							value="<?php echo esc_attr( Secrets::mask( $google_maps_settings['server_api_key'] ) ); ?>"
 							class="aegis-google-maps-field"
 							placeholder="<?php esc_attr_e( 'Enter Server API Key', 'aegis-dash' ); ?>"
+						>
+					</div>
+				</div>
+
+				<div class="aegis-ui-setting">
+					<div class="aegis-ui-setting-main">
+						<div class="aegis-ui-setting-icon">
+							<span class="dashicons dashicons-location"></span>
+						</div>
+						<div class="aegis-ui-setting-text">
+							<label for="aegis-google-maps-map-id"><?php esc_html_e( 'Map ID', 'aegis-dash' ); ?></label>
+							<p><?php esc_html_e( 'Optional. With a Map ID, maps use Google\'s advanced markers, and Google styles them in Cloud Console instead of the block\'s style presets. Leave empty to keep the classic markers and the presets.', 'aegis-dash' ); ?></p>
+						</div>
+					</div>
+					<div class="aegis-ui-setting-control">
+						<input
+							type="text"
+							id="aegis-google-maps-map-id"
+							autocomplete="off"
+							spellcheck="false"
+							name="<?php echo esc_attr( Settings::OPTION_KEY . '[map_id]' ); ?>"
+							value="<?php echo esc_attr( $google_maps_settings['map_id'] ?? '' ); ?>"
+							class="aegis-google-maps-field"
+							placeholder="<?php esc_attr_e( 'Enter Map ID', 'aegis-dash' ); ?>"
 						>
 					</div>
 				</div>

@@ -38,11 +38,9 @@ use function esc_html_e;
 use function esc_html__;
 use function esc_textarea;
 use function esc_url;
-use function escapeshellarg;
 use function exec;
 use function file_exists;
 use function filemtime;
-use function file_put_contents;
 use function implode;
 use function translate_user_role;
 use function number_format_i18n;
@@ -51,7 +49,6 @@ use function str_replace;
 use function in_array;
 use function max;
 use function plugins_url;
-use function preg_match;
 use function printf;
 use function sanitize_key;
 use function sanitize_text_field;
@@ -60,20 +57,15 @@ use function ksort;
 use function strtolower;
 use function strtotime;
 use function str_contains;
-use function str_starts_with;
-use function strcasecmp;
 use function trim;
-use function usort;
 use function selected;
 use function checked;
 use function disabled;
 use function submit_button;
 use function ucfirst;
 use function wp_die;
-use function wp_delete_file;
 use function wp_enqueue_script;
 use function wp_enqueue_style;
-use function wp_generate_uuid4;
 use function wp_nonce_field;
 use function wp_nonce_url;
 use function wp_register_script;
@@ -108,13 +100,6 @@ use const JSON_UNESCAPED_SLASHES;
  * Registers and renders the Code Snippets admin page.
  */
 final class AdminPage {
-
-	/**
-	 * Shared admin page renderer.
-	 *
-	 * @var \Aegis\Plugin\Admin\Renderer|null
-	 */
-	private $renderer = null;
 
 	/**
 	 * Settings controller.
@@ -176,19 +161,6 @@ final class AdminPage {
 			'aegis-snippets',
 			array( $this, 'render' )
 		);
-	}
-
-	/**
-	 * Renderers.
-	 *
-	 * @return \Aegis\Plugin\Admin\Renderer
-	 */
-	private function renderer(): \Aegis\Plugin\Admin\Renderer {
-		if ( null === $this->renderer ) {
-			$this->renderer = new \Aegis\Plugin\Admin\Renderer();
-		}
-
-		return $this->renderer;
 	}
 
 	/**
@@ -259,12 +231,12 @@ final class AdminPage {
 			'aegis-snippets-admin',
 			'aegisSnippetsList',
 			array(
-				'nonce'       => wp_create_nonce( 'aegis_toggle_snippet' ),
-				'importNonce' => wp_create_nonce( 'aegis_import_snippets' ),
+				'nonce'        => wp_create_nonce( 'aegis_toggle_snippet' ),
+				'importNonce'  => wp_create_nonce( 'aegis_import_snippets' ),
 				'shortcodeTag' => Locations::SHORTCODE_TAG,
-				'i18n'        => array(
-					'copy'           => __( 'Copy Shortcode', 'aegis-dash' ),
-					'copied'         => __( 'Copied', 'aegis-dash' ),
+				'i18n'         => array(
+					'copy'              => __( 'Copy Shortcode', 'aegis-dash' ),
+					'copied'            => __( 'Copied', 'aegis-dash' ),
 					'copyUrl'           => __( 'Copy', 'aegis-dash' ),
 					'confirmDelete'     => __( 'Delete this snippet? There is no undo.', 'aegis-dash' ),
 					'confirmRegenerate' => __( 'Regenerate the Safe Mode URL? The old URL will stop working.', 'aegis-dash' ),
@@ -332,7 +304,7 @@ final class AdminPage {
 					'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
 					'lintNonce'     => wp_create_nonce( 'aegis_lint_php' ),
 					'phpEnabled'    => Settings::is_php_enabled(),
-					'i18n'       => array(
+					'i18n'          => array(
 						'suggestPhp'     => __( 'This looks like PHP. Switch to Functions (PHP)?', 'aegis-dash' ),
 						'suggestCss'     => __( 'This looks like CSS. Switch to CSS?', 'aegis-dash' ),
 						'suggestContent' => __( 'This looks like HTML. Switch to Content?', 'aegis-dash' ),
@@ -649,7 +621,7 @@ final class AdminPage {
 		$title     = sanitize_text_field( wp_unslash( (string) ( $_POST['snippet_title'] ?? '' ) ) );
 		$type      = Locations::normalize_type( sanitize_key( wp_unslash( (string) ( $_POST['snippet_type'] ?? 'content' ) ) ) );
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Snippet code must be stored exactly as typed.
-		$content   = isset( $_POST['snippet_content'] ) ? (string) wp_unslash( $_POST['snippet_content'] ) : '';
+		$content = isset( $_POST['snippet_content'] ) ? (string) wp_unslash( $_POST['snippet_content'] ) : '';
 
 		if ( ! isset( Locations::types()[ $type ] ) ) {
 			$type = Locations::TYPE_CONTENT;
@@ -663,9 +635,9 @@ final class AdminPage {
 			wp_die( esc_html__( 'PHP snippets are disabled in settings.', 'aegis-dash' ) );
 		}
 
-		$existing = $posted_id !== '' ? Storage::get_snippet( $posted_id ) : null;
-		$id       = $existing !== null ? $posted_id : Storage::unique_id_from_title( $title );
-		$conditions   = array();
+		$existing   = $posted_id !== '' ? Storage::get_snippet( $posted_id ) : null;
+		$id         = $existing !== null ? $posted_id : Storage::unique_id_from_title( $title );
+		$conditions = array();
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- JSON text: decoded and used only as rule data.
 		$raw_cond     = wp_unslash( (string) ( $_POST['snippet_conditions'] ?? '' ) );
 		$decoded_cond = json_decode( $raw_cond, true );
@@ -773,7 +745,7 @@ final class AdminPage {
 		wp_safe_redirect(
 			add_query_arg(
 				array(
-					'tab' => 'settings',
+					'tab'      => 'settings',
 					'settings' => '1',
 				),
 				admin_url( 'admin.php?page=aegis-snippets' )
@@ -797,7 +769,7 @@ final class AdminPage {
 		wp_safe_redirect(
 			add_query_arg(
 				array(
-					'tab' => 'settings',
+					'tab'   => 'settings',
 					'token' => '1',
 				),
 				admin_url( 'admin.php?page=aegis-snippets' )
@@ -1750,12 +1722,12 @@ final class AdminPage {
 			__( '%s (Copy)', 'aegis-dash' ),
 			(string) ( $source['title'] ?? $source_id )
 		);
-		$id           = Storage::unique_id_from_title( $title );
-		$copy         = $source;
-		$copy['id']   = $id;
-		$copy['title']   = $title;
-		$copy['enabled'] = false;
-		$copy['shortcode'] = '';
+		$id                 = Storage::unique_id_from_title( $title );
+		$copy               = $source;
+		$copy['id']         = $id;
+		$copy['title']      = $title;
+		$copy['enabled']    = false;
+		$copy['shortcode']  = '';
 		$copy['last_error'] = null;
 		$copy['revisions']  = array();
 		$copy['created_at'] = gmdate( 'c' );

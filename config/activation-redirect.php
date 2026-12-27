@@ -12,8 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const AEGIS_WELCOME_QUERY_ARG       = 'aegis_welcome';
-const AEGIS_DASHBOARD_REDIRECT_KEY  = 'aegis_redirect_dashboard_';
+const AEGIS_WELCOME_QUERY_ARG      = 'aegis_welcome';
+const AEGIS_DASHBOARD_REDIRECT_KEY = 'aegis_redirect_dashboard_';
 
 add_action(
 	'activated_plugin',

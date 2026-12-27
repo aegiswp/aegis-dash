@@ -13,7 +13,6 @@ declare( strict_types=1 );
 
 namespace Aegis\Plugin\Snippets;
 
-use function add_filter;
 use function apply_filters;
 use function array_values;
 use function class_exists;
@@ -53,7 +52,7 @@ final class Library {
 			$path = __DIR__ . '/' . $file;
 
 			if ( file_exists( $path ) ) {
-				$loaded = include $path;
+				$loaded  = include $path;
 				$entries = array_merge( $entries, is_array( $loaded ) ? $loaded : array() );
 			}
 		}

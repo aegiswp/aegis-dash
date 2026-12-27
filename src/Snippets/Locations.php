@@ -78,8 +78,8 @@ final class Locations {
 	 * @return string
 	 */
 	public static function type_label( string $type ): string {
-		$type   = self::normalize_type( $type );
-		$types  = self::types();
+		$type  = self::normalize_type( $type );
+		$types = self::types();
 
 		return $types[ $type ] ?? $type;
 	}
@@ -510,24 +510,6 @@ final class Locations {
 		unset( $type );
 
 		return $location;
-	}
-
-	/**
-	 * Checks whether it is virtual.
-	 *
-	 * @param string $location Location.
-	 *
-	 * @return bool
-	 */
-	public static function is_virtual( string $location ): bool {
-		$maps = array_merge(
-			self::php_locations(),
-			self::content_locations(),
-			self::css_locations(),
-			self::js_locations()
-		);
-
-		return isset( $maps[ $location ] );
 	}
 
 	/**

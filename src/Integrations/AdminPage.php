@@ -158,9 +158,6 @@ final class AdminPage {
 				'default'           => Settings::BUNNYCDN_DEFAULTS,
 			)
 		);
-
-		Settings::migrate_legacy_bunnycdn_option();
-		\Aegis\Plugin\Map\Settings::migrate_legacy_options();
 	}
 
 	/**

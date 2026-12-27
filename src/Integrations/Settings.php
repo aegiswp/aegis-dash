@@ -11,7 +11,6 @@ declare( strict_types=1 );
 namespace Aegis\Plugin\Integrations;
 
 use function apply_filters;
-use function array_filter;
 use function array_key_exists;
 use function defined;
 use function delete_option;
@@ -101,16 +100,16 @@ final class Settings {
 	 * @var array<string, string>
 	 */
 	public const BUNNYCDN_DEFAULTS = array(
-		'api_key'             => '',
-		'cdn_pullzone'        => '',
-		'cdn_hostname'        => '',
-		'cdn_token_auth_key'  => '',
-		'storage_zone'        => '',
-		'storage_api_key'     => '',
-		'storage_region'      => 'de',
-		'stream_library_id'   => '',
-		'stream_api_key'      => '',
-		'webhook_secret'      => '',
+		'api_key'            => '',
+		'cdn_pullzone'       => '',
+		'cdn_hostname'       => '',
+		'cdn_token_auth_key' => '',
+		'storage_zone'       => '',
+		'storage_api_key'    => '',
+		'storage_region'     => 'de',
+		'stream_library_id'  => '',
+		'stream_api_key'     => '',
+		'webhook_secret'     => '',
 	);
 
 	/**
@@ -299,8 +298,8 @@ final class Settings {
 	 * @return array<string, bool>
 	 */
 	public static function sanitize( array $input ): array {
-		$stored = get_option( self::OPTION, array() );
-		$stored = self::migrate_seo_settings( is_array( $stored ) ? $stored : array() );
+		$stored    = get_option( self::OPTION, array() );
+		$stored    = self::migrate_seo_settings( is_array( $stored ) ? $stored : array() );
 		$sanitized = array();
 
 		foreach ( self::INTEGRATION_DEFAULTS as $key => $default ) {
@@ -373,8 +372,8 @@ final class Settings {
 	public static function sanitize_bunnycdn( array $input ): array {
 		$existing = self::get_bunnycdn_settings();
 		// Already-encrypted values arrive when WordPress runs this callback a second time on save.
-		$input    = Secrets::decrypt_keys( $input, self::BUNNYCDN_SECRET_KEYS );
-		$merged   = Secrets::merge_on_save( $existing, $input, self::BUNNYCDN_SECRET_KEYS );
+		$input     = Secrets::decrypt_keys( $input, self::BUNNYCDN_SECRET_KEYS );
+		$merged    = Secrets::merge_on_save( $existing, $input, self::BUNNYCDN_SECRET_KEYS );
 		$sanitized = array();
 
 		foreach ( self::BUNNYCDN_DEFAULTS as $key => $default ) {
@@ -435,91 +434,6 @@ final class Settings {
 	}
 
 	/**
-	 * Encrypt BunnyCDN secrets saved in plain text by earlier versions.
-	 */
-	public static function encrypt_stored_secrets(): void {
-		$raw = get_option( self::BUNNYCDN_OPTION, array() );
-
-		if ( ! is_array( $raw ) ) {
-			return;
-		}
-
-		$encrypted = Secrets::encrypt_keys( $raw, self::BUNNYCDN_SECRET_KEYS );
-
-		if ( $encrypted !== $raw ) {
-			// Written straight to the table: the sanitize callback would decrypt and re-run its rules.
-			global $wpdb;
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time re-save of the same option.
-			$wpdb->update( $wpdb->options, array( 'option_value' => maybe_serialize( $encrypted ) ), array( 'option_name' => self::BUNNYCDN_OPTION ) );
-			wp_cache_delete( self::BUNNYCDN_OPTION, 'options' );
-			wp_cache_delete( 'alloptions', 'options' );
-			self::flush_cache();
-		}
-	}
-
-	/**
-	 * One-time migration from legacy Pro BunnyCDN option.
-	 */
-	public static function migrate_legacy_bunnycdn_option(): void {
-		if ( \Aegis\Plugin\Settings\Migration::is_done( 'aegis_bunnycdn_migrated_v1' ) ) {
-			self::migrate_bunnycdn_token_key_v2();
-			return;
-		}
-
-		$legacy = get_option( 'aegis_pro_bunnycdn', array() );
-
-		if ( is_array( $legacy ) && $legacy !== array() ) {
-			$current = get_option( self::BUNNYCDN_OPTION, array() );
-			$current = is_array( $current ) ? $current : array();
-
-			$mapped = array_filter(
-				array(
-					'api_key'            => $legacy['api_key'] ?? '',
-					'stream_library_id'  => $legacy['library_id'] ?? '',
-					'cdn_pullzone'       => $legacy['pull_zone'] ?? '',
-					// Legacy Pro stored CDN URL token auth as token_auth_key — not the Stream library AccessKey.
-					'cdn_token_auth_key' => $legacy['token_auth_key'] ?? '',
-					'webhook_secret'     => $legacy['webhook_secret'] ?? '',
-				),
-				static fn( $value ): bool => is_string( $value ) && $value !== ''
-			);
-
-			update_option( self::BUNNYCDN_OPTION, wp_parse_args( $mapped, $current ), false );
-			delete_option( 'aegis_pro_bunnycdn' );
-			self::flush_cache();
-		}
-
-		\Aegis\Plugin\Settings\Migration::mark_done( 'aegis_bunnycdn_migrated_v1' );
-		self::migrate_bunnycdn_token_key_v2();
-	}
-
-	/**
-	 * Backfill CDN token auth for installs that ran the incorrect v1 map
-	 * (legacy token_auth_key → stream_api_key). Copies into cdn_token_auth_key
-	 * when that field is empty; does not clear stream_api_key (may already be a
-	 * real library AccessKey on newer installs).
-	 */
-	public static function migrate_bunnycdn_token_key_v2(): void {
-		if ( \Aegis\Plugin\Settings\Migration::is_done( 'aegis_bunnycdn_token_key_v2' ) ) {
-			return;
-		}
-
-		$settings = get_option( self::BUNNYCDN_OPTION, array() );
-		$settings = is_array( $settings ) ? $settings : array();
-
-		$stream = (string) ( $settings['stream_api_key'] ?? '' );
-		$token  = (string) ( $settings['cdn_token_auth_key'] ?? '' );
-
-		if ( $token === '' && $stream !== '' ) {
-			$settings['cdn_token_auth_key'] = $stream;
-			update_option( self::BUNNYCDN_OPTION, $settings, false );
-			self::flush_cache();
-		}
-
-		\Aegis\Plugin\Settings\Migration::mark_done( 'aegis_bunnycdn_token_key_v2' );
-	}
-
-	/**
 	 * Force third-party integrations off when that plugin is not active.
 	 *
 	 * Connector keys (BunnyCDN, Google Maps) are not gated this way.
@@ -544,14 +458,14 @@ final class Settings {
 	 */
 	private static function extra_parent_map(): array {
 		return array(
-			'cap_author_schema'            => 'co_authors_plus',
-			'cap_social_links'             => 'co_authors_plus',
-			'cap_role_badges'              => 'co_authors_plus',
-			'bunny_cdn_stream_library'     => 'bunny_cdn',
-			'bunny_cdn_direct_upload'      => 'bunny_cdn',
-			'bunny_cdn_hls_streaming'      => 'bunny_cdn',
-			'bunny_cdn_ai_transcription'   => 'bunny_cdn',
-			'bunny_cdn_video_thumbnails'   => 'bunny_cdn',
+			'cap_author_schema'          => 'co_authors_plus',
+			'cap_social_links'           => 'co_authors_plus',
+			'cap_role_badges'            => 'co_authors_plus',
+			'bunny_cdn_stream_library'   => 'bunny_cdn',
+			'bunny_cdn_direct_upload'    => 'bunny_cdn',
+			'bunny_cdn_hls_streaming'    => 'bunny_cdn',
+			'bunny_cdn_ai_transcription' => 'bunny_cdn',
+			'bunny_cdn_video_thumbnails' => 'bunny_cdn',
 		);
 	}
 
@@ -604,30 +518,6 @@ final class Settings {
 		$plugin = $map[ $key ] ?? '';
 
 		return $plugin !== '' && Registry::is_plugin_active( $plugin ) && self::is_integration_enabled( $plugin );
-	}
-
-	/**
-	 * Persist inactive third-party integrations as off so leftover stored ons do not return when the plugin is installed later.
-	 */
-	public static function persist_inactive_plugin_toggles(): void {
-		if ( \Aegis\Plugin\Settings\Migration::is_done( 'aegis_inactive_integrations_cleared_v1' ) ) {
-			return;
-		}
-
-		$stored = get_option( self::OPTION, array() );
-
-		if ( is_array( $stored ) && $stored !== array() ) {
-			update_option( self::OPTION, self::sanitize( $stored ) );
-			self::flush_cache();
-		}
-
-		$patterns = get_option( self::PATTERN_CONTROL_OPTION, array() );
-
-		if ( is_array( $patterns ) && $patterns !== array() ) {
-			update_option( self::PATTERN_CONTROL_OPTION, self::sanitize_pattern_control( $patterns ) );
-		}
-
-		\Aegis\Plugin\Settings\Migration::mark_done( 'aegis_inactive_integrations_cleared_v1' );
 	}
 
 	/**

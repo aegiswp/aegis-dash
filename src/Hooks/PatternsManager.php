@@ -215,7 +215,7 @@ final class PatternsManager {
 		if ( empty( $settings ) ) {
 			return;
 		}
-		$has_any  = false;
+		$has_any = false;
 
 		foreach ( $settings as $features ) {
 			if ( is_array( $features ) ) {

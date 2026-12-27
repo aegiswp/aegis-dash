@@ -11,7 +11,6 @@ declare( strict_types=1 );
 namespace Aegis\Plugin\Snippets\Executors;
 
 use Aegis\Plugin\Snippets\Storage;
-use function add_action;
 use function current_user_can;
 use function wp_kses_post;
 

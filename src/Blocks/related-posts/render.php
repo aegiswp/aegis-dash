@@ -23,8 +23,8 @@ if ( ! $is_editor_preview && ( ! is_singular() || is_front_page() ) ) {
 	return '';
 }
 
-$posts_per_page     = (int) ( $attributes['postsPerPage'] ?? 3 );
-$columns            = max( 1, min( 4, (int) ( $attributes['columns'] ?? 3 ) ) );
+$posts_per_page = (int) ( $attributes['postsPerPage'] ?? 3 );
+$columns        = max( 1, min( 4, (int) ( $attributes['columns'] ?? 3 ) ) );
 // Always fetch enough posts to fill the requested columns.
 $posts_per_page     = max( $posts_per_page, $columns );
 $show_image         = (bool) ( $attributes['showFeaturedImage'] ?? true );

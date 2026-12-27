@@ -47,7 +47,7 @@ final class Registry {
 		}
 
 		self::$integrations = array(
-			'woocommerce' => array(
+			'woocommerce'            => array(
 				'key'              => 'woocommerce',
 				'label'            => __( 'WooCommerce', 'aegis-dash' ),
 				'section'          => 'ecommerce',
@@ -66,7 +66,7 @@ final class Registry {
 				),
 				'is_plugin_active' => static fn(): bool => EasyDigitalDownloads::is_plugin_active(),
 			),
-			'wp_fusion' => array(
+			'wp_fusion'              => array(
 				'key'              => 'wp_fusion',
 				'label'            => __( 'WP Fusion', 'aegis-dash' ),
 				'section'          => 'crm',
@@ -77,7 +77,7 @@ final class Registry {
 				),
 				'is_plugin_active' => static fn(): bool => WPFusion::is_plugin_active(),
 			),
-			'affiliate_wp' => array(
+			'affiliate_wp'           => array(
 				'key'              => 'affiliate_wp',
 				'label'            => __( 'AffiliateWP', 'aegis-dash' ),
 				'section'          => 'ecommerce',
@@ -85,7 +85,7 @@ final class Registry {
 				'plugin_files'     => array( 'affiliate-wp/affiliate-wp.php' ),
 				'is_plugin_active' => static fn(): bool => AffiliateWP::is_plugin_active(),
 			),
-			'learndash' => array(
+			'learndash'              => array(
 				'key'              => 'learndash',
 				'label'            => __( 'LearnDash', 'aegis-dash' ),
 				'section'          => 'lms',
@@ -96,7 +96,7 @@ final class Registry {
 				),
 				'is_plugin_active' => static fn(): bool => LearnDash::is_plugin_active(),
 			),
-			'lifter_lms' => array(
+			'lifter_lms'             => array(
 				'key'              => 'lifter_lms',
 				'label'            => __( 'LifterLMS', 'aegis-dash' ),
 				'section'          => 'lms',
@@ -104,7 +104,7 @@ final class Registry {
 				'plugin_files'     => array( 'lifterlms/lifterlms.php' ),
 				'is_plugin_active' => static fn(): bool => LifterLMS::is_plugin_active(),
 			),
-			'sensei_lms' => array(
+			'sensei_lms'             => array(
 				'key'              => 'sensei_lms',
 				'label'            => __( 'Sensei LMS', 'aegis-dash' ),
 				'section'          => 'lms',
@@ -116,7 +116,7 @@ final class Registry {
 				),
 				'is_plugin_active' => static fn(): bool => SenseiLMS::is_plugin_active(),
 			),
-			'fluent_forms' => array(
+			'fluent_forms'           => array(
 				'key'              => 'fluent_forms',
 				'label'            => __( 'Fluent Forms', 'aegis-dash' ),
 				'section'          => 'forms',
@@ -127,7 +127,7 @@ final class Registry {
 				),
 				'is_plugin_active' => static fn(): bool => FluentForms::is_plugin_active(),
 			),
-			'fluent_booking' => array(
+			'fluent_booking'         => array(
 				'key'              => 'fluent_booking',
 				'label'            => __( 'Fluent Booking', 'aegis-dash' ),
 				'section'          => 'forms',
@@ -138,7 +138,7 @@ final class Registry {
 				),
 				'is_plugin_active' => static fn(): bool => FluentBooking::is_plugin_active(),
 			),
-			'fluent_crm' => array(
+			'fluent_crm'             => array(
 				'key'              => 'fluent_crm',
 				'label'            => __( 'FluentCRM', 'aegis-dash' ),
 				'section'          => 'crm',
@@ -146,7 +146,7 @@ final class Registry {
 				'plugin_files'     => array( 'fluent-crm/fluent-crm.php' ),
 				'is_plugin_active' => static fn(): bool => defined( 'FLUENTCRM' ),
 			),
-			'gravity_forms' => array(
+			'gravity_forms'          => array(
 				'key'              => 'gravity_forms',
 				'label'            => __( 'Gravity Forms', 'aegis-dash' ),
 				'section'          => 'forms',
@@ -154,7 +154,7 @@ final class Registry {
 				'plugin_files'     => array( 'gravityforms/gravityforms.php' ),
 				'is_plugin_active' => static fn(): bool => GravityForms::is_plugin_active(),
 			),
-			'ninja_forms' => array(
+			'ninja_forms'            => array(
 				'key'              => 'ninja_forms',
 				'label'            => __( 'Ninja Forms', 'aegis-dash' ),
 				'section'          => 'forms',
@@ -162,7 +162,7 @@ final class Registry {
 				'plugin_files'     => array( 'ninja-forms/ninja-forms.php' ),
 				'is_plugin_active' => static fn(): bool => NinjaForms::is_plugin_active(),
 			),
-			'co_authors_plus' => array(
+			'co_authors_plus'        => array(
 				'key'              => 'co_authors_plus',
 				'label'            => __( 'Co-Authors Plus', 'aegis-dash' ),
 				'section'          => 'content',
@@ -170,7 +170,7 @@ final class Registry {
 				'plugin_files'     => array( 'co-authors-plus/co-authors-plus.php' ),
 				'is_plugin_active' => static fn(): bool => function_exists( 'get_coauthors' ),
 			),
-			'bbpress' => array(
+			'bbpress'                => array(
 				'key'              => 'bbpress',
 				'label'            => __( 'bbPress', 'aegis-dash' ),
 				'section'          => 'community',
@@ -178,7 +178,7 @@ final class Registry {
 				'plugin_files'     => array( 'bbpress/bbpress.php' ),
 				'is_plugin_active' => static fn(): bool => class_exists( 'bbPress' ),
 			),
-			'rank_math' => array(
+			'rank_math'              => array(
 				'key'              => 'rank_math',
 				'label'            => __( 'Rank Math', 'aegis-dash' ),
 				'section'          => 'seo',
@@ -189,7 +189,7 @@ final class Registry {
 				),
 				'is_plugin_active' => static fn(): bool => RankMath::is_plugin_active(),
 			),
-			'yoast_seo' => array(
+			'yoast_seo'              => array(
 				'key'              => 'yoast_seo',
 				'label'            => __( 'Yoast SEO', 'aegis-dash' ),
 				'section'          => 'seo',
@@ -200,7 +200,7 @@ final class Registry {
 				),
 				'is_plugin_active' => static fn(): bool => Yoast::is_plugin_active(),
 			),
-			'aioseo' => array(
+			'aioseo'                 => array(
 				'key'              => 'aioseo',
 				'label'            => __( 'All in One SEO', 'aegis-dash' ),
 				'section'          => 'seo',
@@ -211,7 +211,7 @@ final class Registry {
 				),
 				'is_plugin_active' => static fn(): bool => AllInOneSEO::is_plugin_active(),
 			),
-			'seopress' => array(
+			'seopress'               => array(
 				'key'              => 'seopress',
 				'label'            => __( 'SEOPress', 'aegis-dash' ),
 				'section'          => 'seo',
@@ -235,7 +235,7 @@ final class Registry {
 				),
 				'is_plugin_active' => static fn(): bool => ACF::is_plugin_active(),
 			),
-			'meta_box' => array(
+			'meta_box'               => array(
 				'key'              => 'meta_box',
 				'label'            => __( 'Meta Box', 'aegis-dash' ),
 				'section'          => 'developer',
@@ -246,7 +246,7 @@ final class Registry {
 				),
 				'is_plugin_active' => static fn(): bool => MetaBox::is_plugin_active(),
 			),
-			'code_block_pro' => array(
+			'code_block_pro'         => array(
 				'key'              => 'code_block_pro',
 				'label'            => __( 'Code Block Pro', 'aegis-dash' ),
 				'section'          => 'developer',
@@ -254,7 +254,7 @@ final class Registry {
 				'plugin_files'     => array( 'code-block-pro/code-block-pro.php' ),
 				'is_plugin_active' => static fn(): bool => CodeBlockPro::is_plugin_active(),
 			),
-			'syntax_highlighting' => array(
+			'syntax_highlighting'    => array(
 				'key'              => 'syntax_highlighting',
 				'label'            => __( 'Syntax Highlighting Code Block', 'aegis-dash' ),
 				'section'          => 'developer',
@@ -262,14 +262,14 @@ final class Registry {
 				'plugin_files'     => array( 'syntax-highlighting-code-block/syntax-highlighting-code-block.php' ),
 				'is_plugin_active' => static fn(): bool => SyntaxHighlighting::is_plugin_active(),
 			),
-			'bunny_cdn' => array(
+			'bunny_cdn'              => array(
 				'key'              => 'bunny_cdn',
 				'label'            => __( 'BunnyCDN', 'aegis-dash' ),
 				'section'          => 'bunnycdn',
 				'plugin_check'     => 'bunny_cdn',
 				'is_plugin_active' => static fn(): bool => BunnyCDN::is_plugin_active(),
 			),
-			'google_maps' => array(
+			'google_maps'            => array(
 				'key'              => 'google_maps',
 				'label'            => __( 'Google Maps', 'aegis-dash' ),
 				'section'          => 'maps',
@@ -288,8 +288,8 @@ final class Registry {
 	 */
 	public static function tab_id( string $key ): string {
 		$special = array(
-			'bunny_cdn'    => 'bunnycdn',
-			'google_maps'  => 'maps',
+			'bunny_cdn'   => 'bunnycdn',
+			'google_maps' => 'maps',
 		);
 
 		return $special[ $key ] ?? str_replace( '_', '-', $key );

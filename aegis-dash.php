@@ -5,7 +5,7 @@
  * Description:  The settings dashboard and block toolkit for the Aegis theme — Map, Modal, Slider, Toggle, Countdown and Related Posts blocks, conditionals, hooks, analytics, and integrations. Requires the Aegis theme.
  * Author:       Atmostfear Entertainment
  * Author URI:   https://www.atmostfear-entertainment.com/
- * Version:      1.1.0
+ * Version:      1.2.0
  * License:      GPL-2.0-or-later
  * License URI:  https://www.gnu.org/licenses/gpl-2.0.html
  * Requires at least: 7.0
@@ -53,13 +53,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  * same classes, so only one may load. While the old copy is active, stand down and take over once the
  * old copy has been deactivated; settings carry over because the option names did not change.
  */
-if ( ( static function (): bool {
+$aegis_dash_stands_down = ( static function (): bool {
 	$legacy  = 'aegis/aegis.php';
 	$active  = (array) get_option( 'active_plugins', array() );
 	$network = is_multisite() ? (array) get_site_option( 'active_sitewide_plugins', array() ) : array();
 
 	return defined( __NAMESPACE__ . '\DIR' ) || in_array( $legacy, $active, true ) || isset( $network[ $legacy ] );
-} )() ) {
+} )();
+
+if ( $aegis_dash_stands_down ) {
 	add_action(
 		'activated_plugin',
 		static function ( $plugin ): void {
@@ -106,7 +108,7 @@ add_action(
 
 const DIR               = __DIR__ . DIRECTORY_SEPARATOR;
 const FILE              = __FILE__;
-const VERSION           = '1.1.0';
+const VERSION           = '1.2.0';
 const MIN_THEME_VERSION = '1.0.0';
 
 add_action(

@@ -23,7 +23,6 @@ use function array_sum;
 use function current_user_can;
 use function esc_attr;
 use function esc_html;
-use function esc_url;
 use function file_exists;
 use function filemtime;
 use function get_post_meta;
@@ -39,7 +38,6 @@ use function sanitize_key;
 use function sprintf;
 use function update_user_meta;
 use function wp_enqueue_style;
-use function wp_get_current_user;
 use function wp_get_referer;
 use function wp_safe_redirect;
 use function wp_unslash;
@@ -138,7 +136,7 @@ final class Preview {
 		// WordPress 7.2 prints the icon itself; older versions take it as part of the title.
 		$icon_name = Renderer::admin_icon_name();
 		$icon      = '' === $icon_name ? Renderer::get_brand_icon_html( 20, 'ab-icon' ) : '';
-		$label = esc_html(
+		$label     = esc_html(
 			sprintf(
 				/* translators: %s: number of active hook patterns and snippets */
 				_n( '%s Position', '%s Positions', $total, 'aegis-dash' ),
@@ -221,7 +219,7 @@ final class Preview {
 			return;
 		}
 
-		$toggle = sanitize_key( wp_unslash( (string) $_GET['aegis_preview_toggle'] ) );
+		$toggle  = sanitize_key( wp_unslash( (string) $_GET['aegis_preview_toggle'] ) );
 		$user_id = get_current_user_id();
 
 		if ( $toggle === 'hooks' ) {

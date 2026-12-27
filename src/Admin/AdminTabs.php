@@ -35,11 +35,11 @@ final class AdminTabs {
 		'snippets'           => 40,
 		'visibility-presets' => 45,
 		'conditional-logic'  => 50,
-		'integrations'      => 60,
-		'connectors'        => 65,
-		'performance'       => 70,
-		'general-settings'  => 90,
-		'license'           => 100,
+		'integrations'       => 60,
+		'connectors'         => 65,
+		'performance'        => 70,
+		'general-settings'   => 90,
+		'license'            => 100,
 	);
 
 	/**

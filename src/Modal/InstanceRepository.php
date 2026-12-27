@@ -14,7 +14,6 @@ use Aegis\Plugin\Blocks\Settings as BlocksSettings;
 use function __;
 use function add_action;
 use function array_fill;
-use function array_filter;
 use function array_merge;
 use function array_unique;
 use function array_values;
@@ -157,24 +156,6 @@ final class InstanceRepository {
 	 */
 	public static function count(): int {
 		return count( self::get_instances() );
-	}
-
-	/**
-	 * Actives feature count.
-	 *
-	 * @return int
-	 */
-	public static function active_feature_count(): int {
-		$settings = BlocksSettings::get_settings();
-
-		return count(
-			array_filter(
-				self::FEATURE_KEYS,
-				static function ( string $key ) use ( $settings ): bool {
-					return ! empty( $settings[ $key ] );
-				}
-			)
-		);
 	}
 
 	/**
@@ -393,12 +374,12 @@ final class InstanceRepository {
 					$title = $modal_id !== '' ? $modal_id : (string) $post->post_title;
 				}
 
-				$modified     = get_post_timestamp( $post, 'modified' );
-				$published    = get_post_timestamp( $post );
-				$author_id    = (int) $post->post_author;
-				$author       = (string) ( get_the_author_meta( 'display_name', $author_id ) ? get_the_author_meta( 'display_name', $author_id ) : '—' );
-				$post_status  = (string) $post->post_status;
-				$view_url     = $post_status === 'publish' ? (string) get_permalink( $post ) : (string) get_preview_post_link( $post );
+				$modified    = get_post_timestamp( $post, 'modified' );
+				$published   = get_post_timestamp( $post );
+				$author_id   = (int) $post->post_author;
+				$author      = (string) ( get_the_author_meta( 'display_name', $author_id ) ? get_the_author_meta( 'display_name', $author_id ) : '—' );
+				$post_status = (string) $post->post_status;
+				$view_url    = $post_status === 'publish' ? (string) get_permalink( $post ) : (string) get_preview_post_link( $post );
 
 				if ( '0000-00-00 00:00:00' === (string) $post->post_date ) {
 					$date_display = __( 'Unpublished', 'aegis-dash' );

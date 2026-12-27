@@ -17,7 +17,6 @@ use Aegis\Plugin\Seo\Adapters\SeopressAdapter;
 use Aegis\Plugin\Seo\Adapters\TsfAdapter;
 use Aegis\Plugin\Seo\Adapters\YoastAdapter;
 use function add_action;
-use function count;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -34,11 +33,11 @@ final class Manager {
 	 * @var array<string, class-string<SeoAdapterInterface>>
 	 */
 	private const ADAPTERS = array(
-		'rank_math'  => RankMathAdapter::class,
-		'yoast_seo'  => YoastAdapter::class,
-		'aioseo'     => AioseoAdapter::class,
-		'seopress'   => SeopressAdapter::class,
-		'tsf'        => TsfAdapter::class,
+		'rank_math' => RankMathAdapter::class,
+		'yoast_seo' => YoastAdapter::class,
+		'aioseo'    => AioseoAdapter::class,
+		'seopress'  => SeopressAdapter::class,
+		'tsf'       => TsfAdapter::class,
 	);
 
 	/**
@@ -121,25 +120,6 @@ final class Manager {
 	}
 
 	/**
-	 * All detected SEO plugins in priority order.
-	 *
-	 * @return array<int, string>
-	 */
-	public static function get_detected_slugs(): array {
-		$detected = array();
-
-		foreach ( self::PRIORITY as $slug ) {
-			$class = self::ADAPTERS[ $slug ] ?? null;
-
-			if ( $class !== null && $class::is_active() ) {
-				$detected[] = $slug;
-			}
-		}
-
-		return $detected;
-	}
-
-	/**
 	 * Resolve and cache the primary SEO plugin slug.
 	 */
 	private static function resolve_active_slug(): void {
@@ -157,12 +137,5 @@ final class Manager {
 				break;
 			}
 		}
-	}
-
-	/**
-	 * Whether multiple SEO plugins are active simultaneously.
-	 */
-	public static function has_multiple_seo_plugins(): bool {
-		return count( self::get_detected_slugs() ) > 1;
 	}
 }

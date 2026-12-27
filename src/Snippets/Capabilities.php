@@ -56,11 +56,4 @@ final class Capabilities {
 	public static function current_user_can_manage(): bool {
 		return current_user_can( 'manage_options' );
 	}
-
-	/**
-	 * Whether the current user can run PHP snippets.
-	 */
-	public static function current_user_can_run_php(): bool {
-		return self::current_user_can_manage() && Settings::is_php_enabled();
-	}
 }
