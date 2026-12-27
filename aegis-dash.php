@@ -53,13 +53,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  * same classes, so only one may load. While the old copy is active, stand down and take over once the
  * old copy has been deactivated; settings carry over because the option names did not change.
  */
-if ( ( static function (): bool {
+$aegis_dash_stands_down = ( static function (): bool {
 	$legacy  = 'aegis/aegis.php';
 	$active  = (array) get_option( 'active_plugins', array() );
 	$network = is_multisite() ? (array) get_site_option( 'active_sitewide_plugins', array() ) : array();
 
 	return defined( __NAMESPACE__ . '\DIR' ) || in_array( $legacy, $active, true ) || isset( $network[ $legacy ] );
-} )() ) {
+} )();
+
+if ( $aegis_dash_stands_down ) {
 	add_action(
 		'activated_plugin',
 		static function ( $plugin ): void {
