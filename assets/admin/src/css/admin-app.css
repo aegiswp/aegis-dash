@@ -726,6 +726,15 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
 		justify-self: start;
 	}
 
+	/*
+	 * The menu's fixed backdrop (z-index 1) starts at the top of the screen, and the admin bar
+	 * sits in the sticky #wpcontent's stacking context until admin-app.js lifts it out, so the
+	 * backdrop must not reach under the bar.
+	 */
+	body.aegis-no-topbar #adminmenuback {
+		inset-block-start: 32px;
+	}
+
 	body.aegis-no-topbar #wpfooter {
 		display: none;
 	}

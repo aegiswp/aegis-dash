@@ -5,6 +5,28 @@
 	'use strict';
 
 	const body = document.body;
+
+	/*
+	 * The panel's sticky #wpcontent is a stacking context, and WordPress prints the admin bar
+	 * inside it, so the menu (z-index 9990) would paint over the bar's left side when the
+	 * window scrolls. On the body, the bar takes part in the page's own stacking order again.
+	 */
+	function liftAdminBar() {
+		const bar = document.getElementById( 'wpadminbar' );
+
+		if ( bar && bar.parentElement !== body ) {
+			body.append( bar );
+		}
+	}
+
+	if ( body.classList.contains( 'aegis-no-topbar' ) ) {
+		if ( 'loading' === document.readyState ) {
+			document.addEventListener( 'DOMContentLoaded', liftAdminBar );
+		} else {
+			liftAdminBar();
+		}
+	}
+
 	if ( ! body.classList.contains( 'aegis-shell' ) ) {
 		return;
 	}
