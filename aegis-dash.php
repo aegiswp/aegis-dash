@@ -35,7 +35,6 @@ use function interface_exists;
 use function is_file;
 use function is_multisite;
 use function is_network_admin;
-use function load_plugin_textdomain;
 use function plugin_basename;
 use function printf;
 use function version_compare;
@@ -110,13 +109,6 @@ const DIR               = __DIR__ . DIRECTORY_SEPARATOR;
 const FILE              = __FILE__;
 const VERSION           = '1.2.0';
 const MIN_THEME_VERSION = '1.0.0';
-
-add_action(
-	'init',
-	static function (): void {
-		load_plugin_textdomain( 'aegis-dash', false, dirname( plugin_basename( FILE ) ) . '/languages' );
-	}
-);
 
 // Updates are registered before the theme check, so a site can still receive plugin fixes without the Aegis theme active.
 require_once DIR . 'src/autoload.php';
