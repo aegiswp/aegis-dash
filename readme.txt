@@ -124,6 +124,10 @@ If you enable analytics under **Aegis → Connectors**, the plugin may load scri
 
 The compiled scripts and styles in `assets/*/build` and `src/Blocks` are built from the plugin's source files in the same package with `npm run build`. The full public source is at https://github.com/aegiswp/aegis-dash.
 
+== Third-party libraries ==
+
+* [Splide](https://splidejs.com/) and its Auto Scroll extension, for the Slider block. MIT licence, which is compatible with the GPL. Bundled in `assets/lib/splide`.
+
 == Screenshots ==
 
 1. Aegis dashboard with blocks, integrations, and settings tabs
