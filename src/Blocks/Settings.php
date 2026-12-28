@@ -94,10 +94,6 @@ final class Settings {
 		'global_styles_typography'           => false,
 		'global_styles_layout'               => false,
 		'global_styles_effects'              => false,
-		'global_styles_create'               => false,
-		'global_styles_library'              => false,
-		'global_styles_transfer'             => false,
-		'global_styles_export'               => false,
 		'query_loop'                         => false,
 		'query_loop_post_types'              => false,
 		'query_loop_taxonomy'                => false,
@@ -110,15 +106,6 @@ final class Settings {
 		'query_loop_equal_height'            => false,
 		'query_loop_no_results'              => false,
 		'query_loop_extended_order'          => false,
-		'query_loop_advanced_meta'           => false,
-		'query_loop_date_query'              => false,
-		'query_loop_parent_child'            => false,
-		'query_loop_acf_integration'         => false,
-		'query_loop_ajax_pagination'         => false,
-		'query_loop_frontend_filters'        => false,
-		'query_loop_masonry_layout'          => false,
-		'query_loop_carousel_layout'         => false,
-		'query_loop_woocommerce'             => false,
 		'query_loop_performance'             => false,
 		'related_posts'                      => false,
 		'related_posts_taxonomy_source'      => false,
@@ -133,13 +120,11 @@ final class Settings {
 		'accordion_icon'                     => false,
 		'accordion_border'                   => false,
 		'accordion_faq_schema'               => false,
-		'accordion_single_open'              => false,
 		'counter'                            => false,
 		'counter_prefix'                     => false,
 		'counter_suffix'                     => false,
 		'counter_delay'                      => false,
 		'counter_duration'                   => false,
-		'counter_intersection'               => false,
 		'countdown'                          => false,
 		'countdown_segments'                 => false,
 		'countdown_labels'                   => false,
@@ -148,18 +133,12 @@ final class Settings {
 		'countdown_expiry_message'           => false,
 		'countdown_timezone'                 => false,
 		'countdown_schema'                   => false,
-		'countdown_evergreen'                => false,
-		'countdown_animation'                => false,
-		'countdown_auto_restart'             => false,
-		'countdown_expiry_actions'           => false,
-		'countdown_urgency'                  => false,
 		'icon'                               => false,
 		'icon_gradient'                      => false,
 		'icon_animation'                     => false,
 		'icon_custom_svg'                    => false,
 		'icon_gallery'                       => false,
 		'icon_responsive'                    => false,
-		'icon_rest_api'                      => false,
 		'image_lightbox'                     => false,
 		'image_lightbox_gallery_nav'         => false,
 		'image_lightbox_zoom'                => false,
@@ -170,7 +149,6 @@ final class Settings {
 		'marquee_direction'                  => false,
 		'marquee_speed'                      => false,
 		'marquee_repeat'                     => false,
-		'marquee_responsive_speed'           => false,
 		'newsletter'                         => false,
 		'newsletter_email_validation'        => false,
 		'newsletter_success_message'         => false,
@@ -197,14 +175,6 @@ final class Settings {
 		'map_custom_styles'                  => false,
 		'map_custom_icons'                   => false,
 		'map_clustering'                     => false,
-		'image_compare'                      => false,
-		'image_compare_orientation'          => false,
-		'image_compare_labels'               => false,
-		'image_compare_starting_point'       => false,
-		'image_compare_hover_start'          => false,
-		'image_compare_handle'               => false,
-		'image_compare_smoothing'            => false,
-		'image_compare_fluid'                => false,
 		// Code block defaults. The copy button has always been on, so it stays on until switched off.
 		'code_copy_button'                   => false,
 		'code_line_numbers'                  => false,
@@ -257,7 +227,6 @@ final class Settings {
 		'newsletter',
 		'svg',
 		'map',
-		'image_compare',
 	);
 
 	/**
@@ -270,30 +239,11 @@ final class Settings {
 	 * @var array<int, string>
 	 */
 	public const PRO_KEYS = array(
-		'accordion_single_open',
-		'global_styles_create',
-		'global_styles_library',
-		'global_styles_transfer',
-		'global_styles_export',
 		'code_collapse',
 		'code_filename',
 		'code_highlight_lines',
 		'code_download',
 		'code_copy_position',
-		'countdown_evergreen',
-		'countdown_animation',
-		'countdown_auto_restart',
-		'countdown_expiry_actions',
-		'countdown_urgency',
-		'counter_intersection',
-		'icon_rest_api',
-		'image_compare_orientation',
-		'image_compare_labels',
-		'image_compare_starting_point',
-		'image_compare_hover_start',
-		'image_compare_handle',
-		'image_compare_smoothing',
-		'image_compare_fluid',
 		'map_directions',
 		'map_store_locator',
 		'map_geolocation',
@@ -304,22 +254,12 @@ final class Settings {
 		'map_custom_styles',
 		'map_custom_icons',
 		'map_clustering',
-		'marquee_responsive_speed',
 		'modal_exit_intent',
 		'modal_scroll_depth',
 		'modal_time_delay',
 		'modal_auto_close',
 		'modal_show_once',
 		'modal_device_visibility',
-		'query_loop_advanced_meta',
-		'query_loop_date_query',
-		'query_loop_parent_child',
-		'query_loop_acf_integration',
-		'query_loop_ajax_pagination',
-		'query_loop_frontend_filters',
-		'query_loop_masonry_layout',
-		'query_loop_carousel_layout',
-		'query_loop_woocommerce',
 		'slider_autoplay',
 		'slider_effects',
 		'slider_thumbnails',
@@ -344,6 +284,44 @@ final class Settings {
 	private static ?array $cache = null;
 
 	/**
+	 * The default value of every block setting.
+	 *
+	 * Extensions add their own keys through `aegis_blocks_defaults`.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @return array<string, bool>
+	 */
+	public static function defaults(): array {
+		/**
+		 * Filters the default value of every block setting.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<string, bool> $defaults Setting key => default.
+		 */
+		return (array) apply_filters( 'aegis_blocks_defaults', self::DEFAULTS );
+	}
+
+	/**
+	 * The block keys that count as on when any of their own settings is on.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @return array<int, string>
+	 */
+	public static function parent_block_keys(): array {
+		/**
+		 * Filters the block keys that turn on when any of their own settings is on.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<int, string> $keys Block keys.
+		 */
+		return (array) apply_filters( 'aegis_blocks_parent_keys', self::PARENT_BLOCK_KEYS );
+	}
+
+	/**
 	 * Gets settings.
 	 *
 	 * @return array<string, bool>
@@ -358,7 +336,7 @@ final class Settings {
 		$options = get_option( self::OPTION, array() );
 		$merged  = array();
 
-		foreach ( self::DEFAULTS as $key => $default ) {
+		foreach ( self::defaults() as $key => $default ) {
 			$merged[ $key ] = isset( $options[ $key ] ) ? (bool) $options[ $key ] : $default;
 		}
 
@@ -386,7 +364,7 @@ final class Settings {
 			return true;
 		}
 
-		if ( in_array( $key, self::PARENT_BLOCK_KEYS, true ) ) {
+		if ( in_array( $key, self::parent_block_keys(), true ) ) {
 			$prefix = $key . '_';
 
 			foreach ( $settings as $child => $enabled ) {
@@ -445,7 +423,7 @@ final class Settings {
 
 		$sanitized = array();
 
-		foreach ( self::DEFAULTS as $key => $_default ) {
+		foreach ( self::defaults() as $key => $_default ) {
 			if ( $preserve_performance && in_array( $key, self::PERFORMANCE_KEYS, true ) && ! array_key_exists( $key, $input ) ) {
 				$sanitized[ $key ] = isset( $saved[ $key ] ) ? self::to_bool( $saved[ $key ] ) : false;
 				continue;
@@ -454,10 +432,11 @@ final class Settings {
 			$sanitized[ $key ] = self::to_bool( $input[ $key ] ?? false );
 		}
 
-		// Keep the old video toggles so Aegis Video can import them when it is first activated.
+		// Keep stored keys this plugin does not list: the old video toggles that Aegis Video imports
+		// on first activation, and the settings of an extension that is switched off for now.
 		$stored = get_option( self::OPTION, array() );
 		foreach ( is_array( $stored ) ? $stored : array() as $key => $value ) {
-			if ( str_starts_with( (string) $key, 'video_' ) ) {
+			if ( ! array_key_exists( $key, $sanitized ) ) {
 				$sanitized[ $key ] = self::to_bool( $value );
 			}
 		}

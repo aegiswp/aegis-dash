@@ -1033,7 +1033,7 @@ class Renderer {
 	 */
 	private function get_blocks_defaults_for_option( string $option_name ): array {
 		if ( $option_name === 'aegis_blocks' && class_exists( '\Aegis\Plugin\Blocks\Settings' ) ) {
-			return \Aegis\Plugin\Blocks\Settings::DEFAULTS;
+			return \Aegis\Plugin\Blocks\Settings::defaults();
 		}
 
 		return class_exists( \Aegis\Plugin\Settings\Repository::class )

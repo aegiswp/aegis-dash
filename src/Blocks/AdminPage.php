@@ -180,7 +180,7 @@ final class AdminPage {
 			array(
 				'type'              => 'array',
 				'sanitize_callback' => array( Settings::class, 'sanitize' ),
-				'default'           => Settings::DEFAULTS,
+				'default'           => Settings::defaults(),
 			)
 		);
 	}
@@ -226,10 +226,6 @@ final class AdminPage {
 										<span class="dashicons dashicons-star-filled"></span>
 										<?php esc_html_e( 'Icon', 'aegis-dash' ); ?>
 									</a>
-									<a href="#image-compare" class="aegis-ui-subnav-item">
-										<span class="dashicons dashicons-image-flip-horizontal"></span>
-										<?php esc_html_e( 'Compare', 'aegis-dash' ); ?>
-									</a>
 									<a href="#image-lightbox" class="aegis-ui-subnav-item">
 										<span class="dashicons dashicons-format-image"></span>
 										<?php esc_html_e( 'Lightbox', 'aegis-dash' ); ?>
@@ -274,6 +270,14 @@ final class AdminPage {
 										<span class="dashicons dashicons-screenoptions"></span>
 										<?php esc_html_e( 'Utilities', 'aegis-dash' ); ?>
 									</a>
+									<?php
+									/**
+									 * Lets an extension add its own entries to the block navigation.
+									 *
+									 * @since 1.2.0
+									 */
+									do_action( 'aegis_blocks_subnav' );
+									?>
 								</nav>
 		
 								<div class="aegis-ui-sections">
@@ -293,7 +297,17 @@ final class AdminPage {
 													: __( 'Add FAQPage structured data markup for SEO.', 'aegis-dash' );
 												$this->renderer()->render_block_feature_toggle( 'accordion_faq_schema', __( 'FAQ Schema', 'aegis-dash' ), $faq_desc, $options, 'editor-help', false, $seo_faq );
 												?>
-												<?php $this->renderer()->render_block_feature_toggle( 'accordion_single_open', __( 'Single Open Mode', 'aegis-dash' ), __( 'Close other items when one is opened.', 'aegis-dash' ), $options, 'controls-repeat', true ); ?>
+												<?php
+												/**
+												 * Lets an extension add its own settings to the end of a block card.
+												 *
+												 * @since 1.2.0
+												 *
+												 * @param string               $block   Section id of the block.
+												 * @param array<string, mixed> $options Saved block settings.
+												 */
+												do_action( 'aegis_blocks_settings_fields', 'accordion', $options );
+												?>
 											</div>
 										</div>
 									</section>
@@ -338,11 +352,17 @@ final class AdminPage {
 													: __( 'Add Schema.org Event structured data for search engines.', 'aegis-dash' );
 												$this->renderer()->render_block_feature_toggle( 'countdown_schema', __( 'Schema.org Event', 'aegis-dash' ), $event_desc, $options, 'editor-help', false, $seo_event );
 												?>
-												<?php $this->renderer()->render_block_feature_toggle( 'countdown_evergreen', __( 'Evergreen Countdown', 'aegis-dash' ), __( 'Each visitor gets their own countdown starting from their first visit.', 'aegis-dash' ), $options, 'backup', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'countdown_animation', __( 'Animation Styles', 'aegis-dash' ), __( 'Animate digit transitions when values change.', 'aegis-dash' ), $options, 'image-rotate', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'countdown_auto_restart', __( 'Auto-Restart', 'aegis-dash' ), __( 'Automatically restart the countdown after it expires.', 'aegis-dash' ), $options, 'controls-repeat', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'countdown_expiry_actions', __( 'Expiry Actions', 'aegis-dash' ), __( 'Perform actions when the countdown reaches zero (redirect, hide).', 'aegis-dash' ), $options, 'warning', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'countdown_urgency', __( 'Urgency Styling', 'aegis-dash' ), __( 'Change appearance when time is running low.', 'aegis-dash' ), $options, 'bell', true ); ?>
+												<?php
+												/**
+												 * Lets an extension add its own settings to the end of a block card.
+												 *
+												 * @since 1.2.0
+												 *
+												 * @param string               $block   Section id of the block.
+												 * @param array<string, mixed> $options Saved block settings.
+												 */
+												do_action( 'aegis_blocks_settings_fields', 'countdown', $options );
+												?>
 											</div>
 										</div>
 									</section>
@@ -356,7 +376,17 @@ final class AdminPage {
 												<?php $this->renderer()->render_block_feature_toggle( 'counter_suffix', __( 'Suffix Text', 'aegis-dash' ), __( 'Display text after the counter number (e.g. percentage sign).', 'aegis-dash' ), $options, 'editor-textcolor' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'counter_delay', __( 'Start Delay', 'aegis-dash' ), __( 'Delay before the counting animation begins.', 'aegis-dash' ), $options, 'clock' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'counter_duration', __( 'Custom Duration', 'aegis-dash' ), __( 'Control the speed of the counting animation.', 'aegis-dash' ), $options, 'dashboard' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'counter_intersection', __( 'Scroll Trigger', 'aegis-dash' ), __( 'Start animation when the counter scrolls into view.', 'aegis-dash' ), $options, 'visibility', true ); ?>
+												<?php
+												/**
+												 * Lets an extension add its own settings to the end of a block card.
+												 *
+												 * @since 1.2.0
+												 *
+												 * @param string               $block   Section id of the block.
+												 * @param array<string, mixed> $options Saved block settings.
+												 */
+												do_action( 'aegis_blocks_settings_fields', 'counter', $options );
+												?>
 											</div>
 										</div>
 									</section>
@@ -371,27 +401,21 @@ final class AdminPage {
 												<?php $this->renderer()->render_block_feature_toggle( 'icon_custom_svg', __( 'Custom SVG', 'aegis-dash' ), __( 'Paste custom SVG markup on the Icon block.', 'aegis-dash' ), $options, 'editor-code' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'icon_gallery', __( 'Icon Gallery', 'aegis-dash' ), __( 'Display every icon from the selected library set in a grid.', 'aegis-dash' ), $options, 'format-gallery' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'icon_responsive', __( 'Responsive Sizing', 'aegis-dash' ), __( 'Different icon sizes per breakpoint.', 'aegis-dash' ), $options, 'smartphone' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'icon_rest_api', __( 'REST API Endpoint', 'aegis-dash' ), __( 'Expose Aegis icon sets via REST for the button/tab picker. On WordPress 7.0 this also merges sets into the editor; WordPress 7.1+ registers collections on the Core Icon library.', 'aegis-dash' ), $options, 'rest-api', true ); ?>
+												<?php
+												/**
+												 * Lets an extension add its own settings to the end of a block card.
+												 *
+												 * @since 1.2.0
+												 *
+												 * @param string               $block   Section id of the block.
+												 * @param array<string, mixed> $options Saved block settings.
+												 */
+												do_action( 'aegis_blocks_settings_fields', 'icon', $options );
+												?>
 											</div>
 										</div>
 									</section>
 		
-									<!-- Compare Section -->
-									<section id="image-compare" class="aegis-ui-section">
-										<?php $this->renderer()->render_section_header( __( 'Compare Block', 'aegis-dash' ), __( 'Pro before/after image slider. Enabling any extra implies the block in the inserter. Saved blocks still render when extras are off.', 'aegis-dash' ), true, 'image-flip-horizontal' ); ?>
-										<div class="aegis-ui-stack">
-											<div class="aegis-ui-card aegis-ui-fields">
-												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_orientation', __( 'Orientation', 'aegis-dash' ), __( 'Horizontal or vertical slider direction in the inspector.', 'aegis-dash' ), $options, 'image-flip-vertical', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_labels', __( 'Before/After Labels', 'aegis-dash' ), __( 'Show and customize labels on the comparison slider, including show-on-hover.', 'aegis-dash' ), $options, 'editor-textcolor', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_starting_point', __( 'Starting Position', 'aegis-dash' ), __( 'Set where the comparison handle starts (0–100%).', 'aegis-dash' ), $options, 'leftright', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_hover_start', __( 'Slide on Hover', 'aegis-dash' ), __( 'Move the handle when the pointer enters the image.', 'aegis-dash' ), $options, 'universal-access', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_handle', __( 'Circle Handle', 'aegis-dash' ), __( 'Use a circular handle instead of the default line.', 'aegis-dash' ), $options, 'image-filter', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_smoothing', __( 'Smooth Motion', 'aegis-dash' ), __( 'Ease the handle as it moves. Off: library default (smooth, 100ms).', 'aegis-dash' ), $options, 'image-rotate', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'image_compare_fluid', __( 'Fluid Clip', 'aegis-dash' ), __( 'Clip the after image with CSS clip-path instead of a width crop.', 'aegis-dash' ), $options, 'leftright', true ); ?>
-											</div>
-										</div>
-									</section>
-
 									<!-- Lightbox Section -->
 									<section id="image-lightbox" class="aegis-ui-section">
 										<?php $this->renderer()->render_section_header( __( 'Lightbox', 'aegis-dash' ), __( 'Enhances the native WordPress Image lightbox (Expand on click). Enable extras for grouped navigation, pinch/wheel zoom, thumbnail strips, and swipe.', 'aegis-dash' ), true, 'format-image' ); ?>
@@ -476,7 +500,17 @@ final class AdminPage {
 												<?php $this->renderer()->render_block_feature_toggle( 'marquee_direction', __( 'Direction Control', 'aegis-dash' ), __( 'Set scroll direction (left-to-right or right-to-left). Off: always forwards.', 'aegis-dash' ), $options, 'arrow-right-alt' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'marquee_speed', __( 'Speed Control', 'aegis-dash' ), __( 'Set loop duration in seconds (lower is faster). Off: 60s mobile / 90s desktop.', 'aegis-dash' ), $options, 'dashboard' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'marquee_repeat', __( 'Repeat Items', 'aegis-dash' ), __( 'Control how many times items are cloned for seamless looping. Off: clones twice.', 'aegis-dash' ), $options, 'controls-repeat' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'marquee_responsive_speed', __( 'Responsive Speed', 'aegis-dash' ), __( 'Separate desktop duration from the mobile speed control. Desktop is used from 782px wide.', 'aegis-dash' ), $options, 'smartphone', true ); ?>
+												<?php
+												/**
+												 * Lets an extension add its own settings to the end of a block card.
+												 *
+												 * @since 1.2.0
+												 *
+												 * @param string               $block   Section id of the block.
+												 * @param array<string, mixed> $options Saved block settings.
+												 */
+												do_action( 'aegis_blocks_settings_fields', 'marquee', $options );
+												?>
 											</div>
 										</div>
 									</section>
@@ -531,15 +565,17 @@ final class AdminPage {
 												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_equal_height', __( 'Equal Height Cards', 'aegis-dash' ), __( 'Force all cards to have equal height.', 'aegis-dash' ), $options, 'align-full-width' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_no_results', __( 'No Results Template', 'aegis-dash' ), __( 'Custom message when no posts match query.', 'aegis-dash' ), $options, 'warning' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_extended_order', __( 'Extended Ordering', 'aegis-dash' ), __( 'Random, comment count, modified date, etc.', 'aegis-dash' ), $options, 'sort' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_advanced_meta', __( 'Advanced Meta Query', 'aegis-dash' ), __( 'Multiple meta queries with AND/OR relation.', 'aegis-dash' ), $options, 'filter', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_date_query', __( 'Date Query', 'aegis-dash' ), __( 'Filter by date ranges and relative dates.', 'aegis-dash' ), $options, 'calendar-alt', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_parent_child', __( 'Parent/Child Posts', 'aegis-dash' ), __( 'Query child pages of current or specific post.', 'aegis-dash' ), $options, 'networking', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_acf_integration', __( 'Field Picker', 'aegis-dash' ), __( 'Field picker for ACF and Meta Box plugins. Requires the matching Aegis → Integrations toggle.', 'aegis-dash' ), $options, 'admin-plugins', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_ajax_pagination', __( 'AJAX Pagination', 'aegis-dash' ), __( 'Load more, infinite scroll, AJAX page nav.', 'aegis-dash' ), $options, 'update', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_frontend_filters', __( 'Frontend Filters', 'aegis-dash' ), __( 'Taxonomy, search, and sort filters.', 'aegis-dash' ), $options, 'filter', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_masonry_layout', __( 'Masonry Layout', 'aegis-dash' ), __( 'CSS and JS masonry grid with animations.', 'aegis-dash' ), $options, 'grid-view', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_carousel_layout', __( 'Carousel Layout', 'aegis-dash' ), __( 'Slider with navigation, pagination, autoplay.', 'aegis-dash' ), $options, 'slides', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'query_loop_woocommerce', __( 'Product Query', 'aegis-dash' ), __( 'Product filtering, sorting, and display options. Requires Aegis → Integrations → WooCommerce.', 'aegis-dash' ), $options, 'cart', true ); ?>
+												<?php
+												/**
+												 * Lets an extension add its own settings to the end of a block card.
+												 *
+												 * @since 1.2.0
+												 *
+												 * @param string               $block   Section id of the block.
+												 * @param array<string, mixed> $options Saved block settings.
+												 */
+												do_action( 'aegis_blocks_settings_fields', 'query-loop', $options );
+												?>
 											</div>
 										</div>
 									</section>
@@ -629,14 +665,32 @@ final class AdminPage {
 												<?php $this->renderer()->render_block_feature_toggle( 'global_styles_typography', __( 'Typography Classes', 'aegis-dash' ), __( 'Font size, weight, and text utilities.', 'aegis-dash' ), $options, 'editor-textcolor' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'global_styles_layout', __( 'Layout Classes', 'aegis-dash' ), __( 'Flexbox, grid, and display utilities.', 'aegis-dash' ), $options, 'layout' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'global_styles_effects', __( 'Effects Classes', 'aegis-dash' ), __( 'Shadows, borders, and opacity utilities.', 'aegis-dash' ), $options, 'admin-appearance' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'global_styles_create', __( 'Create Custom Classes', 'aegis-dash' ), __( 'Create reusable CSS classes with visual editor.', 'aegis-dash' ), $options, 'plus-alt', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'global_styles_library', __( 'Class Library', 'aegis-dash' ), __( 'Manage and organize custom global classes.', 'aegis-dash' ), $options, 'portfolio', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'global_styles_transfer', __( 'Transfer Local to Global', 'aegis-dash' ), __( 'Convert block styles to reusable classes.', 'aegis-dash' ), $options, 'migrate', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'global_styles_export', __( 'Import/Export', 'aegis-dash' ), __( 'Export and import class libraries.', 'aegis-dash' ), $options, 'download', true ); ?>
+												<?php
+												/**
+												 * Lets an extension add its own settings to the end of a block card.
+												 *
+												 * @since 1.2.0
+												 *
+												 * @param string               $block   Section id of the block.
+												 * @param array<string, mixed> $options Saved block settings.
+												 */
+												do_action( 'aegis_blocks_settings_fields', 'global-styles', $options );
+												?>
 											</div>
 										</div>
 									</section>
 		
+									<?php
+									/**
+									 * Lets an extension add its own block sections after the last one.
+									 *
+									 * @since 1.2.0
+									 *
+									 * @param array<string, mixed> $options Saved block settings.
+									 */
+									do_action( 'aegis_blocks_sections', $options );
+									?>
+
 									<div class="aegis-ui-savebar">
 										<?php submit_button( __( 'Save Settings', 'aegis-dash' ), 'primary', 'submit', false ); ?>
 									</div>
