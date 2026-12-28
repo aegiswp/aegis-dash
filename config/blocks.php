@@ -9,6 +9,7 @@
 declare( strict_types=1 );
 
 use Aegis\Plugin\Blocks\AdminPage;
+use Aegis\Plugin\Blocks\ProUpdateNotice;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -27,3 +28,5 @@ add_action(
 	},
 	20
 );
+
+( new ProUpdateNotice() )->init();
