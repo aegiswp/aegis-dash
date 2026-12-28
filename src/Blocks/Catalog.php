@@ -15,6 +15,7 @@ declare( strict_types=1 );
 namespace Aegis\Plugin\Blocks;
 
 use function __;
+use function apply_filters;
 use function array_key_exists;
 use function array_keys;
 use function count;
@@ -52,7 +53,7 @@ final class Catalog {
 	 * @return array<string, array{label: string, desc: string, icon: string, section: string, prefix: string}>
 	 */
 	public static function blocks(): array {
-		return array(
+		$blocks = array(
 			'accordion'      => array(
 				'label'   => __( 'Accordion', 'aegis-dash' ),
 				'desc'    => __( 'Turn a List block into semantic accordions.', 'aegis-dash' ),
@@ -87,13 +88,6 @@ final class Catalog {
 				'icon'    => 'star-filled',
 				'section' => 'icon',
 				'prefix'  => 'icon_',
-			),
-			'image_compare'  => array(
-				'label'   => __( 'Compare', 'aegis-dash' ),
-				'desc'    => __( 'Before and after image slider.', 'aegis-dash' ),
-				'icon'    => 'image-flip-horizontal',
-				'section' => 'image-compare',
-				'prefix'  => 'image_compare_',
 			),
 			'image_lightbox' => array(
 				'label'   => __( 'Lightbox', 'aegis-dash' ),
@@ -173,6 +167,15 @@ final class Catalog {
 				'prefix'  => 'global_styles_',
 			),
 		);
+
+		/**
+		 * Filters the blocks listed on the Blocks screen.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<string, array{label: string, desc: string, icon: string, section: string, prefix: string}> $blocks Block key => entry.
+		 */
+		return (array) apply_filters( 'aegis_blocks_catalog', $blocks );
 	}
 
 	/**
@@ -192,7 +195,7 @@ final class Catalog {
 		$prefix = $blocks[ $block ]['prefix'];
 		$keys   = array();
 
-		foreach ( array_keys( Settings::DEFAULTS ) as $key ) {
+		foreach ( array_keys( Settings::defaults() ) as $key ) {
 			$key = (string) $key;
 
 			if ( str_starts_with( $key, $prefix ) && ! in_array( $key, Settings::PERFORMANCE_KEYS, true ) ) {
@@ -373,7 +376,7 @@ final class Catalog {
 	 * @return array{on: int, total: int}
 	 */
 	public static function pro_feature_counts(): array {
-		$keys     = array_values( array_intersect( Settings::PRO_KEYS, array_keys( Settings::DEFAULTS ) ) );
+		$keys     = array_values( array_intersect( Settings::PRO_KEYS, array_keys( Settings::defaults() ) ) );
 		$settings = Settings::get_settings();
 		$on       = 0;
 
@@ -401,7 +404,7 @@ final class Catalog {
 
 		$settings = Settings::get_settings();
 
-		foreach ( array_intersect( Settings::PRO_KEYS, array_keys( Settings::DEFAULTS ) ) as $key ) {
+		foreach ( array_intersect( Settings::PRO_KEYS, array_keys( Settings::defaults() ) ) as $key ) {
 			$settings[ $key ] = $on;
 		}
 
