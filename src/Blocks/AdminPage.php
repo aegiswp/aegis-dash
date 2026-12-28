@@ -639,11 +639,10 @@ final class AdminPage {
 												<?php $this->renderer()->render_block_feature_toggle( 'toggle_buttons', __( 'Button Style', 'aegis-dash' ), __( 'Separate buttons for each view.', 'aegis-dash' ), $options, 'button' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'toggle_position', __( 'Position Control', 'aegis-dash' ), __( 'Align the switcher left, center, or right.', 'aegis-dash' ), $options, 'align-center' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'toggle_labels', __( 'Custom Labels', 'aegis-dash' ), __( 'Edit the primary and secondary switcher labels.', 'aegis-dash' ), $options, 'editor-textcolor' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'toggle_url_sync', __( 'URL Sync', 'aegis-dash' ), __( 'Sync the active view with a URL parameter.', 'aegis-dash' ), $options, 'admin-links', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'toggle_persist', __( 'State Persistence', 'aegis-dash' ), __( 'Remember the visitor’s last view.', 'aegis-dash' ), $options, 'database', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'toggle_animations', __( 'Animations', 'aegis-dash' ), __( 'Fade, slide, scale, or flip when switching views.', 'aegis-dash' ), $options, 'image-rotate', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'toggle_nested', __( 'Nested Toggles', 'aegis-dash' ), __( 'Allow a Toggle switcher inside Toggle Content.', 'aegis-dash' ), $options, 'networking', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'toggle_conditional', __( 'Conditional Visibility', 'aegis-dash' ), __( 'Show or hide other elements based on the active view.', 'aegis-dash' ), $options, 'hidden', true ); ?>
+												<?php
+												/** This action is documented in the Accordion section above. */
+												do_action( 'aegis_blocks_settings_fields', 'toggle', $options );
+												?>
 											</div>
 										</div>
 									</section>

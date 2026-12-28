@@ -75,11 +75,6 @@ final class Settings {
 		'toggle_buttons'                     => false,
 		'toggle_position'                    => false,
 		'toggle_labels'                      => false,
-		'toggle_url_sync'                    => false,
-		'toggle_persist'                     => false,
-		'toggle_animations'                  => false,
-		'toggle_nested'                      => false,
-		'toggle_conditional'                 => false,
 		'global_styles'                      => false,
 		'global_styles_spacing'              => false,
 		'global_styles_typography'           => false,
@@ -251,11 +246,6 @@ final class Settings {
 		'modal_auto_close',
 		'modal_show_once',
 		'modal_device_visibility',
-		'toggle_url_sync',
-		'toggle_persist',
-		'toggle_animations',
-		'toggle_nested',
-		'toggle_conditional',
 	);
 
 	/**
