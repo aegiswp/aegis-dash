@@ -79,7 +79,7 @@ Google Maps keys are configured under **Aegis → Connectors → Google Maps**. 
 
 == External services ==
 
-This plugin can connect to third-party services **only when you configure them** in the admin settings. No data is transmitted by default.
+This plugin connects to third-party services **only when you turn them on or use the feature**. Every analytics provider is off and has no ID until you enter one. Nothing is sent to Google Maps or OpenStreetMap until a Map block is on a page.
 
 = Google Maps =
 
