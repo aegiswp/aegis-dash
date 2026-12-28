@@ -127,6 +127,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 											</div>
 										</div>
 
+										<?php
+										/**
+										 * Prints add-on settings Tag Manager card, after the Container ID.
+										 *
+										 * @since 1.2.0
+										 *
+										 * @param string               $section Section slug: gtm, providers or privacy.
+										 * @param array<string, mixed> $options Saved analytics settings.
+										 */
+										do_action( 'aegis_analytics_settings_fields', 'gtm', $options );
+										?>
 									</div>
 								</div>
 							</section>
@@ -427,6 +438,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 								</div>
 							</section>
 
+							<?php
+							/**
+							 * Prints add-on settings for add-on provider sections, after the Matomo section.
+							 *
+							 * @since 1.2.0
+							 *
+							 * @param string               $section Section slug: gtm, providers or privacy.
+							 * @param array<string, mixed> $options Saved analytics settings.
+							 */
+							do_action( 'aegis_analytics_settings_fields', 'providers', $options );
+							?>
 							<section id="privacy" class="aegis-ui-section" data-aegis-analytics-settings>
 								<div class="aegis-ui-head">
 									<div class="aegis-ui-head-text">
@@ -496,13 +518,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 									<?php
 									/**
-									 * Prints add-on settings at the end of the Privacy card.
+									 * Prints add-on settings end of the Privacy card.
 									 *
 									 * @since 1.2.0
 									 *
+									 * @param string               $section Section slug: gtm, providers or privacy.
 									 * @param array<string, mixed> $options Saved analytics settings.
 									 */
-									do_action( 'aegis_analytics_settings_fields', $options );
+									do_action( 'aegis_analytics_settings_fields', 'privacy', $options );
 									?>
 								</div>
 							</section>
