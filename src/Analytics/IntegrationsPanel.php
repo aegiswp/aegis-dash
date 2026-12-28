@@ -12,6 +12,7 @@ namespace Aegis\Plugin\Analytics;
 
 use function __;
 use function add_action;
+use function apply_filters;
 use function check_ajax_referer;
 use function current_user_can;
 use function esc_attr;
@@ -46,7 +47,7 @@ final class IntegrationsPanel {
 	 * @return array<int, array{id: string, label: string, icon: string, brand: string}>
 	 */
 	private function nav_items(): array {
-		return array(
+		$items = array(
 			array(
 				'id'    => 'ga4',
 				'label' => __( 'Google Analytics', 'aegis-dash' ),
@@ -84,18 +85,23 @@ final class IntegrationsPanel {
 				'brand' => 'matomo',
 			),
 			array(
-				'id'    => 'meta-pixel',
-				'label' => __( 'Meta Pixel', 'aegis-dash' ),
-				'icon'  => 'megaphone',
-				'brand' => 'meta',
-			),
-			array(
 				'id'    => 'privacy',
 				'label' => __( 'Privacy', 'aegis-dash' ),
 				'icon'  => 'shield',
 				'brand' => '',
 			),
 		);
+
+		/**
+		 * Filters the Analytics entries in the Connectors sidebar.
+		 *
+		 * Add-ons add their provider here, and print its section on aegis_analytics_settings_fields.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<int, array{id: string, label: string, icon: string, brand: string}> $items Nav items.
+		 */
+		return (array) apply_filters( 'aegis_analytics_nav_items', $items );
 	}
 
 	/**
@@ -119,7 +125,6 @@ final class IntegrationsPanel {
 	 */
 	public function render_section(): void {
 		$options       = Settings::get_settings();
-		$pro_active    = defined( 'AEGIS_PRO_VERSION' );
 		$has_complianz = defined( 'CMPLZ_VERSION' );
 		$renderer      = new \Aegis\Plugin\Admin\Renderer();
 

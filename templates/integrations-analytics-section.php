@@ -4,7 +4,6 @@
  *
  * @package Aegis\Plugin\Analytics
  * @var array<string, mixed>             $options
- * @var bool                             $pro_active
  * @var bool                             $has_complianz
  * @var \Aegis\Plugin\Admin\Renderer     $renderer
  */
@@ -128,26 +127,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 											</div>
 										</div>
 
-										<div class="aegis-ui-setting  <?php echo ! $pro_active ? 'is-pro is-disabled' : ''; ?>">
-											<div class="aegis-ui-setting-main">
-												<div class="aegis-ui-setting-icon">
-													<span class="dashicons dashicons-database"></span>
-												</div>
-												<div class="aegis-ui-setting-text">
-													<h3>
-														<?php esc_html_e( 'GTM Data Layer', 'aegis-dash' ); ?>
-														<?php if ( ! $pro_active ) : ?>
-															<span class="aegis-pro-badge"><?php esc_html_e( 'Pro', 'aegis-dash' ); ?></span>
-														<?php endif; ?>
-													</h3>
-													<p><?php esc_html_e( 'Push page type, post metadata, and login state into dataLayer before the container loads. Consent Mode v2 (Pro) lives under Privacy and also applies to GTM-only setups.', 'aegis-dash' ); ?></p>
-												</div>
-											</div>
-											<label class="aegis-ui-switch">
-												<input type="checkbox" name="aegis_analytics[gtm_data_layer]" value="1" <?php checked( $options['gtm_data_layer'] ); ?> <?php disabled( ! $pro_active ); ?>>
-												<span></span>
-											</label>
-										</div>
+										<?php
+										/**
+										 * Prints add-on settings Tag Manager card, after the Container ID.
+										 *
+										 * @since 1.2.0
+										 *
+										 * @param string               $section Section slug: gtm, providers or privacy.
+										 * @param array<string, mixed> $options Saved analytics settings.
+										 */
+										do_action( 'aegis_analytics_settings_fields', 'gtm', $options );
+										?>
 									</div>
 								</div>
 							</section>
@@ -448,84 +438,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 								</div>
 							</section>
 
-							<section id="meta-pixel" class="aegis-ui-section" data-aegis-analytics-settings>
-								<div class="aegis-ui-head">
-									<div class="aegis-ui-head-text">
-										<h2>
-											<?php $renderer->render_ui_icon( 'megaphone', 'meta' ); ?>
-											<?php esc_html_e( 'Meta Pixel', 'aegis-dash' ); ?>
-										</h2>
-										<p><?php esc_html_e( 'Facebook/Instagram conversion tracking.', 'aegis-dash' ); ?></p>
-									</div>
-								</div>
-
-								<div class="aegis-ui-card aegis-ui-fields">
-									<div class="aegis-ui-setting <?php echo ! $pro_active ? 'is-pro is-disabled' : ''; ?>">
-										<div class="aegis-ui-setting-main">
-											<div class="aegis-ui-setting-icon">
-												<?php $renderer->render_ui_icon( 'megaphone', 'meta' ); ?>
-											</div>
-											<div class="aegis-ui-setting-text">
-												<h3>
-													<?php esc_html_e( 'Enable Meta Pixel', 'aegis-dash' ); ?>
-													<?php if ( ! $pro_active ) : ?>
-														<span class="aegis-pro-badge"><?php esc_html_e( 'Pro', 'aegis-dash' ); ?></span>
-													<?php endif; ?>
-												</h3>
-												<p><?php esc_html_e( 'Load the Meta Pixel base code in the page head for Facebook and Instagram ad tracking.', 'aegis-dash' ); ?></p>
-											</div>
-										</div>
-										<label class="aegis-ui-switch">
-											<input type="checkbox" name="aegis_analytics[meta_pixel_enabled]" value="1" <?php checked( $options['meta_pixel_enabled'] ); ?> <?php disabled( ! $pro_active ); ?>>
-											<span></span>
-										</label>
-									</div>
-
-									<?php if ( $pro_active ) : ?>
-									<div class="aegis-ui-nested">
-										<div class="aegis-ui-setting">
-											<div class="aegis-ui-setting-main">
-												<div class="aegis-ui-setting-icon">
-													<span class="dashicons dashicons-admin-network"></span>
-												</div>
-												<div class="aegis-ui-setting-text">
-													<label><?php esc_html_e( 'Pixel ID', 'aegis-dash' ); ?></label>
-													<p><?php esc_html_e( 'Numeric Pixel ID from Meta Events Manager (5–20 digits).', 'aegis-dash' ); ?></p>
-												</div>
-											</div>
-											<div class="aegis-ui-setting-control">
-												<input type="text"
-													name="aegis_analytics[meta_pixel_id]"
-													value="<?php echo esc_attr( $options['meta_pixel_id'] ); ?>"
-													placeholder="123456789012345"
-													pattern="[0-9]{5,20}"
-													inputmode="numeric"
-													autocomplete="off"
-													spellcheck="false"
-													class="regular-text" />
-											</div>
-										</div>
-
-										<div class="aegis-ui-setting">
-											<div class="aegis-ui-setting-main">
-												<div class="aegis-ui-setting-icon">
-													<span class="dashicons dashicons-cart"></span>
-												</div>
-												<div class="aegis-ui-setting-text">
-													<h3><?php esc_html_e( 'WooCommerce Events', 'aegis-dash' ); ?></h3>
-													<p><?php esc_html_e( 'Track ViewContent, AddToCart (after add), InitiateCheckout, and Purchase when WooCommerce is active.', 'aegis-dash' ); ?></p>
-												</div>
-											</div>
-											<label class="aegis-ui-switch">
-												<input type="checkbox" name="aegis_analytics[meta_pixel_woo_events]" value="1" <?php checked( $options['meta_pixel_woo_events'] ); ?>>
-												<span></span>
-											</label>
-										</div>
-									</div>
-									<?php endif; ?>
-								</div>
-							</section>
-
+							<?php
+							/**
+							 * Prints add-on settings for add-on provider sections, after the Matomo section.
+							 *
+							 * @since 1.2.0
+							 *
+							 * @param string               $section Section slug: gtm, providers or privacy.
+							 * @param array<string, mixed> $options Saved analytics settings.
+							 */
+							do_action( 'aegis_analytics_settings_fields', 'providers', $options );
+							?>
 							<section id="privacy" class="aegis-ui-section" data-aegis-analytics-settings>
 								<div class="aegis-ui-head">
 									<div class="aegis-ui-head-text">
@@ -538,27 +461,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 								</div>
 
 								<div class="aegis-ui-card aegis-ui-fields">
-									<div class="aegis-ui-setting <?php echo ! $pro_active ? 'is-pro is-disabled' : ''; ?>">
-										<div class="aegis-ui-setting-main">
-											<div class="aegis-ui-setting-icon">
-												<span class="dashicons dashicons-lock"></span>
-											</div>
-											<div class="aegis-ui-setting-text">
-												<h3>
-													<?php esc_html_e( 'Consent Mode v2', 'aegis-dash' ); ?>
-													<?php if ( ! $pro_active ) : ?>
-														<span class="aegis-pro-badge"><?php esc_html_e( 'Pro', 'aegis-dash' ); ?></span>
-													<?php endif; ?>
-												</h3>
-												<p><?php esc_html_e( 'Set denied Consent Mode defaults (with wait_for_update) until consent is granted when GA4 and/or GTM are enabled. With Complianz Integration enabled, Aegis updates consent from Complianz category events. Other CMPs can dispatch the aegis_analytics_consent event.', 'aegis-dash' ); ?></p>
-											</div>
-										</div>
-										<label class="aegis-ui-switch">
-											<input type="checkbox" name="aegis_analytics[ga4_consent_mode]" value="1" <?php checked( $options['ga4_consent_mode'] ); ?> <?php disabled( ! $pro_active ); ?>>
-											<span></span>
-										</label>
-									</div>
-
 									<div class="aegis-ui-setting <?php echo ! $has_complianz && ! $options['gdpr_consent_required'] ? 'is-disabled' : ''; ?>">
 										<div class="aegis-ui-setting-main">
 											<div class="aegis-ui-setting-icon">
@@ -614,25 +516,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 										</label>
 									</div>
 
-									<div class="aegis-ui-setting <?php echo ! $pro_active ? 'is-pro is-disabled' : ''; ?>">
-										<div class="aegis-ui-setting-main">
-											<div class="aegis-ui-setting-icon">
-												<span class="dashicons dashicons-editor-code"></span>
-											</div>
-											<div class="aegis-ui-setting-text">
-												<h3>
-													<?php esc_html_e( 'Debug Mode', 'aegis-dash' ); ?>
-													<?php if ( ! $pro_active ) : ?>
-														<span class="aegis-pro-badge"><?php esc_html_e( 'Pro', 'aegis-dash' ); ?></span>
-													<?php endif; ?>
-												</h3>
-												<p><?php esc_html_e( 'Load tracking for admins and log active providers, consent/DNT/GPC state, and script loading in the browser console.', 'aegis-dash' ); ?></p>
-											</div>
-										</div>
-										<label class="aegis-ui-switch">
-											<input type="checkbox" name="aegis_analytics[gdpr_debug_mode]" value="1" <?php checked( $options['gdpr_debug_mode'] ); ?> <?php disabled( ! $pro_active ); ?>>
-											<span></span>
-										</label>
-									</div>
+									<?php
+									/**
+									 * Prints add-on settings end of the Privacy card.
+									 *
+									 * @since 1.2.0
+									 *
+									 * @param string               $section Section slug: gtm, providers or privacy.
+									 * @param array<string, mixed> $options Saved analytics settings.
+									 */
+									do_action( 'aegis_analytics_settings_fields', 'privacy', $options );
+									?>
 								</div>
 							</section>
