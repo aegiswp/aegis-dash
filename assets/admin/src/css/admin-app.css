@@ -496,6 +496,24 @@ body.aegis-no-topbar .aegis-app-banner a {
 	opacity: 0.5;
 }
 
+/* Sections a page names itself: the group headings between them. */
+.aegis-app-subgroup {
+	padding-block: 10px 4px;
+	padding-inline: 9px;
+	color: var(--aegis-app-muted);
+	font-size: var(--aegis-ui-font-sm);
+	font-weight: 600;
+}
+
+.aegis-app-subgroup:first-child {
+	padding-block-start: 2px;
+}
+
+.aegis-app-sublink:focus-visible {
+	outline: 2px solid var(--aegis-accent);
+	outline-offset: -2px;
+}
+
 @media (min-width: 783px) {
 	body.aegis-shell .aegis-ui-subnav.is-in-sidebar {
 		display: none;
@@ -504,8 +522,8 @@ body.aegis-no-topbar .aegis-app-banner a {
 
 /* On a phone the section list is stacked above the page, so the screen keeps its own row of tabs. */
 @media (max-width: 782px) {
-	body.aegis-shell .aegis-app-sub,
-	body.aegis-shell .aegis-app-item .aegis-app-subtoggle {
+	body.aegis-shell .aegis-app-sub:not( .aegis-app-sub--sections ),
+	body.aegis-shell .aegis-app-item .aegis-app-subtoggle:not( .has-sections ) {
 		display: none;
 	}
 
@@ -534,6 +552,7 @@ body.aegis-shell.is-nav-closed .aegis-app-sublink {
 	justify-content: center;
 }
 
+body.aegis-shell.is-nav-closed .aegis-app-subgroup,
 body.aegis-shell.is-nav-closed .aegis-app-sublink > span {
 	position: absolute;
 	overflow: hidden;
