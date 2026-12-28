@@ -18,12 +18,14 @@ use function current_user_can;
 use function esc_attr;
 use function esc_html;
 use function esc_url;
+use function function_exists;
+use function get_current_screen;
 use function get_user_meta;
 use function get_current_user_id;
 use function in_array;
 use function sanitize_key;
-use function sanitize_text_field;
 use function sprintf;
+use function str_ends_with;
 use function update_user_meta;
 use function wp_create_nonce;
 use function wp_json_encode;
@@ -67,13 +69,11 @@ final class Notices {
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( isset( $_GET['page'] ) ) {
-			$current_page = sanitize_text_field( wp_unslash( (string) $_GET['page'] ) );
+		// The screen id ends with the menu slug, so no request value is read here.
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 
-			if ( in_array( $current_page, array( 'aegis-integrations', 'aegis-connectors' ), true ) ) {
-				return;
-			}
+		if ( $screen && ( str_ends_with( $screen->id, 'aegis-integrations' ) || str_ends_with( $screen->id, 'aegis-connectors' ) ) ) {
+			return;
 		}
 
 		$pending = $this->get_pending_integrations();
