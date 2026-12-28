@@ -607,15 +607,10 @@ final class AdminPage {
 												<?php $this->renderer()->render_block_feature_toggle( 'slider_loop', __( 'Infinite Loop', 'aegis-dash' ), __( 'Loop slides infinitely.', 'aegis-dash' ), $options, 'controls-repeat' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'slider_keyboard', __( 'Keyboard Navigation', 'aegis-dash' ), __( 'Navigate slides with arrow keys.', 'aegis-dash' ), $options, 'laptop' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'slider_responsive', __( 'Responsive Slides', 'aegis-dash' ), __( 'Different slides per view on devices.', 'aegis-dash' ), $options, 'smartphone' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_autoplay', __( 'Autoplay', 'aegis-dash' ), __( 'Auto-advance slides with configurable delay.', 'aegis-dash' ), $options, 'controls-play', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_effects', __( 'Advanced Effects', 'aegis-dash' ), __( 'Cube, coverflow, flip, cards, creative effects.', 'aegis-dash' ), $options, 'image-rotate', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_thumbnails', __( 'Thumbnail Navigation', 'aegis-dash' ), __( 'Thumbnail strip for slide navigation.', 'aegis-dash' ), $options, 'format-gallery', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_lightbox', __( 'Lightbox Mode', 'aegis-dash' ), __( 'Open slides in fullscreen lightbox.', 'aegis-dash' ), $options, 'fullscreen-alt', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_mousewheel', __( 'Mousewheel Control', 'aegis-dash' ), __( 'Navigate slides with mouse scroll.', 'aegis-dash' ), $options, 'arrow-down-alt', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_aspect_ratio', __( 'Aspect Ratio Lock', 'aegis-dash' ), __( 'Lock to specific aspect ratios.', 'aegis-dash' ), $options, 'image-crop', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_lazy_load', __( 'Lazy Loading', 'aegis-dash' ), __( 'Performance optimization for images.', 'aegis-dash' ), $options, 'performance', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_arrow_styles', __( 'Custom Arrow Styles', 'aegis-dash' ), __( 'Minimal, rounded, square arrow styles.', 'aegis-dash' ), $options, 'admin-customizer', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'slider_dot_styles', __( 'Custom Dot Styles', 'aegis-dash' ), __( 'Line, dash, fraction pagination styles.', 'aegis-dash' ), $options, 'ellipsis', true ); ?>
+												<?php
+												/** This action is documented in the Accordion section above. */
+												do_action( 'aegis_blocks_settings_fields', 'slider', $options );
+												?>
 											</div>
 										</div>
 									</section>
