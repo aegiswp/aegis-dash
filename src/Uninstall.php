@@ -249,7 +249,7 @@ final class Uninstall {
 		delete_transient( 'aegis_modal_block_count_v4' );
 		delete_transient( 'aegis_modal_instances_v4' );
 		delete_transient( 'aegis_available_hooks' );
-		wp_clear_scheduled_hook( 'aegis_analytics_refresh_scripts' );
+		\Aegis\Plugin\Analytics\LegacyScriptCache::remove();
 		wp_clear_scheduled_hook( 'aegis_pro_analytics_cleanup' );
 	}
 

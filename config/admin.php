@@ -12,10 +12,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use Aegis\Plugin\Analytics\LegacyScriptCache;
 use Aegis\Plugin\General\AdminPage;
 use Aegis\Plugin\Settings\Controller;
+use Aegis\Plugin\Settings\Migration;
 
 $aegis_settings_controller = new Controller();
+
+// Sites that used the removed local script loading lose its cached files and refresh event once.
+add_action(
+	'admin_init',
+	static function (): void {
+		if ( Migration::is_done( 'analytics_script_cache_removed' ) ) {
+			return;
+		}
+
+		LegacyScriptCache::remove();
+		Migration::mark_done( 'analytics_script_cache_removed' );
+	}
+);
 
 add_action(
 	'wp_ajax_aegis_save_general_settings',

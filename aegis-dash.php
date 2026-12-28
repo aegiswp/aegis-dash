@@ -2,7 +2,7 @@
 /**
  * Plugin Name:  Aegis Dash
  * Plugin URI:   https://www.atmostfear-entertainment.com/aegis/plugin/
- * Description:  The settings dashboard and block toolkit for the Aegis theme — Map, Modal, Slider, Toggle, Countdown and Related Posts blocks, conditionals, hooks, analytics, and integrations. Requires the Aegis theme.
+ * Description:  Settings dashboard and block toolkit for the Aegis theme: Map, Modal, Slider, Toggle, Countdown and Related Posts blocks.
  * Author:       Atmostfear Entertainment
  * Author URI:   https://www.atmostfear-entertainment.com/
  * Version:      1.2.0

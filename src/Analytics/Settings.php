@@ -12,6 +12,8 @@ namespace Aegis\Plugin\Analytics;
 
 use function array_key_exists;
 use function array_map;
+use function apply_filters;
+use function array_diff_key;
 use function array_merge;
 use function __;
 use function explode;
@@ -72,18 +74,31 @@ final class Settings {
 		'gdpr_consent_required' => false,
 		'gdpr_respect_dnt'      => false,
 		'gdpr_complianz'        => false,
-		'local_scripts'         => false,
 		'matomo_enabled'        => false,
 		'matomo_url'            => '',
 		'matomo_site_id'        => '',
 		'matomo_privacy_mode'   => false,
-		'meta_pixel_enabled'    => false,
-		'meta_pixel_id'         => '',
-		'meta_pixel_woo_events' => false,
-		'ga4_consent_mode'      => false,
-		'gtm_data_layer'        => false,
-		'gdpr_debug_mode'       => false,
 	);
+
+	/**
+	 * Default settings, including those added by add-ons.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function defaults(): array {
+		/**
+		 * Filters the default analytics settings.
+		 *
+		 * Add-ons register their own keys here so they are stored in the same option.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<string, mixed> $defaults Default settings keyed by setting name.
+		 */
+		return (array) apply_filters( 'aegis_analytics_defaults', self::DEFAULTS );
+	}
 
 	/**
 	 * Get all settings merged with defaults.
@@ -103,7 +118,7 @@ final class Settings {
 
 		unset( $stored['matomo_anonymize_ip'] );
 
-		return array_merge( self::DEFAULTS, $stored );
+		return array_merge( self::defaults(), $stored );
 	}
 
 	/**
@@ -272,18 +287,6 @@ final class Settings {
 	}
 
 	/**
-	 * Normalize a Meta Pixel ID (digits only, 5–20 chars).
-	 *
-	 * @param string $id Raw or stored Pixel ID.
-	 * @return string Normalized ID, or empty string when invalid.
-	 */
-	public static function normalize_meta_pixel_id( string $id ): string {
-		$id = trim( $id );
-
-		return preg_match( '/^\d{5,20}$/', $id ) ? $id : '';
-	}
-
-	/**
 	 * Sanitize settings input.
 	 *
 	 * Fields omitted from the request (e.g. Pro-only Meta Pixel inputs when
@@ -294,7 +297,7 @@ final class Settings {
 	 * @return array<string, mixed>
 	 */
 	public static function sanitize( array $input, ?array &$warnings = null ): array {
-		$defaults  = self::DEFAULTS;
+		$defaults  = self::defaults();
 		$existing  = self::get_settings();
 		$sanitized = array();
 		$notes     = array();
@@ -314,14 +317,8 @@ final class Settings {
 			'gdpr_consent_required',
 			'gdpr_respect_dnt',
 			'gdpr_complianz',
-			'local_scripts',
 			'matomo_enabled',
 			'matomo_privacy_mode',
-			'meta_pixel_enabled',
-			'meta_pixel_woo_events',
-			'ga4_consent_mode',
-			'gtm_data_layer',
-			'gdpr_debug_mode',
 		);
 
 		foreach ( $booleans as $key ) {
@@ -342,7 +339,6 @@ final class Settings {
 			'fathom_script_url',
 			'matomo_url',
 			'matomo_site_id',
-			'meta_pixel_id',
 		);
 
 		foreach ( $text_fields as $key ) {
@@ -482,22 +478,6 @@ final class Settings {
 			}
 		}
 
-		if ( array_key_exists( 'meta_pixel_id', $input ) ) {
-			if ( $sanitized['meta_pixel_id'] === '' ) {
-				$sanitized['meta_pixel_id'] = '';
-			} else {
-				$meta_pixel_id = self::normalize_meta_pixel_id( $sanitized['meta_pixel_id'] );
-				if ( $meta_pixel_id === '' ) {
-					$sanitized['meta_pixel_id'] = self::normalize_meta_pixel_id(
-						(string) ( $existing['meta_pixel_id'] ?? '' )
-					);
-					$notes[]                    = __( 'Invalid Meta Pixel ID was ignored. Use the numeric Pixel ID from Meta Events Manager.', 'aegis-dash' );
-				} else {
-					$sanitized['meta_pixel_id'] = $meta_pixel_id;
-				}
-			}
-		}
-
 		if ( ! empty( $sanitized['ga4_enabled'] ) && $sanitized['ga4_measurement_id'] === '' ) {
 			$notes[] = __( 'Google Analytics is enabled but no Measurement ID is set.', 'aegis-dash' );
 		}
@@ -537,20 +517,6 @@ final class Settings {
 			}
 		}
 
-		if ( ! empty( $sanitized['meta_pixel_enabled'] )
-			&& self::normalize_meta_pixel_id( (string) ( $sanitized['meta_pixel_id'] ?? '' ) ) === ''
-		) {
-			$notes[] = __( 'Meta Pixel is enabled but no valid Pixel ID is set.', 'aegis-dash' );
-		}
-
-		if ( ! empty( $sanitized['ga4_consent_mode'] ) ) {
-			$consent_ga4 = ! empty( $sanitized['ga4_enabled'] ) && (string) ( $sanitized['ga4_measurement_id'] ?? '' ) !== '';
-			$consent_gtm = ! empty( $sanitized['gtm_enabled'] ) && (string) ( $sanitized['gtm_container_id'] ?? '' ) !== '';
-			if ( ! $consent_ga4 && ! $consent_gtm ) {
-				$notes[] = __( 'Consent Mode v2 is enabled but neither GA4 nor GTM is configured. Defaults only apply when GA4 and/or GTM load.', 'aegis-dash' );
-			}
-		}
-
 		if ( ! empty( $sanitized['gdpr_consent_required'] ) && empty( $sanitized['gdpr_complianz'] ) ) {
 			$notes[] = __( 'Require Consent needs Complianz Integration and the Complianz plugin; scripts load normally until both are active.', 'aegis-dash' );
 		}
@@ -566,19 +532,34 @@ final class Settings {
 			$notes[] = __( 'Require Consent has no effect until the Complianz plugin is active.', 'aegis-dash' );
 		}
 
-		if ( ! empty( $sanitized['local_scripts'] ) ) {
-			$local_ga4 = ! empty( $sanitized['ga4_enabled'] ) && (string) ( $sanitized['ga4_measurement_id'] ?? '' ) !== '';
-			$local_gtm = ! empty( $sanitized['gtm_enabled'] ) && (string) ( $sanitized['gtm_container_id'] ?? '' ) !== '';
-			if ( ! $local_ga4 && ! $local_gtm ) {
-				$notes[] = __( 'Local Script Loading is enabled but neither GA4 nor GTM is configured. Only those scripts are proxied.', 'aegis-dash' );
-			}
-		}
-
 		if ( ! empty( $sanitized['ga4_enabled'] ) && ! empty( $sanitized['gtm_enabled'] )
 			&& $sanitized['ga4_measurement_id'] !== '' && $sanitized['gtm_container_id'] !== ''
 		) {
 			$notes[] = __( 'Both GA4 and GTM are enabled. Avoid firing the same Google Analytics tags from both, or traffic may be double-counted.', 'aegis-dash' );
 		}
+
+		// Keep keys this plugin does not know, such as an add-on's settings while it is inactive.
+		$sanitized += array_diff_key( $existing, $sanitized );
+
+		/**
+		 * Filters the sanitized analytics settings before they are saved.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<string, mixed> $sanitized Settings, already sanitized for the built-in providers.
+		 * @param array<string, mixed> $input     Raw submitted values.
+		 */
+		$sanitized = (array) apply_filters( 'aegis_analytics_sanitize', $sanitized, $input );
+
+		/**
+		 * Filters the notes shown after saving analytics settings.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<int, string>   $notes     User-facing notes.
+		 * @param array<string, mixed> $sanitized Saved settings.
+		 */
+		$notes = (array) apply_filters( 'aegis_analytics_notes', $notes, $sanitized );
 
 		if ( null !== $warnings ) {
 			foreach ( $notes as $note ) {
@@ -590,7 +571,7 @@ final class Settings {
 	}
 
 	/**
-	 * Persist sanitized settings and handle script proxy cron.
+	 * Persist sanitized settings.
 	 *
 	 * @param array<string, mixed> $input Raw input.
 	 * @return array<int, string> User-facing warnings (empty when none).
@@ -603,15 +584,6 @@ final class Settings {
 
 		if ( class_exists( '\Aegis\Plugin\Settings\Repository' ) ) {
 			\Aegis\Plugin\Settings\Repository::flush_cache();
-		}
-
-		$proxy = new ScriptProxy();
-
-		if ( ! empty( $sanitized['local_scripts'] ) ) {
-			$proxy->schedule();
-			$proxy->refresh_scripts();
-		} else {
-			$proxy->unschedule();
 		}
 
 		return $warnings;
