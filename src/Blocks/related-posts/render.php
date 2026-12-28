@@ -17,79 +17,79 @@ defined( 'ABSPATH' ) || exit;
 use Aegis\Plugin\Blocks\RelatedPostsQuery;
 use Aegis\Framework\ServiceProvider;
 
-$is_editor_preview = defined( 'REST_REQUEST' ) && REST_REQUEST;
+$aegis_is_editor_preview = defined( 'REST_REQUEST' ) && REST_REQUEST;
 
-if ( ! $is_editor_preview && ( ! is_singular() || is_front_page() ) ) {
+if ( ! $aegis_is_editor_preview && ( ! is_singular() || is_front_page() ) ) {
 	return '';
 }
 
-$posts_per_page = (int) ( $attributes['postsPerPage'] ?? 3 );
-$columns        = max( 1, min( 4, (int) ( $attributes['columns'] ?? 3 ) ) );
+$aegis_posts_per_page = (int) ( $attributes['postsPerPage'] ?? 3 );
+$aegis_columns        = max( 1, min( 4, (int) ( $attributes['columns'] ?? 3 ) ) );
 // Always fetch enough posts to fill the requested columns.
-$posts_per_page     = max( $posts_per_page, $columns );
-$show_image         = (bool) ( $attributes['showFeaturedImage'] ?? true );
-$show_date          = (bool) ( $attributes['showDate'] ?? true );
-$show_excerpt       = (bool) ( $attributes['showExcerpt'] ?? true );
-$show_category      = (bool) ( $attributes['showCategory'] ?? true );
-$heading            = $attributes['heading'] ?? __( 'Related Posts', 'aegis-dash' );
-$heading_tag        = $attributes['headingTag'] ?? 'h2';
-$style_variant      = $attributes['styleVariant'] ?? 'grid';
-$taxonomy_source    = $attributes['taxonomySource'] ?? 'auto';
-$order_by           = $attributes['orderBy'] ?? 'date';
-$order              = $attributes['order'] ?? 'desc';
-$fallback_behavior  = $attributes['fallbackBehavior'] ?? 'latest';
-$excerpt_length     = (int) ( $attributes['excerptLength'] ?? 20 );
-$image_aspect_ratio = $attributes['imageAspectRatio'] ?? '16/9';
+$aegis_posts_per_page     = max( $aegis_posts_per_page, $aegis_columns );
+$aegis_show_image         = (bool) ( $attributes['showFeaturedImage'] ?? true );
+$aegis_show_date          = (bool) ( $attributes['showDate'] ?? true );
+$aegis_show_excerpt       = (bool) ( $attributes['showExcerpt'] ?? true );
+$aegis_show_category      = (bool) ( $attributes['showCategory'] ?? true );
+$aegis_heading            = $attributes['heading'] ?? __( 'Related Posts', 'aegis-dash' );
+$aegis_heading_tag        = $attributes['headingTag'] ?? 'h2';
+$aegis_style_variant      = $attributes['styleVariant'] ?? 'grid';
+$aegis_taxonomy_source    = $attributes['taxonomySource'] ?? 'auto';
+$aegis_order_by           = $attributes['orderBy'] ?? 'date';
+$order                    = $attributes['order'] ?? 'desc';
+$aegis_fallback_behavior  = $attributes['fallbackBehavior'] ?? 'latest';
+$aegis_excerpt_length     = (int) ( $attributes['excerptLength'] ?? 20 );
+$aegis_image_aspect_ratio = $attributes['imageAspectRatio'] ?? '16/9';
 
 if ( ! ServiceProvider::is_block_enabled( 'related_posts_taxonomy_source' ) ) {
-	$taxonomy_source = 'auto';
+	$aegis_taxonomy_source = 'auto';
 }
 
 if ( ! ServiceProvider::is_block_enabled( 'related_posts_orderby' ) ) {
-	$order_by = 'date';
-	$order    = 'desc';
+	$aegis_order_by = 'date';
+	$order          = 'desc';
 }
 
 if ( ! ServiceProvider::is_block_enabled( 'related_posts_fallback' ) ) {
-	$fallback_behavior = 'latest';
+	$aegis_fallback_behavior = 'latest';
 }
 
 if ( ! ServiceProvider::is_block_enabled( 'related_posts_style_variants' ) ) {
-	$style_variant = 'grid';
+	$aegis_style_variant = 'grid';
 }
 
 if ( ! ServiceProvider::is_block_enabled( 'related_posts_excerpt_length' ) ) {
-	$excerpt_length = 20;
+	$aegis_excerpt_length = 20;
 }
 
 if ( ! ServiceProvider::is_block_enabled( 'related_posts_image_ratio' ) ) {
-	$image_aspect_ratio = '16/9';
+	$aegis_image_aspect_ratio = '16/9';
 }
 
-$allowed_tags = array( 'h2', 'h3', 'h4', 'h5', 'h6' );
-if ( ! in_array( $heading_tag, $allowed_tags, true ) ) {
-	$heading_tag = 'h2';
+$aegis_allowed_tags = array( 'h2', 'h3', 'h4', 'h5', 'h6' );
+if ( ! in_array( $aegis_heading_tag, $aegis_allowed_tags, true ) ) {
+	$aegis_heading_tag = 'h2';
 }
 
-$current_post_id = (int) ( $block->context['postId'] ?? get_the_ID() );
+$aegis_current_post_id = (int) ( $block->context['postId'] ?? get_the_ID() );
 
-if ( RelatedPostsQuery::is_public_post( $current_post_id ) ) {
-	$related_query = RelatedPostsQuery::query(
-		$current_post_id,
+if ( RelatedPostsQuery::is_public_post( $aegis_current_post_id ) ) {
+	$aegis_related_query = RelatedPostsQuery::query(
+		$aegis_current_post_id,
 		array(
-			'postsPerPage'     => $posts_per_page,
-			'taxonomySource'   => $taxonomy_source,
-			'orderBy'          => $order_by,
+			'postsPerPage'     => $aegis_posts_per_page,
+			'taxonomySource'   => $aegis_taxonomy_source,
+			'orderBy'          => $aegis_order_by,
 			'order'            => $order,
-			'fallbackBehavior' => $fallback_behavior,
+			'fallbackBehavior' => $aegis_fallback_behavior,
 		)
 	);
-} elseif ( $is_editor_preview ) {
-	$related_query = RelatedPostsQuery::latest(
-		$posts_per_page,
+} elseif ( $aegis_is_editor_preview ) {
+	$aegis_related_query = RelatedPostsQuery::latest(
+		$aegis_posts_per_page,
 		'post',
 		array(
-			'orderBy' => $order_by,
+			'orderBy' => $aegis_order_by,
 			'order'   => $order,
 		)
 	);
@@ -97,58 +97,58 @@ if ( RelatedPostsQuery::is_public_post( $current_post_id ) ) {
 	return '';
 }
 
-if ( ! $related_query instanceof WP_Query ) {
+if ( ! $aegis_related_query instanceof WP_Query ) {
 	return '';
 }
 
-$wrapper_attrs = get_block_wrapper_attributes(
+$aegis_wrapper_attrs = get_block_wrapper_attributes(
 	array(
 		'class'      => implode(
 			' ',
 			array(
-				'is-style-' . sanitize_html_class( $style_variant ),
-				'columns-' . $columns,
+				'is-style-' . sanitize_html_class( $aegis_style_variant ),
+				'columns-' . $aegis_columns,
 			)
 		),
-		'style'      => '--aegis-related-columns:' . $columns . ';',
-		'aria-label' => ! empty( $heading ) ? $heading : __( 'Related Posts', 'aegis-dash' ),
+		'style'      => '--aegis-related-columns:' . $aegis_columns . ';',
+		'aria-label' => ! empty( $aegis_heading ) ? $aegis_heading : __( 'Related Posts', 'aegis-dash' ),
 	)
 );
 
-$excerpt_filter = static function () use ( $excerpt_length ) {
-	return $excerpt_length;
+$aegis_excerpt_filter = static function () use ( $aegis_excerpt_length ) {
+	return $aegis_excerpt_length;
 };
-add_filter( 'excerpt_length', $excerpt_filter, 999 );
+add_filter( 'excerpt_length', $aegis_excerpt_filter, 999 );
 
-$excerpt_more_filter = static function () {
+$aegis_excerpt_more_filter = static function () {
 	return '&hellip;';
 };
-add_filter( 'excerpt_more', $excerpt_more_filter, 999 );
+add_filter( 'excerpt_more', $aegis_excerpt_more_filter, 999 );
 
 ?>
-<section <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<section <?php echo $aegis_wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
-	<?php if ( ! empty( $heading ) ) : ?>
-		<<?php echo esc_attr( $heading_tag ); ?> class="wp-block-aegis-related-posts__heading">
-			<?php echo esc_html( $heading ); ?>
-		</<?php echo esc_attr( $heading_tag ); ?>>
+	<?php if ( ! empty( $aegis_heading ) ) : ?>
+		<<?php echo esc_attr( $aegis_heading_tag ); ?> class="wp-block-aegis-related-posts__heading">
+			<?php echo esc_html( $aegis_heading ); ?>
+		</<?php echo esc_attr( $aegis_heading_tag ); ?>>
 	<?php endif; ?>
 
 	<div class="wp-block-aegis-related-posts__grid">
 		<?php
-		while ( $related_query->have_posts() ) :
-			$related_query->the_post();
+		while ( $aegis_related_query->have_posts() ) :
+			$aegis_related_query->the_post();
 			?>
 			<article class="wp-block-aegis-related-posts__post">
 
-				<?php if ( $show_image && has_post_thumbnail() ) : ?>
+				<?php if ( $aegis_show_image && has_post_thumbnail() ) : ?>
 					<a href="<?php the_permalink(); ?>" class="wp-block-aegis-related-posts__image" aria-hidden="true" tabindex="-1">
 						<?php
 						the_post_thumbnail(
 							'medium_large',
 							array(
 								'loading' => 'lazy',
-								'style'   => 'aspect-ratio: ' . esc_attr( $image_aspect_ratio ) . '; object-fit: cover;',
+								'style'   => 'aspect-ratio: ' . esc_attr( $aegis_image_aspect_ratio ) . '; object-fit: cover;',
 							)
 						);
 						?>
@@ -158,13 +158,13 @@ add_filter( 'excerpt_more', $excerpt_more_filter, 999 );
 				<div class="wp-block-aegis-related-posts__content">
 
 					<?php
-					if ( $show_category ) :
-						$categories = get_the_category();
-						if ( ! empty( $categories ) ) :
+					if ( $aegis_show_category ) :
+						$aegis_categories = get_the_category();
+						if ( ! empty( $aegis_categories ) ) :
 							?>
 							<span class="wp-block-aegis-related-posts__category">
-								<a href="<?php echo esc_url( get_category_link( $categories[0]->term_id ) ); ?>">
-									<?php echo esc_html( $categories[0]->name ); ?>
+								<a href="<?php echo esc_url( get_category_link( $aegis_categories[0]->term_id ) ); ?>">
+									<?php echo esc_html( $aegis_categories[0]->name ); ?>
 								</a>
 							</span>
 							<?php
@@ -178,13 +178,13 @@ add_filter( 'excerpt_more', $excerpt_more_filter, 999 );
 						</a>
 					</h3>
 
-					<?php if ( $show_date ) : ?>
+					<?php if ( $aegis_show_date ) : ?>
 						<time class="wp-block-aegis-related-posts__date" datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
 							<?php echo esc_html( get_the_date() ); ?>
 						</time>
 					<?php endif; ?>
 
-					<?php if ( $show_excerpt ) : ?>
+					<?php if ( $aegis_show_excerpt ) : ?>
 						<p class="wp-block-aegis-related-posts__excerpt">
 							<?php echo esc_html( get_the_excerpt() ); ?>
 						</p>
@@ -200,5 +200,5 @@ add_filter( 'excerpt_more', $excerpt_more_filter, 999 );
 
 wp_reset_postdata();
 
-remove_filter( 'excerpt_length', $excerpt_filter, 999 );
-remove_filter( 'excerpt_more', $excerpt_more_filter, 999 );
+remove_filter( 'excerpt_length', $aegis_excerpt_filter, 999 );
+remove_filter( 'excerpt_more', $aegis_excerpt_more_filter, 999 );

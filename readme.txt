@@ -175,7 +175,7 @@ The compiled scripts and styles in `assets/*/build` and `src/Blocks` are built f
 New admin layout on every Aegis Dash screen, Code block settings with a matching editor preview, one set of admin icons, and fixes for Maps, Modal, revisions and Pro settings. Add-ons keep working; the old top bar stays for screens that do not join the new layout.
 
 = 1.1.0 =
-Aegis is now Aegis Dash: install and activate it, and it replaces the old Aegis plugin with all settings kept. The Slider, Toggle, Countdown and Related Posts blocks now come from this plugin. Update the plugin before updating the Aegis theme to a release that removes them. Extras marked Pro (such as slider autoplay and lazy load) need Aegis Pro; they are off on sites that used them through the theme alone.
+Aegis is now Aegis Dash and replaces the old Aegis plugin with all settings kept. The Slider, Toggle, Countdown and Related Posts blocks now come from here: update this plugin before the Aegis theme. Pro extras need Aegis Pro.
 
 = 1.0.2 =
 Dashboard top bar follows the WordPress admin color scheme and shows the current screen. Adds WooCommerce bookshop patterns.

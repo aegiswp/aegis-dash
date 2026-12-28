@@ -10,37 +10,37 @@ declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
-$slot      = ( $attributes['slot'] ?? 'a' ) === 'b' ? 'b' : 'a';
-$context   = is_object( $block ) && isset( $block->context ) && is_array( $block->context )
+$aegis_slot      = ( $attributes['slot'] ?? 'a' ) === 'b' ? 'b' : 'a';
+$aegis_context   = is_object( $block ) && isset( $block->context ) && is_array( $block->context )
 	? $block->context
 	: array();
-$active    = ( $context['aegis/toggleActiveSlot'] ?? 'a' ) === 'b' ? 'b' : 'a';
-$is_on     = $slot === $active;
-$toggle_id = isset( $context['aegis/toggleDomId'] ) && is_string( $context['aegis/toggleDomId'] )
-	? $context['aegis/toggleDomId']
+$aegis_active    = ( $aegis_context['aegis/toggleActiveSlot'] ?? 'a' ) === 'b' ? 'b' : 'a';
+$aegis_is_on     = $aegis_slot === $aegis_active;
+$aegis_toggle_id = isset( $aegis_context['aegis/toggleDomId'] ) && is_string( $aegis_context['aegis/toggleDomId'] )
+	? $aegis_context['aegis/toggleDomId']
 	: '';
 
-$classes = array( 'aegis-toggle-content' );
+$aegis_classes = array( 'aegis-toggle-content' );
 
-if ( $is_on ) {
-	$classes[] = 'is-active';
+if ( $aegis_is_on ) {
+	$aegis_classes[] = 'is-active';
 }
 
-$wrapper_args = array(
-	'class'       => implode( ' ', $classes ),
-	'data-slot'   => $slot,
+$aegis_wrapper_args = array(
+	'class'       => implode( ' ', $aegis_classes ),
+	'data-slot'   => $aegis_slot,
 	'role'        => 'tabpanel',
-	'aria-hidden' => $is_on ? 'false' : 'true',
+	'aria-hidden' => $aegis_is_on ? 'false' : 'true',
 );
 
-if ( $toggle_id !== '' ) {
-	$wrapper_args['id']              = $toggle_id . '-' . $slot;
-	$wrapper_args['aria-labelledby'] = $toggle_id . '-tab-' . $slot;
+if ( $aegis_toggle_id !== '' ) {
+	$aegis_wrapper_args['id']              = $aegis_toggle_id . '-' . $aegis_slot;
+	$aegis_wrapper_args['aria-labelledby'] = $aegis_toggle_id . '-tab-' . $aegis_slot;
 }
 
-$wrapper_attributes = get_block_wrapper_attributes( $wrapper_args );
+$aegis_wrapper_attributes = get_block_wrapper_attributes( $aegis_wrapper_args );
 
 ?>
-<div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
+<div <?php echo $aegis_wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
 	<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 </div>

@@ -12,14 +12,14 @@ declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
-$switch_style       = $attributes['switchStyle'] ?? 'switch';
-$alignment          = $attributes['alignment'] ?? 'center';
-$primary_label      = $attributes['primaryLabel'] ?? '';
-$secondary_label    = $attributes['secondaryLabel'] ?? '';
-$initial_content    = $attributes['initialContent'] ?? 'a';
-$animation_duration = $attributes['animationDuration'] ?? 300;
+$aegis_switch_style       = $attributes['switchStyle'] ?? 'switch';
+$aegis_alignment          = $attributes['alignment'] ?? 'center';
+$aegis_primary_label      = $attributes['primaryLabel'] ?? '';
+$aegis_secondary_label    = $attributes['secondaryLabel'] ?? '';
+$aegis_initial_content    = $attributes['initialContent'] ?? 'a';
+$aegis_animation_duration = $attributes['animationDuration'] ?? 300;
 
-$feature_on = static function ( string $key ): bool {
+$aegis_feature_on = static function ( string $key ): bool {
 	if ( class_exists( '\Aegis\Framework\ServiceProvider' ) ) {
 		return \Aegis\Framework\ServiceProvider::is_block_enabled( $key );
 	}
@@ -27,92 +27,92 @@ $feature_on = static function ( string $key ): bool {
 	return true;
 };
 
-$enabled_styles = array();
+$aegis_enabled_styles = array();
 
-if ( $feature_on( 'toggle_pill' ) ) {
-	$enabled_styles[] = 'pill';
+if ( $aegis_feature_on( 'toggle_pill' ) ) {
+	$aegis_enabled_styles[] = 'pill';
 }
 
-if ( $feature_on( 'toggle_switch' ) ) {
-	$enabled_styles[] = 'switch';
+if ( $aegis_feature_on( 'toggle_switch' ) ) {
+	$aegis_enabled_styles[] = 'switch';
 }
 
-if ( $feature_on( 'toggle_buttons' ) ) {
-	$enabled_styles[] = 'buttons';
+if ( $aegis_feature_on( 'toggle_buttons' ) ) {
+	$aegis_enabled_styles[] = 'buttons';
 }
 
-if ( $enabled_styles === array() ) {
-	$enabled_styles[] = 'switch';
+if ( $aegis_enabled_styles === array() ) {
+	$aegis_enabled_styles[] = 'switch';
 }
 
-if ( ! in_array( $switch_style, $enabled_styles, true ) ) {
-	$switch_style = $enabled_styles[0];
+if ( ! in_array( $aegis_switch_style, $aegis_enabled_styles, true ) ) {
+	$aegis_switch_style = $aegis_enabled_styles[0];
 }
 
-if ( ! $feature_on( 'toggle_position' ) ) {
-	$alignment = 'center';
+if ( ! $aegis_feature_on( 'toggle_position' ) ) {
+	$aegis_alignment = 'center';
 }
 
-if ( ! $feature_on( 'toggle_labels' ) ) {
-	$primary_label   = __( 'First', 'aegis-dash' );
-	$secondary_label = __( 'Second', 'aegis-dash' );
+if ( ! $aegis_feature_on( 'toggle_labels' ) ) {
+	$aegis_primary_label   = __( 'First', 'aegis-dash' );
+	$aegis_secondary_label = __( 'Second', 'aegis-dash' );
 }
 
-if ( ! $feature_on( 'toggle_animations' ) ) {
-	$animation_duration = 300;
+if ( ! $aegis_feature_on( 'toggle_animations' ) ) {
+	$aegis_animation_duration = 300;
 }
 
-$allowed_styles = array( 'pill', 'switch', 'buttons' );
-if ( ! in_array( $switch_style, $allowed_styles, true ) ) {
-	$switch_style = 'switch';
+$aegis_allowed_styles = array( 'pill', 'switch', 'buttons' );
+if ( ! in_array( $aegis_switch_style, $aegis_allowed_styles, true ) ) {
+	$aegis_switch_style = 'switch';
 }
 
-$allowed_align = array( 'left', 'center', 'right' );
-if ( ! in_array( $alignment, $allowed_align, true ) ) {
-	$alignment = 'center';
+$aegis_allowed_align = array( 'left', 'center', 'right' );
+if ( ! in_array( $aegis_alignment, $aegis_allowed_align, true ) ) {
+	$aegis_alignment = 'center';
 }
 
-$initial_content    = $initial_content === 'b' ? 'b' : 'a';
-$animation_duration = absint( $animation_duration );
+$aegis_initial_content    = $aegis_initial_content === 'b' ? 'b' : 'a';
+$aegis_animation_duration = absint( $aegis_animation_duration );
 
-if ( $primary_label === '' ) {
-	$primary_label = __( 'First', 'aegis-dash' );
+if ( $aegis_primary_label === '' ) {
+	$aegis_primary_label = __( 'First', 'aegis-dash' );
 }
 
-if ( $secondary_label === '' ) {
-	$secondary_label = __( 'Second', 'aegis-dash' );
+if ( $aegis_secondary_label === '' ) {
+	$aegis_secondary_label = __( 'Second', 'aegis-dash' );
 }
 
-$toggle_id = \Aegis\Plugin\Blocks\ToggleId::from_block(
+$aegis_toggle_id = \Aegis\Plugin\Blocks\ToggleId::from_block(
 	( isset( $block ) && $block instanceof \WP_Block ) ? $block : null,
 	is_array( $attributes ) ? $attributes : array(),
 	is_string( $content ) ? $content : ''
 );
 
-$a_active = $initial_content === 'a';
-$b_active = $initial_content === 'b';
+$aegis_a_active = $aegis_initial_content === 'a';
+$aegis_b_active = $aegis_initial_content === 'b';
 
-$wrapper_attributes = get_block_wrapper_attributes(
+$aegis_wrapper_attributes = get_block_wrapper_attributes(
 	array(
 		'class'          => implode(
 			' ',
 			array(
 				'aegis-toggle',
-				'aegis-toggle--style-' . $switch_style,
-				'aegis-toggle--align-' . $alignment,
+				'aegis-toggle--style-' . $aegis_switch_style,
+				'aegis-toggle--align-' . $aegis_alignment,
 			)
 		),
-		'data-toggle-id' => $toggle_id,
-		'data-active'    => $initial_content,
+		'data-toggle-id' => $aegis_toggle_id,
+		'data-active'    => $aegis_initial_content,
 		'style'          => sprintf(
 			'--toggle-animation-duration: %1$dms; --aegis-toggle-duration: %1$dms;',
-			$animation_duration
+			$aegis_animation_duration
 		),
 	)
 );
 
 ?>
-<div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
+<div <?php echo $aegis_wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
 	<div
 		class="aegis-toggle__control"
 		role="tablist"
@@ -120,31 +120,31 @@ $wrapper_attributes = get_block_wrapper_attributes(
 	>
 		<button
 			type="button"
-			class="aegis-toggle__button<?php echo $a_active ? ' is-active' : ''; ?>"
+			class="aegis-toggle__button<?php echo $aegis_a_active ? ' is-active' : ''; ?>"
 			data-toggle-target="a"
 			role="tab"
-			aria-selected="<?php echo $a_active ? 'true' : 'false'; ?>"
-			aria-controls="<?php echo esc_attr( $toggle_id . '-a' ); ?>"
-			id="<?php echo esc_attr( $toggle_id . '-tab-a' ); ?>"
+			aria-selected="<?php echo $aegis_a_active ? 'true' : 'false'; ?>"
+			aria-controls="<?php echo esc_attr( $aegis_toggle_id . '-a' ); ?>"
+			id="<?php echo esc_attr( $aegis_toggle_id . '-tab-a' ); ?>"
 		>
-			<?php echo wp_kses_post( $primary_label ); ?>
+			<?php echo wp_kses_post( $aegis_primary_label ); ?>
 		</button>
-		<?php if ( $switch_style === 'switch' ) : ?>
+		<?php if ( $aegis_switch_style === 'switch' ) : ?>
 			<span class="aegis-toggle__track" aria-hidden="true"><span class="aegis-toggle__thumb"></span></span>
 		<?php endif; ?>
-		<?php if ( $switch_style === 'pill' ) : ?>
+		<?php if ( $aegis_switch_style === 'pill' ) : ?>
 			<span class="aegis-toggle__indicator" aria-hidden="true"></span>
 		<?php endif; ?>
 		<button
 			type="button"
-			class="aegis-toggle__button<?php echo $b_active ? ' is-active' : ''; ?>"
+			class="aegis-toggle__button<?php echo $aegis_b_active ? ' is-active' : ''; ?>"
 			data-toggle-target="b"
 			role="tab"
-			aria-selected="<?php echo $b_active ? 'true' : 'false'; ?>"
-			aria-controls="<?php echo esc_attr( $toggle_id . '-b' ); ?>"
-			id="<?php echo esc_attr( $toggle_id . '-tab-b' ); ?>"
+			aria-selected="<?php echo $aegis_b_active ? 'true' : 'false'; ?>"
+			aria-controls="<?php echo esc_attr( $aegis_toggle_id . '-b' ); ?>"
+			id="<?php echo esc_attr( $aegis_toggle_id . '-tab-b' ); ?>"
 		>
-			<?php echo wp_kses_post( $secondary_label ); ?>
+			<?php echo wp_kses_post( $aegis_secondary_label ); ?>
 		</button>
 	</div>
 	<div class="aegis-toggle__panels">

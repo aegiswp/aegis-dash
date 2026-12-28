@@ -18,161 +18,161 @@ use Aegis\Plugin\Map\Styles;
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
-$api_key = Settings::get_browser_api_key();
-$map_id  = Settings::get_map_id();
-$has_key = $api_key !== '' && \Aegis\Plugin\Integrations\Settings::is_integration_enabled( 'google_maps' );
+$aegis_api_key = Settings::get_browser_api_key();
+$aegis_map_id  = Settings::get_map_id();
+$aegis_has_key = $aegis_api_key !== '' && \Aegis\Plugin\Integrations\Settings::is_integration_enabled( 'google_maps' );
 
-$address           = $attributes['address'] ?? '';
-$lat               = (float) ( $attributes['lat'] ?? 4.6495 );
-$lng               = (float) ( $attributes['lng'] ?? -74.0627 );
-$zoom              = (int) ( $attributes['zoom'] ?? 15 );
-$height            = $attributes['height'] ?? '400px';
-$map_type          = $attributes['mapType'] ?? 'roadmap';
-$map_style         = $attributes['mapStyle'] ?? 'default';
-$markers           = is_array( $attributes['markers'] ?? null ) ? $attributes['markers'] : array();
-$show_zoom_control = $attributes['showZoomControl'] ?? true;
-$show_map_type     = $attributes['showMapType'] ?? false;
-$show_street_view  = $attributes['showStreetView'] ?? false;
-$show_fullscreen   = $attributes['showFullscreen'] ?? false;
-$scroll_wheel      = $attributes['scrollWheel'] ?? false;
-$draggable         = $attributes['draggable'] ?? true;
-$provider          = $attributes['provider'] ?? 'google';
+$aegis_address           = $attributes['address'] ?? '';
+$aegis_lat               = (float) ( $attributes['lat'] ?? 4.6495 );
+$aegis_lng               = (float) ( $attributes['lng'] ?? -74.0627 );
+$aegis_zoom              = (int) ( $attributes['zoom'] ?? 15 );
+$aegis_height            = $attributes['height'] ?? '400px';
+$aegis_map_type          = $attributes['mapType'] ?? 'roadmap';
+$aegis_map_style         = $attributes['mapStyle'] ?? 'default';
+$aegis_markers           = is_array( $attributes['markers'] ?? null ) ? $attributes['markers'] : array();
+$aegis_show_zoom_control = $attributes['showZoomControl'] ?? true;
+$aegis_show_map_type     = $attributes['showMapType'] ?? false;
+$aegis_show_street_view  = $attributes['showStreetView'] ?? false;
+$aegis_show_fullscreen   = $attributes['showFullscreen'] ?? false;
+$aegis_scroll_wheel      = $attributes['scrollWheel'] ?? false;
+$aegis_draggable         = $attributes['draggable'] ?? true;
+$aegis_provider          = $attributes['provider'] ?? 'google';
 
 if ( ! ServiceProvider::is_block_enabled( 'map_markers' ) ) {
-	$markers = array();
+	$aegis_markers = array();
 }
 
 if ( ! ServiceProvider::is_block_enabled( 'map_styles' ) ) {
-	$map_style = 'default';
+	$aegis_map_style = 'default';
 }
 
 if ( ! ServiceProvider::is_block_enabled( 'map_controls' ) ) {
-	$show_zoom_control = true;
-	$show_map_type     = false;
-	$show_street_view  = false;
-	$show_fullscreen   = false;
-	$scroll_wheel      = false;
-	$draggable         = true;
+	$aegis_show_zoom_control = true;
+	$aegis_show_map_type     = false;
+	$aegis_show_street_view  = false;
+	$aegis_show_fullscreen   = false;
+	$aegis_scroll_wheel      = false;
+	$aegis_draggable         = true;
 }
 
-$want_google  = ( 'google' === $provider );
-$use_google   = $want_google && $has_key;
-$explicit_osm = ( 'openstreetmap' === $provider );
-$osm_fallback = ServiceProvider::is_block_enabled( 'map_osm_fallback' );
-$use_osm      = $explicit_osm || ( $want_google && ! $has_key && $osm_fallback );
+$aegis_want_google  = ( 'google' === $aegis_provider );
+$aegis_use_google   = $aegis_want_google && $aegis_has_key;
+$aegis_explicit_osm = ( 'openstreetmap' === $aegis_provider );
+$aegis_osm_fallback = ServiceProvider::is_block_enabled( 'map_osm_fallback' );
+$aegis_use_osm      = $aegis_explicit_osm || ( $aegis_want_google && ! $aegis_has_key && $aegis_osm_fallback );
 
-if ( empty( $markers ) ) {
-	$markers = array(
+if ( empty( $aegis_markers ) ) {
+	$aegis_markers = array(
 		array(
-			'lat'         => $lat,
-			'lng'         => $lng,
-			'title'       => $address,
+			'lat'         => $aegis_lat,
+			'lng'         => $aegis_lng,
+			'title'       => $aegis_address,
 			'description' => '',
 		),
 	);
 }
 
-$shared_attrs = array(
+$aegis_shared_attrs = array(
 	'class' => 'aegis-map',
-	'style' => '--aegis-map-height: ' . esc_attr( $height ) . ';',
+	'style' => '--aegis-map-height: ' . esc_attr( $aegis_height ) . ';',
 );
 
-if ( $use_google ) :
+if ( $aegis_use_google ) :
 
-	$markers_json = wp_json_encode(
+	$aegis_markers_json = wp_json_encode(
 		array_map(
-			static function ( $marker ) {
+			static function ( $aegis_marker ) {
 				return array(
-					'lat'         => (float) ( $marker['lat'] ?? 0 ),
-					'lng'         => (float) ( $marker['lng'] ?? 0 ),
-					'title'       => sanitize_text_field( $marker['title'] ?? '' ),
-					'description' => sanitize_text_field( $marker['description'] ?? '' ),
+					'lat'         => (float) ( $aegis_marker['lat'] ?? 0 ),
+					'lng'         => (float) ( $aegis_marker['lng'] ?? 0 ),
+					'title'       => sanitize_text_field( $aegis_marker['title'] ?? '' ),
+					'description' => sanitize_text_field( $aegis_marker['description'] ?? '' ),
 				);
 			},
-			$markers
+			$aegis_markers
 		)
 	);
 
-	$google_attrs       = array_merge(
-		$shared_attrs,
+	$aegis_google_attrs       = array_merge(
+		$aegis_shared_attrs,
 		array(
-			'data-lat'              => esc_attr( (string) $lat ),
-			'data-lng'              => esc_attr( (string) $lng ),
-			'data-zoom'             => esc_attr( (string) $zoom ),
-			'data-map-type'         => esc_attr( $map_type ),
-			'data-map-style'        => esc_attr( $map_style ),
-			'data-map-id'           => esc_attr( $map_id ),
+			'data-lat'              => esc_attr( (string) $aegis_lat ),
+			'data-lng'              => esc_attr( (string) $aegis_lng ),
+			'data-zoom'             => esc_attr( (string) $aegis_zoom ),
+			'data-map-type'         => esc_attr( $aegis_map_type ),
+			'data-map-style'        => esc_attr( $aegis_map_style ),
+			'data-map-id'           => esc_attr( $aegis_map_id ),
 			'data-provider'         => 'google',
-			'data-zoom-control'     => $show_zoom_control ? 'true' : 'false',
-			'data-map-type-control' => $show_map_type ? 'true' : 'false',
-			'data-street-view'      => $show_street_view ? 'true' : 'false',
-			'data-fullscreen'       => $show_fullscreen ? 'true' : 'false',
-			'data-scroll-wheel'     => $scroll_wheel ? 'true' : 'false',
-			'data-draggable'        => $draggable ? 'true' : 'false',
-			'data-markers'          => esc_attr( $markers_json ? $markers_json : '[]' ),
+			'data-zoom-control'     => $aegis_show_zoom_control ? 'true' : 'false',
+			'data-map-type-control' => $aegis_show_map_type ? 'true' : 'false',
+			'data-street-view'      => $aegis_show_street_view ? 'true' : 'false',
+			'data-fullscreen'       => $aegis_show_fullscreen ? 'true' : 'false',
+			'data-scroll-wheel'     => $aegis_scroll_wheel ? 'true' : 'false',
+			'data-draggable'        => $aegis_draggable ? 'true' : 'false',
+			'data-markers'          => esc_attr( $aegis_markers_json ? $aegis_markers_json : '[]' ),
 		)
 	);
-	$wrapper_attributes = get_block_wrapper_attributes( $google_attrs );
+	$aegis_wrapper_attributes = get_block_wrapper_attributes( $aegis_google_attrs );
 
-	$static_params = array(
-		'center'  => $lat . ',' . $lng,
-		'zoom'    => $zoom,
-		'size'    => '640x' . max( 200, intval( $height ) ),
-		'maptype' => $map_type,
-		'key'     => $api_key,
-		'markers' => $lat . ',' . $lng,
+	$aegis_static_params = array(
+		'center'  => $aegis_lat . ',' . $aegis_lng,
+		'zoom'    => $aegis_zoom,
+		'size'    => '640x' . max( 200, intval( $aegis_height ) ),
+		'maptype' => $aegis_map_type,
+		'key'     => $aegis_api_key,
+		'markers' => $aegis_lat . ',' . $aegis_lng,
 	);
 
-	$marker_params = array();
-	foreach ( $markers as $marker ) {
-		$marker_params[] = ( $marker['lat'] ?? 0 ) . ',' . ( $marker['lng'] ?? 0 );
+	$aegis_marker_params = array();
+	foreach ( $aegis_markers as $aegis_marker ) {
+		$aegis_marker_params[] = ( $aegis_marker['lat'] ?? 0 ) . ',' . ( $aegis_marker['lng'] ?? 0 );
 	}
 
-	if ( $marker_params ) {
-		$static_params['markers'] = implode( '|', $marker_params );
+	if ( $aegis_marker_params ) {
+		$aegis_static_params['markers'] = implode( '|', $aegis_marker_params );
 	}
 
-	$static_url = add_query_arg( $static_params, 'https://maps.googleapis.com/maps/api/staticmap' );
-	$static_url = Styles::append_to_static_url( $static_url, Styles::rules_for_block( $attributes ) );
+	$aegis_static_url = add_query_arg( $aegis_static_params, 'https://maps.googleapis.com/maps/api/staticmap' );
+	$aegis_static_url = Styles::append_to_static_url( $aegis_static_url, Styles::rules_for_block( $attributes ) );
 
-	$libraries = apply_filters( 'aegis_map_google_libraries', array(), $attributes );
-	$libraries = array_values(
+	$aegis_libraries = apply_filters( 'aegis_map_google_libraries', array(), $attributes );
+	$aegis_libraries = array_values(
 		array_unique(
 			array_filter(
-				array_map( 'sanitize_key', is_array( $libraries ) ? $libraries : array() )
+				array_map( 'sanitize_key', is_array( $aegis_libraries ) ? $aegis_libraries : array() )
 			)
 		)
 	);
 
 	// Advanced markers live in the marker library, which a filter must not be able to drop.
-	if ( $map_id !== '' && ! in_array( 'marker', $libraries, true ) ) {
-		$libraries[] = 'marker';
+	if ( $aegis_map_id !== '' && ! in_array( 'marker', $aegis_libraries, true ) ) {
+		$aegis_libraries[] = 'marker';
 	}
 
-	$api_query = array(
-		'key' => $api_key,
+	$aegis_api_query = array(
+		'key' => $aegis_api_key,
 	);
 
-	if ( $libraries ) {
-		$api_query['libraries'] = implode( ',', $libraries );
+	if ( $aegis_libraries ) {
+		$aegis_api_query['libraries'] = implode( ',', $aegis_libraries );
 	}
 
-	$api_src = add_query_arg(
-		$api_query,
+	$aegis_api_src = add_query_arg(
+		$aegis_api_query,
 		'https://maps.googleapis.com/maps/api/js'
 	);
 
 	?>
-<div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
+<div <?php echo $aegis_wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
 
 	<div class="aegis-map__facade">
 		<img
 			class="aegis-map__static"
-			src="<?php echo esc_url( $static_url ); ?>"
-			alt="<?php echo esc_attr( $address ? $address : __( 'Map preview', 'aegis-dash' ) ); ?>"
+			src="<?php echo esc_url( $aegis_static_url ); ?>"
+			alt="<?php echo esc_attr( $aegis_address ? $aegis_address : __( 'Map preview', 'aegis-dash' ) ); ?>"
 			loading="lazy"
 			width="640"
-			height="<?php echo esc_attr( (string) max( 200, intval( $height ) ) ); ?>"
+			height="<?php echo esc_attr( (string) max( 200, intval( $aegis_height ) ) ); ?>"
 		/>
 		<button
 			type="button"
@@ -188,44 +188,44 @@ if ( $use_google ) :
 
 	<div class="aegis-map__canvas" hidden></div>
 
-	<template class="aegis-map__api-src" data-src="<?php echo esc_url( $api_src ); ?>"></template>
+	<template class="aegis-map__api-src" data-src="<?php echo esc_url( $aegis_api_src ); ?>"></template>
 
 </div>
 
 	<?php
-elseif ( $use_osm ) :
+elseif ( $aegis_use_osm ) :
 
-	$delta   = 0.01 / max( 1, $zoom / 10 );
-	$bbox    = implode(
+	$aegis_delta   = 0.01 / max( 1, $aegis_zoom / 10 );
+	$aegis_bbox    = implode(
 		'%2C',
 		array(
-			$lng - $delta,
-			$lat - $delta,
-			$lng + $delta,
-			$lat + $delta,
+			$aegis_lng - $aegis_delta,
+			$aegis_lat - $aegis_delta,
+			$aegis_lng + $aegis_delta,
+			$aegis_lat + $aegis_delta,
 		)
 	);
-	$osm_url = sprintf(
+	$aegis_osm_url = sprintf(
 		'https://www.openstreetmap.org/export/embed.html?bbox=%s&layer=mapnik&marker=%s%%2C%s',
-		$bbox,
-		$lat,
-		$lng
+		$aegis_bbox,
+		$aegis_lat,
+		$aegis_lng
 	);
 
-	$osm_attrs          = array_merge(
-		$shared_attrs,
+	$aegis_osm_attrs          = array_merge(
+		$aegis_shared_attrs,
 		array(
 			'data-provider' => 'openstreetmap',
 		)
 	);
-	$wrapper_attributes = get_block_wrapper_attributes( $osm_attrs );
+	$aegis_wrapper_attributes = get_block_wrapper_attributes( $aegis_osm_attrs );
 	?>
-<div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
+<div <?php echo $aegis_wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
 	<iframe
 		class="aegis-map__embed"
-		title="<?php echo esc_attr( $address ? $address : __( 'OpenStreetMap', 'aegis-dash' ) ); ?>"
-		src="<?php echo esc_url( $osm_url ); ?>"
-		style="width: 100%; height: <?php echo esc_attr( $height ); ?>; border: none; border-radius: var(--aegis-map-radius, 4px);"
+		title="<?php echo esc_attr( $aegis_address ? $aegis_address : __( 'OpenStreetMap', 'aegis-dash' ) ); ?>"
+		src="<?php echo esc_url( $aegis_osm_url ); ?>"
+		style="width: 100%; height: <?php echo esc_attr( $aegis_height ); ?>; border: none; border-radius: var(--aegis-map-radius, 4px);"
 		loading="lazy"
 		referrerpolicy="no-referrer"
 	></iframe>
@@ -234,10 +234,10 @@ elseif ( $use_osm ) :
 	<?php
 else :
 
-	$shared_attrs['class'] .= ' aegis-map--unavailable';
-	$wrapper_attributes     = get_block_wrapper_attributes( $shared_attrs );
+	$aegis_shared_attrs['class'] .= ' aegis-map--unavailable';
+	$aegis_wrapper_attributes     = get_block_wrapper_attributes( $aegis_shared_attrs );
 	?>
-<div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
+<div <?php echo $aegis_wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
 	<p>
 		<?php if ( current_user_can( 'manage_options' ) ) : ?>
 			<?php
