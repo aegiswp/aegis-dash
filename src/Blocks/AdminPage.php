@@ -322,11 +322,6 @@ final class AdminPage {
 												<?php $this->renderer()->render_block_feature_toggle( 'code_syntax_highlight', __( 'Syntax Highlighting', 'aegis-dash' ), __( 'Colour code by language. Name the language on the block, or add a class such as language-php.', 'aegis-dash' ), $options, 'editor-code' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'code_wrap_lines', __( 'Wrap Long Lines', 'aegis-dash' ), __( 'Wrap long lines instead of scrolling sideways. Off: lines scroll horizontally.', 'aegis-dash' ), $options, 'editor-break' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'code_language_label', __( 'Language Label', 'aegis-dash' ), __( 'Show the language in a corner label. Add a class such as language-php to the block.', 'aegis-dash' ), $options, 'tag' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'code_collapse', __( 'Collapse Long Blocks', 'aegis-dash' ), __( 'Cut long code blocks off after 20 lines with a Show more button.', 'aegis-dash' ), $options, 'arrow-down-alt2', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'code_filename', __( 'Filename Bar', 'aegis-dash' ), __( 'Show a filename above the code. Start the block with a comment such as // file: functions.php.', 'aegis-dash' ), $options, 'media-code', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'code_highlight_lines', __( 'Highlight Lines', 'aegis-dash' ), __( 'Mark lines with a background. Add a comment line such as // highlight: 3,7-9 after the filename.', 'aegis-dash' ), $options, 'editor-underline', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'code_download', __( 'Download Button', 'aegis-dash' ), __( 'Add a button that saves the block as a file, named after the filename bar.', 'aegis-dash' ), $options, 'download', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'code_copy_position', __( 'Copy Button Position', 'aegis-dash' ), __( 'Move the copy button with the classes copy-left or copy-bottom on the block.', 'aegis-dash' ), $options, 'move', true ); ?>
 											</div>
 											<?php if ( \Aegis\Plugin\Integrations\CodeBlockPro::is_plugin_active() ) : ?>
 												<p class="aegis-ui-muted"><?php esc_html_e( 'Code Block Pro has its own settings. Manage how Aegis works with it under Integrations.', 'aegis-dash' ); ?> <a href="<?php echo esc_url( admin_url( 'admin.php?page=aegis-integrations' ) ); ?>"><?php esc_html_e( 'Open Integrations', 'aegis-dash' ); ?></a></p>
@@ -362,6 +357,10 @@ final class AdminPage {
 												 * @param array<string, mixed> $options Saved block settings.
 												 */
 												do_action( 'aegis_blocks_settings_fields', 'countdown', $options );
+												?>
+												<?php
+												/** This action is documented in the Accordion section above. */
+												do_action( 'aegis_blocks_settings_fields', 'code', $options );
 												?>
 											</div>
 										</div>
