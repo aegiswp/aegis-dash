@@ -69,25 +69,11 @@ class Tracker {
 	private ?array $settings = null;
 
 	/**
-	 * Script proxy instance.
-	 *
-	 * @var ScriptProxy
-	 */
-	private ScriptProxy $proxy;
-
-	/**
 	 * Whether the GTM noscript iframe was printed on wp_body_open.
 	 *
 	 * @var bool
 	 */
 	private bool $gtm_noscript_printed = false;
-
-	/**
-	 * Constructor.
-	 */
-	public function __construct() {
-		$this->proxy = new ScriptProxy();
-	}
 
 	/**
 	 * Initialize hooks.
@@ -98,8 +84,6 @@ class Tracker {
 		if ( is_admin() ) {
 			return;
 		}
-
-		$this->proxy->init();
 
 		add_action( 'wp_head', array( $this, 'render_dns_prefetch' ), 0 );
 		add_action( 'wp_head', array( $this, 'render_head_early' ), 1 );
@@ -237,14 +221,8 @@ class Tracker {
 		$s       = $this->get_settings();
 		$domains = array();
 
-		// GA4/GTM — prefetch CDN hosts when not serving a fresh local file.
-		if ( ! empty( $s['ga4_enabled'] ) && ! empty( $s['ga4_measurement_id'] )
-			&& ( empty( $s['local_scripts'] ) || ! $this->proxy->has_local( 'gtag' ) )
-		) {
-			$domains[] = '//www.googletagmanager.com';
-		}
-		if ( ! empty( $s['gtm_enabled'] ) && ! empty( $s['gtm_container_id'] )
-			&& ( empty( $s['local_scripts'] ) || ! $this->proxy->has_local( 'gtm' ) )
+		if ( ( ! empty( $s['ga4_enabled'] ) && ! empty( $s['ga4_measurement_id'] ) )
+			|| ( ! empty( $s['gtm_enabled'] ) && ! empty( $s['gtm_container_id'] ) )
 		) {
 			$domains[] = '//www.googletagmanager.com';
 		}
@@ -495,25 +473,20 @@ class Tracker {
 	}
 
 	/**
-	 * Get the GA4 script URL (local proxy or CDN).
+	 * Get the GA4 script URL.
 	 *
 	 * @return string
 	 */
 	private function get_ga4_script_url(): string {
 		$s = $this->get_settings();
 
-		if ( ! empty( $s['local_scripts'] ) && $this->proxy->has_local( 'gtag' ) ) {
-			return $this->proxy->get_script_url( 'gtag', $s['ga4_measurement_id'] );
-		}
-
-		return $this->proxy->get_cdn_url( 'gtag', $s['ga4_measurement_id'] );
+		return 'https://www.googletagmanager.com/gtag/js?id=' . rawurlencode( (string) $s['ga4_measurement_id'] );
 	}
 
 	/**
 	 * Render GTM head snippet.
 	 *
-	 * Uses the official loader pattern so the container ID is always appended
-	 * (required for local proxied gtm.js, which has no ID in the file URL).
+	 * Uses the official loader pattern so the container ID is always appended.
 	 *
 	 * @return void
 	 */
@@ -539,15 +512,9 @@ class Tracker {
 	}
 
 	/**
-	 * Base URL for gtm.js (CDN or local cache), without the container id query arg.
+	 * Base URL for gtm.js, without the container id query arg.
 	 */
 	private function get_gtm_js_base_url(): string {
-		$s = $this->get_settings();
-
-		if ( ! empty( $s['local_scripts'] ) && $this->proxy->has_local( 'gtm' ) ) {
-			return $this->proxy->get_local_file_url( 'gtm' );
-		}
-
 		return 'https://www.googletagmanager.com/gtm.js';
 	}
 
@@ -1021,8 +988,7 @@ class Tracker {
 			. "'Complianz:'," . ( $this->is_complianz_active() ? 'true' : 'false' ) . ','
 			. "'Respect DNT/GPC:'," . ( ! empty( $s['gdpr_respect_dnt'] ) ? 'true' : 'false' ) . ','
 			. "'DNT header:'," . wp_json_encode( $dnt_header ) . ','
-			. "'GPC header:'," . wp_json_encode( $gpc_header ) . ','
-			. "'Local scripts:'," . ( ! empty( $s['local_scripts'] ) ? 'true' : 'false' ) . ");\n";
+			. "'GPC header:'," . wp_json_encode( $gpc_header ) . ");\n";
 		echo '</script>' . "\n";
 	}
 

@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Removed:** **Local Script Loading** on **Aegis → Connectors**. Google Analytics and Tag Manager now always load from Google, as Google requires. The cached copies and their daily refresh are deleted automatically.
 ## [1.2.0] - Unreleased
 
 ### Added

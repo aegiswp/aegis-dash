@@ -614,22 +614,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 										</label>
 									</div>
 
-									<div class="aegis-ui-setting">
-										<div class="aegis-ui-setting-main">
-											<div class="aegis-ui-setting-icon">
-												<span class="dashicons dashicons-download"></span>
-											</div>
-											<div class="aegis-ui-setting-text">
-												<h3><?php esc_html_e( 'Local Script Loading', 'aegis-dash' ); ?></h3>
-												<p><?php esc_html_e( 'Cache GA4 and GTM scripts locally (Clarity, Plausible, Fathom, Matomo, and Meta are not proxied). Scripts refresh automatically every 24 hours.', 'aegis-dash' ); ?></p>
-											</div>
-										</div>
-										<label class="aegis-ui-switch">
-											<input type="checkbox" name="aegis_analytics[local_scripts]" value="1" <?php checked( $options['local_scripts'] ); ?>>
-											<span></span>
-										</label>
-									</div>
-
 									<div class="aegis-ui-setting <?php echo ! $pro_active ? 'is-pro is-disabled' : ''; ?>">
 										<div class="aegis-ui-setting-main">
 											<div class="aegis-ui-setting-icon">

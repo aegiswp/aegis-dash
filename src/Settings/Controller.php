@@ -10,7 +10,6 @@ declare( strict_types=1 );
 
 namespace Aegis\Plugin\Settings;
 
-use Aegis\Plugin\Analytics\ScriptProxy;
 use Aegis\Plugin\Analytics\Settings as AnalyticsSettings;
 use Aegis\Plugin\Blocks\Settings as BlocksSettings;
 use Aegis\Plugin\Conditionals\Settings as ConditionalsSettings;
@@ -181,7 +180,6 @@ final class Controller {
 				IntegrationsSettings::reset_connectors();
 				MapSettings::reset();
 				delete_option( AnalyticsSettings::OPTION );
-				( new ScriptProxy() )->cleanup();
 				break;
 			case 'blocks':
 				BlocksSettings::reset_block_features();

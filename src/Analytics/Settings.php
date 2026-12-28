@@ -72,7 +72,6 @@ final class Settings {
 		'gdpr_consent_required' => false,
 		'gdpr_respect_dnt'      => false,
 		'gdpr_complianz'        => false,
-		'local_scripts'         => false,
 		'matomo_enabled'        => false,
 		'matomo_url'            => '',
 		'matomo_site_id'        => '',
@@ -314,7 +313,6 @@ final class Settings {
 			'gdpr_consent_required',
 			'gdpr_respect_dnt',
 			'gdpr_complianz',
-			'local_scripts',
 			'matomo_enabled',
 			'matomo_privacy_mode',
 			'meta_pixel_enabled',
@@ -566,14 +564,6 @@ final class Settings {
 			$notes[] = __( 'Require Consent has no effect until the Complianz plugin is active.', 'aegis-dash' );
 		}
 
-		if ( ! empty( $sanitized['local_scripts'] ) ) {
-			$local_ga4 = ! empty( $sanitized['ga4_enabled'] ) && (string) ( $sanitized['ga4_measurement_id'] ?? '' ) !== '';
-			$local_gtm = ! empty( $sanitized['gtm_enabled'] ) && (string) ( $sanitized['gtm_container_id'] ?? '' ) !== '';
-			if ( ! $local_ga4 && ! $local_gtm ) {
-				$notes[] = __( 'Local Script Loading is enabled but neither GA4 nor GTM is configured. Only those scripts are proxied.', 'aegis-dash' );
-			}
-		}
-
 		if ( ! empty( $sanitized['ga4_enabled'] ) && ! empty( $sanitized['gtm_enabled'] )
 			&& $sanitized['ga4_measurement_id'] !== '' && $sanitized['gtm_container_id'] !== ''
 		) {
@@ -590,7 +580,7 @@ final class Settings {
 	}
 
 	/**
-	 * Persist sanitized settings and handle script proxy cron.
+	 * Persist sanitized settings.
 	 *
 	 * @param array<string, mixed> $input Raw input.
 	 * @return array<int, string> User-facing warnings (empty when none).
@@ -603,15 +593,6 @@ final class Settings {
 
 		if ( class_exists( '\Aegis\Plugin\Settings\Repository' ) ) {
 			\Aegis\Plugin\Settings\Repository::flush_cache();
-		}
-
-		$proxy = new ScriptProxy();
-
-		if ( ! empty( $sanitized['local_scripts'] ) ) {
-			$proxy->schedule();
-			$proxy->refresh_scripts();
-		} else {
-			$proxy->unschedule();
 		}
 
 		return $warnings;
