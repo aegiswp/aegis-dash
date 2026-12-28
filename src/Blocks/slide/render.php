@@ -13,18 +13,18 @@ declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
-$inner = (string) $content;
+$aegis_inner = (string) $content;
 
 // Already wrapped (static-save post content) — avoid a double wrapper.
 if (
-	str_contains( $inner, 'splide__slide' )
-	|| str_contains( $inner, 'wp-block-aegis-slide' )
+	str_contains( $aegis_inner, 'splide__slide' )
+	|| str_contains( $aegis_inner, 'wp-block-aegis-slide' )
 ) {
-	echo $inner; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo $aegis_inner; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	return;
 }
 
-$wrapper_attributes = get_block_wrapper_attributes(
+$aegis_wrapper_attributes = get_block_wrapper_attributes(
 	array(
 		'class'                => 'aegis-slide splide__slide',
 		'role'                 => 'group',
@@ -32,6 +32,6 @@ $wrapper_attributes = get_block_wrapper_attributes(
 	)
 );
 ?>
-<div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
-	<?php echo $inner; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+<div <?php echo $aegis_wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes(). ?>>
+	<?php echo $aegis_inner; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 </div>
