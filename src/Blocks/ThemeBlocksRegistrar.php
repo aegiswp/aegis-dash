@@ -331,7 +331,6 @@ final class ThemeBlocksRegistrar {
 				'loop'       => Repository::is_block_enabled( 'slider_loop' ),
 				'keyboard'   => Repository::is_block_enabled( 'slider_keyboard' ),
 				'responsive' => Repository::is_block_enabled( 'slider_responsive' ),
-				'autoplay'   => Repository::is_block_enabled( 'slider_autoplay' ),
 			)
 		);
 	}
