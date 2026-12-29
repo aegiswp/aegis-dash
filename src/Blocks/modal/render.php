@@ -46,29 +46,16 @@ $aegis_background_color    = $attributes['backgroundColor'] ?? '';
 $aegis_border_radius       = $attributes['borderRadius'] ?? '8px';
 $aegis_padding             = $attributes['padding'] ?? '24px';
 
-$aegis_scroll_trigger_percent  = $attributes['scrollTriggerPercent'] ?? 50;
-$aegis_scroll_trigger_once     = $attributes['scrollTriggerOnce'] ?? true;
-$aegis_exit_intent_sensitivity = $attributes['exitIntentSensitivity'] ?? 20;
-$aegis_exit_intent_delay       = $attributes['exitIntentDelay'] ?? 0;
-$aegis_timed_trigger_delay     = $attributes['timedTriggerDelay'] ?? 5000;
-$aegis_auto_close_delay        = $attributes['autoCloseDelay'] ?? 0;
-$aegis_show_once               = $attributes['showOnce'] ?? false;
-$aegis_show_once_expiry        = $attributes['showOnceExpiry'] ?? 7;
-$aegis_device_visibility       = $attributes['deviceVisibility'] ?? array( 'desktop', 'tablet', 'mobile' );
-
 $aegis_trigger_features = array(
-	'button'      => 'modal_click',
-	'icon'        => 'modal_icon',
-	'text'        => 'modal_text',
-	'image'       => 'modal_image',
-	'scroll'      => 'modal_scroll_depth',
-	'exit-intent' => 'modal_exit_intent',
-	'timed'       => 'modal_time_delay',
+	'button' => 'modal_click',
+	'icon'   => 'modal_icon',
+	'text'   => 'modal_text',
+	'image'  => 'modal_image',
 );
 
-$aegis_click_triggers = array( 'button', 'text', 'icon', 'image' );
+$aegis_click_triggers = array_keys( $aegis_trigger_features );
 
-if ( isset( $aegis_trigger_features[ $aegis_trigger_type ] ) && ! ServiceProvider::is_block_enabled( $aegis_trigger_features[ $aegis_trigger_type ] ) ) {
+if ( ! isset( $aegis_trigger_features[ $aegis_trigger_type ] ) || ! ServiceProvider::is_block_enabled( $aegis_trigger_features[ $aegis_trigger_type ] ) ) {
 	$aegis_trigger_type = 'button';
 
 	foreach ( $aegis_click_triggers as $aegis_candidate ) {
@@ -78,6 +65,20 @@ if ( isset( $aegis_trigger_features[ $aegis_trigger_type ] ) && ! ServiceProvide
 		}
 	}
 }
+
+/**
+ * Filters the trigger type a Modal renders with.
+ *
+ * Aegis Pro returns an automatic trigger (`scroll`, `exit-intent`, `timed`) here. Dash prints no click
+ * trigger for those and leaves opening to the extension.
+ *
+ * @since 1.2.0
+ *
+ * @param string               $trigger_type Click trigger the block falls back to.
+ * @param array<string, mixed> $attributes   Block attributes.
+ * @return string Trigger type.
+ */
+$aegis_trigger_type = (string) apply_filters( 'aegis_modal_trigger_type', $aegis_trigger_type, $attributes );
 
 if ( in_array( $aegis_modal_type, array( 'off-canvas', 'bottom-sheet' ), true ) && ! ServiceProvider::is_block_enabled( 'modal_offcanvas' ) ) {
 	$aegis_modal_type = 'popup';
@@ -98,18 +99,6 @@ if ( ! ServiceProvider::is_block_enabled( 'modal_animations' ) ) {
 	$aegis_animation_duration = 0;
 } elseif ( ! in_array( $aegis_animation, $aegis_allowed_animations, true ) ) {
 	$aegis_animation = 'fade';
-}
-
-if ( ! ServiceProvider::is_block_enabled( 'modal_auto_close' ) ) {
-	$aegis_auto_close_delay = 0;
-}
-
-if ( ! ServiceProvider::is_block_enabled( 'modal_show_once' ) ) {
-	$aegis_show_once = false;
-}
-
-if ( ! ServiceProvider::is_block_enabled( 'modal_device_visibility' ) ) {
-	$aegis_device_visibility = array( 'desktop', 'tablet', 'mobile' );
 }
 
 $aegis_overlay_value = is_string( $aegis_overlay_color ) ? trim( $aegis_overlay_color ) : '';
@@ -154,7 +143,7 @@ if ( $aegis_custom_bg ) {
 }
 
 $aegis_data_attrs = sprintf(
-	'data-modal-id="%s" data-modal-type="%s" data-trigger-type="%s" data-animation="%s" data-close-esc="%s" data-close-overlay="%s" data-prevent-scroll="%s" data-focus-trap="%s" data-return-focus="%s" data-scroll-trigger-percent="%s" data-scroll-trigger-once="%s" data-exit-intent-sensitivity="%s" data-exit-intent-delay="%s" data-timed-trigger-delay="%s" data-auto-close-delay="%s" data-show-once="%s" data-show-once-expiry="%s" data-device-visibility="%s"',
+	'data-modal-id="%s" data-modal-type="%s" data-trigger-type="%s" data-animation="%s" data-close-esc="%s" data-close-overlay="%s" data-prevent-scroll="%s" data-focus-trap="%s" data-return-focus="%s"',
 	esc_attr( $aegis_modal_id ),
 	esc_attr( $aegis_modal_type ),
 	esc_attr( $aegis_trigger_type ),
@@ -163,16 +152,7 @@ $aegis_data_attrs = sprintf(
 	$aegis_close_on_overlay ? 'true' : 'false',
 	$aegis_prevent_body_scroll ? 'true' : 'false',
 	$aegis_focus_trap ? 'true' : 'false',
-	$aegis_return_focus ? 'true' : 'false',
-	esc_attr( (string) $aegis_scroll_trigger_percent ),
-	$aegis_scroll_trigger_once ? 'true' : 'false',
-	esc_attr( (string) $aegis_exit_intent_sensitivity ),
-	esc_attr( (string) $aegis_exit_intent_delay ),
-	esc_attr( (string) $aegis_timed_trigger_delay ),
-	esc_attr( (string) $aegis_auto_close_delay ),
-	$aegis_show_once ? 'true' : 'false',
-	esc_attr( (string) $aegis_show_once_expiry ),
-	esc_attr( implode( ',', is_array( $aegis_device_visibility ) ? $aegis_device_visibility : array( 'desktop', 'tablet', 'mobile' ) ) )
+	$aegis_return_focus ? 'true' : 'false'
 );
 
 $aegis_title_id = $aegis_modal_id . '-title';

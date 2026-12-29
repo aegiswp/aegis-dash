@@ -86,12 +86,6 @@ final class Block {
 					'offcanvas'        => ServiceProvider::is_block_enabled( 'modal_offcanvas' ),
 					'fullscreen'       => ServiceProvider::is_block_enabled( 'modal_fullscreen' ),
 					'animations'       => ServiceProvider::is_block_enabled( 'modal_animations' ),
-					'exitIntent'       => ServiceProvider::is_block_enabled( 'modal_exit_intent' ),
-					'scrollDepth'      => ServiceProvider::is_block_enabled( 'modal_scroll_depth' ),
-					'timeDelay'        => ServiceProvider::is_block_enabled( 'modal_time_delay' ),
-					'autoClose'        => ServiceProvider::is_block_enabled( 'modal_auto_close' ),
-					'showOnce'         => ServiceProvider::is_block_enabled( 'modal_show_once' ),
-					'deviceVisibility' => ServiceProvider::is_block_enabled( 'modal_device_visibility' ),
 				),
 			)
 		);

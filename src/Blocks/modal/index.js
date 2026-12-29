@@ -416,7 +416,7 @@
 			} );
 		}
 
-		const triggerOptions = [];
+		let triggerOptions = [];
 		if ( feat.click ) {
 			triggerOptions.push( {
 				label: __( 'Button', 'aegis-dash' ),
@@ -441,24 +441,10 @@
 				value: 'image',
 			} );
 		}
-		if ( feat.scrollDepth ) {
-			triggerOptions.push( {
-				label: __( 'Scroll Position', 'aegis-dash' ),
-				value: 'scroll',
-			} );
-		}
-		if ( feat.exitIntent ) {
-			triggerOptions.push( {
-				label: __( 'Exit Intent', 'aegis-dash' ),
-				value: 'exit-intent',
-			} );
-		}
-		if ( feat.timeDelay ) {
-			triggerOptions.push( {
-				label: __( 'Timed Delay', 'aegis-dash' ),
-				value: 'timed',
-			} );
-		}
+		triggerOptions = wp.hooks.applyFilters(
+			'aegis.modal.triggerTypes',
+			triggerOptions
+		);
 
 		const animationOptions = feat.animations
 			? [
@@ -580,85 +566,6 @@
 									'Inline SVG or HTML for the icon trigger. Empty uses a default icon.',
 									'aegis-dash'
 								),
-							} )
-						: null,
-					triggerTypeValue === 'scroll'
-						? el( RangeControl, {
-								label: __(
-									'Scroll Percentage (%)',
-									'aegis-dash'
-								),
-								value: attributes.scrollTriggerPercent || 50,
-								onChange( value ) {
-									setAttributes( {
-										scrollTriggerPercent: value,
-									} );
-								},
-								min: 0,
-								max: 100,
-							} )
-						: null,
-					triggerTypeValue === 'scroll'
-						? el( ToggleControl, {
-								label: __( 'Trigger Only Once', 'aegis-dash' ),
-								checked: attributes.scrollTriggerOnce !== false,
-								onChange( value ) {
-									setAttributes( {
-										scrollTriggerOnce: value,
-									} );
-								},
-								help: __(
-									'Only trigger once per page load.',
-									'aegis-dash'
-								),
-							} )
-						: null,
-					triggerTypeValue === 'exit-intent'
-						? el( RangeControl, {
-								label: __( 'Sensitivity (px)', 'aegis-dash' ),
-								value: attributes.exitIntentSensitivity || 20,
-								onChange( value ) {
-									setAttributes( {
-										exitIntentSensitivity: value,
-									} );
-								},
-								min: 0,
-								max: 100,
-								help: __(
-									'Distance from the top of the viewport to trigger.',
-									'aegis-dash'
-								),
-							} )
-						: null,
-					triggerTypeValue === 'exit-intent'
-						? el( RangeControl, {
-								label: __( 'Delay (ms)', 'aegis-dash' ),
-								value: attributes.exitIntentDelay || 0,
-								onChange( value ) {
-									setAttributes( { exitIntentDelay: value } );
-								},
-								min: 0,
-								max: 5000,
-								step: 100,
-								help: __(
-									'Wait this long after exit intent before opening.',
-									'aegis-dash'
-								),
-							} )
-						: null,
-					triggerTypeValue === 'timed'
-						? el( RangeControl, {
-								label: __( 'Delay (seconds)', 'aegis-dash' ),
-								value:
-									( attributes.timedTriggerDelay || 5000 ) /
-									1000,
-								onChange( value ) {
-									setAttributes( {
-										timedTriggerDelay: value * 1000,
-									} );
-								},
-								min: 1,
-								max: 60,
 							} )
 						: null,
 					triggerTypeValue === 'image'
