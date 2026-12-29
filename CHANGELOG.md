@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 - **Changed:** Meta Pixel, the GTM data layer, Consent Mode v2 and Debug Mode now belong to Aegis Pro. Aegis Dash keeps Google Analytics, Tag Manager, Clarity, Plausible, Fathom and Matomo, and gives add-ons the `aegis_analytics_defaults`, `aegis_analytics_sanitize`, `aegis_analytics_notes`, `aegis_analytics_nav_items`, `aegis_analytics_settings_fields`, `aegis_analytics_has_provider`, `aegis_analytics_load_for_admins`, `aegis_analytics_prefetch_domains`, `aegis_analytics_head_early`, `aegis_analytics_head_scripts` and `aegis_analytics_footer_scripts` hooks. Saved settings stay in the same option.
-- **Changed:** the Pro-only settings for Accordion, Counter, Icon, Marquee, Utilities, Countdown, Query Loop, Slider, Toggle and the Compare block now come from Aegis Pro. Aegis Dash lists only the free ones on **Aegis → Blocks**, and the Compare section appears when Aegis Pro is active. Saved values are kept.
+- **Changed:** the Pro-only settings for Accordion, Counter, Icon, Marquee, Utilities, Countdown, Query Loop, Slider, Toggle, Code and the Compare block now come from Aegis Pro. Aegis Dash lists only the free ones on **Aegis → Blocks**, and the Compare section appears when Aegis Pro is active. Saved values are kept.
 - **Removed:** **Local Script Loading** on **Aegis → Connectors**. Google Analytics and Tag Manager now always load from Google, as Google requires. The cached copies and their daily refresh are deleted automatically.
 ## [1.2.0] - Unreleased
 

@@ -167,11 +167,6 @@ final class Settings {
 		'code_wrap_lines'                    => false,
 		'code_language_label'                => false,
 		'code_syntax_highlight'              => false,
-		'code_collapse'                      => false,
-		'code_filename'                      => false,
-		'code_highlight_lines'               => false,
-		'code_download'                      => false,
-		'code_copy_position'                 => false,
 	);
 
 	/**
@@ -225,11 +220,6 @@ final class Settings {
 	 * @var array<int, string>
 	 */
 	public const PRO_KEYS = array(
-		'code_collapse',
-		'code_filename',
-		'code_highlight_lines',
-		'code_download',
-		'code_copy_position',
 		'map_directions',
 		'map_store_locator',
 		'map_geolocation',
