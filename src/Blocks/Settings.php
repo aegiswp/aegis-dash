@@ -203,8 +203,7 @@ final class Settings {
 	 *
 	 * @var array<int, string>
 	 */
-	public const PRO_KEYS = array(
-	);
+	public const PRO_KEYS = array();
 
 	/**
 	 * Settings cached for the current request.
