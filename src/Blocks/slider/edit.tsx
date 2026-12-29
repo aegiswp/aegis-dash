@@ -57,7 +57,6 @@ interface SliderFeatures {
 	loop: boolean;
 	keyboard: boolean;
 	responsive: boolean;
-	autoplay: boolean;
 }
 
 declare global {
@@ -86,7 +85,6 @@ function sliderFeatures(): SliderFeatures {
 			loop: true,
 			keyboard: true,
 			responsive: true,
-			autoplay: true,
 		};
 	}
 
@@ -98,7 +96,6 @@ function sliderFeatures(): SliderFeatures {
 		loop: !! raw.loop,
 		keyboard: !! raw.keyboard,
 		responsive: !! raw.responsive,
-		autoplay: !! raw.autoplay,
 	};
 }
 
@@ -271,48 +268,6 @@ export default function Edit( {
 						/>
 					) }
 				</PanelBody>
-
-				{ extras.autoplay && (
-					<PanelBody
-						title={ __( 'Autoplay', 'aegis-dash' ) }
-						initialOpen={ false }
-					>
-						<ToggleControl
-							label={ __( 'Enable Autoplay', 'aegis-dash' ) }
-							checked={ attributes.autoplay }
-							onChange={ ( value ) =>
-								setAttributes( { autoplay: value } )
-							}
-						/>
-						{ attributes.autoplay && (
-							<>
-								<RangeControl
-									label={ __(
-										'Interval (ms)',
-										'aegis-dash'
-									) }
-									value={ attributes.interval }
-									onChange={ ( value ) =>
-										setAttributes( { interval: value } )
-									}
-									min={ 1000 }
-									max={ 15000 }
-									step={ 500 }
-								/>
-								<ToggleControl
-									label={ __(
-										'Pause on Hover',
-										'aegis-dash'
-									) }
-									checked={ attributes.pauseOnHover }
-									onChange={ ( value ) =>
-										setAttributes( { pauseOnHover: value } )
-									}
-								/>
-							</>
-						) }
-					</PanelBody>
-				) }
 
 				<PanelBody
 					title={ __( 'Navigation', 'aegis-dash' ) }

@@ -10,63 +10,10 @@ declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
-if ( ! function_exists( 'aegis_slider_apply_lazy_load' ) ) {
-	/**
-	 * Apply Splide lazy-load attributes to slider slide images.
-	 *
-	 * @param string $content       Inner slide markup.
-	 * @param int    $preload_count Number of images to keep eager-loaded.
-	 *
-	 * @return string
-	 */
-	function aegis_slider_apply_lazy_load( string $content, int $preload_count = 1 ): string {
-		$image_count = 0;
-		$placeholder = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-
-		return (string) preg_replace_callback(
-			'/<img([^>]*?)>/i',
-			static function ( array $matches ) use ( &$image_count, $preload_count, $placeholder ): string {
-				++$image_count;
-				$attrs = $matches[1];
-
-				if ( str_contains( $attrs, 'data-splide-lazy=' ) ) {
-					return $matches[0];
-				}
-
-				if ( ! preg_match( '/\ssrc=(["\'])([^"\']+)\1/i', $attrs, $src_match ) ) {
-					return $matches[0];
-				}
-
-				$src = $src_match[2];
-
-				if ( $image_count <= $preload_count ) {
-					if ( ! str_contains( $attrs, 'loading=' ) ) {
-						$loading = $image_count === 1 ? 'loading="eager" fetchpriority="high"' : 'loading="eager"';
-						return '<img' . $attrs . ' ' . $loading . '>';
-					}
-
-					return $matches[0];
-				}
-
-				$attrs = (string) preg_replace( '/\ssrc=(["\'])([^"\']+)\1/i', '', $attrs );
-
-				return sprintf(
-					'<img%s src="%s" data-splide-lazy="%s" loading="lazy">',
-					$attrs,
-					esc_attr( $placeholder ),
-					esc_attr( $src )
-				);
-			},
-			$content
-		);
-	}
-}
-
 // Extract attributes with defaults.
 $type                 = $attributes['type'] ?? 'slider';
 $per_page             = $attributes['perPage'] ?? 1;
 $aegis_per_move       = $attributes['perMove'] ?? 1;
-$aegis_autoplay       = $attributes['autoplay'] ?? false;
 $aegis_pause_on_hover = $attributes['pauseOnHover'] ?? true;
 $aegis_loop           = $attributes['loop'] ?? false;
 $aegis_drag           = $attributes['drag'] ?? true;
@@ -110,9 +57,15 @@ if ( ! $aegis_extra_on( 'slider_loop' ) ) {
 	$aegis_loop = false;
 }
 
-if ( ! $aegis_extra_on( 'slider_autoplay' ) ) {
-	$aegis_autoplay = false;
-}
+/**
+ * Filters whether a slider may autoplay. Aegis Pro turns it on.
+ *
+ * @since 1.2.0
+ *
+ * @param bool                 $on         Whether autoplay is allowed.
+ * @param array<string, mixed> $attributes Block attributes.
+ */
+$aegis_autoplay = (bool) apply_filters( 'aegis_slider_autoplay', false, $attributes );
 
 if ( ! $aegis_extra_on( 'slider_responsive' ) ) {
 	$aegis_breakpoints = false;
@@ -128,10 +81,15 @@ if ( $type === 'fade' ) {
 
 $aegis_keyboard = $aegis_extra_on( 'slider_keyboard' ) && ( $attributes['keyboard'] ?? true );
 
-$aegis_lightbox = false;
-if ( $aegis_extra_on( 'slider_lightbox' ) ) {
-	$aegis_lightbox = ! empty( $attributes['lightboxEnabled'] );
-}
+/**
+ * Filters whether the slider lightbox is on. Aegis Pro turns it on.
+ *
+ * @since 1.2.0
+ *
+ * @param bool                 $on         Whether the lightbox is on.
+ * @param array<string, mixed> $attributes Block attributes.
+ */
+$aegis_lightbox = (bool) apply_filters( 'aegis_slider_lightbox', false, $attributes );
 
 // Keep slide images non-interactive unless slider lightbox is explicitly on.
 if ( ! $aegis_lightbox && $aegis_content !== '' ) {
@@ -162,20 +120,15 @@ if ( ! $aegis_lightbox && $aegis_content !== '' ) {
 	);
 }
 
-$aegis_lazy_load    = false;
-$aegis_lazy_preload = 1;
-
-if ( $aegis_extra_on( 'slider_lazy_load' ) ) {
-	$aegis_lazy_load = ! array_key_exists( 'lazyLoadEnabled', $attributes ) || ! empty( $attributes['lazyLoadEnabled'] );
-
-	if ( $aegis_lazy_load ) {
-		$aegis_lazy_preload = max( 1, (int) ( $attributes['lazyLoadThreshold'] ?? 1 ) );
-	}
-}
-
-if ( $aegis_lazy_load && $aegis_content !== '' ) {
-	$aegis_content = aegis_slider_apply_lazy_load( $aegis_content, $aegis_lazy_preload );
-}
+/**
+ * Filters the slide markup before it is printed. Aegis Pro uses it for lazy loading.
+ *
+ * @since 1.2.0
+ *
+ * @param string               $content    Inner slide markup.
+ * @param array<string, mixed> $attributes Block attributes.
+ */
+$aegis_content = (string) apply_filters( 'aegis_slider_content', $aegis_content, $attributes );
 
 // Build wrapper attributes using get_block_wrapper_attributes() to
 // honour block supports (spacing) and handle className / anchor / align.
@@ -201,8 +154,6 @@ $aegis_wrapper_attributes = get_block_wrapper_attributes(
 		'data-keyboard'        => $aegis_keyboard ? 'true' : 'false',
 		'data-gap'             => esc_attr( $aegis_gap ),
 		'data-lightbox'        => $aegis_lightbox ? 'true' : 'false',
-		'data-lazy-load'       => $aegis_lazy_load ? 'true' : 'false',
-		'data-lazy-preload'    => esc_attr( (string) $aegis_lazy_preload ),
 		'role'                 => 'region',
 		'aria-roledescription' => esc_attr__( 'carousel', 'aegis-dash' ),
 		'aria-label'           => esc_attr( ! empty( $attributes['anchor'] ) ? $attributes['anchor'] : __( 'Slider', 'aegis-dash' ) ),
