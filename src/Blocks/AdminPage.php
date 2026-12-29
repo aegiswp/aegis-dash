@@ -125,7 +125,6 @@ final class AdminPage {
 				'nonce'   => wp_create_nonce( 'aegis_settings_nonce' ),
 				'i18n'    => array(
 					'off'        => __( 'Off', 'aegis-dash' ),
-					'needsPro'   => __( 'Needs Aegis Pro', 'aegis-dash' ),
 					/* translators: 1: features on, 2: features available */
 					'partial'    => __( '%1$d of %2$d features on', 'aegis-dash' ),
 					/* translators: %2$d: features available */

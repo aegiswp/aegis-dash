@@ -195,17 +195,6 @@ final class Settings {
 	);
 
 	/**
-	 * Block settings that need Aegis Pro.
-	 *
-	 * They read as off, and cannot be turned on, until Aegis Pro is active. After that they
-	 * start off and the admin chooses. Keep this list in step with the toggles flagged Pro
-	 * on the Blocks screen.
-	 *
-	 * @var array<int, string>
-	 */
-	public const PRO_KEYS = array();
-
-	/**
 	 * Settings cached for the current request.
 	 *
 	 * @var array<string, bool>|null
@@ -458,10 +447,6 @@ final class Settings {
 	 */
 	private static function apply_pro_performance_gates( array $settings ): array {
 		if ( ! self::is_pro_active() ) {
-			foreach ( self::PRO_KEYS as $pro_key ) {
-				$settings[ $pro_key ] = false;
-			}
-
 			$settings['query_loop_performance'] = false;
 		}
 

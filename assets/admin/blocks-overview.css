@@ -134,7 +134,7 @@
 	opacity: 0.8;
 }
 
-/* Spacing, tier badges, locked cards */
+/* Spacing and locked cards */
 .aegis-blocks-overview-bar {
 	margin-block-end: 14px;
 }
@@ -146,22 +146,6 @@
 
 .aegis-blocks-note:last-of-type {
 	margin-block-end: 20px;
-}
-
-.aegis-tier-badge {
-	display: inline-block;
-	margin-inline-start: 4px;
-	padding-block: 1px;
-	padding-inline: 8px;
-	border: 1px solid var(--aegis-border-subtle, #c3c4c7);
-	border-radius: 999px;
-	color: var(--aegis-text-muted, #646970);
-	font-size: 10px;
-	font-weight: 600;
-	letter-spacing: 0.02em;
-	line-height: 1.6;
-	text-transform: uppercase;
-	vertical-align: middle;
 }
 
 .aegis-block-card.is-locked {

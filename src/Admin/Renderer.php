@@ -1298,9 +1298,6 @@ class Renderer {
 								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm is-active" data-filter="all"><?php esc_html_e( 'All', 'aegis-dash' ); ?></button>
 								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-filter="on"><?php esc_html_e( 'On', 'aegis-dash' ); ?></button>
 								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-filter="off"><?php esc_html_e( 'Off', 'aegis-dash' ); ?></button>
-								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-filter="free"><?php esc_html_e( 'Free', 'aegis-dash' ); ?></button>
-								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-filter="freemium"><?php esc_html_e( 'Freemium', 'aegis-dash' ); ?></button>
-								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-filter="pro"><?php esc_html_e( 'Pro', 'aegis-dash' ); ?></button>
 							</div>
 							<span class="aegis-blocks-bulk">
 								<button type="button" class="button aegis-ui-btn aegis-ui-btn--sm" data-bulk="on"><?php esc_html_e( 'Turn All On', 'aegis-dash' ); ?></button>
@@ -1308,17 +1305,12 @@ class Renderer {
 							</span>
 						</div>
 						<p class="aegis-ui-muted aegis-blocks-note"><?php esc_html_e( 'Switch a whole block on or off. Changes save straight away.', 'aegis-dash' ); ?></p>
-						<p class="aegis-ui-muted aegis-blocks-note"><?php esc_html_e( 'Free blocks work for everyone. Freemium blocks have free features plus extra Pro ones. Pro blocks need Aegis Pro. Open Settings for the individual features.', 'aegis-dash' ); ?></p>
 						<div class="aegis-blocks-grid">
 							<?php foreach ( \Aegis\Plugin\Blocks\Catalog::blocks() as $block_key => $block ) : ?>
 								<?php
 								$counts = \Aegis\Plugin\Blocks\Catalog::counts( (string) $block_key );
-								$tier   = \Aegis\Plugin\Blocks\Catalog::tier( (string) $block_key );
-								$locked = 'pro' === $tier && ! \Aegis\Plugin\Blocks\Catalog::pro_available();
 								$is_on  = $counts['on'] > 0;
-								if ( $locked ) {
-									$status = __( 'Needs Aegis Pro', 'aegis-dash' );
-								} elseif ( 0 === $counts['on'] ) {
+								if ( 0 === $counts['on'] ) {
 									$status = __( 'Off', 'aegis-dash' );
 								} elseif ( $counts['on'] === $counts['total'] ) {
 									/* translators: %d: number of features */
@@ -1328,20 +1320,15 @@ class Renderer {
 									$status = sprintf( __( '%1$d of %2$d features on', 'aegis-dash' ), $counts['on'], $counts['total'] );
 								}
 								?>
-								<div class="aegis-block-card<?php echo $is_on ? ' is-on' : ''; ?><?php echo $is_on && $counts['on'] < $counts['total'] ? ' is-partial' : ''; ?><?php echo $locked ? ' is-locked' : ''; ?>" data-block="<?php echo esc_attr( (string) $block_key ); ?>" data-on="<?php echo $is_on ? '1' : '0'; ?>" data-tier="<?php echo esc_attr( $tier ); ?>" data-search="<?php echo esc_attr( strtolower( $block['label'] . ' ' . $block['desc'] ) ); ?>">
+								<div class="aegis-block-card<?php echo $is_on ? ' is-on' : ''; ?><?php echo $is_on && $counts['on'] < $counts['total'] ? ' is-partial' : ''; ?>" data-block="<?php echo esc_attr( (string) $block_key ); ?>" data-on="<?php echo $is_on ? '1' : '0'; ?>" data-search="<?php echo esc_attr( strtolower( $block['label'] . ' ' . $block['desc'] ) ); ?>">
 									<div class="aegis-block-card-head">
 										<span class="aegis-block-card-icon"><span class="dashicons dashicons-<?php echo esc_attr( $block['icon'] ); ?>"></span></span>
 										<label class="aegis-ui-switch" title="<?php esc_attr_e( 'Turn this block on or off', 'aegis-dash' ); ?>">
-											<input type="checkbox" class="aegis-block-master" value="1" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: block name */ __( 'Turn %s on or off', 'aegis-dash' ), $block['label'] ) ); ?>" <?php checked( $is_on ); ?><?php echo $locked ? ' disabled data-locked="1"' : ''; ?> />
+											<input type="checkbox" class="aegis-block-master" value="1" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: block name */ __( 'Turn %s on or off', 'aegis-dash' ), $block['label'] ) ); ?>" <?php checked( $is_on ); ?> />
 											<span></span>
 										</label>
 									</div>
 									<h3><?php echo esc_html( $block['label'] ); ?>
-										<?php if ( 'pro' === $tier ) : ?>
-											<span class="aegis-pro-badge"><span class="dashicons dashicons-star-filled"></span><?php esc_html_e( 'Pro', 'aegis-dash' ); ?></span>
-										<?php elseif ( 'freemium' === $tier ) : ?>
-											<span class="aegis-tier-badge"><?php esc_html_e( 'Freemium', 'aegis-dash' ); ?></span>
-										<?php endif; ?>
 									</h3>
 									<p><?php echo esc_html( $block['desc'] ); ?></p>
 									<div class="aegis-block-card-foot">
@@ -1715,7 +1702,6 @@ class Renderer {
 				$defaults
 			);
 			$cards[ count( $cards ) - 1 ]['slug']     = 'pro';
-			$cards[ count( $cards ) - 1 ]['features'] = \Aegis\Plugin\Blocks\Catalog::pro_feature_counts();
 		} elseif ( file_exists( WP_PLUGIN_DIR . '/aegis-pro/aegis-pro.php' ) ) {
 			$cards[] = wp_parse_args(
 				array(

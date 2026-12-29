@@ -81,11 +81,6 @@ final class SettingsController {
 		$slug = isset( $_POST['addon'] ) ? sanitize_key( wp_unslash( (string) $_POST['addon'] ) ) : '';
 		$on   = isset( $_POST['on'] ) && '1' === (string) wp_unslash( $_POST['on'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 
-		if ( 'pro' === $slug ) {
-			Catalog::set_pro_features( $on );
-			wp_send_json_success( array( 'features' => array( 'pro' => Catalog::pro_feature_counts() ) ) );
-		}
-
 		/**
 		 * Switch every feature of an add-on on or off.
 		 *

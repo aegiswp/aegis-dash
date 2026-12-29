@@ -207,53 +207,6 @@ final class Catalog {
 	}
 
 	/**
-	 * Whether a block is free, freemium (free features plus Pro ones), or Pro only.
-	 *
-	 * @param string $block Block key.
-	 *
-	 * @return string free | freemium | pro
-	 */
-	public static function tier( string $block ): string {
-		$total = count( self::feature_keys( $block ) );
-		$pro   = self::pro_count( $block );
-
-		if ( 0 === $pro ) {
-			return 'free';
-		}
-
-		return $pro >= $total ? 'pro' : 'freemium';
-	}
-
-	/**
-	 * How many of a block's features need Aegis Pro.
-	 *
-	 * @param string $block Block key.
-	 */
-	public static function pro_count( string $block ): int {
-		return count( array_intersect( self::feature_keys( $block ), Settings::PRO_KEYS ) );
-	}
-
-	/**
-	 * Whether Aegis Pro is available.
-	 */
-	public static function pro_available(): bool {
-		return defined( 'AEGIS_PRO_VERSION' ) || class_exists( 'Aegis_Pro', false ) || class_exists( 'AegisPro\\Plugin', false );
-	}
-
-	/**
-	 * Feature keys that can be on right now (Pro keys only count while Aegis Pro is available).
-	 *
-	 * @param string $block Block key.
-	 *
-	 * @return array<int, string>
-	 */
-	public static function available_keys( string $block ): array {
-		$keys = self::feature_keys( $block );
-
-		return self::pro_available() ? $keys : array_values( array_diff( $keys, Settings::PRO_KEYS ) );
-	}
-
-	/**
 	 * How many of a block's available features are on.
 	 *
 	 * @param string $block Block key.
@@ -262,7 +215,7 @@ final class Catalog {
 	 */
 	public static function counts( string $block ): array {
 		$settings = Settings::get_settings();
-		$keys     = self::available_keys( $block );
+		$keys     = self::feature_keys( $block );
 		$on       = 0;
 
 		foreach ( $keys as $key ) {
@@ -307,7 +260,7 @@ final class Catalog {
 		}
 
 		$settings  = Settings::get_settings();
-		$available = self::available_keys( $block );
+		$available = self::feature_keys( $block );
 		$memory    = self::memory();
 
 		if ( $on ) {
@@ -368,51 +321,5 @@ final class Catalog {
 		}
 
 		return $out;
-	}
-
-	/**
-	 * The Pro features Aegis Dash owns, as `on` of `total`.
-	 *
-	 * @return array{on: int, total: int}
-	 */
-	public static function pro_feature_counts(): array {
-		$keys     = array_values( array_intersect( Settings::PRO_KEYS, array_keys( Settings::defaults() ) ) );
-		$settings = Settings::get_settings();
-		$on       = 0;
-
-		foreach ( $keys as $key ) {
-			if ( ! empty( $settings[ $key ] ) ) {
-				++$on;
-			}
-		}
-
-		return array(
-			'on'    => $on,
-			'total' => count( $keys ),
-		);
-	}
-
-	/**
-	 * Turn every Pro feature Aegis Dash owns on or off.
-	 *
-	 * @param bool $on Whether to turn them on.
-	 */
-	public static function set_pro_features( bool $on ): void {
-		if ( $on && ! self::pro_available() ) {
-			return;
-		}
-
-		$settings = Settings::get_settings();
-
-		foreach ( array_intersect( Settings::PRO_KEYS, array_keys( Settings::defaults() ) ) as $key ) {
-			$settings[ $key ] = $on;
-		}
-
-		update_option( Settings::OPTION, Settings::sanitize( $settings ) );
-		Settings::flush_cache();
-
-		if ( class_exists( '\\Aegis\\Plugin\\Settings\\Repository' ) ) {
-			\Aegis\Plugin\Settings\Repository::flush_cache();
-		}
 	}
 }
