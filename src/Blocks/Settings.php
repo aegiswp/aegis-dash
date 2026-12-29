@@ -37,15 +37,9 @@ final class Settings {
 		'modal_icon'                         => false,
 		'modal_text'                         => false,
 		'modal_image'                        => false,
-		'modal_exit_intent'                  => false,
-		'modal_scroll_depth'                 => false,
-		'modal_time_delay'                   => false,
 		'modal_offcanvas'                    => false,
 		'modal_fullscreen'                   => false,
 		'modal_animations'                   => false,
-		'modal_auto_close'                   => false,
-		'modal_show_once'                    => false,
-		'modal_device_visibility'            => false,
 		'slider'                             => false,
 		'slider_slide'                       => false,
 		'slider_fade'                        => false,
@@ -230,12 +224,6 @@ final class Settings {
 		'map_custom_styles',
 		'map_custom_icons',
 		'map_clustering',
-		'modal_exit_intent',
-		'modal_scroll_depth',
-		'modal_time_delay',
-		'modal_auto_close',
-		'modal_show_once',
-		'modal_device_visibility',
 	);
 
 	/**
