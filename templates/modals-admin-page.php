@@ -9,7 +9,6 @@
  * @package Aegis\Plugin\Modal
  * @var array<int, array<string, mixed>> $instances
  * @var bool                              $modal_enabled
- * @var bool                              $pro_active
  * @var bool                              $error
  * @var array<string, array<string, mixed>> $starters
  */
@@ -241,7 +240,6 @@ $create_url = static function ( string $starter ): string {
 						<ul class="aegis-ui-tiles aegis-modals-starters">
 							<?php foreach ( $starters as $slug => $starter ) : ?>
 								<?php
-									$locked      = ! empty( $starter['pro'] ) && ! $pro_active;
 									$unavailable = ! empty( $starter['requires_video'] ) && ! class_exists( '\Aegis\Video\Plugin' );
 								?>
 								<li>
@@ -250,11 +248,6 @@ $create_url = static function ( string $starter ): string {
 										<span>
 											<strong>
 												<?php echo esc_html( (string) $starter['label'] ); ?>
-												<?php
-												if ( $locked ) {
-													echo UI::pill( __( 'Pro', 'aegis-dash' ), 'info' );
-												}
-												?>
 											</strong>
 											<small><?php echo esc_html( (string) $starter['description'] ); ?></small>
 										</span>

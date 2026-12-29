@@ -22,6 +22,7 @@ use function add_action;
 use function add_filter;
 use function add_submenu_page;
 use function admin_url;
+use function apply_filters;
 use function array_merge;
 use function check_admin_referer;
 use function check_ajax_referer;
@@ -228,7 +229,6 @@ final class AdminPage {
 		$instances     = InstanceRepository::get_instances();
 		$modal_enabled = BlocksSettings::is_enabled( 'modal' );
 		$starters      = $this->starters();
-		$pro_active    = defined( 'AEGIS_PRO_VERSION' );
 		$error         = isset( $_GET['aegis_modal_error'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$template      = dirname( __DIR__, 2 ) . '/templates/modals-admin-page.php';
 
@@ -275,7 +275,6 @@ final class AdminPage {
 		}
 
 		$feature = (string) $config['feature'];
-		$is_pro  = ! empty( $config['pro'] );
 		$enable  = isset( $config['enable'] ) && is_array( $config['enable'] ) ? $config['enable'] : array();
 
 		foreach ( $enable as $key ) {
@@ -284,16 +283,8 @@ final class AdminPage {
 			}
 		}
 
-		if ( $feature !== '' && ( ! $is_pro || defined( 'AEGIS_PRO_VERSION' ) ) ) {
+		if ( $feature !== '' ) {
 			$this->enable_feature( $feature );
-
-			$enable_pro = isset( $config['enable_pro'] ) && is_array( $config['enable_pro'] ) ? $config['enable_pro'] : array();
-
-			foreach ( $enable_pro as $key ) {
-				if ( is_string( $key ) && $key !== '' ) {
-					$this->enable_feature( $key );
-				}
-			}
 		}
 
 		$post_id = wp_insert_post(
@@ -381,17 +372,16 @@ final class AdminPage {
 	/**
 	 * Starterses.
 	 *
-	 * @return array<string, array{label: string, description: string, icon: string, pattern: ?string, feature: string, pro: bool, page_title: string}>
+	 * @return array<string, array{label: string, description: string, icon: string, pattern: ?string, feature: string, page_title: string, enable?: array<int, string>, requires_video?: bool}>
 	 */
 	private function starters(): array {
-		return array(
+		$starters = array(
 			'blank'      => array(
 				'label'       => __( 'Blank Modal', 'aegis-dash' ),
 				'description' => __( 'Empty modal with a button trigger.', 'aegis-dash' ),
 				'icon'        => 'plus-alt2',
 				'pattern'     => null,
 				'feature'     => 'modal_click',
-				'pro'         => false,
 				'page_title'  => __( 'Modal', 'aegis-dash' ),
 			),
 			'contact'    => array(
@@ -401,19 +391,7 @@ final class AdminPage {
 				'pattern'     => 'aegis/modal-contact',
 				'feature'     => 'modal_click',
 				'enable'      => array( 'modal_animations' ),
-				'pro'         => false,
 				'page_title'  => __( 'Contact Modal', 'aegis-dash' ),
-			),
-			'newsletter' => array(
-				'label'       => __( 'Newsletter', 'aegis-dash' ),
-				'description' => __( 'Subscribe popup on exit intent.', 'aegis-dash' ),
-				'icon'        => 'megaphone',
-				'pattern'     => 'aegis/modal-newsletter',
-				'feature'     => 'modal_exit_intent',
-				'enable'      => array( 'modal_animations' ),
-				'enable_pro'  => array( 'modal_show_once' ),
-				'pro'         => true,
-				'page_title'  => __( 'Newsletter Modal', 'aegis-dash' ),
 			),
 			'video'      => array(
 				'label'          => __( 'Video', 'aegis-dash' ),
@@ -422,29 +400,29 @@ final class AdminPage {
 				'pattern'        => 'aegis/modal-video',
 				'feature'        => 'modal_click',
 				'enable'         => array( 'modal_animations' ),
-				'pro'            => false,
 				'page_title'     => __( 'Video Modal', 'aegis-dash' ),
 				'requires_video' => true,
 			),
-			'cookie'     => array(
-				'label'       => __( 'Cookie Consent', 'aegis-dash' ),
-				'description' => __( 'Bottom sheet after a short delay.', 'aegis-dash' ),
-				'icon'        => 'privacy',
-				'pattern'     => 'aegis/modal-cookie-consent',
-				'feature'     => 'modal_time_delay',
-				'enable'      => array( 'modal_offcanvas', 'modal_animations' ),
-				'enable_pro'  => array( 'modal_show_once' ),
-				'pro'         => true,
-				'page_title'  => __( 'Cookie Consent', 'aegis-dash' ),
-			),
 		);
+
+		/**
+		 * Filters the starters offered on the Modals screen.
+		 *
+		 * Aegis Pro adds the starters that need its triggers.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<string, array{label: string, description: string, icon: string, pattern: ?string, feature: string, page_title: string, enable?: array<int, string>, requires_video?: bool}> $starters Starters keyed by slug.
+		 * @return array<string, array{label: string, description: string, icon: string, pattern: ?string, feature: string, page_title: string, enable?: array<int, string>, requires_video?: bool}> Starters.
+		 */
+		return apply_filters( 'aegis_modal_starters', $starters );
 	}
 
 	/**
 	 * Starters content.
 	 *
-	 * @param string                                                                                                                                 $starter Starter.
-	 * @param array{pattern: ?string, page_title: string, feature: string, enable?: array<int, string>, enable_pro?: array<int, string>, pro?: bool} $config Starter config.
+	 * @param string                                                                                    $starter Starter.
+	 * @param array{pattern: ?string, page_title: string, feature: string, enable?: array<int, string>} $config Starter config.
 	 */
 	private function starter_content( string $starter, array $config ): string {
 		if ( $starter === 'blank' ) {
