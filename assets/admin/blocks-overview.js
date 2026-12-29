@@ -33,9 +33,7 @@
 		const total = count.total;
 		let status;
 
-		if ( $card.hasClass( 'is-locked' ) ) {
-			status = i18n.needsPro || 'Needs Aegis Pro';
-		} else if ( on === 0 ) {
+		if ( on === 0 ) {
 			status = i18n.off || 'Off';
 		} else if ( on === total ) {
 			status = format( i18n.all || 'All %2$d features on', on, total );
@@ -64,15 +62,13 @@
 		$cards.each( function () {
 			const $card = $( this );
 			const on = $card.attr( 'data-on' ) === '1';
-			const tier = $card.attr( 'data-tier' );
 			const visible =
 				( ! needle ||
 					String( $card.attr( 'data-search' ) ).indexOf( needle ) !==
 						-1 ) &&
 				( filter === 'all' ||
 					( filter === 'on' && on ) ||
-					( filter === 'off' && ! on ) ||
-					filter === tier );
+					( filter === 'off' && ! on ) );
 
 			$card.prop( 'hidden', ! visible );
 
@@ -87,7 +83,6 @@
 	function busy( on ) {
 		$ov.toggleClass( 'is-busy', on )
 			.find( '.aegis-block-master, [data-bulk]' )
-			.not( '[data-locked]' )
 			.prop( 'disabled', on );
 	}
 
