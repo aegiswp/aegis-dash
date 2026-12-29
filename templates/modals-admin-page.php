@@ -243,7 +243,7 @@ $create_url = static function ( string $starter ): string {
 									$unavailable = ! empty( $starter['requires_video'] ) && ! class_exists( '\Aegis\Video\Plugin' );
 								?>
 								<li>
-									<<?php echo $unavailable ? 'span aria-disabled="true"' : 'a href="' . esc_url( $create_url( (string) $slug ) ) . '"'; ?> class="aegis-ui-tile aegis-modals-starter<?php echo $locked ? ' is-locked' : ''; ?><?php echo $unavailable ? ' is-unavailable' : ''; ?>">
+									<<?php echo $unavailable ? 'span aria-disabled="true"' : 'a href="' . esc_url( $create_url( (string) $slug ) ) . '"'; ?> class="aegis-ui-tile aegis-modals-starter<?php echo $unavailable ? ' is-unavailable' : ''; ?>">
 										<span class="aegis-ui-icon"><?php echo UI::icon( (string) $starter['icon'] ); ?></span>
 										<span>
 											<strong>
