@@ -258,9 +258,12 @@ final class Settings {
 			$merged[ $key ] = isset( $options[ $key ] ) ? (bool) $options[ $key ] : $default;
 		}
 
-		self::$cache = $merged;
+		// Aegis Pro adds its defaults on plugins_loaded; a read before that must not be kept, or its keys read as off.
+		if ( did_action( 'init' ) ) {
+			self::$cache = $merged;
+		}
 
-		return self::apply_pro_performance_gates( self::$cache );
+		return self::apply_pro_performance_gates( $merged );
 	}
 
 	/**
