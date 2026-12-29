@@ -526,12 +526,10 @@ final class AdminPage {
 												<?php $this->renderer()->render_block_feature_toggle( 'modal_offcanvas', __( 'Off-Canvas Modes', 'aegis-dash' ), __( 'Left, right off-canvas and bottom sheet styles.', 'aegis-dash' ), $options, 'align-pull-left' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'modal_fullscreen', __( 'Fullscreen Mode', 'aegis-dash' ), __( 'Full viewport modal style.', 'aegis-dash' ), $options, 'fullscreen-alt' ); ?>
 												<?php $this->renderer()->render_block_feature_toggle( 'modal_animations', __( 'Animations', 'aegis-dash' ), __( 'Fade, slide, and zoom. Off: no enter animation.', 'aegis-dash' ), $options, 'image-rotate' ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_exit_intent', __( 'Exit Intent', 'aegis-dash' ), __( 'Open modal when user moves to leave the page.', 'aegis-dash' ), $options, 'migrate', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_scroll_depth', __( 'Scroll Depth', 'aegis-dash' ), __( 'Open modal after scrolling a percentage of the page.', 'aegis-dash' ), $options, 'sort', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_time_delay', __( 'Time Delay', 'aegis-dash' ), __( 'Open modal after a specified time delay.', 'aegis-dash' ), $options, 'clock', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_auto_close', __( 'Auto Close', 'aegis-dash' ), __( 'Automatically close modal after delay.', 'aegis-dash' ), $options, 'dismiss', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_show_once', __( 'Show Once', 'aegis-dash' ), __( 'Remember if user has seen this modal.', 'aegis-dash' ), $options, 'hidden', true ); ?>
-												<?php $this->renderer()->render_block_feature_toggle( 'modal_device_visibility', __( 'Device Visibility', 'aegis-dash' ), __( 'Show/hide on specific devices.', 'aegis-dash' ), $options, 'smartphone', true ); ?>
+												<?php
+												/** This action is documented in the Accordion section above. */
+												do_action( 'aegis_blocks_settings_fields', 'modal', $options );
+												?>
 											</div>
 										</div>
 									</section>
