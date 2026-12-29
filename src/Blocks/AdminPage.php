@@ -438,16 +438,10 @@ final class AdminPage {
 													<?php $this->renderer()->render_stack_header( __( 'Google Maps', 'aegis-dash' ), __( 'Styles, controls, and Pro map features for the Google Maps provider.', 'aegis-dash' ), 'location' ); ?>
 													<?php $this->renderer()->render_block_feature_toggle( 'map_styles', __( 'Map Style Presets', 'aegis-dash' ), __( 'Silver, Dark, Retro, Night, and Aubergine styles, including the click-to-load preview.', 'aegis-dash' ), $options, 'art' ); ?>
 													<?php $this->renderer()->render_block_feature_toggle( 'map_controls', __( 'Map Controls', 'aegis-dash' ), __( 'Zoom, map type, street view, fullscreen, scroll-wheel, and drag controls.', 'aegis-dash' ), $options, 'admin-settings' ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_directions', __( 'Directions', 'aegis-dash' ), __( 'Route directions with travel mode selector.', 'aegis-dash' ), $options, 'randomize', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_store_locator', __( 'Store Locator', 'aegis-dash' ), __( 'Search box and radius circle for nearby locations.', 'aegis-dash' ), $options, 'store', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_geolocation', __( 'Geolocation', 'aegis-dash' ), __( 'Show user current position on the map.', 'aegis-dash' ), $options, 'location', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_heatmap', __( 'Heatmap Layer', 'aegis-dash' ), __( 'Visualize density data on the map.', 'aegis-dash' ), $options, 'chart-area', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_drawing', __( 'Drawing Tools', 'aegis-dash' ), __( 'Polygon, circle, rectangle, and polyline overlays.', 'aegis-dash' ), $options, 'edit', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_kml_geojson', __( 'KML/GeoJSON Import', 'aegis-dash' ), __( 'Load external geographic data layers.', 'aegis-dash' ), $options, 'upload', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_dynamic_markers', __( 'Dynamic CPT Markers', 'aegis-dash' ), __( 'Pull markers from custom post types with lat/lng fields.', 'aegis-dash' ), $options, 'database', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_custom_styles', __( 'Custom Style JSON', 'aegis-dash' ), __( 'Paste a Google Maps style JSON array. Overrides presets, including the click-to-load preview.', 'aegis-dash' ), $options, 'editor-code', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_custom_icons', __( 'Custom Marker Icons', 'aegis-dash' ), __( 'Upload custom marker icons from the media library.', 'aegis-dash' ), $options, 'format-image', true ); ?>
-													<?php $this->renderer()->render_block_feature_toggle( 'map_clustering', __( 'Marker Clustering', 'aegis-dash' ), __( 'Group nearby markers at lower zoom levels.', 'aegis-dash' ), $options, 'networking', true ); ?>
+													<?php
+													/** This action is documented in the Accordion section above. */
+													do_action( 'aegis_blocks_settings_fields', 'map', $options );
+													?>
 												</div>
 												<div class="aegis-ui-notice aegis-ui-notice--info">
 													<p>
