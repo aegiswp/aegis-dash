@@ -1,5 +1,6 @@
 /**
- * Modal block frontend: open/close, focus trap, and gated triggers.
+ * Modal block frontend: open/close and focus trap. Automatic triggers, show once, auto close and device
+ * visibility come from Aegis Pro through the `aegis-modal-ready` and `aegis-modal-before-open` events.
  *
  * @package
  */
@@ -16,61 +17,6 @@
 		);
 	}
 
-	function canShow( config ) {
-		if ( ! config.showOnce ) {
-			return true;
-		}
-
-		const key = 'aegis-modal-' + config.modalId + '-shown';
-		const stored = localStorage.getItem( key );
-
-		if ( ! stored ) {
-			return true;
-		}
-
-		try {
-			const seen = new Date( stored );
-			const expiry = new Date( seen );
-			expiry.setDate( expiry.getDate() + config.showOnceExpiry );
-
-			if ( new Date() >= expiry ) {
-				localStorage.removeItem( key );
-				return true;
-			}
-
-			return false;
-		} catch ( err ) {
-			localStorage.removeItem( key );
-			return true;
-		}
-	}
-
-	function markShown( config ) {
-		if ( ! config.showOnce ) {
-			return;
-		}
-
-		localStorage.setItem(
-			'aegis-modal-' + config.modalId + '-shown',
-			new Date().toISOString()
-		);
-	}
-
-	function hasProDeviceClasses( wrapper ) {
-		return (
-			wrapper.classList.contains( 'aegis-modal--hide-desktop' ) ||
-			wrapper.classList.contains( 'aegis-modal--hide-tablet' ) ||
-			wrapper.classList.contains( 'aegis-modal--hide-mobile' )
-		);
-	}
-
-	function clearAutoClose( instance ) {
-		if ( instance.autoCloseTimer ) {
-			clearTimeout( instance.autoCloseTimer );
-			instance.autoCloseTimer = null;
-		}
-	}
-
 	function openModal( instance ) {
 		const dialog = instance.dialog;
 		const config = instance.config;
@@ -79,11 +25,15 @@
 			return;
 		}
 
-		if ( config.deviceVisibility.indexOf( currentDevice() ) === -1 ) {
-			return;
-		}
+		const proceed = instance.wrapper.dispatchEvent(
+			new CustomEvent( 'aegis-modal-before-open', {
+				bubbles: true,
+				cancelable: true,
+				detail: { modalId: config.modalId },
+			} )
+		);
 
-		if ( ! canShow( config ) ) {
+		if ( ! proceed ) {
 			return;
 		}
 
@@ -115,30 +65,17 @@
 			instance.trigger.setAttribute( 'aria-expanded', 'true' );
 		}
 
-		markShown( config );
-
 		instance.wrapper.dispatchEvent(
 			new CustomEvent( 'aegis-modal-opened', {
 				bubbles: true,
 				detail: { modalId: config.modalId },
 			} )
 		);
-
-		clearAutoClose( instance );
-
-		if ( config.autoCloseDelay > 0 ) {
-			instance.autoCloseTimer = setTimeout( function () {
-				instance.autoCloseTimer = null;
-				closeModal( instance );
-			}, config.autoCloseDelay );
-		}
 	}
 
 	function closeModal( instance ) {
 		const dialog = instance.dialog;
 		const config = instance.config;
-
-		clearAutoClose( instance );
 
 		dialog.setAttribute( 'hidden', '' );
 		dialog.setAttribute( 'aria-hidden', 'true' );
@@ -200,20 +137,6 @@
 		}
 	}
 
-	function currentDevice() {
-		const width = window.innerWidth;
-
-		if ( width >= 1024 ) {
-			return 'desktop';
-		}
-
-		if ( width >= 768 ) {
-			return 'tablet';
-		}
-
-		return 'mobile';
-	}
-
 	function parseConfig( wrapper ) {
 		return {
 			modalId: wrapper.getAttribute( 'data-modal-id' ) || '',
@@ -229,101 +152,7 @@
 			focusTrap: wrapper.getAttribute( 'data-focus-trap' ) !== 'false',
 			returnFocus:
 				wrapper.getAttribute( 'data-return-focus' ) !== 'false',
-			scrollTriggerPercent: parseInt(
-				wrapper.getAttribute( 'data-scroll-trigger-percent' ) || '50',
-				10
-			),
-			scrollTriggerOnce:
-				wrapper.getAttribute( 'data-scroll-trigger-once' ) !== 'false',
-			exitIntentSensitivity: parseInt(
-				wrapper.getAttribute( 'data-exit-intent-sensitivity' ) || '20',
-				10
-			),
-			exitIntentDelay: parseInt(
-				wrapper.getAttribute( 'data-exit-intent-delay' ) || '0',
-				10
-			),
-			timedTriggerDelay: parseInt(
-				wrapper.getAttribute( 'data-timed-trigger-delay' ) || '5000',
-				10
-			),
-			autoCloseDelay: parseInt(
-				wrapper.getAttribute( 'data-auto-close-delay' ) || '0',
-				10
-			),
-			showOnce: wrapper.getAttribute( 'data-show-once' ) === 'true',
-			showOnceExpiry: parseInt(
-				wrapper.getAttribute( 'data-show-once-expiry' ) || '7',
-				10
-			),
-			deviceVisibility: (
-				wrapper.getAttribute( 'data-device-visibility' ) ||
-				'desktop,tablet,mobile'
-			)
-				.split( ',' )
-				.map( function ( device ) {
-					return device.trim();
-				} )
-				.filter( Boolean ),
 		};
-	}
-
-	function bindAutomaticTriggers( instance ) {
-		const config = instance.config;
-
-		if ( config.triggerType === 'scroll' ) {
-			let scrolled = false;
-			const onScroll = function () {
-				if ( scrolled && config.scrollTriggerOnce ) {
-					return;
-				}
-
-				const range =
-					document.documentElement.scrollHeight - window.innerHeight;
-
-				if ( range <= 0 ) {
-					return;
-				}
-
-				const percent = ( window.scrollY / range ) * 100;
-
-				if ( percent >= config.scrollTriggerPercent ) {
-					scrolled = true;
-					openModal( instance );
-				}
-			};
-
-			window.addEventListener( 'scroll', onScroll, { passive: true } );
-		}
-
-		if ( config.triggerType === 'exit-intent' ) {
-			let exited = false;
-			document.addEventListener( 'mouseout', function ( event ) {
-				if ( exited ) {
-					return;
-				}
-
-				if (
-					event.clientY <= config.exitIntentSensitivity &&
-					event.relatedTarget === null
-				) {
-					exited = true;
-					if ( config.exitIntentDelay > 0 ) {
-						setTimeout( function () {
-							openModal( instance );
-						}, config.exitIntentDelay );
-					} else {
-						openModal( instance );
-					}
-				}
-			} );
-		}
-
-		if ( config.triggerType === 'timed' ) {
-			setTimeout( function () {
-				openModal( instance );
-			}, config.timedTriggerDelay );
-		}
 	}
 
 	function initWrapper( wrapper ) {
@@ -341,14 +170,6 @@
 			return;
 		}
 
-		if (
-			! hasProDeviceClasses( wrapper ) &&
-			config.deviceVisibility.indexOf( currentDevice() ) === -1
-		) {
-			wrapper.style.display = 'none';
-			return;
-		}
-
 		const instance = {
 			wrapper,
 			dialog,
@@ -356,7 +177,6 @@
 			closeButtons: wrapper.querySelectorAll( '[data-close-modal]' ),
 			config,
 			previousFocus: null,
-			autoCloseTimer: null,
 		};
 
 		if ( trigger ) {
@@ -383,7 +203,15 @@
 			closeModal( instance );
 		} );
 
-		bindAutomaticTriggers( instance );
+		wrapper.dispatchEvent(
+			new CustomEvent( 'aegis-modal-ready', {
+				bubbles: true,
+				detail: {
+					modalId: config.modalId,
+					triggerType: config.triggerType,
+				},
+			} )
+		);
 	}
 
 	function init() {
