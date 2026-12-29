@@ -144,17 +144,7 @@ final class Settings {
 		'map_styles'                         => false,
 		'map_controls'                       => false,
 		'map_osm_fallback'                   => false,
-		'map_directions'                     => false,
-		'map_store_locator'                  => false,
-		'map_geolocation'                    => false,
-		'map_heatmap'                        => false,
-		'map_drawing'                        => false,
-		'map_kml_geojson'                    => false,
 		'map_schema'                         => false,
-		'map_dynamic_markers'                => false,
-		'map_custom_styles'                  => false,
-		'map_custom_icons'                   => false,
-		'map_clustering'                     => false,
 		// Code block defaults. The copy button has always been on, so it stays on until switched off.
 		'code_copy_button'                   => false,
 		'code_line_numbers'                  => false,
@@ -214,16 +204,6 @@ final class Settings {
 	 * @var array<int, string>
 	 */
 	public const PRO_KEYS = array(
-		'map_directions',
-		'map_store_locator',
-		'map_geolocation',
-		'map_heatmap',
-		'map_drawing',
-		'map_kml_geojson',
-		'map_dynamic_markers',
-		'map_custom_styles',
-		'map_custom_icons',
-		'map_clustering',
 	);
 
 	/**
