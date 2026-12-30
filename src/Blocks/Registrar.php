@@ -46,7 +46,6 @@ final class Registrar {
 		\add_filter( 'aegis_code_block_default', array( Settings::class, 'code_block_default' ), 10, 2 );
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'enqueue_code_block_controls' ) );
 		add_action( 'enqueue_block_assets', array( self::class, 'enqueue_code_block_editor_style' ) );
-		\add_filter( 'aegis_code_block_pro_available', array( self::class, 'code_block_pro_available' ) );
 	}
 
 	/**
@@ -73,15 +72,12 @@ final class Registrar {
 			'aegis-code-block-controls',
 			'window.aegisCodeBlock = ' . wp_json_encode(
 				array(
-					'pro'         => self::code_block_pro_available(),
 					'defaults'    => array(
 						'copyToClipboard' => Settings::is_enabled( 'code_copy_button' ),
 						'showLineNumbers' => Settings::is_enabled( 'code_line_numbers' ),
 						'wrapLines'       => Settings::is_enabled( 'code_wrap_lines' ),
 						'syntaxHighlight' => Settings::is_enabled( 'code_syntax_highlight' ),
 						'languageLabel'   => Settings::is_enabled( 'code_language_label' ),
-						'collapseLong'    => Settings::is_enabled( 'code_collapse' ),
-						'downloadButton'  => Settings::is_enabled( 'code_download' ),
 					),
 					'highlighter' => class_exists( '\Aegis\Framework\BlockSettings\CodeHighlighter' ) ? \Aegis\Framework\BlockSettings\CodeHighlighter::export() : array(),
 					'languages'   => class_exists( '\Aegis\Framework\BlockSettings\CodeHighlighter' ) ? \Aegis\Framework\BlockSettings\CodeHighlighter::languages() : array(),
@@ -110,16 +106,6 @@ final class Registrar {
 			array(),
 			(string) filemtime( $file )
 		);
-	}
-
-	/**
-	 * Whether the Code block's Pro options may be set per block (Aegis Pro is licensed and active).
-	 *
-	 * @param bool $available Incoming value.
-	 * @return bool
-	 */
-	public static function code_block_pro_available( $available = false ): bool {
-		return (bool) $available || defined( 'AEGIS_PRO_VERSION' );
 	}
 
 	/**
