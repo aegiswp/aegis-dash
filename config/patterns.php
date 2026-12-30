@@ -72,10 +72,8 @@ add_action(
 		}
 
 		if ( ServiceProvider::is_block_enabled( 'modal' ) ) {
-			$patterns['aegis/modal-video']          = $pattern_dir . 'modal/modal-video.php';
-			$patterns['aegis/modal-newsletter']     = $pattern_dir . 'modal/modal-newsletter.php';
-			$patterns['aegis/modal-contact']        = $pattern_dir . 'modal/modal-contact.php';
-			$patterns['aegis/modal-cookie-consent'] = $pattern_dir . 'modal/modal-cookie-consent.php';
+			$patterns['aegis/modal-video'] = $pattern_dir . 'modal/modal-video.php';
+			$patterns['aegis/modal-contact'] = $pattern_dir . 'modal/modal-contact.php';
 		}
 
 		foreach ( $patterns as $name => $file ) {

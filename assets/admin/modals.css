@@ -142,10 +142,6 @@
 	gap: 6px;
 }
 
-.aegis-modals-starter.is-locked .aegis-ui-icon {
-	opacity: 0.5;
-}
-
 .aegis-modals-starter.is-unavailable {
 	opacity: 0.55;
 	cursor: not-allowed;
