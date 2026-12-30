@@ -16,10 +16,9 @@ declare( strict_types=1 );
 
 namespace Aegis\Plugin\Conditionals;
 
-use Aegis\Plugin\Integrations\ACF;
-use Aegis\Plugin\Integrations\MetaBox;
 use Aegis\Plugin\Utilities\UserAgent;
 
+use function apply_filters;
 use function get_post_meta;
 use function is_user_logged_in;
 use function wp_get_current_user;
@@ -37,29 +36,12 @@ use function is_archive;
 use function is_search;
 use function is_404;
 use function json_decode;
-use function get_post_type;
-use function get_the_ID;
-use function get_queried_object_id;
-use function has_term;
-use function is_post_type_archive;
-use function is_category;
-use function is_tag;
-use function is_date;
-use function is_author;
-use function is_tax;
 use function get_current_user_id;
-use function get_user_meta;
 use function str_contains;
-use function str_starts_with;
-use function function_exists;
-use function wp_parse_url;
 use function sanitize_text_field;
 use function wp_unslash;
 use function is_array;
-use function is_bool;
-use function is_scalar;
 use function is_string;
-use function implode;
 use function sanitize_key;
 use function strtolower;
 use function trim;
@@ -260,198 +242,18 @@ class Evaluator {
 			}
 		}
 
-		// Cookie rules (pro).
-		if ( ! empty( $c['cookieRules'] ) && is_array( $c['cookieRules'] ) && $this->extra_enabled( 'pro_conditions', 'cookie' ) ) {
-			$hide = $this->evaluate_rules(
-				$c['cookieRules'],
-				$c['cookieLogic'] ?? 'show',
-				$c['cookieRelation'] ?? 'all',
-				function ( array $rule ): bool {
-					$name = $rule['name'] ?? '';
-					if ( $name === '' ) {
-						return false;
-					}
-						$actual = isset( $_COOKIE[ $name ] ) ? sanitize_text_field( wp_unslash( $_COOKIE[ $name ] ) ) : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-					return $this->compare( $actual, $rule['operator'] ?? 'is', $rule['value'] ?? '' );
-				}
-			);
-			if ( $hide ) {
-				return false;
-			}
-		}
-
-		// Referral source rules (pro).
-		if ( ! empty( $c['referralRules'] ) && is_array( $c['referralRules'] ) && $this->extra_enabled( 'pro_conditions', 'referral' ) ) {
-			$hide = $this->evaluate_rules(
-				$c['referralRules'],
-				$c['referralLogic'] ?? 'show',
-				$c['referralRelation'] ?? 'all',
-				function ( array $rule ): bool {
-					$referer = isset( $_SERVER['HTTP_REFERER'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_REFERER'] ) ) : '';
-					$domain  = $rule['domain'] ?? '';
-					if ( $domain === '' ) {
-						return false;
-					}
-					$op = $rule['operator'] ?? 'is';
-					if ( $op === 'contains' ) {
-						return str_contains( $referer, $domain );
-					}
-					$ref_host = wp_parse_url( $referer, PHP_URL_HOST );
-					$ref_host = is_string( $ref_host ) ? $ref_host : '';
-					return $op === 'is' ? $ref_host === $domain : $ref_host !== $domain;
-				}
-			);
-			if ( $hide ) {
-				return false;
-			}
-		}
-
-		// ACF field rules (pro).
-		if ( ! empty( $c['acfRules'] ) && is_array( $c['acfRules'] ) && ACF::is_enabled() && function_exists( 'get_field' ) && $this->extra_enabled( 'pro_conditions', 'acf_field' ) ) {
-			$hide = $this->evaluate_rules(
-				$c['acfRules'],
-				$c['acfLogic'] ?? 'show',
-				$c['acfRelation'] ?? 'all',
-				function ( array $rule ): bool {
-					$field = $rule['field'] ?? '';
-					if ( $field === '' ) {
-						return false;
-					}
-					$post_id = $this->condition_post_id();
-					$actual  = $this->normalize_field_value( get_field( $field, $post_id ) );
-					return $this->compare( $actual, $rule['operator'] ?? 'is', $rule['value'] ?? '' );
-				}
-			);
-			if ( $hide ) {
-				return false;
-			}
-		}
-
-		// Meta Box field rules (pro).
-		if ( ! empty( $c['metaboxRules'] ) && is_array( $c['metaboxRules'] ) && MetaBox::is_enabled() && function_exists( 'rwmb_meta' ) && $this->extra_enabled( 'pro_conditions', 'metabox_field' ) ) {
-			$hide = $this->evaluate_rules(
-				$c['metaboxRules'],
-				$c['metaboxLogic'] ?? 'show',
-				$c['metaboxRelation'] ?? 'all',
-				function ( array $rule ): bool {
-					$field = $rule['field'] ?? '';
-					if ( $field === '' ) {
-						return false;
-					}
-					$post_id = $this->condition_post_id();
-					$actual  = $this->normalize_field_value( rwmb_meta( $field, array(), $post_id ) );
-					return $this->compare( $actual, $rule['operator'] ?? 'is', $rule['value'] ?? '' );
-				}
-			);
-			if ( $hide ) {
-				return false;
-			}
-		}
-
-		// Post meta rules (pro).
-		if ( ! empty( $c['postMetaRules'] ) && is_array( $c['postMetaRules'] ) && $this->extra_enabled( 'pro_conditions', 'post_meta' ) ) {
-			$hide = $this->evaluate_rules(
-				$c['postMetaRules'],
-				$c['postMetaLogic'] ?? 'show',
-				$c['postMetaRelation'] ?? 'all',
-				function ( array $rule ): bool {
-					$key = $rule['key'] ?? '';
-					if ( $key === '' ) {
-						return false;
-					}
-					$post_id = get_the_ID();
-					if ( false === $post_id || 0 === $post_id ) {
-						$post_id = get_queried_object_id();
-					}
-					if ( ! $post_id ) {
-						return false;
-					}
-					$actual = (string) get_post_meta( $post_id, $key, true );
-					return $this->compare( $actual, $rule['operator'] ?? 'is', $rule['value'] ?? '' );
-				}
-			);
-			if ( $hide ) {
-				return false;
-			}
-		}
-
-		// User meta rules (pro). Logged-out visitors have no meta: treat as empty.
-		if ( ! empty( $c['userMetaRules'] ) && is_array( $c['userMetaRules'] ) && $this->extra_enabled( 'pro_conditions', 'user_meta' ) ) {
-			$uid  = get_current_user_id();
-			$hide = $this->evaluate_rules(
-				$c['userMetaRules'],
-				$c['userMetaLogic'] ?? 'show',
-				$c['userMetaRelation'] ?? 'all',
-				function ( array $rule ) use ( $uid ): bool {
-					$key = $rule['key'] ?? '';
-					if ( $key === '' ) {
-						return false;
-					}
-					$actual = $uid ? (string) get_user_meta( $uid, $key, true ) : null;
-					return $this->compare( $actual, $rule['operator'] ?? 'is', $rule['value'] ?? '' );
-				}
-			);
-			if ( $hide ) {
-				return false;
-			}
-		}
-
-		// Advanced location rules (pro).
-		if ( ! empty( $c['advancedLocationRules'] ) && is_array( $c['advancedLocationRules'] ) && $this->extra_enabled( 'pro_conditions', 'advanced_location' ) ) {
-			$hide = $this->evaluate_rules(
-				$c['advancedLocationRules'],
-				$c['advancedLocationLogic'] ?? 'show',
-				$c['advancedLocationRelation'] ?? 'all',
-				array( $this, 'check_advanced_location_rule' )
-			);
-			if ( $hide ) {
-				return false;
-			}
-		}
-
-		return true;
-	}
-
-	/**
-	 * Post ID for field conditions: loop post first, then the queried object.
-	 */
-	private function condition_post_id(): int {
-		$post_id = get_the_ID();
-
-		if ( $post_id ) {
-			return (int) $post_id;
-		}
-
-		return (int) get_queried_object_id();
-	}
-
-	/**
-	 * Normalizes field value.
-	 *
-	 * @param mixed $actual ACF get_field() or Meta Box rwmb_meta() return value.
-	 */
-	private function normalize_field_value( $actual ): string {
-		if ( is_bool( $actual ) ) {
-			return $actual ? '1' : '0';
-		}
-
-		if ( is_array( $actual ) ) {
-			$flat = array();
-
-			foreach ( $actual as $item ) {
-				if ( is_scalar( $item ) ) {
-					$flat[] = (string) $item;
-				}
-			}
-
-			return $flat === array() ? '' : implode( ', ', $flat );
-		}
-
-		if ( $actual === null ) {
-			return '';
-		}
-
-		return (string) $actual;
+		/**
+		 * Filters whether conditions that Aegis Pro evaluates (cookie, referral, custom fields, post and user
+		 * meta, advanced location) leave the content visible.
+		 *
+		 * Runs last, after every rule type this plugin evaluates has passed.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param bool                 $render Whether the content is visible so far.
+		 * @param array<string, mixed> $c      Conditions data.
+		 */
+		return (bool) apply_filters( 'aegis_conditions_render', true, $c );
 	}
 
 	/**
@@ -718,83 +520,6 @@ class Evaluator {
 				return is_search();
 			case '404':
 				return is_404();
-			default:
-				return false;
-		}
-	}
-
-	/**
-	 * Check a single advanced location rule.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param array $rule Rule with type, operator, value.
-	 *
-	 * @return bool True if the rule matches.
-	 */
-	public function check_advanced_location_rule( array $rule ): bool {
-		$type  = $rule['type'] ?? '';
-		$op    = $rule['operator'] ?? 'is';
-		$value = $rule['value'] ?? '';
-
-		switch ( $type ) {
-			case 'postType':
-				$current = get_post_type();
-				$current = false === $current ? '' : $current;
-				return $op === 'is' ? $current === $value : $current !== $value;
-
-			case 'postIds':
-				$ids   = array_map( 'intval', array_filter( explode( ',', $value ) ) );
-				$match = in_array( (int) get_queried_object_id(), $ids, true );
-				return $op === 'is' ? $match : ! $match;
-
-			case 'taxonomyTerm':
-				$parts = explode( ':', $value, 2 );
-				if ( count( $parts ) !== 2 ) {
-					return false;
-				}
-				$match = has_term( $parts[1], $parts[0] );
-				return $op === 'is' ? $match : ! $match;
-
-			case 'urlPath':
-				$path = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-				switch ( $op ) {
-					case 'is':
-						return $path === $value;
-					case 'isNot':
-						return $path !== $value;
-					case 'contains':
-						return str_contains( $path, $value );
-					case 'startsWith':
-						return str_starts_with( $path, $value );
-					default:
-						return false;
-				}
-
-			case 'archiveType':
-				$match = false;
-				switch ( $value ) {
-					case 'category':
-						$match = is_category();
-						break;
-					case 'tag':
-						$match = is_tag();
-						break;
-					case 'date':
-						$match = is_date();
-						break;
-					case 'author':
-						$match = is_author();
-						break;
-					case 'taxonomy':
-						$match = is_tax();
-						break;
-					case 'postTypeArchive':
-						$match = is_post_type_archive();
-						break;
-				}
-				return $op === 'is' ? $match : ! $match;
-
 			default:
 				return false;
 		}

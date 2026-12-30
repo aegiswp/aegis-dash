@@ -116,7 +116,7 @@ final class AdminPage {
 			array(
 				'type'              => 'array',
 				'sanitize_callback' => array( Settings::class, 'sanitize' ),
-				'default'           => Settings::DEFAULTS,
+				'default'           => Settings::defaults(),
 			)
 		);
 	}
@@ -167,10 +167,14 @@ final class AdminPage {
 								<span class="dashicons dashicons-calendar-alt"></span>
 								<?php esc_html_e( 'Schedule', 'aegis-dash' ); ?>
 							</a>
-							<a href="#image-source" class="aegis-ui-subnav-item">
-								<span class="dashicons dashicons-format-image"></span>
-								<?php esc_html_e( 'Image Source', 'aegis-dash' ); ?>
-							</a>
+							<?php
+							/**
+							 * Fires after the Conditionals sub-navigation links, for the sections an extension adds.
+							 *
+							 * @since 1.2.0
+							 */
+							do_action( 'aegis_admin_conditionals_subnav' );
+							?>
 						</nav>
 
 					<div class="aegis-ui-sections">
@@ -183,10 +187,16 @@ final class AdminPage {
 								<?php $this->renderer()->render_toggle( 'visibility', 'browser_device', __( 'Browser & Device', 'aegis-dash' ), __( 'Target specific browsers and devices.', 'aegis-dash' ), $options, 'desktop', Settings::OPTION ); ?>
 								<?php $this->renderer()->render_toggle( 'visibility', 'lockdown', __( 'Lockdown', 'aegis-dash' ), __( 'Hide blocks from all users on the frontend (draft mode).', 'aegis-dash' ), $options, 'lock', Settings::OPTION ); ?>
 								<?php $this->renderer()->render_toggle( 'visibility', 'query_string', __( 'URL Query String', 'aegis-dash' ), __( 'Show or hide blocks based on URL query parameters.', 'aegis-dash' ), $options, 'admin-links', Settings::OPTION ); ?>
-								<?php $this->renderer()->render_toggle( 'pro_conditions', 'cookie', __( 'Cookie', 'aegis-dash' ), __( 'Show or hide blocks based on browser cookie values.', 'aegis-dash' ), $options, 'info-outline', Settings::OPTION ); ?>
-								<?php $this->renderer()->render_toggle( 'pro_conditions', 'referral', __( 'Referral Source', 'aegis-dash' ), __( 'Show or hide blocks based on the referring domain.', 'aegis-dash' ), $options, 'share', Settings::OPTION ); ?>
-								<?php $this->renderer()->render_toggle( 'pro_conditions', 'advanced_location', __( 'Advanced Location', 'aegis-dash' ), __( 'Show or hide blocks by post type, post IDs, taxonomy terms, URL path, or archive type.', 'aegis-dash' ), $options, 'location-alt', Settings::OPTION ); ?>
-								<?php $this->renderer()->render_toggle( 'pro_conditions', 'post_meta', __( 'Post Meta', 'aegis-dash' ), __( 'Show or hide blocks based on raw post meta key/value.', 'aegis-dash' ), $options, 'admin-post', Settings::OPTION ); ?>
+								<?php
+								/**
+								 * Fires at the end of the Visibility switches.
+								 *
+								 * @since 1.2.0
+								 *
+								 * @param array<string, mixed> $options Saved Conditionals settings.
+								 */
+								do_action( 'aegis_admin_conditionals_visibility_fields', $options );
+								?>
 							</div>
 						</section>
 
@@ -208,7 +218,16 @@ final class AdminPage {
 								<?php $this->renderer()->render_toggle( 'user', 'user_role', __( 'User Role', 'aegis-dash' ), __( 'Show content to specific user roles.', 'aegis-dash' ), $options, 'groups', Settings::OPTION ); ?>
 								<?php $this->renderer()->render_toggle( 'user', 'user_capability', __( 'User Capability', 'aegis-dash' ), __( 'Match a primitive capability slug such as edit_posts (is / is not). Object caps like edit_post need a post ID and will not match.', 'aegis-dash' ), $options, 'unlock', Settings::OPTION ); ?>
 								<?php $this->renderer()->render_toggle( 'visibility', 'specific_users', __( 'Specific Users', 'aegis-dash' ), __( 'Show or hide blocks for specific user IDs.', 'aegis-dash' ), $options, 'id', Settings::OPTION ); ?>
-								<?php $this->renderer()->render_toggle( 'pro_conditions', 'user_meta', __( 'User Meta', 'aegis-dash' ), __( 'Show or hide blocks based on current user meta key/value.', 'aegis-dash' ), $options, 'id-alt', Settings::OPTION ); ?>
+								<?php
+								/**
+								 * Fires at the end of the User switches.
+								 *
+								 * @since 1.2.0
+								 *
+								 * @param array<string, mixed> $options Saved Conditionals settings.
+								 */
+								do_action( 'aegis_admin_conditionals_user_fields', $options );
+								?>
 							</div>
 						</section>
 
@@ -219,15 +238,6 @@ final class AdminPage {
 								<?php $this->renderer()->render_toggle( 'schedule', 'days_of_week', __( 'Days of Week', 'aegis-dash' ), __( 'Limit visibility to selected weekdays.', 'aegis-dash' ), $options, 'calendar-alt', Settings::OPTION ); ?>
 								<?php $this->renderer()->render_toggle( 'schedule', 'time_range', __( 'Daily Time Range', 'aegis-dash' ), __( 'Limit visibility to a daily start/end time. Overnight ranges (end before start) are supported.', 'aegis-dash' ), $options, 'clock', Settings::OPTION ); ?>
 								<?php $this->renderer()->render_toggle( 'schedule', 'timezone', __( 'Timezone', 'aegis-dash' ), __( 'Evaluate Date & Time, daily range, and weekdays in a chosen timezone. The site timezone is used when the field is empty.', 'aegis-dash' ), $options, 'admin-site-alt3', Settings::OPTION ); ?>
-							</div>
-						</section>
-
-						<section id="image-source" class="aegis-ui-section">
-							<?php $this->renderer()->render_section_header( __( 'Image Source Order', 'aegis-dash' ), __( 'Choose which image to display in Post Featured Image blocks instead of the default featured image.', 'aegis-dash' ) ); ?>
-							<div class="aegis-ui-card aegis-ui-fields">
-								<?php $this->renderer()->render_toggle( 'image_source', 'image_source_order', __( 'Content Image', 'aegis-dash' ), __( 'Use an image from post content by position, with fallback chain support.', 'aegis-dash' ), $options, 'format-image', Settings::OPTION ); ?>
-								<?php $this->renderer()->render_toggle( 'image_source', 'acf', __( 'ACF Image Field', 'aegis-dash' ), __( 'Use an Advanced Custom Fields image field as the featured image source.', 'aegis-dash' ), $options, 'database', Settings::OPTION ); ?>
-								<?php $this->renderer()->render_toggle( 'image_source', 'metabox', __( 'Meta Box Image Field', 'aegis-dash' ), __( 'Use a Meta Box image field as the featured image source.', 'aegis-dash' ), $options, 'archive', Settings::OPTION ); ?>
 							</div>
 						</section>
 

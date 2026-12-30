@@ -12,7 +12,9 @@ namespace Aegis\Plugin\Conditionals;
 
 use Aegis\Plugin\Integrations\Registry;
 use Aegis\Plugin\Integrations\Settings as IntegrationsSettings;
-use function defined;
+use function apply_filters;
+use function array_map;
+use function did_action;
 use function filter_var;
 use function get_option;
 use function is_array;
@@ -72,15 +74,6 @@ final class Settings {
 			'time_range'   => false,
 			'timezone'     => false,
 		),
-		'pro_conditions' => array(
-			'cookie'            => false,
-			'referral'          => false,
-			'acf_field'         => false,
-			'metabox_field'     => false,
-			'post_meta'         => false,
-			'user_meta'         => false,
-			'advanced_location' => false,
-		),
 		'woocommerce'    => array(
 			'woo_cart'     => false,
 			'woo_customer' => false,
@@ -130,11 +123,6 @@ final class Settings {
 			'affwp_affiliate' => false,
 			'affwp_earnings'  => false,
 		),
-		'image_source'   => array(
-			'image_source_order' => false,
-			'acf'                => false,
-			'metabox'            => false,
-		),
 	);
 
 	/**
@@ -155,22 +143,6 @@ final class Settings {
 	);
 
 	/**
-	 * Per-key plugin requirements inside mixed groups.
-	 *
-	 * @var array<string, array<string, string>>
-	 */
-	public const PLUGIN_KEYS = array(
-		'pro_conditions' => array(
-			'acf_field'     => 'advanced_custom_fields',
-			'metabox_field' => 'meta_box',
-		),
-		'image_source'   => array(
-			'acf'     => 'advanced_custom_fields',
-			'metabox' => 'meta_box',
-		),
-	);
-
-	/**
 	 * Cached settings for the current request.
 	 *
 	 * @var array<string, array<string, bool>>|null
@@ -185,6 +157,44 @@ final class Settings {
 	private static ?array $timezone_ids = null;
 
 	/**
+	 * Defaults of every group, including the groups extensions add.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @return array<string, array<string, bool>>
+	 */
+	public static function defaults(): array {
+		/**
+		 * Filters the conditional groups and their default switches.
+		 *
+		 * Aegis Pro adds the `pro_conditions` and `image_source` groups here.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<string, array<string, bool>> $defaults Group => feature => default.
+		 */
+		return (array) apply_filters( 'aegis_conditionals_defaults', self::DEFAULTS );
+	}
+
+	/**
+	 * Registry keys of the third-party plugins that single features inside mixed groups need.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @return array<string, array<string, string>>
+	 */
+	public static function plugin_keys(): array {
+		/**
+		 * Filters the third-party plugin each feature needs, by group and feature.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<string, array<string, string>> $keys Group => feature => Integrations Registry key.
+		 */
+		return (array) apply_filters( 'aegis_conditionals_plugin_keys', array() );
+	}
+
+	/**
 	 * Get settings merged with defaults.
 	 *
 	 * @return array<string, array<string, bool>>
@@ -195,9 +205,10 @@ final class Settings {
 		}
 
 		$options = get_option( self::OPTION, array() );
+		$options = is_array( $options ) ? $options : array();
 		$merged  = array();
 
-		foreach ( self::DEFAULTS as $group => $defaults ) {
+		foreach ( self::defaults() as $group => $defaults ) {
 			$merged[ $group ] = array();
 			foreach ( $defaults as $key => $default ) {
 				$merged[ $group ][ $key ] = isset( $options[ $group ][ $key ] )
@@ -206,28 +217,26 @@ final class Settings {
 			}
 		}
 
-		self::$cache = self::apply_availability( self::inherit_image_source_legacy( $merged, $options ) );
+		/**
+		 * Filters the merged conditional settings before the availability gates run.
+		 *
+		 * Aegis Pro uses this to let sites that only stored the combined Image Source toggle keep ACF and
+		 * Meta Box on.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<string, array<string, bool>> $merged  Merged settings.
+		 * @param array<string, mixed>               $options Raw stored option.
+		 */
+		$merged = apply_filters( 'aegis_conditionals_settings', $merged, $options );
+		$merged = self::apply_availability( $merged );
 
-		return self::$cache;
-	}
+		// An extension adds its groups on plugins_loaded; a read before init must not be kept, or its keys read as off.
+		if ( did_action( 'init' ) ) {
+			self::$cache = $merged;
+		}
 
-	/**
-	 * Whether this conditional feature requires Aegis Pro.
-	 *
-	 * @param string $group Group.
-	 * @param string $key Key.
-	 */
-	public static function is_pro_feature( string $group, string $key = '' ): bool {
-		unset( $key );
-
-		return $group === 'pro_conditions' || $group === 'image_source';
-	}
-
-	/**
-	 * Whether Aegis Pro is active.
-	 */
-	public static function is_pro_active(): bool {
-		return defined( 'AEGIS_PRO_VERSION' );
+		return $merged;
 	}
 
 	/**
@@ -237,8 +246,10 @@ final class Settings {
 	 * @param string $key Key.
 	 */
 	public static function plugin_check_for( string $group, string $key = '' ): string {
-		if ( $key !== '' && isset( self::PLUGIN_KEYS[ $group ][ $key ] ) ) {
-			return self::PLUGIN_KEYS[ $group ][ $key ];
+		$keys = self::plugin_keys();
+
+		if ( $key !== '' && isset( $keys[ $group ][ $key ] ) ) {
+			return $keys[ $group ][ $key ];
 		}
 
 		return self::PLUGIN_GROUPS[ $group ] ?? '';
@@ -340,7 +351,7 @@ final class Settings {
 		$stored    = is_array( $stored ) ? $stored : array();
 		$sanitized = array();
 
-		foreach ( self::DEFAULTS as $group => $options ) {
+		foreach ( self::defaults() as $group => $options ) {
 			$sanitized[ $group ] = array();
 			$posted_group        = isset( $input[ $group ] ) && is_array( $input[ $group ] ) ? $input[ $group ] : null;
 
@@ -361,48 +372,24 @@ final class Settings {
 			}
 		}
 
+		// Keep stored groups this plugin does not list: the groups of an extension that is switched off for now.
+		foreach ( $stored as $group => $features ) {
+			if ( ! isset( $sanitized[ $group ] ) && is_array( $features ) ) {
+				$sanitized[ $group ] = array_map( array( self::class, 'to_bool' ), $features );
+			}
+		}
+
 		return $sanitized;
 	}
 
 	/**
-	 * Sites that only stored the combined Image Source toggle inherit ACF/Meta Box from it.
-	 *
-	 * @param array<string, array<string, bool>> $merged  Merged settings.
-	 * @param array<string, mixed>               $options Raw option value.
-	 * @return array<string, array<string, bool>>
-	 */
-	private static function inherit_image_source_legacy( array $merged, array $options ): array {
-		$stored = isset( $options['image_source'] ) && is_array( $options['image_source'] )
-			? $options['image_source']
-			: array();
-
-		if ( $stored === array() || ! isset( $merged['image_source'] ) ) {
-			return $merged;
-		}
-
-		$legacy = ! empty( $merged['image_source']['image_source_order'] );
-
-		foreach ( array( 'acf', 'metabox' ) as $key ) {
-			if ( ! array_key_exists( $key, $stored ) ) {
-				$merged['image_source'][ $key ] = $legacy;
-			}
-		}
-
-		return $merged;
-	}
-
-	/**
-	 * Whether a feature can be enabled right now (plugin + Pro gates).
+	 * Whether a feature can be enabled right now (its third-party plugin is active and its integration is on).
 	 *
 	 * @param string $group Group.
 	 * @param string $key Key.
 	 */
 	private static function is_feature_available( string $group, string $key ): bool {
 		if ( ! self::is_plugin_requirement_met( $group, $key ) ) {
-			return false;
-		}
-
-		if ( self::is_pro_feature( $group, $key ) && ! self::is_pro_active() ) {
 			return false;
 		}
 
