@@ -12,6 +12,7 @@ namespace Aegis\Plugin\Conditionals;
 
 use Aegis\Plugin\Integrations\Settings as IntegrationsSettings;
 use function __;
+use function apply_filters;
 use function class_exists;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -63,7 +64,17 @@ final class IntegrationsPanel {
 	private static function toggles_for( string $integration_key ): array {
 		$map = self::toggles_by_plugin();
 
-		return $map[ $integration_key ] ?? array();
+		/**
+		 * Filters the condition switches shown on an Integrations tab.
+		 *
+		 * Aegis Pro adds the ACF and Meta Box field conditions here.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<int, array{group: string, key: string, label: string, desc: string, icon: string}> $toggles         Switches for this integration.
+		 * @param string                                                                                    $integration_key Registry key.
+		 */
+		return (array) apply_filters( 'aegis_conditionals_integration_toggles', $map[ $integration_key ] ?? array(), $integration_key );
 	}
 
 	/**
@@ -306,24 +317,6 @@ final class IntegrationsPanel {
 					'label' => __( 'CRM Lists', 'aegis-dash' ),
 					'desc'  => __( 'Show or hide content based on WP Fusion lists.', 'aegis-dash' ),
 					'icon'  => 'list-view',
-				),
-			),
-			'advanced_custom_fields' => array(
-				array(
-					'group' => 'pro_conditions',
-					'key'   => 'acf_field',
-					'label' => __( 'ACF Field', 'aegis-dash' ),
-					'desc'  => __( 'Show or hide blocks based on Advanced Custom Fields values.', 'aegis-dash' ),
-					'icon'  => 'database',
-				),
-			),
-			'meta_box'               => array(
-				array(
-					'group' => 'pro_conditions',
-					'key'   => 'metabox_field',
-					'label' => __( 'Meta Box Field', 'aegis-dash' ),
-					'desc'  => __( 'Show or hide blocks based on Meta Box field values.', 'aegis-dash' ),
-					'icon'  => 'archive',
 				),
 			),
 		);

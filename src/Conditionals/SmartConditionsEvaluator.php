@@ -11,6 +11,7 @@ declare( strict_types=1 );
 namespace Aegis\Plugin\Conditionals;
 
 use Aegis\Plugin\Integrations\WPFusion;
+use function apply_filters;
 use function array_filter;
 use function array_map;
 use function class_exists;
@@ -170,10 +171,6 @@ final class SmartConditionsEvaluator {
 				}
 				return $this->compare_bool( $has, $operator );
 
-			case 'page_url':
-				$path = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-				return $this->compare_string( $path, $operator, $value );
-
 			case 'query_string':
 				$param  = $value;
 				$actual = isset( $_GET[ $param ] ) ? sanitize_text_field( wp_unslash( $_GET[ $param ] ) ) : null; // phpcs:ignore WordPress.Security.NonceVerification
@@ -204,7 +201,20 @@ final class SmartConditionsEvaluator {
 				return $this->compare_bool( (bool) $has, $operator );
 
 			default:
-				return false;
+				/**
+				 * Filters whether a Smart Logic rule on a field this plugin does not evaluate matches.
+				 *
+				 * Aegis Pro answers the `page_url` field here.
+				 *
+				 * @since 1.2.0
+				 *
+				 * @param bool                 $match    Whether the rule matches. Default false.
+				 * @param string               $field    Rule field.
+				 * @param string               $operator Normalised operator.
+				 * @param string               $value    Rule value.
+				 * @param array<string, mixed> $rule     Full rule definition.
+				 */
+				return (bool) apply_filters( 'aegis_smart_condition_match', false, $field, $operator, $value, $rule );
 		}
 	}
 
@@ -228,7 +238,6 @@ final class SmartConditionsEvaluator {
 			'user_status'     => array( 'user', 'user_status' ),
 			'user_role'       => array( 'user', 'user_role' ),
 			'user_capability' => array( 'user', 'user_capability' ),
-			'page_url'       => array( 'pro_conditions', 'advanced_location' ),
 			'query_string'   => array( 'visibility', 'query_string' ),
 			'wp_fusion_tag'  => array( 'wp_fusion', 'tags' ),
 			'wp_fusion_list' => array( 'wp_fusion', 'lists' ),
@@ -236,7 +245,21 @@ final class SmartConditionsEvaluator {
 		};
 
 		if ( $extra === array() ) {
-			return true;
+			if ( $field === 'post_type' ) {
+				return true;
+			}
+
+			/**
+			 * Filters whether a Smart Logic field this plugin does not evaluate is switched on.
+			 *
+			 * A rule on a field that is off is ignored, as for the fields above. Aegis Pro answers for `page_url`.
+			 *
+			 * @since 1.2.0
+			 *
+			 * @param bool   $enabled Whether the field is on. Default false.
+			 * @param string $field   Rule field.
+			 */
+			return (bool) apply_filters( 'aegis_smart_condition_field_enabled', false, $field );
 		}
 
 		if ( ! class_exists( Settings::class ) ) {

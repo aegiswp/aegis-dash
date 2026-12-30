@@ -448,17 +448,9 @@ class Renderer {
 			'label' => '',
 		);
 		$plugin_active = $plugin_check === '' || $plugin_status['class'] === 'active';
-		$is_pro        = $option_name === SettingsRepository::OPTION_NAME
-			&& class_exists( '\Aegis\Plugin\Conditionals\Settings' )
-			&& \Aegis\Plugin\Conditionals\Settings::is_pro_feature( $group, $key );
-		$pro_locked    = $is_pro && ! $this->is_aegis_pro_active();
-		$is_disabled   = ! $plugin_active || $pro_locked || $force_disabled;
+		$is_disabled   = ! $plugin_active || $force_disabled;
 		$checked       = ! $is_disabled && ( $options[ $group ][ $key ] ?? $defaults[ $group ][ $key ] );
 		$classes       = 'aegis-ui-setting';
-
-		if ( $pro_locked ) {
-			$classes .= ' is-pro';
-		}
 
 		if ( $is_disabled ) {
 			$classes .= ' is-disabled';
@@ -475,12 +467,6 @@ class Renderer {
 						<?php if ( $plugin_check !== '' && ! $plugin_active ) : ?>
 							<span class="aegis-ui-pill aegis-ui-pill--<?php echo $plugin_status['class'] === 'active' ? 'ok' : 'warn'; ?>">
 								<?php echo esc_html( $plugin_status['label'] ); ?>
-							</span>
-						<?php endif; ?>
-						<?php if ( $pro_locked ) : ?>
-							<span class="aegis-pro-badge">
-								<span class="dashicons dashicons-star-filled"></span>
-								<?php esc_html_e( 'Pro Feature', 'aegis-dash' ); ?>
 							</span>
 						<?php endif; ?>
 					</h3>
@@ -1017,7 +1003,7 @@ class Renderer {
 	 */
 	private function get_conditional_defaults_for_option( string $option_name ): array {
 		if ( $option_name === 'aegis_conditional_logic' && class_exists( '\Aegis\Plugin\Conditionals\Settings' ) ) {
-			return \Aegis\Plugin\Conditionals\Settings::DEFAULTS;
+			return \Aegis\Plugin\Conditionals\Settings::defaults();
 		}
 
 		return class_exists( \Aegis\Plugin\Settings\Repository::class )
