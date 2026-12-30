@@ -2,8 +2,9 @@
  * Per-block Code settings in the editor.
  *
  * The theme reads these attributes when it renders a Code block. An unset control follows the
- * site-wide default set in Aegis Dash → Blocks → Code. Pro options show only while Aegis Pro is
- * active, and the theme ignores them on the front end otherwise.
+ * site-wide default set in Aegis Dash → Blocks → Code. Aegis Pro adds its own controls, preview
+ * and highlights through the `aegis.codeBlock.groups`, `aegis.codeBlock.preview` and
+ * `aegis.codeBlock.paint` hooks.
  *
  * @param {Object} wp WordPress global.
  * @package
@@ -11,7 +12,7 @@
 ( function ( wp ) {
 	'use strict';
 
-	const { addFilter } = wp.hooks;
+	const { addFilter, applyFilters, doAction } = wp.hooks;
 	const { createHigherOrderComponent } = wp.compose;
 	const { InspectorControls, BlockControls } = wp.blockEditor;
 	const {
@@ -28,7 +29,6 @@
 	const { createElement: el, Fragment } = wp.element;
 	const { __ } = wp.i18n;
 	const config = window.aegisCodeBlock || {};
-	const isPro = !! config.pro;
 	const defaults = config.defaults || {};
 	const languages = config.languages || {};
 	const languageKeys = Object.keys( languages ).sort( ( a, b ) =>
@@ -41,10 +41,9 @@
 	 * Field definitions: [ attribute, type, label, extra ].
 	 * Types: toggle, text, number, select.
 	 */
-	const groups = [
+	const freeGroups = [
 		{
 			title: __( 'Code', 'aegis-dash' ),
-			pro: false,
 			open: true,
 			fields: [
 				[
@@ -107,126 +106,37 @@
 				[ 'copiedLabel', 'text', __( 'Copied text', 'aegis-dash' ) ],
 			],
 		},
-		{
-			title: __( 'Code lines', 'aegis-dash' ),
-			pro: true,
-			fields: [
-				[
-					'highlightLines',
-					'text',
-					__( 'Highlight lines', 'aegis-dash' ),
-					{ placeholder: '3,7-9' },
-				],
-				[
-					'highlightHover',
-					'toggle',
-					__( 'Show highlight on hover only', 'aegis-dash' ),
-				],
-				[
-					'blurLines',
-					'text',
-					__( 'Blur lines', 'aegis-dash' ),
-					{ placeholder: '1-2,10' },
-				],
-				[
-					'blurReveal',
-					'toggle',
-					__( 'Remove blur on hover', 'aegis-dash' ),
-				],
-			],
-		},
-		{
-			title: __( 'Code header and footer', 'aegis-dash' ),
-			pro: true,
-			fields: [
-				[
-					'headerStyle',
-					'headers',
-					__( 'Header style', 'aegis-dash' ),
-				],
-				[ 'headerText', 'text', __( 'Header text', 'aegis-dash' ) ],
-				[
-					'fileName',
-					'text',
-					__( 'File name', 'aegis-dash' ),
-					{ placeholder: 'functions.php' },
-				],
-				[ 'footerText', 'text', __( 'Footer text', 'aegis-dash' ) ],
-				[
-					'footerLink',
-					'text',
-					__( 'Footer link', 'aegis-dash' ),
-					{ placeholder: 'https://' },
-				],
-				[
-					'footerLinkNewTab',
-					'toggle',
-					__( 'Open footer link in a new tab', 'aegis-dash' ),
-				],
-			],
-		},
-		{
-			title: __( 'Code size and buttons', 'aegis-dash' ),
-			pro: true,
-			fields: [
-				[
-					'maxHeight',
-					'number',
-					__( 'Maximum height (px), then scroll', 'aegis-dash' ),
-					{ min: 80, max: 2000 },
-				],
-				[
-					'collapseLong',
-					'toggle',
-					__( 'Collapse long blocks', 'aegis-dash' ),
-				],
-				[
-					'collapseLines',
-					'number',
-					__( 'Collapse after lines', 'aegis-dash' ),
-					{ min: 3, max: 500 },
-				],
-				[
-					'showMoreLabel',
-					'text',
-					__( 'Show more text', 'aegis-dash' ),
-				],
-				[
-					'showLessLabel',
-					'text',
-					__( 'Show less text', 'aegis-dash' ),
-				],
-				[
-					'downloadButton',
-					'toggle',
-					__( 'Download button', 'aegis-dash' ),
-				],
-				[
-					'copyPosition',
-					'select',
-					__( 'Copy button position', 'aegis-dash' ),
-					[
-						{ value: '', label: __( 'Top right', 'aegis-dash' ) },
-						{
-							value: 'left',
-							label: __( 'Top left', 'aegis-dash' ),
-						},
-						{
-							value: 'bottom',
-							label: __( 'Bottom right', 'aegis-dash' ),
-						},
-					],
-				],
-			],
-		},
 	];
 
 	const attributeTypes = {
 		toggle: 'boolean',
 		text: 'string',
 		select: 'string',
-		headers: 'string',
 		number: 'number',
+	};
+
+	/*
+	 * Attributes Aegis Pro edits. They stay registered here so a post saved with them keeps its
+	 * values when it is edited while Aegis Pro is inactive; Gutenberg drops unregistered ones.
+	 */
+	const proAttributeTypes = {
+		highlightLines: 'string',
+		highlightHover: 'boolean',
+		blurLines: 'string',
+		blurReveal: 'boolean',
+		headerStyle: 'string',
+		headerText: 'string',
+		fileName: 'string',
+		footerText: 'string',
+		footerLink: 'string',
+		footerLinkNewTab: 'boolean',
+		maxHeight: 'number',
+		collapseLong: 'boolean',
+		collapseLines: 'number',
+		showMoreLabel: 'string',
+		showLessLabel: 'string',
+		downloadButton: 'boolean',
+		copyPosition: 'string',
 	};
 
 	addFilter(
@@ -239,7 +149,11 @@
 
 			const added = {};
 
-			groups.forEach( ( group ) => {
+			Object.keys( proAttributeTypes ).forEach( ( key ) => {
+				added[ key ] = { type: proAttributeTypes[ key ] };
+			} );
+
+			freeGroups.forEach( ( group ) => {
 				group.fields.forEach( ( field ) => {
 					added[ field[ 0 ] ] = {
 						type: attributeTypes[ field[ 1 ] ],
@@ -255,178 +169,20 @@
 	);
 
 	/**
-	 * Visual header style picker: a small drawing of each style instead of a drop-down.
-	 *
-	 * @param {Object}                  props          Component props.
-	 * @param {string}                  props.label    Control label.
-	 * @param {string}                  props.value    Selected style.
-	 * @param {(value: string) => void} props.onChange Change handler.
-	 * @return {Object} Element.
-	 */
-	function HeaderPicker( { label, value, onChange } ) {
-		const bar = {
-			display: 'flex',
-			alignItems: 'center',
-			gap: 4,
-			height: 18,
-			padding: '0 6px',
-			borderBottom: '1px solid currentColor',
-		};
-		const faint = { opacity: 0.45 };
-		const dot = {
-			width: 5,
-			height: 5,
-			borderRadius: '50%',
-			background: 'currentColor',
-			...faint,
-		};
-		const text = {
-			width: 26,
-			height: 4,
-			borderRadius: 2,
-			background: 'currentColor',
-			...faint,
-		};
-		const lines = el(
-			'div',
-			{ style: { padding: '5px 6px' } },
-			el( 'div', {
-				style: { ...text, width: 40, marginBottom: 3 },
-			} ),
-			el( 'div', { style: { ...text, width: 28 } } )
-		);
-		const sample = {
-			none: el(
-				'div',
-				null,
-				el( 'div', { style: { height: 18 } } ),
-				lines
-			),
-			plain: el(
-				'div',
-				null,
-				el( 'div', { style: bar }, el( 'span', { style: text } ) ),
-				lines
-			),
-			dots: el(
-				'div',
-				null,
-				el(
-					'div',
-					{ style: bar },
-					el( 'span', { style: dot } ),
-					el( 'span', { style: dot } ),
-					el( 'span', { style: dot } ),
-					el( 'span', { style: { ...text, marginLeft: 2 } } )
-				),
-				lines
-			),
-			pill: el(
-				'div',
-				null,
-				el(
-					'div',
-					{ style: bar },
-					el( 'span', {
-						style: {
-							...text,
-							width: 30,
-							height: 10,
-							borderRadius: 5,
-						},
-					} )
-				),
-				lines
-			),
-		};
-		const names = {
-			none: __( 'None', 'aegis-dash' ),
-			plain: __( 'Plain', 'aegis-dash' ),
-			dots: __( 'Dots', 'aegis-dash' ),
-			pill: __( 'Pill', 'aegis-dash' ),
-		};
-
-		return el(
-			wp.components.BaseControl,
-			{ label, __nextHasNoMarginBottom: true },
-			el(
-				'div',
-				{
-					style: {
-						display: 'grid',
-						gridTemplateColumns: '1fr 1fr',
-						gap: 8,
-					},
-				},
-				Object.keys( names ).map( ( key ) =>
-					el(
-						'button',
-						{
-							key,
-							type: 'button',
-							'aria-pressed': value === key,
-							onClick: () => onChange( key ),
-							style: {
-								padding: 0,
-								cursor: 'pointer',
-								textAlign: 'center',
-								background: 'transparent',
-								color: 'inherit',
-								border:
-									value === key
-										? '2px solid var(--wp-admin-theme-color, #3858e9)'
-										: '1px solid var(--wpds-color-stroke-surface-neutral, #ccc)',
-								borderRadius: 4,
-								overflow: 'hidden',
-							},
-						},
-						el(
-							'div',
-							{ style: { minHeight: 44 } },
-							sample[ key ]
-						),
-						el(
-							'div',
-							{
-								style: {
-									fontSize: 11,
-									padding: '3px 0',
-									borderTop:
-										'1px solid var(--wpds-color-stroke-surface-neutral, #ddd)',
-								},
-							},
-							names[ key ]
-						)
-					)
-				)
-			)
-		);
-	}
-	/**
 	 * One control for a field definition.
 	 *
-	 * @param {Array}                   field         Field definition.
+	 * @param {Array|Object}            field         Field definition, or a function returning a custom control.
 	 * @param {Object}                  attributes    Block attributes.
 	 * @param {(attrs: Object) => void} setAttributes Block attribute setter.
 	 * @return {Object} Element.
 	 */
 	function renderField( field, attributes, setAttributes ) {
+		if ( typeof field === 'function' ) {
+			return field( attributes, setAttributes );
+		}
+
 		const [ name, type, label, extra ] = field;
 		const common = { key: name, label, __nextHasNoMarginBottom: true };
-
-		if ( type === 'headers' ) {
-			return el( HeaderPicker, {
-				key: name,
-				label,
-				// An unset style with header text or a file name shows as Plain.
-				value:
-					attributes[ name ] ||
-					( attributes.headerText || attributes.fileName
-						? 'plain'
-						: 'none' ),
-				onChange: ( next ) => setAttributes( { [ name ]: next } ),
-			} );
-		}
 
 		if ( type === 'toggle' ) {
 			const value = attributes[ name ] ?? defaults[ name ] ?? false;
@@ -644,9 +400,8 @@
 		}
 
 		const { attributes, setAttributes } = props;
-		const panels = groups
-			.filter( ( group ) => ! group.pro || isPro )
-			.map( ( group ) =>
+		const panels = applyFilters( 'aegis.codeBlock.groups', freeGroups ).map(
+			( group ) =>
 				el(
 					PanelBody,
 					{
@@ -658,7 +413,7 @@
 						renderField( field, attributes, setAttributes )
 					)
 				)
-			);
+		);
 
 		return el(
 			Fragment,
@@ -777,32 +532,6 @@
 	}
 
 	/**
-	 * Line numbers such as "3,7-9" as a set.
-	 *
-	 * @param {string} list Comma-separated numbers and ranges.
-	 * @return {Set} Line numbers.
-	 */
-	function lineSet( list ) {
-		const set = new Set();
-
-		String( list || '' )
-			.split( ',' )
-			.forEach( ( part ) => {
-				const m = /^\s*(\d{1,4})\s*(?:-\s*(\d{1,4}))?\s*$/.exec( part );
-				if ( ! m ) {
-					return;
-				}
-				const from = Number( m[ 1 ] );
-				const to = Math.min( Number( m[ 2 ] || m[ 1 ] ), from + 500 );
-				for ( let n = from; n <= to; n++ ) {
-					set.add( n );
-				}
-			} );
-
-		return set;
-	}
-
-	/**
 	 * A Range over [ start, end ) of an element's text.
 	 *
 	 * @param {Document} doc   Document.
@@ -844,6 +573,8 @@
 	}
 
 	let scheduled = false;
+	// Names painted last time, so a name that no longer has a range is cleared.
+	let painted = highlightNames;
 
 	/** Repaint highlights for every Code block in the editor canvas. */
 	function paintHighlights() {
@@ -858,9 +589,11 @@
 		}
 
 		const buckets = {};
-		const add = ( name, range ) => {
+		const priorities = {};
+		const add = ( name, range, priority ) => {
 			if ( range ) {
 				( buckets[ name ] = buckets[ name ] || [] ).push( range );
+				priorities[ name ] = priority || 1;
 			}
 		};
 		const select = wp.data.select( 'core/block-editor' );
@@ -905,43 +638,25 @@
 					);
 				}
 
-				if ( isPro && ( a.highlightLines || a.blurLines ) ) {
-					const marked = lineSet( a.highlightLines );
-					const blurred = lineSet( a.blurLines );
-					let start = 0;
-
-					text.split( '\n' ).forEach( ( line, i ) => {
-						const end = start + line.length;
-						if ( marked.has( i + 1 ) ) {
-							add(
-								'aegis-hl',
-								rangeOf( doc, nodes, start, end )
-							);
-						}
-						if ( blurred.has( i + 1 ) ) {
-							add(
-								'aegis-blur',
-								rangeOf( doc, nodes, start, end )
-							);
-						}
-						start = end + 1;
-					} );
-				}
+				doAction( 'aegis.codeBlock.paint', {
+					text,
+					attributes: a,
+					add: ( name, from, to, priority ) =>
+						add( name, rangeOf( doc, nodes, from, to ), priority ),
+				} );
 			}
 		);
 
-		highlightNames
-			.concat( [ 'aegis-hl', 'aegis-blur' ] )
-			.forEach( ( name ) => {
-				if ( buckets[ name ] ) {
-					const h = new win.Highlight( ...buckets[ name ] );
-					h.priority =
-						{ 'aegis-blur': 3, 'aegis-hl': 2 }[ name ] || 1;
-					win.CSS.highlights.set( name, h );
-				} else {
-					win.CSS.highlights.delete( name );
-				}
-			} );
+		painted.concat( Object.keys( buckets ) ).forEach( ( name ) => {
+			if ( buckets[ name ] ) {
+				const h = new win.Highlight( ...buckets[ name ] );
+				h.priority = priorities[ name ];
+				win.CSS.highlights.set( name, h );
+			} else {
+				win.CSS.highlights.delete( name );
+			}
+		} );
+		painted = Object.keys( buckets );
 	}
 
 	/** Paint on the next frame, once per burst of changes. */
@@ -973,58 +688,23 @@
 
 			const a = props.attributes;
 			const on = ( name ) => !! ( a[ name ] ?? defaults[ name ] );
-			const pro = ( name ) => ( isPro ? a[ name ] : undefined );
 			const fromClass = /\blanguage-([a-z0-9+#-]+)/i.exec(
 				a.className || ''
 			);
 			const language =
 				a.codeLanguage || ( fromClass && fromClass[ 1 ] ) || '';
-			const rawStyle = pro( 'headerStyle' ) || '';
-			const noHeader = rawStyle === 'none';
-			const headerStyle = noHeader ? '' : rawStyle;
 			const languageName = language
 				? languages[ language.toLowerCase() ] || language
 				: '';
 			const label = on( 'languageLabel' ) ? languageName : '';
-			const header =
-				( ! noHeader &&
-					( pro( 'headerText' ) || pro( 'fileName' ) ) ) ||
-				label ||
-				'';
-			const tag =
-				! noHeader &&
-				( pro( 'headerText' ) || pro( 'fileName' ) ) &&
-				label
-					? label
-					: '';
-			const footer = pro( 'footerText' ) || '';
-			const maxHeight = pro( 'maxHeight' );
 			const classes = [ 'aegis-code-preview' ];
 			const style = { ...( props.wrapperProps?.style || {} ) };
 
-			if ( header || headerStyle ) {
+			if ( label ) {
 				classes.push( 'has-header' );
-			}
-			if ( headerStyle === 'dots' ) {
-				classes.push( 'has-header-dots' );
-			}
-			if ( headerStyle === 'pill' ) {
-				classes.push( 'has-header-pill' );
 			}
 			if ( on( 'copyToClipboard' ) ) {
 				classes.push( 'has-icon-copy' );
-			}
-			if ( on( 'downloadButton' ) && isPro ) {
-				classes.push( 'has-icon-download' );
-			}
-			if ( pro( 'highlightHover' ) ) {
-				classes.push( 'has-highlight-hover' );
-			}
-			if ( pro( 'blurReveal' ) ) {
-				classes.push( 'has-blur-reveal' );
-			}
-			if ( footer ) {
-				classes.push( 'has-footer' );
 			}
 			if ( ! on( 'wrapLines' ) ) {
 				classes.push( 'nowrap-lines' );
@@ -1035,23 +715,11 @@
 			if ( a.tabSize ) {
 				style.tabSize = a.tabSize;
 			}
-			if ( maxHeight ) {
-				classes.push( 'has-max-height' );
-				style.maxHeight = maxHeight + 'px';
-			}
-			if ( isPro && on( 'collapseLong' ) ) {
-				const limit = Number( a.collapseLines ) || 20;
-				const total = String( a.content || '' ).split( '\n' ).length;
-
-				if ( total > limit ) {
-					classes.push( 'is-collapse-preview' );
-					style[ '--aegis-code-lines' ] = limit;
-				}
-			}
 			if ( on( 'showLineNumbers' ) ) {
 				classes.push( 'show-line-numbers' );
-				const lines = String( a.content || '' )
-					.split( /<br\s*\/?>|\n/i ).length;
+				const lines = String( a.content || '' ).split(
+					/<br\s*\/?>|\n/i
+				).length;
 				const count = Math.min( lines, 500 );
 				const start =
 					Number( a.startingLine ) > 1 ? Number( a.startingLine ) : 1;
@@ -1063,16 +731,26 @@
 					'"';
 			}
 
+			const preview = applyFilters(
+				'aegis.codeBlock.preview',
+				{
+					classes,
+					style,
+					data: { 'data-header': label, 'data-footer': '' },
+				},
+				a,
+				{ defaults, languageLabel: label }
+			);
+
 			return el( BlockListBlock, {
 				...props,
-				className: [ props.className, ...classes ]
+				className: [ props.className, ...preview.classes ]
 					.filter( Boolean )
 					.join( ' ' ),
 				wrapperProps: {
 					...props.wrapperProps,
-					'data-header': header + ( tag ? '  ·  ' + tag : '' ),
-					'data-footer': footer,
-					style,
+					...preview.data,
+					style: preview.style,
 				},
 			} );
 		},

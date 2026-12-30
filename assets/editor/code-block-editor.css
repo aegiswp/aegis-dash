@@ -34,28 +34,6 @@
 	pointer-events: none;
 }
 
-.wp-block-code.aegis-code-preview.has-header-dots::before {
-	content: "● ● ●  " attr(data-header);
-}
-
-.wp-block-code.aegis-code-preview.has-footer {
-	padding-bottom: 3em;
-}
-
-.wp-block-code.aegis-code-preview.has-footer::after {
-	content: attr(data-footer);
-	position: absolute;
-	right: 0;
-	bottom: 0;
-	left: 0;
-	box-sizing: border-box;
-	padding: 0.6em 1em;
-	border-top: 1px solid color-mix(in srgb, currentcolor 20%, transparent);
-	font-size: 12px;
-	opacity: 0.8;
-	pointer-events: none;
-}
-
 .wp-block-code.aegis-code-preview.show-line-numbers {
 	padding-left: 3.5em;
 }
@@ -92,20 +70,12 @@
 	overflow-wrap: normal;
 }
 
-.wp-block-code.aegis-code-preview.has-max-height {
-	overflow: auto;
-}
-
 .wp-block-code.aegis-code-preview.padding-disabled {
 	padding: 0;
 }
 
 .wp-block-code.aegis-code-preview.padding-disabled.has-header {
 	padding-top: calc(44px + 0.5em);
-}
-
-.wp-block-code.aegis-code-preview.padding-disabled.has-footer {
-	padding-bottom: 3em;
 }
 
 .wp-block-code.aegis-code-preview.padding-disabled.show-line-numbers {
@@ -139,33 +109,6 @@
 ::highlight(aegis-tok-tag),
 ::highlight(aegis-tok-deleted) {
 	color: var(--wp--preset--color--error-600);
-}
-
-::highlight(aegis-hl) {
-	background-color: color-mix(in srgb, currentcolor 18%, transparent);
-}
-
-/* currentcolor resolves to nothing inside ::highlight(), which hides the text. */
-::highlight(aegis-blur) {
-	color: var(--wp--preset--color--neutral-400, #a3a3a3);
-}
-
-/* Collapse preview: cut off after the set number of lines until selected. */
-.wp-block-code.aegis-code-preview.is-collapse-preview:not(.is-selected) {
-	max-height: calc(var(--aegis-code-lines, 20) * 1.6em + 2em);
-	overflow: hidden;
-}
-
-/* Pill header: the text sits in a rounded tag. */
-.wp-block-code.aegis-code-preview.has-header-pill::before {
-	right: auto;
-	left: 1em;
-	top: 10px;
-	height: 24px;
-	padding: 0 0.8em;
-	border: 0;
-	border-radius: 999px;
-	background: color-mix(in srgb, currentcolor 15%, transparent);
 }
 
 /* Header height, shared by the number gutter. */
@@ -203,34 +146,6 @@
 
 .wp-block-code.aegis-code-preview.has-icon-copy {
 	--aegis-layer-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='gray' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='.75' y='.75' width='30.5' height='30.5' rx='7' opacity='.4'/%3E%3Cpath d='M13 10.75h-1.25a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h8.5a2 2 0 0 0 2-2v-8.5a2 2 0 0 0-2-2H19M14 12.25h4a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v1.5a1 1 0 0 0 1 1z'/%3E%3C/svg%3E");
-}
-
-.wp-block-code.aegis-code-preview.has-icon-download {
-	--aegis-layer-download: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='gray' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='.75' y='.75' width='30.5' height='30.5' rx='7' opacity='.4'/%3E%3Cpath d='M16 9v10M12 16l4 4 4-4M10 23h12'/%3E%3C/svg%3E");
-}
-
-/* Hover effects. */
-.wp-block-code.aegis-code-preview.has-highlight-hover:not(:hover)::highlight(aegis-hl) {
-	background-color: transparent;
-}
-
-.wp-block-code.aegis-code-preview.has-blur-reveal:hover::highlight(aegis-blur) {
-	color: var(--wp--preset--color--neutral-700, #404040);
-}
-
-/* Show more label on a collapsed block. */
-.wp-block-code.aegis-code-preview.is-collapse-preview:not(.is-selected):not(.has-footer)::after {
-	content: "Show more";
-	position: absolute;
-	bottom: 0.5em;
-	left: 50%;
-	padding: 0.25em 0.75em;
-	border: 1px solid currentcolor;
-	border-radius: 4px;
-	background: inherit;
-	font-size: 12px;
-	transform: translateX(-50%);
-	pointer-events: none;
 }
 
 /*
