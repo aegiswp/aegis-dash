@@ -90,6 +90,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Settings rows that hold only a switch now span the full width, with the switch at the right edge instead of a third of the way across.
 - Settings rows inside a bordered card now keep space on both sides, so fields and switches no longer touch the card border.
 - The "Settings saved" message is a standard WordPress admin notice.
 - **Support** in the top bar opens the plugin's WordPress.org support forum for sites without Aegis Pro.
