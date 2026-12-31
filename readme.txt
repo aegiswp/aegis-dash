@@ -1,5 +1,5 @@
 === Aegis Dash ===
-Contributors: atmostfearentertainment
+Contributors: atmostfearentertainment, alexdeborba
 Tags: blocks, gutenberg, integrations, woocommerce, seo
 Requires at least: 7.0
 Tested up to: 7.2
