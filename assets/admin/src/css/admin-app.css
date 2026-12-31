@@ -710,8 +710,13 @@ body.aegis-shell .aegis-ui-card > .aegis-ui-fields > .aegis-ui-setting {
 	padding-inline: var(--aegis-ui-space-4);
 }
 
+/* A row whose only control is a switch spans the full width: label left, switch at the right edge. */
+body.aegis-shell .aegis-ui-fields > .aegis-ui-setting:has(> .aegis-ui-switch) {
+	grid-template-columns: minmax(0, 1fr) auto;
+}
+
 body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
-	justify-self: start;
+	justify-self: end;
 }
 
 @media (max-width: 1200px) {
