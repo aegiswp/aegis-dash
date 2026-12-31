@@ -89,6 +89,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Settings rows inside a bordered card now keep space on both sides, so fields and switches no longer touch the card border.
+- The "Settings saved" message is a standard WordPress admin notice.
+- **Support** in the top bar opens the plugin's WordPress.org support forum for sites without Aegis Pro.
 - rules added to a hook pattern that had no saved conditions were not saved.
 - **Map:** Google Maps now loads asynchronously, which removes Google's loading warning from the browser console.
 - **Map:** marker popups are readable on dark pages, the editor preview follows the chosen height, and a preview image Google refuses is no longer shown as broken.

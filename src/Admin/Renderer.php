@@ -208,7 +208,7 @@ class Renderer {
 			'settings_url' => $this->settings_url_for_page( $page ),
 			'get_pro_url'  => $licensed ? '' : admin_url( 'admin.php?page=aegis-license' ),
 			'is_pro'       => $licensed,
-			'support_url'  => $licensed ? 'https://www.atmostfear-entertainment.com/account/support-tickets/' : 'https://www.facebook.com/groups/aegiswp',
+			'support_url'  => $licensed ? 'https://www.atmostfear-entertainment.com/account/support-tickets/' : 'https://wordpress.org/support/plugin/aegis-dash/',
 			'donate_url'   => $licensed ? '' : 'https://paypal.me/aedonation',
 		);
 	}
