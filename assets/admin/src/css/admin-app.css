@@ -705,6 +705,11 @@ body.aegis-shell .aegis-ui-fields > .aegis-ui-setting {
 	border-top: 2px dotted var(--aegis-app-line);
 }
 
+/* Rows inside a bordered card keep the card head's side space, so controls never touch the border. */
+body.aegis-shell .aegis-ui-card > .aegis-ui-fields > .aegis-ui-setting {
+	padding-inline: var(--aegis-ui-space-4);
+}
+
 body.aegis-shell .aegis-ui-fields > .aegis-ui-setting > .aegis-ui-switch {
 	justify-self: start;
 }

@@ -507,32 +507,24 @@
 			host.insertBefore( el, host.firstChild );
 		}
 		const kind = type || 'success';
-		el.dataset.type = kind;
+		el.className = `notice notice-${ kind } is-dismissible aegis-ui-toast`;
 		el.setAttribute( 'role', kind === 'success' ? 'status' : 'alert' );
 		el.innerHTML = '';
 
-		// A WordPress-style notice at the top of the page that stays in view while you scroll: icon, message, and a close button.
-		const iconEl = document.createElement( 'span' );
-		iconEl.className =
-			'dashicons ' +
-			( kind === 'success' ? 'dashicons-yes-alt' : 'dashicons-warning' );
-		iconEl.setAttribute( 'aria-hidden', 'true' );
-
-		const text = document.createElement( 'span' );
-		text.className = 'aegis-ui-toast-text';
-		const title = document.createElement( 'strong' );
-		title.textContent = message;
-		text.appendChild( title );
+		// Standard WordPress admin notice markup, so core styles it and it matches every other notice.
+		const text = document.createElement( 'p' );
+		text.textContent = message;
 
 		const close = document.createElement( 'button' );
 		close.type = 'button';
-		close.className = 'aegis-ui-toast-close';
-		close.innerHTML =
-			'<span class="dashicons dashicons-no-alt" aria-hidden="true"></span>';
-		close.setAttribute( 'aria-label', 'Dismiss' );
+		close.className = 'notice-dismiss';
+		const label = document.createElement( 'span' );
+		label.className = 'screen-reader-text';
+		label.textContent = 'Dismiss this notice.';
+		close.appendChild( label );
 		close.addEventListener( 'click', () => el.remove() );
 
-		el.append( iconEl, text, close );
+		el.append( text, close );
 		clearTimeout( el._aegisTimer );
 		el._aegisTimer = setTimeout(
 			() => el.remove(),

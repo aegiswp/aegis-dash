@@ -1712,8 +1712,7 @@ a.aegis-ui-stat:focus-visible {
  * (the green "Settings saved" notice, the Safe Mode warning). A bordered box with an icon, a bold
  * title, optional text and action, and a close button. Variants: success (default), error, warning.
  */
-.aegis-ui-alert,
-.aegis-ui-toast {
+.aegis-ui-alert {
 	display: flex;
 	align-items: center;
 	gap: 12px;
@@ -1730,49 +1729,25 @@ a.aegis-ui-stat:focus-visible {
 	line-height: 1.4;
 }
 
-.aegis-ui-alert--error,
-.aegis-ui-toast[data-type="error"] {
+.aegis-ui-alert--error {
 	border-color: var(--aegis-error-border);
 	background: var(--aegis-error-bg);
 	color: var(--aegis-error-text);
 }
 
-.aegis-ui-alert--warning,
-.aegis-ui-toast[data-type="warning"] {
+.aegis-ui-alert--warning {
 	border-color: var(--aegis-warning-border, #f0c36d);
 	background: var(--aegis-warning-bg, #fcf9e8);
 	color: var(--aegis-warning-text, #4f3500);
 }
 
-/* Save notice: a WordPress admin notice, sticky so it stays in view while you scroll. */
+/* Save notice: a core .notice, kept in view while you scroll. */
 .aegis-ui-toast {
-	border-width: 0 0 0 4px;
-	border-radius: 0;
-	padding-block: 8px;
-	padding-inline: 12px;
-	border-inline-start-color: var(--aegis-notice-success, #4ab866);
-	background: var(--aegis-notice-success-bg, #eff9f1);
-	color: var(--aegis-text);
-	font-size: 13px;
 	position: sticky;
 	top: calc(var(--wp-admin--admin-bar--height, 32px) + 8px);
 	z-index: 100000;
-}
-
-.aegis-ui-toast[data-type="error"] {
-	border-color: var(--aegis-notice-error, #d63638);
-	background: var(--aegis-notice-error-bg, #fcf0f1);
-}
-
-.aegis-ui-toast[data-type="warning"] {
-	border-color: var(--aegis-notice-warning, #f0b849);
-	background: var(--aegis-notice-warning-bg, #fef8ee);
-}
-
-body.is-dark .aegis-ui-toast {
-	--aegis-notice-success-bg: var(--aegis-success-bg);
-	--aegis-notice-error-bg: var(--aegis-error-bg);
-	--aegis-notice-warning-bg: var(--aegis-warning-bg);
+	margin-block: 0 16px;
+	margin-inline: 0;
 }
 
 /* Alerts printed by PHP above the page frame line up with the panels (the .wrap margins). */
@@ -1781,35 +1756,27 @@ body.is-dark .aegis-ui-toast {
 	margin-inline: 2px 20px;
 }
 
-.aegis-ui-alert-icon,
-.aegis-ui-toast .dashicons {
+.aegis-ui-alert-icon {
 	flex-shrink: 0;
 	color: inherit;
 }
 
-.aegis-ui-alert-body,
-.aegis-ui-toast-text {
+.aegis-ui-alert-body {
 	flex: 1;
 	min-width: 0;
 }
 
-.aegis-ui-alert-body strong,
-.aegis-ui-toast-text strong {
+.aegis-ui-alert-body strong {
 	display: block;
 	margin-block-end: 2px;
 	font-weight: 600;
-}
-
-.aegis-ui-toast-text strong {
-	margin-block-end: 0;
 }
 
 .aegis-ui-alert-action {
 	flex-shrink: 0;
 }
 
-.aegis-ui-alert-close,
-.aegis-ui-toast-close {
+.aegis-ui-alert-close {
 	flex-shrink: 0;
 	display: inline-flex;
 	padding: 0;
@@ -1819,15 +1786,12 @@ body.is-dark .aegis-ui-toast {
 	cursor: pointer;
 }
 
-.aegis-ui-alert-close .dashicons,
-.aegis-ui-toast-close .dashicons {
+.aegis-ui-alert-close .dashicons {
 	color: inherit;
 }
 
 .aegis-ui-alert-close:hover,
-.aegis-ui-alert-close:focus,
-.aegis-ui-toast-close:hover,
-.aegis-ui-toast-close:focus {
+.aegis-ui-alert-close:focus {
 	opacity: 0.7;
 }
 
