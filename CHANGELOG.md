@@ -7,22 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-- **Changed:** Meta Pixel, the GTM data layer, Consent Mode v2 and Debug Mode now belong to Aegis Pro. Aegis Dash keeps Google Analytics, Tag Manager, Clarity, Plausible, Fathom and Matomo, and gives add-ons the `aegis_analytics_defaults`, `aegis_analytics_sanitize`, `aegis_analytics_notes`, `aegis_analytics_nav_items`, `aegis_analytics_settings_fields`, `aegis_analytics_has_provider`, `aegis_analytics_load_for_admins`, `aegis_analytics_prefetch_domains`, `aegis_analytics_head_early`, `aegis_analytics_head_scripts` and `aegis_analytics_footer_scripts` hooks. Saved settings stay in the same option.
-- **Changed:** the Pro-only settings for Accordion, Counter, Icon, Marquee, Utilities, Countdown, Query Loop, Slider, Toggle, Code, Modal, Map and the Compare block now come from Aegis Pro. Aegis Dash lists only the free ones on **Aegis → Blocks**, and the Compare section appears when Aegis Pro is active. Saved values are kept.
-- **Changed:** the Slider no longer contains the Pro code for autoplay, lightbox, lazy loading, fade effect and mousewheel. Aegis Pro now supplies them through the new `aegis_slider_autoplay`, `aegis_slider_lightbox` and `aegis_slider_content` filters and the `aegis-slider-options` and `aegis-slider-mounted` events. Update Aegis Pro and Aegis Dash together. Saved slider settings are kept.
-- **Changed:** the Modal no longer contains the Pro code for scroll, exit-intent and timed triggers, show once, auto close and device visibility. Aegis Pro now supplies them through the new `aegis_modal_trigger_type` filter, the `aegis-modal-ready` and cancelable `aegis-modal-before-open` events and the `aegis.modal.triggerTypes` editor filter. Update Aegis Pro and Aegis Dash together. Saved modal settings are kept.
-- **Changed:** the Newsletter and Cookie Consent modal patterns and their starters on **Aegis → Modals** now come from Aegis Pro, because they use its triggers. Dash adds the `aegis_modal_starters` filter for them.
-- **Changed:** the Code block's editor no longer contains the Pro panels, preview and line highlights (highlighted and blurred lines, header and footer, maximum height, collapse, download, copy position). Aegis Pro now adds them through the `aegis.codeBlock.groups`, `aegis.codeBlock.preview` and `aegis.codeBlock.paint` editor hooks. Saved block attributes and site defaults stay as they were, and the `aegis_code_block_pro_available` filter is gone.
-- **Changed:** the Conditionals extras that need Aegis Pro (Cookie, Referral Source, Advanced Location, Post Meta, User Meta, ACF Field, Meta Box Field and the Image Source group) and their evaluation now come from Aegis Pro. Aegis Dash keeps the saved settings, adds the `aegis_conditionals_defaults`, `aegis_conditionals_plugin_keys`, `aegis_conditionals_settings`, `aegis_conditionals_integration_toggles`, `aegis_conditions_render`, `aegis_smart_condition_match` and `aegis_smart_condition_field_enabled` filters and the `aegis_admin_conditionals_visibility_fields`, `aegis_admin_conditionals_user_fields` and `aegis_admin_conditionals_subnav` actions, and no longer locks switches with a Pro badge. Saving the Conditionals screen without Aegis Pro keeps the stored values of those groups.
-- **Changed:** the Visibility Presets screen is now printed by Aegis Pro through the new `aegis_admin_visibility_presets_content` action. Without Aegis Pro, **Aegis → Presets** shows a short notice. Saved presets stay in the same option.
-- **Changed:** the Cookie, Referral Source, ACF Field, Meta Box Field, Post Meta, User Meta and Advanced Location panels of the Hook pattern conditions editor, and the Page / URL field of Smart Conditions, now come from Aegis Pro. Aegis Dash adds the `window.aegisConditionsEditorExtensions` editor extension point and the `aegis_smart_condition_field_options` filter for them. Saved conditions are unchanged.
-- **Changed:** the Query Loop Performance switch on **Performance**, the Co-Authors Plus Social Links, Role Badges and Patterns switches and the pattern control switches on **Integrations** are now printed by Aegis Pro, which also saves the pattern control option. New hooks: `aegis_admin_performance_core_blocks_fields`, `aegis_admin_integration_extras`, `aegis_integrations_saved`, `aegis_integrations_defaults`, `aegis_integrations_extra_parents`, `aegis_blocks_performance_keys`. Saved values are not touched. Aegis Pro must be updated with Dash.
-- **Changed:** the list on **Aegis → Hooks** is now printed by Aegis Pro through the new `aegis_admin_hooks_content` action, together with the switch, delete and copy handlers. Without Aegis Pro the screen shows a short notice. Saved hook patterns are not touched.
-- **Fixed:** rules added to a hook pattern that had no saved conditions were not saved.
-- **Changed:** block settings that Aegis Pro adds are no longer cached before Aegis Pro has registered them, so saved Pro block settings read as on from the first request.
-- **Changed:** the Blocks overview no longer has Freemium and Pro filters or badges, and the dashboard no longer counts Pro features, because Aegis Dash holds no Pro-only block settings any more.
-- **Removed:** **Local Script Loading** on **Aegis → Connectors**. Google Analytics and Tag Manager now always load from Google, as Google requires. The cached copies and their daily refresh are deleted automatically.
-## [1.2.0] - Unreleased
+
+## [1.2.0] - 2027-01-01
 
 ### Added
 
@@ -69,6 +55,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Meta Pixel, the GTM data layer, Consent Mode v2 and Debug Mode now belong to Aegis Pro. Aegis Dash keeps Google Analytics, Tag Manager, Clarity, Plausible, Fathom and Matomo, and gives add-ons the `aegis_analytics_defaults`, `aegis_analytics_sanitize`, `aegis_analytics_notes`, `aegis_analytics_nav_items`, `aegis_analytics_settings_fields`, `aegis_analytics_has_provider`, `aegis_analytics_load_for_admins`, `aegis_analytics_prefetch_domains`, `aegis_analytics_head_early`, `aegis_analytics_head_scripts` and `aegis_analytics_footer_scripts` hooks. Saved settings stay in the same option.
+- the Pro-only settings for Accordion, Counter, Icon, Marquee, Utilities, Countdown, Query Loop, Slider, Toggle, Code, Modal, Map and the Compare block now come from Aegis Pro. Aegis Dash lists only the free ones on **Aegis → Blocks**, and the Compare section appears when Aegis Pro is active. Saved values are kept.
+- the Slider no longer contains the Pro code for autoplay, lightbox, lazy loading, fade effect and mousewheel. Aegis Pro now supplies them through the new `aegis_slider_autoplay`, `aegis_slider_lightbox` and `aegis_slider_content` filters and the `aegis-slider-options` and `aegis-slider-mounted` events. Update Aegis Pro and Aegis Dash together. Saved slider settings are kept.
+- the Modal no longer contains the Pro code for scroll, exit-intent and timed triggers, show once, auto close and device visibility. Aegis Pro now supplies them through the new `aegis_modal_trigger_type` filter, the `aegis-modal-ready` and cancelable `aegis-modal-before-open` events and the `aegis.modal.triggerTypes` editor filter. Update Aegis Pro and Aegis Dash together. Saved modal settings are kept.
+- the Newsletter and Cookie Consent modal patterns and their starters on **Aegis → Modals** now come from Aegis Pro, because they use its triggers. Dash adds the `aegis_modal_starters` filter for them.
+- the Code block's editor no longer contains the Pro panels, preview and line highlights (highlighted and blurred lines, header and footer, maximum height, collapse, download, copy position). Aegis Pro now adds them through the `aegis.codeBlock.groups`, `aegis.codeBlock.preview` and `aegis.codeBlock.paint` editor hooks. Saved block attributes and site defaults stay as they were, and the `aegis_code_block_pro_available` filter is gone.
+- the Conditionals extras that need Aegis Pro (Cookie, Referral Source, Advanced Location, Post Meta, User Meta, ACF Field, Meta Box Field and the Image Source group) and their evaluation now come from Aegis Pro. Aegis Dash keeps the saved settings, adds the `aegis_conditionals_defaults`, `aegis_conditionals_plugin_keys`, `aegis_conditionals_settings`, `aegis_conditionals_integration_toggles`, `aegis_conditions_render`, `aegis_smart_condition_match` and `aegis_smart_condition_field_enabled` filters and the `aegis_admin_conditionals_visibility_fields`, `aegis_admin_conditionals_user_fields` and `aegis_admin_conditionals_subnav` actions, and no longer locks switches with a Pro badge. Saving the Conditionals screen without Aegis Pro keeps the stored values of those groups.
+- the Visibility Presets screen is now printed by Aegis Pro through the new `aegis_admin_visibility_presets_content` action. Without Aegis Pro, **Aegis → Presets** shows a short notice. Saved presets stay in the same option.
+- the Cookie, Referral Source, ACF Field, Meta Box Field, Post Meta, User Meta and Advanced Location panels of the Hook pattern conditions editor, and the Page / URL field of Smart Conditions, now come from Aegis Pro. Aegis Dash adds the `window.aegisConditionsEditorExtensions` editor extension point and the `aegis_smart_condition_field_options` filter for them. Saved conditions are unchanged.
+- the Query Loop Performance switch on **Performance**, the Co-Authors Plus Social Links, Role Badges and Patterns switches and the pattern control switches on **Integrations** are now printed by Aegis Pro, which also saves the pattern control option. New hooks: `aegis_admin_performance_core_blocks_fields`, `aegis_admin_integration_extras`, `aegis_integrations_saved`, `aegis_integrations_defaults`, `aegis_integrations_extra_parents`, `aegis_blocks_performance_keys`. Saved values are not touched. Aegis Pro must be updated with Dash.
+- the list on **Aegis → Hooks** is now printed by Aegis Pro through the new `aegis_admin_hooks_content` action, together with the switch, delete and copy handlers. Without Aegis Pro the screen shows a short notice. Saved hook patterns are not touched.
+- block settings that Aegis Pro adds are no longer cached before Aegis Pro has registered them, so saved Pro block settings read as on from the first request.
+- the Blocks overview no longer has Freemium and Pro filters or badges, and the dashboard no longer counts Pro features, because Aegis Dash holds no Pro-only block settings any more.
 - **Admin icons:** on WordPress 7.2 the Aegis menu and admin bar items use the registered icon system.
 - **Layout:** each screen's description now sits in a strip under the top bar, not in a box above the settings.
 - **Navigation:** the current screen's sub-tabs are listed under it in the sidebar, with a chevron to fold them.
@@ -90,6 +89,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- rules added to a hook pattern that had no saved conditions were not saved.
 - **Map:** Google Maps now loads asynchronously, which removes Google's loading warning from the browser console.
 - **Map:** marker popups are readable on dark pages, the editor preview follows the chosen height, and a preview image Google refuses is no longer shown as broken.
 - **Modal:** in Safari, pressing Tab now reaches the links and buttons in a modal and focus stays inside it.
@@ -104,6 +104,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pro-only Blocks settings (such as Code → Collapse, Download and Filename) stayed off on sites with an active Aegis Pro licence: the Pro check ran once, before Aegis Pro had loaded, and the result was cached. It now runs on every read.
 - Saving **Aegis → Connectors** no longer switches off the pattern and template options chosen on **Aegis → Integrations**.
 - **Analytics:** a Plausible domain is saved again. It was dropped with a PHP warning.
+
+### Removed
+
+- **Local Script Loading** on **Aegis → Connectors**. Google Analytics and Tag Manager now always load from Google, as Google requires. The cached copies and their daily refresh are deleted automatically.
 
 ## [1.1.0] - 2026-11-20
 
