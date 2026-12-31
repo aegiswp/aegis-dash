@@ -7,112 +7,62 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-
 ## [1.2.0] - 2027-01-01
 
 ### Added
 
-- **Map:** an optional **Map ID** on **Aegis → Connectors**. With one, Google Maps use advanced markers, which ends Google's deprecation notice for the old marker. Google then styles the map from Cloud Console, so the block's style presets do not apply. Without a Map ID nothing changes. Maps that use Aegis Pro's marker features keep the classic markers for now.
-- **Upgrades:** the one-time steps that converted settings saved before 1.1.0 are gone. Sites on 1.1.0 or later are unaffected; update a 1.0.x site to 1.1.0 first.
-- **Patterns:** the Author, Book, Journal and Bookshop store pages no longer include sections that do not exist, and the Slider Features pattern uses a built-in WordPress icon, so it shows in the editor without Aegis Pro.
-
-- **Translations:** the plugin no longer loads its own translation files; WordPress.org loads them for hosted plugins.
-
-- **Compatibility:** the admin menu icon is registered only when WordPress provides the icon functions, so the plugin keeps its WordPress 7.0 minimum.
-
-
-- **Admin shell:** the WordPress menu no longer paints over the left side of the admin bar (logo, site name, updates) on Aegis screens, including when the page is scrolled.
-
-
-- **Admin shell:** an add-on page can list its own sections in the section list with the `sections` key of `aegis_admin_shell_screens`. Choosing one updates the breadcrumb and the `#section=` address and fires an `aegis:section` event, so the page can switch views without a reload.
-
-- **Map:** Google Maps now loads asynchronously, which removes Google's loading warning from the browser console.
-- **Map:** marker popups are readable on dark pages, the editor preview follows the chosen height, and a preview image Google refuses is no longer shown as broken.
-- **Modal:** in Safari, pressing Tab now reaches the links and buttons in a modal and focus stays inside it.
-- **Accessibility:** keyboard focus stays on the dark mode toggle after switching, and its buttons are named.
-- **WordPress 7.2:** the Slider, Slide, Toggle and Toggle Content blocks no longer log a deprecation warning in the editor.
-- **Revisions:** restoring a revision now restores the content's conditions.
-- **Admin icons:** on WordPress 7.2 the Aegis menu and admin bar items use the registered icon system.
-
-- **Security:** the Map block only loads its interactive script from Google's Maps address.
-- **Connectors:** **Remove Keys** deletes the stored Google Maps or BunnyCDN keys.
-- **Icons:** admin screens use one set of line icons, including our own line-art marks for integrations, in place of Dashicons and vendor logos.
-- **For add-ons:** `aegis_icon()`, `aegis_the_icon()` and the `aegis_icons_registry` filter.
-- **For add-ons:** the `aegis-dash-ui` style handle, `aegis_dash_enqueue_ui()` and the `aegis_dash_ui_registered` action.
-- **Charts:** a shared area chart with hover figures, Day/Week/Month grouping, a figures table and a period picker (recent days, month, year or two dates), plus labelled progress bars. Add-ons call `window.aegisChart`.
-- **Countdown:** text shadow can be set on WordPress 7.2.
-- **For add-ons:** screens that draw their own frame (`'frame' => 'own'`) get the workspace colour tokens with `aegis-app-tokens` on their root, plus `is-dark` for dark.
-- **For add-ons:** the `aegis-admin-ui` kit gains a dialog, picker, drop zone, file line, choice cards, prefixed input, table scroll and unknown-length progress.
-- **Code block:** editor sidebar panels (**Code**, **Code lines**, **Code header and footer**, **Code size and buttons**). Per block: line numbers with a starting number, wrap, syntax highlighting with a language field, language label, tab size, remove padding, copy button text; with Aegis Pro also highlighted and blurred lines (blur can lift on hover), header style and text, file name, footer text and link, maximum height, collapse after N lines with its own labels, download button, and copy button position. A block's own setting wins over the site default. Aegis Pro options show only while Aegis Pro is active.
-- **Code block editor = front end.** A Code block that is not selected now shows the exact HTML the front end produces, rendered by the same PHP (the theme's renderer and syntax highlighter) through a new `POST /aegis-dash/v1/code-preview` route (editors only), and styled by the theme's own Code block stylesheets loaded in the editor. Select the block to edit it; the editable version keeps an approximate preview.
-- **Code block editable preview:** the editor now shows line numbers (with the starting number), syntax colours, highlighted and blurred lines, the language or file name header, footer text, wrap, tab size, padding, maximum height and the collapse cut-off as you change the settings. The copy and download buttons show as icons, a collapsed block shows a Show more label, and highlight-on-hover and blur-reveal work on hover. Only what the buttons do is front-end only. Syntax colours need a browser with the CSS Custom Highlight API (current Chrome, Edge, Safari and Firefox).
-- **Code block buttons:** the copy and download buttons now line up in the header bar (the download button was dropping below it).
-- **Code block languages** are listed alphabetically in the toolbar menu and the sidebar, and now include Mermaid and React.
-- **Header style** is a visual picker (None, Plain, Dots, Pill) instead of a drop-down, and the language menu lists each language on its own and scrolls.
-- **Code block toolbar:** a language button that switches the block between the supported languages (or plain text) and turns syntax highlighting on.
+- **Admin layout:** every Aegis Dash screen has a bar across the top with the version, breadcrumbs and links, an icon rail, a section list, a title and note, and a light or dark appearance. It replaces the dark top bar.
+- **Bar links:** Docs opens the page for the screen you are on, Support opens the plugin's WordPress.org forum (or support tickets with a Pro licence), and Donate shows only without a Pro licence.
+- **Navigation:** the bar shows breadcrumbs and Free or Pro, the section list is light, and the bar and side columns stay in view. The page scrolls inside the Aegis panel, so the WordPress menu stays put. The Aegis menu is one flat list, and Block Utilities opens from Blocks → Utilities. The current screen's sub-tabs are listed under it, with a chevron to fold them.
+- **Lists:** Modals, Hooks, Code Snippets and Presets share one toolbar: search, **Tools** and an add button. Where a feature needs an add-on, the controls stay in place but disabled, with the same empty-state layout.
+- **Map:** an optional **Map ID** on **Aegis → Connectors**. With one, Google Maps use advanced markers, which ends Google's deprecation notice for the old marker. Google then styles the map from Cloud Console, so the block's style presets do not apply. Without a Map ID nothing changes.
+- **Code block:** editor sidebar panels (**Code**, **Code lines**, **Code header and footer**, **Code size and buttons**) and a toolbar language button. Per block: line numbers with a starting number, wrap, syntax highlighting with a language field, language label, tab size, remove padding and copy button text. A block's own setting wins over the site default.
+- **Code block editor:** a Code block that is not selected shows the same HTML as the front end, from a new `POST /aegis-dash/v1/code-preview` route (editors only). The selected block shows line numbers, syntax colours, the header, wrap, tab size, padding and the copy button as you change the settings. Syntax colours need a browser with the CSS Custom Highlight API.
+- **Code block:** languages are listed alphabetically and now include Mermaid and React. **Header style** is a visual picker (None, Plain, Dots, Pill).
 - **Blocks → Code:** a **Syntax Highlighting** site default. Every Code setting, including **Copy Button**, now starts off on a fresh install. Existing sites keep what they saved.
-- **Header style → None** now removes the header bar, including header text and file name, when switching from another style. A block with header text or a file name and no style set shows as Plain.
+- **Countdown:** text shadow can be set on WordPress 7.2.
+- **Charts:** a shared area chart with hover figures, Day/Week/Month grouping, a figures table and a period picker, plus labelled progress bars.
+- **Icons:** admin screens use one set of line icons, including line-art marks for integrations, in place of Dashicons and vendor logos.
+- **For add-ons:** `aegis_icon()`, `aegis_the_icon()`, the `aegis_icons_registry` filter, the `aegis-dash-ui` style handle with `aegis_dash_enqueue_ui()` and the `aegis_dash_ui_registered` action, and `window.aegisChart`.
+- **For add-ons:** a screen joins the layout through the `aegis_admin_shell_screens` filter, can list its own sections with the `sections` key (choosing one updates the breadcrumb and the `#section=` address and fires an `aegis:section` event), and can draw its own frame with `'frame' => 'own'`, which adds the `aegis-app-tokens` and `is-dark` classes on its root. Lists print the shared toolbar with `UI::list_toolbar()`.
+- **For add-ons:** the `aegis-admin-ui` kit gains a dialog, picker, drop zone, file line, choice cards, prefixed input, table scroll and unknown-length progress.
 
 ### Changed
 
-- Modals, Hooks, Code Snippets and Presets share one list toolbar: search, **Tools** and an add button. Where a feature needs Aegis Pro, the controls stay in place but disabled, with the same empty-state layout. Add-ons can print it with `UI::list_toolbar()`.
-- Meta Pixel, the GTM data layer, Consent Mode v2 and Debug Mode now belong to Aegis Pro. Aegis Dash keeps Google Analytics, Tag Manager, Clarity, Plausible, Fathom and Matomo, and gives add-ons the `aegis_analytics_defaults`, `aegis_analytics_sanitize`, `aegis_analytics_notes`, `aegis_analytics_nav_items`, `aegis_analytics_settings_fields`, `aegis_analytics_has_provider`, `aegis_analytics_load_for_admins`, `aegis_analytics_prefetch_domains`, `aegis_analytics_head_early`, `aegis_analytics_head_scripts` and `aegis_analytics_footer_scripts` hooks. Saved settings stay in the same option.
-- the Pro-only settings for Accordion, Counter, Icon, Marquee, Utilities, Countdown, Query Loop, Slider, Toggle, Code, Modal, Map and the Compare block now come from Aegis Pro. Aegis Dash lists only the free ones on **Aegis → Blocks**, and the Compare section appears when Aegis Pro is active. Saved values are kept.
-- the Slider no longer contains the Pro code for autoplay, lightbox, lazy loading, fade effect and mousewheel. Aegis Pro now supplies them through the new `aegis_slider_autoplay`, `aegis_slider_lightbox` and `aegis_slider_content` filters and the `aegis-slider-options` and `aegis-slider-mounted` events. Update Aegis Pro and Aegis Dash together. Saved slider settings are kept.
-- the Modal no longer contains the Pro code for scroll, exit-intent and timed triggers, show once, auto close and device visibility. Aegis Pro now supplies them through the new `aegis_modal_trigger_type` filter, the `aegis-modal-ready` and cancelable `aegis-modal-before-open` events and the `aegis.modal.triggerTypes` editor filter. Update Aegis Pro and Aegis Dash together. Saved modal settings are kept.
-- the Newsletter and Cookie Consent modal patterns and their starters on **Aegis → Modals** now come from Aegis Pro, because they use its triggers. Dash adds the `aegis_modal_starters` filter for them.
-- the Code block's editor no longer contains the Pro panels, preview and line highlights (highlighted and blurred lines, header and footer, maximum height, collapse, download, copy position). Aegis Pro now adds them through the `aegis.codeBlock.groups`, `aegis.codeBlock.preview` and `aegis.codeBlock.paint` editor hooks. Saved block attributes and site defaults stay as they were, and the `aegis_code_block_pro_available` filter is gone.
-- the Conditionals extras that need Aegis Pro (Cookie, Referral Source, Advanced Location, Post Meta, User Meta, ACF Field, Meta Box Field and the Image Source group) and their evaluation now come from Aegis Pro. Aegis Dash keeps the saved settings, adds the `aegis_conditionals_defaults`, `aegis_conditionals_plugin_keys`, `aegis_conditionals_settings`, `aegis_conditionals_integration_toggles`, `aegis_conditions_render`, `aegis_smart_condition_match` and `aegis_smart_condition_field_enabled` filters and the `aegis_admin_conditionals_visibility_fields`, `aegis_admin_conditionals_user_fields` and `aegis_admin_conditionals_subnav` actions, and no longer locks switches with a Pro badge. Saving the Conditionals screen without Aegis Pro keeps the stored values of those groups.
-- the Visibility Presets screen is now printed by Aegis Pro through the new `aegis_admin_visibility_presets_content` action. Without Aegis Pro, **Aegis → Presets** shows a short notice. Saved presets stay in the same option.
-- the Cookie, Referral Source, ACF Field, Meta Box Field, Post Meta, User Meta and Advanced Location panels of the Hook pattern conditions editor, and the Page / URL field of Smart Conditions, now come from Aegis Pro. Aegis Dash adds the `window.aegisConditionsEditorExtensions` editor extension point and the `aegis_smart_condition_field_options` filter for them. Saved conditions are unchanged.
-- the Query Loop Performance switch on **Performance**, the Co-Authors Plus Social Links, Role Badges and Patterns switches and the pattern control switches on **Integrations** are now printed by Aegis Pro, which also saves the pattern control option. New hooks: `aegis_admin_performance_core_blocks_fields`, `aegis_admin_integration_extras`, `aegis_integrations_saved`, `aegis_integrations_defaults`, `aegis_integrations_extra_parents`, `aegis_blocks_performance_keys`. Saved values are not touched. Aegis Pro must be updated with Dash.
-- the list on **Aegis → Hooks** is now printed by Aegis Pro through the new `aegis_admin_hooks_content` action, together with the switch, delete and copy handlers. Without Aegis Pro the screen shows a short notice. Saved hook patterns are not touched.
-- block settings that Aegis Pro adds are no longer cached before Aegis Pro has registered them, so saved Pro block settings read as on from the first request.
-- the Blocks overview no longer has Freemium and Pro filters or badges, and the dashboard no longer counts Pro features, because Aegis Dash holds no Pro-only block settings any more.
+- Features that need Aegis Pro are now printed by Aegis Pro through new hooks, and Aegis Dash no longer carries their code. Saved settings are kept, and Dash lists only what it provides. The hooks are:
+  - **Analytics:** `aegis_analytics_defaults`, `aegis_analytics_sanitize`, `aegis_analytics_notes`, `aegis_analytics_nav_items`, `aegis_analytics_settings_fields`, `aegis_analytics_has_provider`, `aegis_analytics_load_for_admins`, `aegis_analytics_prefetch_domains`, `aegis_analytics_head_early`, `aegis_analytics_head_scripts` and `aegis_analytics_footer_scripts`.
+  - **Blocks:** `aegis_slider_autoplay`, `aegis_slider_lightbox`, `aegis_slider_content`, `aegis_modal_trigger_type`, `aegis_modal_starters`, `aegis_blocks_performance_keys`, the `aegis-slider-options`, `aegis-slider-mounted`, `aegis-modal-ready` and cancelable `aegis-modal-before-open` events, and the `aegis.modal.triggerTypes`, `aegis.codeBlock.groups`, `aegis.codeBlock.preview` and `aegis.codeBlock.paint` editor filters. The `aegis_code_block_pro_available` filter is gone.
+  - **Conditions:** `aegis_conditionals_defaults`, `aegis_conditionals_plugin_keys`, `aegis_conditionals_settings`, `aegis_conditionals_integration_toggles`, `aegis_conditions_render`, `aegis_smart_condition_match`, `aegis_smart_condition_field_enabled`, `aegis_smart_condition_field_options`, the `aegis_admin_conditionals_visibility_fields`, `aegis_admin_conditionals_user_fields` and `aegis_admin_conditionals_subnav` actions, and `window.aegisConditionsEditorExtensions`. Switches are no longer locked with a Pro badge, and saving Conditionals keeps the stored values of groups Dash does not print.
+  - **Screens:** `aegis_admin_visibility_presets_content`, `aegis_admin_hooks_content`, `aegis_admin_performance_core_blocks_fields`, `aegis_admin_integration_extras`, `aegis_integrations_saved`, `aegis_integrations_defaults` and `aegis_integrations_extra_parents`. Without an add-on, **Aegis → Presets** and **Aegis → Hooks** show a short notice.
+- The Blocks overview no longer has Freemium and Pro filters or badges, and the dashboard no longer counts Pro features.
+- **Connectors:** **Save Settings** now saves the Google Maps keys as well, so the separate **Save API Settings** button is gone. Add-ons can check the `aegis_connectors_single_save` filter.
+- **Integrations:** each tab shows the integrations you can use first. Those whose plugin is not installed or inactive are folded into one list below. Search and direct links open it.
+- **Layout:** each screen's description sits in a strip under the top bar, switches are larger, and admin screens have more room around page headers, notices, setting rows, table cells and row actions.
+- **Look:** buttons, fields, switches, page titles and save notices follow the current WordPress admin, and labels are in Title Case.
 - **Admin icons:** on WordPress 7.2 the Aegis menu and admin bar items use the registered icon system.
-- **Layout:** each screen's description now sits in a strip under the top bar, not in a box above the settings.
-- **Navigation:** the current screen's sub-tabs are listed under it in the sidebar, with a chevron to fold them.
-- **Switches:** on/off switches are larger.
-- **Integrations:** each tab shows the integrations you can use first. Those whose plugin is
-  not installed or inactive are folded into one list below; search and direct links open it.
-- **Connectors:** **Save Settings** now saves the Google Maps and BunnyCDN keys as well, so the
-  separate **Save API Settings** button is gone. Add-ons can check the new
-  `aegis_connectors_single_save` filter.
-- **Spacing:** admin screens have more room around page headers, notices, setting rows, table cells and row actions.
-- **Dark appearance:** the active side panel tab and filter use light text, which passes WCAG AA contrast.
-- **Phones:** the Aegis header sits below the admin bar instead of behind it, without the empty band above the section list, and the text buttons and chart group buttons are at least 24px to tap.
-- **Menus:** the Tools and "More" menus follow the keyboard menu pattern. Opening one moves focus to its first item, Up and Down move between items and wrap, Home and End jump to the first and last, Tab and Escape close it and return focus to the button, and Up or Down on the closed button opens it.
-- **New admin layout** on every Aegis Dash screen: a bar across the top with the version, breadcrumbs and links, an icon rail, a section list, a title and note, and a light or dark appearance, matching Aegis Ads and Aegis Press. It replaces the dark top bar.
-- **Bar links:** Docs opens the page for the screen you are on; Support opens support tickets with a Pro licence and the community group without; Donate shows only without a Pro licence.
-- **Navigation:** the bar shows breadcrumbs and Free or Pro; the section list is light; the bar and side columns stay in view. The page scrolls inside the Aegis panel, so the WordPress menu stays put. The Aegis menu is one flat list, and Block Utilities opens from Blocks → Utilities.
-- **Look:** Buttons, fields, switches, page titles and save notices follow the current WordPress admin; labels are in Title Case; the mark in the bar has no tile.
-- **For add-ons:** a screen joins the layout through the new `aegis_admin_shell_screens` filter. Add-ons that do not use it keep the top bar and look as before; the `aegis-admin-ui` kit is unchanged.
+- **Patterns:** the Author, Book, Journal and Bookshop store pages no longer include sections that do not exist, and the Slider Features pattern uses a built-in WordPress icon.
+- **Upgrades:** the one-time steps that converted settings saved before 1.1.0 are gone. Update a 1.0.x site to 1.1.0 first.
+- **Translations:** the plugin no longer loads its own translation files. WordPress.org loads them for hosted plugins.
 
 ### Fixed
 
-- **Admin:** the Connectors note no longer mentions BunnyCDN, which Aegis Video provides, and the Dashboard System card names the plugin Aegis Dash.
-- **Code Snippets:** **Fullscreen** in the snippet editor now covers the whole screen, including the WordPress menu and admin bar, instead of opening underneath them.
-- Icons no longer disappear from the theme when Aegis Dash is active: the Icon block setting is now on by default, matching how the theme behaves without Dash.
-- Settings rows that hold only a switch now span the full width, with the switch at the right edge instead of a third of the way across.
-- Switches that are off because they need Aegis Pro or another plugin keep their pill shape instead of showing a grey rectangle.
-- Settings rows inside a bordered card now keep space on both sides, so fields and switches no longer touch the card border.
-- The "Settings saved" message is a standard WordPress admin notice.
-- **Support** in the top bar opens the plugin's WordPress.org support forum for sites without Aegis Pro.
-- rules added to a hook pattern that had no saved conditions were not saved.
-- **Map:** Google Maps now loads asynchronously, which removes Google's loading warning from the browser console.
-- **Map:** marker popups are readable on dark pages, the editor preview follows the chosen height, and a preview image Google refuses is no longer shown as broken.
-- **Modal:** in Safari, pressing Tab now reaches the links and buttons in a modal and focus stays inside it.
-- **Accessibility:** keyboard focus stays on the dark mode toggle after switching, and its buttons are named.
-- **WordPress 7.2:** the Slider, Slide, Toggle and Toggle Content blocks no longer log a deprecation warning in the editor.
-- **Revisions:** restoring a revision now restores the content's conditions.
-- **Accessibility:** form fields keep a focus outline in forced-colours mode, and more transitions respect reduced motion.
-- **Settings search** finds matches in every section, not only the one you are on.
-- **Funnel Thank You pattern:** the check icon shows again, in the editor as well as on the site.
-- **WordPress 7.2:** new Slide blocks no longer use a deprecated paragraph setting, and the admin screens no longer call deprecated jQuery functions.
-- **Right-to-left languages:** the shared admin kit's spacing, borders, alignment and switches now mirror.
-- Pro-only Blocks settings (such as Code → Collapse, Download and Filename) stayed off on sites with an active Aegis Pro licence: the Pro check ran once, before Aegis Pro had loaded, and the result was cached. It now runs on every read.
-- Saving **Aegis → Connectors** no longer switches off the pattern and template options chosen on **Aegis → Integrations**.
-- **Analytics:** a Plausible domain is saved again. It was dropped with a PHP warning.
+- **Icons:** the Icon block setting is now on by default, so icons no longer disappear when Aegis Dash is active.
+- **Block settings:** settings that an add-on registers are no longer cached before the add-on has loaded, so saved values read correctly from the first request.
+- **Switches:** rows that hold only a switch span the full width, and switches that are off because they need an add-on or another plugin keep their pill shape instead of showing a grey rectangle.
+- **Settings:** rows inside a bordered card keep space on both sides, the "Settings saved" message is a standard WordPress admin notice, and settings search finds matches in every section.
+- **Connectors:** saving no longer switches off the pattern and template options chosen on **Aegis → Integrations**, and a Plausible domain is saved again instead of being dropped with a PHP warning. **Remove Keys** deletes the stored Google Maps keys.
+- **Hooks:** rules added to a hook pattern that had no saved conditions are saved. Restoring a revision restores the content's conditions.
+- **Patterns:** the Funnel Thank You pattern shows its check icon again, in the editor and on the site.
+- **Map:** Google Maps loads asynchronously, which removes Google's loading warning from the console. Marker popups are readable on dark pages, the editor preview follows the chosen height, and a preview image Google refuses is no longer shown as broken. The block only loads its interactive script from Google's Maps address.
+- **Modal:** in Safari, pressing Tab reaches the links and buttons in a modal and focus stays inside it.
+- **Code block:** the copy and download buttons line up in the header bar, and **Header style → None** removes the header bar. A block with header text or a file name and no style set shows as Plain.
+- **Code Snippets:** **Fullscreen** in the snippet editor covers the whole screen, including the WordPress menu and admin bar, instead of opening underneath them.
+- **Accessibility:** keyboard focus stays on the dark mode toggle after switching and its buttons are named. Form fields keep a focus outline in forced-colours mode, more transitions respect reduced motion, and the Tools and "More" menus follow the keyboard menu pattern. Light text on the active side panel tab and filter passes WCAG AA contrast in dark appearance.
+- **Phones:** the Aegis header sits below the admin bar, and text buttons and chart group buttons are at least 24px to tap.
+- **Admin shell:** the WordPress menu no longer paints over the left side of the admin bar on Aegis screens, and the admin icon is registered only when WordPress provides the icon functions, which keeps the WordPress 7.0 minimum.
+- **Right-to-left languages:** the shared admin kit's spacing, borders, alignment and switches mirror.
+- **WordPress 7.2:** the Slider, Slide, Toggle and Toggle Content blocks no longer log deprecation warnings in the editor, new Slide blocks no longer use a deprecated paragraph setting, and admin screens no longer call deprecated jQuery functions.
+- **Admin:** the Connectors note no longer mentions BunnyCDN, and the Dashboard System card names the plugin Aegis Dash.
 
 ### Removed
 
