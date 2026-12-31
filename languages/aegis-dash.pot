@@ -17,6 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: aegis-dash.php:3
 #: src/Admin/AdminTabs.php:99
+#: src/Admin/Renderer.php:1277
 msgid "Aegis Dash"
 msgstr ""
 
@@ -1154,7 +1155,7 @@ msgid "Enable or disable third-party plugin integrations."
 msgstr ""
 
 #: src/Admin/Renderer.php:406
-msgid "Connect BunnyCDN, Google Maps, and analytics providers."
+msgid "Connect Google Maps and analytics providers."
 msgstr ""
 
 #: src/Admin/Renderer.php:407
@@ -1590,10 +1591,6 @@ msgstr ""
 
 #: src/Admin/Renderer.php:1276
 msgid "Theme"
-msgstr ""
-
-#: src/Admin/Renderer.php:1277
-msgid "Aegis Plugin"
 msgstr ""
 
 #: src/Admin/Renderer.php:1295
