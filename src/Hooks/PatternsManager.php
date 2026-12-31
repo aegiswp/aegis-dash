@@ -275,7 +275,6 @@ final class PatternsManager {
 			);
 		}
 
-		$has_pro     = defined( 'AEGIS_PRO_VERSION' );
 		$cl_settings = $this->get_conditional_settings();
 
 		wp_nonce_field( 'aegis_save_conditions', 'aegis_conditions_nonce' );
@@ -291,8 +290,8 @@ final class PatternsManager {
 				conditions: <?php echo wp_json_encode( $conditions ); ?>,
 				roles: <?php echo wp_json_encode( $roles ); ?>,
 				timezones: <?php echo wp_json_encode( class_exists( \Aegis\Plugin\Conditionals\Settings::class ) ? \Aegis\Plugin\Conditionals\Settings::timezone_choices() : array() ); ?>,
-				hasPro: <?php echo $has_pro ? 'true' : 'false'; ?>,
 				settings: <?php echo wp_json_encode( $cl_settings ); ?>,
+				extraFields: <?php echo wp_json_encode( class_exists( \Aegis\Plugin\Conditionals\Settings::class ) ? \Aegis\Plugin\Conditionals\Settings::smart_field_options() : array() ); ?>,
 				postType: <?php echo wp_json_encode( $post->post_type ); ?>,
 				wpFusionTags: <?php echo wp_json_encode( class_exists( WPFusion::class ) ? WPFusion::editor_tags() : array() ); ?>,
 				wpFusionLists: <?php echo wp_json_encode( class_exists( WPFusion::class ) ? WPFusion::editor_lists() : array() ); ?>,

@@ -105,12 +105,9 @@
 			label: __( 'User Capability', 'aegis-dash' ),
 		} );
 	}
-	if ( isEnabled( 'pro_conditions', 'advanced_location' ) ) {
-		fieldOptions.push( {
-			value: 'page_url',
-			label: __( 'Page / URL', 'aegis-dash' ),
-		} );
-	}
+	( clConfig.extraFields || [] ).forEach( function ( field ) {
+		fieldOptions.push( field );
+	} );
 	if ( isEnabled( 'visibility', 'query_string' ) ) {
 		fieldOptions.push( {
 			value: 'query_string',

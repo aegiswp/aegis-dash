@@ -14,6 +14,7 @@ use Aegis\Plugin\Integrations\Registry;
 use Aegis\Plugin\Integrations\Settings as IntegrationsSettings;
 use function apply_filters;
 use function array_map;
+use function array_values;
 use function did_action;
 use function filter_var;
 use function get_option;
@@ -278,6 +279,26 @@ final class Settings {
 	 */
 	public static function get_for_editor(): array {
 		return self::get_settings();
+	}
+
+	/**
+	 * Extra fields add-ons offer in the Smart Conditions field picker.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @return array<int, array{value: string, label: string}>
+	 */
+	public static function smart_field_options(): array {
+		/**
+		 * Filters the extra fields in the Smart Conditions field picker.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<int, array{value: string, label: string}> $fields Fields to add, each with a `value` and a `label`.
+		 */
+		$fields = apply_filters( 'aegis_smart_condition_field_options', array() );
+
+		return is_array( $fields ) ? array_values( $fields ) : array();
 	}
 
 	/**
