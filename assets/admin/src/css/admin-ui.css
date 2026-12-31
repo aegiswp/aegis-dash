@@ -1487,7 +1487,11 @@ a.aegis-ui-stat:focus-visible {
 	outline-offset: 2px;
 }
 
-.aegis-ui-switch input:disabled {
+/* The type selector beats the WordPress rule for disabled checkboxes, which would otherwise draw a grey rectangle over the pill. */
+.aegis-ui-switch input[type="checkbox"]:disabled {
+	border: 0;
+	background: transparent;
+	opacity: 0;
 	cursor: not-allowed;
 }
 

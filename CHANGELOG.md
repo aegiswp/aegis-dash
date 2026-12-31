@@ -92,6 +92,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Icons no longer disappear from the theme when Aegis Dash is active: the Icon block setting is now on by default, matching how the theme behaves without Dash.
 - Settings rows that hold only a switch now span the full width, with the switch at the right edge instead of a third of the way across.
+- Switches that are off because they need Aegis Pro or another plugin keep their pill shape instead of showing a grey rectangle.
 - Settings rows inside a bordered card now keep space on both sides, so fields and switches no longer touch the card border.
 - The "Settings saved" message is a standard WordPress admin notice.
 - **Support** in the top bar opens the plugin's WordPress.org support forum for sites without Aegis Pro.
