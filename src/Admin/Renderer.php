@@ -403,7 +403,7 @@ class Renderer {
 			'visibility-presets' => __( 'Save reusable visibility rule sets for the block editor.', 'aegis-dash' ),
 			'conditional-logic'  => __( 'Enable or disable conditional logic features for the block editor.', 'aegis-dash' ),
 			'integrations'       => __( 'Enable or disable third-party plugin integrations.', 'aegis-dash' ),
-			'connectors'         => __( 'Connect BunnyCDN, Google Maps, and analytics providers.', 'aegis-dash' ),
+			'connectors'         => __( 'Connect Google Maps and analytics providers.', 'aegis-dash' ),
 			'performance'        => __( 'Site-wide frontend optimizations. WordPress already lazy-loads images and may prefetch in-viewport links.', 'aegis-dash' ),
 			'general-settings'   => __( 'Configure general theme settings and features.', 'aegis-dash' ),
 			'license'            => ( function_exists( 'aegis_pro_is_licensed' ) && aegis_pro_is_licensed() )
@@ -1274,7 +1274,7 @@ class Renderer {
 			array( __( 'PHP', 'aegis-dash' ), PHP_VERSION ),
 			array( __( 'Database', 'aegis-dash' ), $database ),
 			array( __( 'Theme', 'aegis-dash' ), $theme->get( 'Name' ) . ' ' . $theme->get( 'Version' ) ),
-			array( __( 'Aegis Plugin', 'aegis-dash' ), \Aegis\Plugin\VERSION ),
+			array( __( 'Aegis Dash', 'aegis-dash' ), \Aegis\Plugin\VERSION ),
 		);
 
 		if ( $pro_active ) {

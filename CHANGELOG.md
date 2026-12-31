@@ -90,6 +90,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Admin:** the Connectors note no longer mentions BunnyCDN, which Aegis Video provides, and the Dashboard System card names the plugin Aegis Dash.
 - Icons no longer disappear from the theme when Aegis Dash is active: the Icon block setting is now on by default, matching how the theme behaves without Dash.
 - Settings rows that hold only a switch now span the full width, with the switch at the right edge instead of a third of the way across.
 - Switches that are off because they need Aegis Pro or another plugin keep their pill shape instead of showing a grey rectangle.
