@@ -776,15 +776,13 @@
 		document.getElementById( 'aegis-snippet-templates' ).close();
 	} );
 
-	// Fullscreen editor.
-	$( document ).on( 'click', '#aegis-snippet-fullscreen', function () {
-		const on = ! $( '.aegis-snippet-code-panel' ).hasClass(
-			'is-fullscreen'
-		);
-
+	// Fullscreen editor. A sticky ancestor in the admin shell forms a stacking
+	// context below the WordPress menu, so a fixed panel cannot cover it; the
+	// Fullscreen API puts the panel in the top layer instead.
+	function applyFullscreen( on ) {
 		$( '.aegis-snippet-code-panel' ).toggleClass( 'is-fullscreen', on );
 		$( 'body' ).toggleClass( 'aegis-snippet-fullscreen-open', on );
-		$( this )
+		$( '#aegis-snippet-fullscreen' )
 			.attr( 'aria-pressed', on ? 'true' : 'false' )
 			.text(
 				on
@@ -797,6 +795,31 @@
 		if ( editor ) {
 			editor.refresh();
 		}
+	}
+
+	$( document ).on( 'click', '#aegis-snippet-fullscreen', function () {
+		const panel = document.querySelector( '.aegis-snippet-code-panel' );
+		const on = ! panel.classList.contains( 'is-fullscreen' );
+
+		if ( ! panel.requestFullscreen ) {
+			applyFullscreen( on );
+			return;
+		}
+
+		if ( on ) {
+			panel.requestFullscreen().catch( () => applyFullscreen( true ) );
+		} else if ( document.fullscreenElement ) {
+			document.exitFullscreen();
+		} else {
+			applyFullscreen( false );
+		}
+	} );
+
+	document.addEventListener( 'fullscreenchange', function () {
+		applyFullscreen(
+			document.fullscreenElement ===
+				document.querySelector( '.aegis-snippet-code-panel' )
+		);
 	} );
 
 	$( document ).on( 'keydown', function ( event ) {
