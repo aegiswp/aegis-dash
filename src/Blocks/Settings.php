@@ -112,7 +112,8 @@ final class Settings {
 		'countdown_expiry_message'           => false,
 		'countdown_timezone'                 => false,
 		'countdown_schema'                   => false,
-		'icon'                               => false,
+		// On by default: with it off the theme registers none of its icons and every icon block renders empty.
+		'icon'                               => true,
 		'icon_gradient'                      => false,
 		'icon_animation'                     => false,
 		'icon_custom_svg'                    => false,
