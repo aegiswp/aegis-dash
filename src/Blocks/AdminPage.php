@@ -294,7 +294,7 @@ final class AdminPage {
 												$faq_desc = $seo_faq
 													? $this->seo_delegation_description( 'faq' )
 													: __( 'Add FAQPage structured data markup for SEO.', 'aegis-dash' );
-												$this->renderer()->render_block_feature_toggle( 'accordion_faq_schema', __( 'FAQ Schema', 'aegis-dash' ), $faq_desc, $options, 'editor-help', false, $seo_faq );
+												$this->renderer()->render_block_feature_toggle( 'accordion_faq_schema', __( 'FAQ Schema', 'aegis-dash' ), $faq_desc, $options, 'editor-help', $seo_faq );
 												?>
 												<?php
 												/**
@@ -344,7 +344,7 @@ final class AdminPage {
 												$event_desc = $seo_event
 													? $this->seo_delegation_description( 'event' )
 													: __( 'Add Schema.org Event structured data for search engines.', 'aegis-dash' );
-												$this->renderer()->render_block_feature_toggle( 'countdown_schema', __( 'Schema.org Event', 'aegis-dash' ), $event_desc, $options, 'editor-help', false, $seo_event );
+												$this->renderer()->render_block_feature_toggle( 'countdown_schema', __( 'Schema.org Event', 'aegis-dash' ), $event_desc, $options, 'editor-help', $seo_event );
 												?>
 												<?php
 												/**
@@ -476,7 +476,7 @@ final class AdminPage {
 													$local_desc = $seo_local
 														? $this->seo_delegation_description( 'local_business' )
 														: __( 'Auto-generate LocalBusiness structured data.', 'aegis-dash' );
-													$this->renderer()->render_block_feature_toggle( 'map_schema', __( 'Schema.org Markup', 'aegis-dash' ), $local_desc, $options, 'admin-site-alt3', false, $seo_local );
+													$this->renderer()->render_block_feature_toggle( 'map_schema', __( 'Schema.org Markup', 'aegis-dash' ), $local_desc, $options, 'admin-site-alt3', $seo_local );
 													?>
 												</div>
 											</div>

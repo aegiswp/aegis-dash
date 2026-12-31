@@ -15,6 +15,7 @@ use function check_ajax_referer;
 use function class_exists;
 use function current_user_can;
 use function defined;
+use function do_action;
 use function is_wp_error;
 use function update_option;
 use function wp_remote_get;
@@ -50,15 +51,17 @@ final class SettingsController {
 
 		update_option( Settings::OPTION, $sanitized );
 
-		// Screens without pattern toggles (Connectors) share this action and must not reset them.
-		if ( isset( $_POST['has_pattern_control'] ) || isset( $_POST['pattern_control'] ) ) {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-			$pattern = isset( $_POST['pattern_control'] ) ? wp_unslash( $_POST['pattern_control'] ) : array();
-			update_option(
-				Settings::PATTERN_CONTROL_OPTION,
-				Settings::sanitize_pattern_control( is_array( $pattern ) ? $pattern : array() )
-			);
-		}
+		/**
+		 * Fires after Dash saved the integration toggles.
+		 *
+		 * Aegis Pro saves the pattern control option from the same request.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<string, mixed> $post Unslashed request data.
+		 */
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce checked above.
+		do_action( 'aegis_integrations_saved', wp_unslash( $_POST ) );
 
 		Settings::flush_cache();
 

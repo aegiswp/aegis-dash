@@ -284,16 +284,6 @@ final class Controller {
 	}
 
 	/**
-	 * Sanitizes pattern control.
-	 *
-	 * @param array<string, mixed> $input Input settings.
-	 * @return array<string, bool>
-	 */
-	public function sanitize_pattern_control( array $input ): array {
-		return IntegrationsSettings::sanitize_pattern_control( $input );
-	}
-
-	/**
 	 * Sanitizes bunnycdn.
 	 *
 	 * @param array<string, mixed> $input Input settings.

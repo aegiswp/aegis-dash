@@ -198,7 +198,7 @@ final class Catalog {
 		foreach ( array_keys( Settings::defaults() ) as $key ) {
 			$key = (string) $key;
 
-			if ( str_starts_with( $key, $prefix ) && ! in_array( $key, Settings::PERFORMANCE_KEYS, true ) ) {
+			if ( str_starts_with( $key, $prefix ) && ! in_array( $key, Settings::performance_keys(), true ) ) {
 				$keys[] = $key;
 			}
 		}

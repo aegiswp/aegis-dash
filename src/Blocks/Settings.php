@@ -86,7 +86,6 @@ final class Settings {
 		'query_loop_equal_height'            => false,
 		'query_loop_no_results'              => false,
 		'query_loop_extended_order'          => false,
-		'query_loop_performance'             => false,
 		'related_posts'                      => false,
 		'related_posts_taxonomy_source'      => false,
 		'related_posts_orderby'              => false,
@@ -174,7 +173,6 @@ final class Settings {
 		'perf_woo_disable_cart_fragments',
 		'perf_woo_disable_assets_elsewhere',
 		'perf_woo_disable_password_strength',
-		'query_loop_performance',
 	);
 
 	public const PARENT_BLOCK_KEYS = array(
@@ -240,15 +238,33 @@ final class Settings {
 	}
 
 	/**
+	 * Performance-page keys, including the ones an extension adds.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @return array<int, string> Block settings keys.
+	 */
+	public static function performance_keys(): array {
+		/**
+		 * Filters the keys the Performance screen saves, resets and keeps.
+		 *
+		 * Aegis Pro adds Query Loop Performance here.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<int, string> $keys Block settings keys.
+		 */
+		return (array) apply_filters( 'aegis_blocks_performance_keys', self::PERFORMANCE_KEYS );
+	}
+
+	/**
 	 * Gets settings.
 	 *
 	 * @return array<string, bool>
 	 */
 	public static function get_settings(): array {
-		// The cache holds the stored values; the Pro gate runs on every read, because Aegis Pro may
-		// define AEGIS_PRO_VERSION after the first read.
 		if ( self::$cache !== null ) {
-			return self::apply_pro_performance_gates( self::$cache );
+			return self::$cache;
 		}
 
 		$options = get_option( self::OPTION, array() );
@@ -263,7 +279,7 @@ final class Settings {
 			self::$cache = $merged;
 		}
 
-		return self::apply_pro_performance_gates( $merged );
+		return $merged;
 	}
 
 	/**
@@ -294,7 +310,7 @@ final class Settings {
 				}
 
 				// Performance-page keys must not imply Blocks parent modules.
-				if ( in_array( (string) $child, self::PERFORMANCE_KEYS, true ) ) {
+				if ( in_array( (string) $child, self::performance_keys(), true ) ) {
 					continue;
 				}
 
@@ -345,7 +361,7 @@ final class Settings {
 		$sanitized = array();
 
 		foreach ( self::defaults() as $key => $_default ) {
-			if ( $preserve_performance && in_array( $key, self::PERFORMANCE_KEYS, true ) && ! array_key_exists( $key, $input ) ) {
+			if ( $preserve_performance && in_array( $key, self::performance_keys(), true ) && ! array_key_exists( $key, $input ) ) {
 				$sanitized[ $key ] = isset( $saved[ $key ] ) ? self::to_bool( $saved[ $key ] ) : false;
 				continue;
 			}
@@ -362,7 +378,7 @@ final class Settings {
 			}
 		}
 
-		return self::apply_pro_performance_gates( $sanitized );
+		return $sanitized;
 	}
 
 	/**
@@ -374,11 +390,9 @@ final class Settings {
 		$stored = get_option( self::OPTION, array() );
 		$stored = is_array( $stored ) ? $stored : array();
 
-		foreach ( self::PERFORMANCE_KEYS as $key ) {
+		foreach ( self::performance_keys() as $key ) {
 			$stored[ $key ] = self::to_bool( $input[ $key ] ?? false );
 		}
-
-		$stored = self::apply_pro_performance_gates( $stored );
 
 		update_option( self::OPTION, $stored );
 		self::flush_cache();
@@ -391,7 +405,7 @@ final class Settings {
 		$stored = get_option( self::OPTION, array() );
 		$stored = is_array( $stored ) ? $stored : array();
 
-		foreach ( self::PERFORMANCE_KEYS as $key ) {
+		foreach ( self::performance_keys() as $key ) {
 			$stored[ $key ] = false;
 		}
 
@@ -407,11 +421,9 @@ final class Settings {
 		$stored = is_array( $stored ) ? $stored : array();
 		$kept   = array();
 
-		foreach ( self::PERFORMANCE_KEYS as $key ) {
+		foreach ( self::performance_keys() as $key ) {
 			$kept[ $key ] = isset( $stored[ $key ] ) ? self::to_bool( $stored[ $key ] ) : false;
 		}
-
-		$kept = self::apply_pro_performance_gates( $kept );
 
 		update_option( self::OPTION, $kept );
 		self::flush_cache();
@@ -424,35 +436,5 @@ final class Settings {
 	 */
 	private static function to_bool( $value ): bool {
 		return filter_var( $value, FILTER_VALIDATE_BOOLEAN );
-	}
-
-	/**
-	 * Force Pro-only Performance keys off when Pro is inactive.
-	 *
-	 * @param array<string, bool> $settings Sanitized settings.
-	 * @return array<string, bool>
-	 */
-	/**
-	 * Whether Aegis Pro is available (constant or known class).
-	 */
-	private static function is_pro_active(): bool {
-		return defined( 'AEGIS_PRO_VERSION' )
-			|| class_exists( 'Aegis_Pro', false )
-			|| class_exists( 'AegisPro\\Plugin', false );
-	}
-
-	/**
-	 * Applies pro performance gates.
-	 *
-	 * @param array $settings Settings.
-	 *
-	 * @return array
-	 */
-	private static function apply_pro_performance_gates( array $settings ): array {
-		if ( ! self::is_pro_active() ) {
-			$settings['query_loop_performance'] = false;
-		}
-
-		return $settings;
 	}
 }

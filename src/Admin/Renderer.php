@@ -489,23 +489,17 @@ class Renderer {
 	 * @param string $desc           Toggle description.
 	 * @param array  $options        Current options.
 	 * @param string $icon           Dashicon name.
-	 * @param bool   $is_pro         Whether this is a Pro feature.
 	 * @param bool   $force_disabled Force the toggle to be disabled (e.g., when handled by another plugin).
 	 * @param string $option_name    Option name to read defaults from.
 	 * @return void
 	 */
-	public function render_block_feature_toggle( string $key, string $label, string $desc, array $options, string $icon = 'admin-generic', bool $is_pro = false, bool $force_disabled = false, string $option_name = SettingsRepository::BLOCKS_OPTION ): void {
+	public function render_block_feature_toggle( string $key, string $label, string $desc, array $options, string $icon = 'admin-generic', bool $force_disabled = false, string $option_name = SettingsRepository::BLOCKS_OPTION ): void {
 		$name     = $option_name . "[{$key}]";
 		$defaults = $this->get_blocks_defaults_for_option( $option_name );
-		$has_pro  = $this->is_aegis_pro_active();
-		// A Pro toggle stays off while Aegis Pro is missing, whatever an older save holds.
-		$checked     = ( $is_pro && ! $has_pro ) ? false : ( $options[ $key ] ?? $defaults[ $key ] ?? false );
-		$is_disabled = ( $is_pro && ! $has_pro ) || $force_disabled;
+		$checked     = $options[ $key ] ?? $defaults[ $key ] ?? false;
+		$is_disabled = $force_disabled;
 
 		$classes = 'aegis-ui-setting';
-		if ( $is_pro && ! $has_pro ) {
-			$classes .= ' is-pro';
-		}
 		if ( $is_disabled ) {
 			$classes .= ' is-disabled';
 		}
@@ -518,12 +512,6 @@ class Renderer {
 				<div class="aegis-ui-setting-text">
 					<h3>
 						<?php echo esc_html( $label ); ?>
-						<?php if ( $is_pro && ! $has_pro ) : ?>
-							<span class="aegis-pro-badge">
-								<span class="dashicons dashicons-star-filled"></span>
-								<?php echo $has_pro ? esc_html__( 'Pro', 'aegis-dash' ) : esc_html__( 'Pro Feature', 'aegis-dash' ); ?>
-							</span>
-						<?php endif; ?>
 					</h3>
 					<p><?php echo esc_html( $desc ); ?></p>
 				</div>
@@ -561,7 +549,7 @@ class Renderer {
 	 */
 	public function render_integration_toggle( string $key, string $label, string $desc, array $options, string $plugin_check = '', string $icon = 'admin-plugins', string $option_name = SettingsRepository::INTEGRATIONS_OPTION, string $brand = '' ): void {
 		$defaults      = class_exists( '\Aegis\Plugin\Integrations\Settings' )
-			? \Aegis\Plugin\Integrations\Settings::INTEGRATION_DEFAULTS
+			? \Aegis\Plugin\Integrations\Settings::integration_defaults()
 			: ( class_exists( \Aegis\Plugin\Settings\Repository::class )
 				? \Aegis\Plugin\Settings\Repository::INTEGRATION_DEFAULTS
 				: array() );
@@ -690,14 +678,8 @@ class Renderer {
 		<?php
 		// Co-Authors Plus extras — gated on the plugin and parent integration.
 		if ( $key === 'co_authors_plus' ) :
-			$pro_active          = $this->is_aegis_pro_active();
-			$cap_locked          = ! $is_installed || ! $pro_active || ! $is_enabled;
 			$cap_schema_locked   = ! $is_installed || ! $is_enabled;
 			$cap_schema_checked  = ! $cap_schema_locked && ( $options['cap_author_schema'] ?? false );
-			$cap_social_checked  = ! $cap_locked && ( $options['cap_social_links'] ?? false );
-			$cap_roles_checked   = ! $cap_locked && ( $options['cap_role_badges'] ?? false );
-			$cap_pattern_options = get_option( 'aegis_pattern_control', array() );
-			$cap_keep_patterns   = ! $cap_locked && ( $cap_pattern_options['coauthors_keep_patterns'] ?? false );
 			?>
 		<div class="aegis-ui-nested">
 			<?php
@@ -726,227 +708,43 @@ class Renderer {
 				</label>
 			</div>
 
-			<?php
-			$cap_social_key = 'cap_social_links';
-			?>
-			<div class="aegis-ui-setting  <?php echo $cap_locked ? ( $pro_active ? 'is-disabled' : 'is-pro is-disabled' ) : ''; ?>">
-				<div class="aegis-ui-setting-main">
-					<div class="aegis-ui-setting-icon">
-						<span class="dashicons dashicons-share"></span>
-					</div>
-					<div class="aegis-ui-setting-text">
-						<h3>
-							<?php esc_html_e( 'Social Links', 'aegis-dash' ); ?>
-							<?php if ( ! $is_installed ) : ?>
-							<span class="aegis-ui-pill aegis-ui-pill--<?php echo $plugin_status['class'] === 'active' ? 'ok' : 'warn'; ?>">
-								<?php echo esc_html( $plugin_status['label'] ); ?>
-							</span>
-							<?php endif; ?>
-							<?php if ( ! $pro_active ) : ?>
-							<span class="aegis-pro-badge">
-								<span class="dashicons dashicons-star-filled"></span>
-								<?php esc_html_e( 'Pro', 'aegis-dash' ); ?>
-							</span>
-							<?php endif; ?>
-						</h3>
-						<p><?php esc_html_e( 'Display social media links for each co-author (Facebook, LinkedIn, GitHub, Instagram, Bluesky, Website). Guest authors and WordPress users both have profile fields.', 'aegis-dash' ); ?></p>
-					</div>
-				</div>
-				<label class="aegis-ui-switch">
-					<input type="checkbox" name="<?php echo esc_attr( $option_name . "[{$cap_social_key}]" ); ?>" value="1" <?php checked( $cap_social_checked ); ?> <?php disabled( $cap_locked ); ?>>
-					<span></span>
-				</label>
-			</div>
-
-			<?php
-			$cap_roles_key = 'cap_role_badges';
-			?>
-			<div class="aegis-ui-setting  <?php echo $cap_locked ? ( $pro_active ? 'is-disabled' : 'is-pro is-disabled' ) : ''; ?>">
-				<div class="aegis-ui-setting-main">
-					<div class="aegis-ui-setting-icon">
-						<span class="dashicons dashicons-nametag"></span>
-					</div>
-					<div class="aegis-ui-setting-text">
-						<h3>
-							<?php esc_html_e( 'Role Badges', 'aegis-dash' ); ?>
-							<?php if ( ! $is_installed ) : ?>
-							<span class="aegis-ui-pill aegis-ui-pill--<?php echo $plugin_status['class'] === 'active' ? 'ok' : 'warn'; ?>">
-								<?php echo esc_html( $plugin_status['label'] ); ?>
-							</span>
-							<?php endif; ?>
-							<?php if ( ! $pro_active ) : ?>
-							<span class="aegis-pro-badge">
-								<span class="dashicons dashicons-star-filled"></span>
-								<?php esc_html_e( 'Pro', 'aegis-dash' ); ?>
-							</span>
-							<?php endif; ?>
-						</h3>
-						<p><?php esc_html_e( 'Show contribution role badges below author names (e.g., Researcher, Editor, Photographer). Guest authors and WordPress users both have a role field.', 'aegis-dash' ); ?></p>
-					</div>
-				</div>
-				<label class="aegis-ui-switch">
-					<input type="checkbox" name="<?php echo esc_attr( $option_name . "[{$cap_roles_key}]" ); ?>" value="1" <?php checked( $cap_roles_checked ); ?> <?php disabled( $cap_locked ); ?>>
-					<span></span>
-				</label>
-			</div>
-
-			<div class="aegis-ui-setting  <?php echo $cap_locked ? ( $pro_active ? 'is-disabled' : 'is-pro is-disabled' ) : ''; ?>">
-				<div class="aegis-ui-setting-main">
-					<div class="aegis-ui-setting-icon">
-						<span class="dashicons dashicons-layout"></span>
-					</div>
-					<div class="aegis-ui-setting-text">
-						<h3>
-							<?php esc_html_e( 'Co-Authors Plus Patterns', 'aegis-dash' ); ?>
-							<?php if ( ! $is_installed ) : ?>
-							<span class="aegis-ui-pill aegis-ui-pill--<?php echo $plugin_status['class'] === 'active' ? 'ok' : 'warn'; ?>">
-								<?php echo esc_html( $plugin_status['label'] ); ?>
-							</span>
-							<?php endif; ?>
-							<?php if ( ! $pro_active ) : ?>
-							<span class="aegis-pro-badge">
-								<span class="dashicons dashicons-star-filled"></span>
-								<?php esc_html_e( 'Pro', 'aegis-dash' ); ?>
-							</span>
-							<?php endif; ?>
-						</h3>
-						<p><?php esc_html_e( 'Remove default Co-Authors Plus block patterns from the editor.', 'aegis-dash' ); ?></p>
-					</div>
-				</div>
-				<label class="aegis-ui-switch">
-					<input type="checkbox" name="aegis_pattern_control[coauthors_keep_patterns]" value="1" <?php checked( $cap_keep_patterns ); ?> <?php disabled( $cap_locked ); ?>>
-					<span></span>
-				</label>
-			</div>
+			<?php $this->render_integration_extras( $key, $options, $option_name, $is_installed, $is_enabled, $plugin_status ); ?>
 		</div>
+		<?php else : ?>
+			<?php $this->render_integration_extras( $key, $options, $option_name, $is_installed, $is_enabled, $plugin_status ); ?>
 		<?php endif; ?>
 		<?php
 	}
 
 	/**
-	 * Pro pattern-control sub-toggles for a plugin on Integrations.
+	 * Prints the extra rows an add-on registers for an integration.
 	 *
-	 * @param string               $integration_key Integration key.
-	 * @param array<string, mixed> $pattern_options Stored aegis_pattern_control values.
+	 * @since 1.2.0
+	 *
+	 * @param string                              $key           Integration key.
+	 * @param array<string, mixed>                $options       Integration settings.
+	 * @param string                              $option_name   Option the inputs save to.
+	 * @param bool                                $is_installed  Whether the plugin is installed and active.
+	 * @param bool                                $is_enabled    Whether the integration is on.
+	 * @param array{class: string, label: string} $plugin_status Plugin status.
+	 * @return void
 	 */
-	public function render_pattern_control_toggles( string $integration_key, array $pattern_options ): void {
-		$has_pro = $this->is_aegis_pro_active();
-		$cards   = array();
-
-		if ( $integration_key === 'woocommerce' ) {
-			$cards = array(
-				array(
-					'key'   => 'woocommerce_keep_patterns',
-					'icon'  => 'layout',
-					'title' => __( 'WooCommerce Patterns', 'aegis-dash' ),
-					'desc'  => __( 'Keep WooCommerce\'s own block patterns in the inserter alongside Aegis patterns.', 'aegis-dash' ),
-				),
-				array(
-					'key'   => 'woocommerce_keep_templates',
-					'icon'  => 'media-default',
-					'title' => __( 'WooCommerce Templates', 'aegis-dash' ),
-					'desc'  => __( 'Remove default WooCommerce block templates from the editor.', 'aegis-dash' ),
-				),
-			);
-		} elseif ( $integration_key === 'learndash' ) {
-			$cards = array(
-				array(
-					'key'   => 'learndash_keep_patterns',
-					'icon'  => 'layout',
-					'title' => __( 'LearnDash Patterns', 'aegis-dash' ),
-					'desc'  => __( 'Remove default LearnDash block patterns from the editor.', 'aegis-dash' ),
-				),
-			);
-		} elseif ( $integration_key === 'lifter_lms' ) {
-			$cards = array(
-				array(
-					'key'   => 'lifterlms_keep_patterns',
-					'icon'  => 'layout',
-					'title' => __( 'LifterLMS Patterns', 'aegis-dash' ),
-					'desc'  => __( 'Remove default LifterLMS block patterns from the editor.', 'aegis-dash' ),
-				),
-			);
-		} elseif ( $integration_key === 'sensei_lms' ) {
-			$cards = array(
-				array(
-					'key'   => 'sensei_keep_patterns',
-					'icon'  => 'layout',
-					'title' => __( 'Sensei LMS Patterns', 'aegis-dash' ),
-					'desc'  => __( 'Remove default Sensei LMS block patterns from the editor.', 'aegis-dash' ),
-				),
-			);
-		} elseif ( $integration_key === 'fluent_forms' ) {
-			$cards = array(
-				array(
-					'key'   => 'fluentforms_keep_patterns',
-					'icon'  => 'layout',
-					'title' => __( 'Fluent Forms Patterns', 'aegis-dash' ),
-					'desc'  => __( 'Remove default Fluent Forms block patterns from the editor.', 'aegis-dash' ),
-				),
-			);
-		} elseif ( $integration_key === 'fluent_booking' ) {
-			$cards = array(
-				array(
-					'key'   => 'fluentbooking_keep_patterns',
-					'icon'  => 'layout',
-					'title' => __( 'Fluent Booking Patterns', 'aegis-dash' ),
-					'desc'  => __( 'Remove default Fluent Booking block patterns from the editor.', 'aegis-dash' ),
-				),
-			);
-		}
-
-		if ( $cards === array() ) {
-			return;
-		}
-
-		$plugin_status = $this->get_plugin_status( $integration_key );
-		$plugin_active = $plugin_status['class'] === 'active';
-		$parent_on     = class_exists( \Aegis\Plugin\Integrations\Settings::class )
-			&& \Aegis\Plugin\Integrations\Settings::is_integration_enabled( $integration_key );
-
-		foreach ( $cards as $card ) :
-			$is_disabled = ! $has_pro || ! $plugin_active || ! $parent_on;
-			$checked     = ! $is_disabled && ! empty( $pattern_options[ $card['key'] ] );
-			$classes     = 'aegis-ui-setting';
-
-			if ( ! $has_pro ) {
-				$classes .= ' is-pro';
-			}
-
-			if ( $is_disabled ) {
-				$classes .= ' is-disabled';
-			}
-			?>
-		<div class="<?php echo esc_attr( $classes ); ?>">
-			<div class="aegis-ui-setting-main">
-				<div class="aegis-ui-setting-icon">
-					<span class="dashicons dashicons-<?php echo esc_attr( $card['icon'] ); ?>"></span>
-				</div>
-				<div class="aegis-ui-setting-text">
-					<h3>
-						<?php echo esc_html( $card['title'] ); ?>
-						<?php if ( ! $plugin_active ) : ?>
-						<span class="aegis-ui-pill aegis-ui-pill--<?php echo $plugin_status['class'] === 'active' ? 'ok' : 'warn'; ?>">
-							<?php echo esc_html( $plugin_status['label'] ); ?>
-						</span>
-						<?php endif; ?>
-						<?php if ( ! $has_pro ) : ?>
-						<span class="aegis-pro-badge">
-							<span class="dashicons dashicons-star-filled"></span>
-							<?php esc_html_e( 'Pro', 'aegis-dash' ); ?>
-						</span>
-						<?php endif; ?>
-					</h3>
-					<p><?php echo esc_html( $card['desc'] ); ?></p>
-				</div>
-			</div>
-			<label class="aegis-ui-switch">
-				<input type="checkbox" name="<?php echo esc_attr( 'aegis_pattern_control[' . $card['key'] . ']' ); ?>" value="1" <?php checked( $checked ); ?> <?php disabled( $is_disabled ); ?>>
-				<span></span>
-			</label>
-		</div>
-			<?php
-		endforeach;
+	private function render_integration_extras( string $key, array $options, string $option_name, bool $is_installed, bool $is_enabled, array $plugin_status ): void {
+		/**
+		 * Prints extra rows for an integration.
+		 *
+		 * Aegis Pro adds the Co-Authors Plus extras and the pattern control cards here.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param string                              $key           Integration key.
+		 * @param array<string, mixed>                $options       Integration settings.
+		 * @param string                              $option_name   Option the inputs save to.
+		 * @param bool                                $is_installed  Whether the plugin is installed and active.
+		 * @param bool                                $is_enabled    Whether the integration is on.
+		 * @param array{class: string, label: string} $plugin_status Plugin status.
+		 */
+		do_action( 'aegis_admin_integration_extras', $key, $options, $option_name, $is_installed, $is_enabled, $plugin_status );
 	}
 
 	/**

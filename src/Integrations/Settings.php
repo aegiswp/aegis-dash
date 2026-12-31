@@ -13,6 +13,7 @@ namespace Aegis\Plugin\Integrations;
 use function apply_filters;
 use function array_key_exists;
 use function defined;
+use function did_action;
 use function delete_option;
 use function filter_var;
 use function get_option;
@@ -58,8 +59,6 @@ final class Settings {
 		'bunny_cdn_video_thumbnails' => false,
 		'co_authors_plus'            => false,
 		'cap_author_schema'          => false,
-		'cap_social_links'           => false,
-		'cap_role_badges'            => false,
 		'code_block_pro'             => false,
 		'easy_digital_downloads'     => false,
 		'fluent_booking'             => false,
@@ -143,22 +142,6 @@ final class Settings {
 	);
 
 	/**
-	 * Pattern control defaults.
-	 *
-	 * @var array<string, bool>
-	 */
-	public const PATTERN_CONTROL_DEFAULTS = array(
-		'woocommerce_keep_patterns'   => false,
-		'woocommerce_keep_templates'  => false,
-		'learndash_keep_patterns'     => false,
-		'lifterlms_keep_patterns'     => false,
-		'sensei_keep_patterns'        => false,
-		'fluentforms_keep_patterns'   => false,
-		'fluentbooking_keep_patterns' => false,
-		'coauthors_keep_patterns'     => false,
-	);
-
-	/**
 	 * Integration settings cached for the current request.
 	 *
 	 * @var array|null
@@ -186,13 +169,18 @@ final class Settings {
 		$options = self::migrate_seo_settings( is_array( $stored ) ? $stored : array() );
 		$merged  = array();
 
-		foreach ( self::INTEGRATION_DEFAULTS as $key => $default ) {
+		foreach ( self::integration_defaults() as $key => $default ) {
 			$merged[ $key ] = isset( $options[ $key ] ) ? (bool) $options[ $key ] : $default;
 		}
 
-		self::$integrations_cache = self::apply_extra_parents( self::apply_plugin_availability( $merged ) );
+		$resolved = self::apply_extra_parents( self::apply_plugin_availability( $merged ) );
 
-		return self::$integrations_cache;
+		// Aegis Pro adds its defaults on plugins_loaded; a read before that must not be kept, or its keys read as off.
+		if ( did_action( 'init' ) ) {
+			self::$integrations_cache = $resolved;
+		}
+
+		return $resolved;
 	}
 
 	/**
@@ -231,7 +219,7 @@ final class Settings {
 
 		$settings = self::get_settings();
 
-		return $settings[ $integration ] ?? ( self::INTEGRATION_DEFAULTS[ $integration ] ?? false );
+		return $settings[ $integration ] ?? ( self::integration_defaults()[ $integration ] ?? false );
 	}
 
 	/**
@@ -302,7 +290,7 @@ final class Settings {
 		$stored    = self::migrate_seo_settings( is_array( $stored ) ? $stored : array() );
 		$sanitized = array();
 
-		foreach ( self::INTEGRATION_DEFAULTS as $key => $default ) {
+		foreach ( self::integration_defaults() as $key => $default ) {
 			if ( self::requires_active_plugin( $key ) && ! Registry::is_plugin_active( $key ) ) {
 				$sanitized[ $key ] = false;
 				continue;
@@ -314,6 +302,13 @@ final class Settings {
 				$sanitized[ $key ] = (bool) $stored[ $key ];
 			} else {
 				$sanitized[ $key ] = $default;
+			}
+		}
+
+		// Saved extras of an add-on that is not active stay as they were, so they are there when it returns.
+		foreach ( $stored as $key => $value ) {
+			if ( ! array_key_exists( $key, $sanitized ) && str_starts_with( (string) $key, 'cap_' ) ) {
+				$sanitized[ $key ] = (bool) $value;
 			}
 		}
 
@@ -337,30 +332,6 @@ final class Settings {
 		}
 
 		return filter_var( $value, \FILTER_VALIDATE_BOOLEAN );
-	}
-
-	/**
-	 * Sanitize pattern control settings.
-	 *
-	 * @param array<string, mixed> $input Raw input.
-	 * @return array<string, bool>
-	 */
-	public static function sanitize_pattern_control( array $input ): array {
-		$sanitized = array();
-		$has_pro   = defined( 'AEGIS_PRO_VERSION' );
-
-		foreach ( self::PATTERN_CONTROL_DEFAULTS as $key => $default ) {
-			unset( $default );
-
-			if ( ! $has_pro || ! self::pattern_control_plugin_active( $key ) ) {
-				$sanitized[ $key ] = false;
-				continue;
-			}
-
-			$sanitized[ $key ] = isset( $input[ $key ] ) ? self::to_bool( $input[ $key ] ) : false;
-		}
-
-		return $sanitized;
 	}
 
 	/**
@@ -452,20 +423,50 @@ final class Settings {
 	}
 
 	/**
+	 * Integration toggle defaults, including the ones add-ons register.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @return array<string, bool> Integration key => default state.
+	 */
+	public static function integration_defaults(): array {
+		/**
+		 * Filters the integration toggle defaults.
+		 *
+		 * Aegis Pro adds the Co-Authors Plus extras here.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<string, bool> $defaults Integration key => default state.
+		 */
+		return (array) apply_filters( 'aegis_integrations_defaults', self::INTEGRATION_DEFAULTS );
+	}
+
+	/**
 	 * Integration extras that require their parent toggle to stay on.
 	 *
 	 * @return array<string, string> Extra key => parent integration key.
 	 */
 	private static function extra_parent_map(): array {
-		return array(
-			'cap_author_schema'          => 'co_authors_plus',
-			'cap_social_links'           => 'co_authors_plus',
-			'cap_role_badges'            => 'co_authors_plus',
-			'bunny_cdn_stream_library'   => 'bunny_cdn',
-			'bunny_cdn_direct_upload'    => 'bunny_cdn',
-			'bunny_cdn_hls_streaming'    => 'bunny_cdn',
-			'bunny_cdn_ai_transcription' => 'bunny_cdn',
-			'bunny_cdn_video_thumbnails' => 'bunny_cdn',
+		/**
+		 * Filters the extras that need their parent integration on.
+		 *
+		 * Aegis Pro adds the Co-Authors Plus extras here.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<string, string> $parents Extra key => parent integration key.
+		 */
+		return (array) apply_filters(
+			'aegis_integrations_extra_parents',
+			array(
+				'cap_author_schema'          => 'co_authors_plus',
+				'bunny_cdn_stream_library'   => 'bunny_cdn',
+				'bunny_cdn_direct_upload'    => 'bunny_cdn',
+				'bunny_cdn_hls_streaming'    => 'bunny_cdn',
+				'bunny_cdn_ai_transcription' => 'bunny_cdn',
+				'bunny_cdn_video_thumbnails' => 'bunny_cdn',
+			)
 		);
 	}
 
@@ -496,28 +497,6 @@ final class Settings {
 		}
 
 		return Registry::get( $key ) !== null;
-	}
-
-	/**
-	 * Whether the third-party plugin for a pattern-control extra is active.
-	 *
-	 * @param string $key Key.
-	 */
-	private static function pattern_control_plugin_active( string $key ): bool {
-		$map = array(
-			'woocommerce_keep_patterns'   => 'woocommerce',
-			'woocommerce_keep_templates'  => 'woocommerce',
-			'learndash_keep_patterns'     => 'learndash',
-			'lifterlms_keep_patterns'     => 'lifter_lms',
-			'sensei_keep_patterns'        => 'sensei_lms',
-			'fluentforms_keep_patterns'   => 'fluent_forms',
-			'fluentbooking_keep_patterns' => 'fluent_booking',
-			'coauthors_keep_patterns'     => 'co_authors_plus',
-		);
-
-		$plugin = $map[ $key ] ?? '';
-
-		return $plugin !== '' && Registry::is_plugin_active( $plugin ) && self::is_integration_enabled( $plugin );
 	}
 
 	/**

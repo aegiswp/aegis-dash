@@ -223,7 +223,19 @@ $aegis_tuning_row = static function ( string $key, string $label, string $desc, 
 								<?php $renderer->render_section_header( __( 'Core Blocks', 'aegis-dash' ), __( 'Gates for core block performance features. Slider image lazy-load stays under Blocks → Slider.', 'aegis-dash' ), true, 'block-default' ); ?>
 
 								<div class="aegis-ui-card aegis-ui-fields">
-									<?php $renderer->render_block_feature_toggle( 'query_loop_performance', __( 'Query Loop Performance', 'aegis-dash' ), __( 'Unlock Pro Query Loop caching, lazy-load controls, skeleton loading during AJAX pagination, hover prefetch, and query optimizations. WordPress still lazy-loads Query Loop images when this is off.', 'aegis-dash' ), $options, 'database', true ); ?>
+									<?php
+									/**
+									 * Prints extra rows in the Core Blocks card on Performance.
+									 *
+									 * Aegis Pro adds Query Loop Performance here.
+									 *
+									 * @since 1.2.0
+									 *
+									 * @param array<string, bool>          $options  Block settings.
+									 * @param \Aegis\Plugin\Admin\Renderer $renderer Admin renderer.
+									 */
+									do_action( 'aegis_admin_performance_core_blocks_fields', $options, $renderer );
+									?>
 									<?php $renderer->render_block_feature_toggle( 'embed_facades', __( 'Embed Facades', 'aegis-dash' ), __( 'Load YouTube and Vimeo players only after click.', 'aegis-dash' ), $options, 'video-alt3' ); ?>
 								</div>
 
@@ -255,9 +267,9 @@ $aegis_tuning_row = static function ( string $key, string $label, string $desc, 
 								?>
 
 								<div class="aegis-ui-card aegis-ui-fields">
-									<?php $renderer->render_block_feature_toggle( 'perf_woo_disable_cart_fragments', __( 'Disable Cart Fragments', 'aegis-dash' ), __( 'Stop loading cart-fragments AJAX outside shop, product, cart, checkout, and account pages.', 'aegis-dash' ), $options, 'cart', false, $woo_unavailable ); ?>
-									<?php $renderer->render_block_feature_toggle( 'perf_woo_disable_assets_elsewhere', __( 'Disable Assets Elsewhere', 'aegis-dash' ), __( 'Dequeue WooCommerce scripts and styles on pages that are not shop, product, cart, checkout, or account.', 'aegis-dash' ), $options, 'performance', false, $woo_unavailable ); ?>
-									<?php $renderer->render_block_feature_toggle( 'perf_woo_disable_password_strength', __( 'Limit Password Strength Meter', 'aegis-dash' ), __( 'Load the password strength script only on account and checkout form pages (not the order-received thank-you screen).', 'aegis-dash' ), $options, 'lock', false, $woo_unavailable ); ?>
+									<?php $renderer->render_block_feature_toggle( 'perf_woo_disable_cart_fragments', __( 'Disable Cart Fragments', 'aegis-dash' ), __( 'Stop loading cart-fragments AJAX outside shop, product, cart, checkout, and account pages.', 'aegis-dash' ), $options, 'cart', $woo_unavailable ); ?>
+									<?php $renderer->render_block_feature_toggle( 'perf_woo_disable_assets_elsewhere', __( 'Disable Assets Elsewhere', 'aegis-dash' ), __( 'Dequeue WooCommerce scripts and styles on pages that are not shop, product, cart, checkout, or account.', 'aegis-dash' ), $options, 'performance', $woo_unavailable ); ?>
+									<?php $renderer->render_block_feature_toggle( 'perf_woo_disable_password_strength', __( 'Limit Password Strength Meter', 'aegis-dash' ), __( 'Load the password strength script only on account and checkout form pages (not the order-received thank-you screen).', 'aegis-dash' ), $options, 'lock', $woo_unavailable ); ?>
 								</div>
 							
 
