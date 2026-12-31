@@ -10,17 +10,11 @@
 declare( strict_types=1 );
 
 use Aegis\Plugin\Integrations\Registry;
-use Aegis\Plugin\Integrations\Settings;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$pattern_options = get_option( Settings::PATTERN_CONTROL_OPTION, Settings::PATTERN_CONTROL_DEFAULTS );
-$pattern_options = wp_parse_args(
-	is_array( $pattern_options ) ? $pattern_options : array(),
-	Settings::PATTERN_CONTROL_DEFAULTS
-);
 $sections        = Registry::get_integrations_admin_sections();
 
 ?>
@@ -73,7 +67,6 @@ $sections        = Registry::get_integrations_admin_sections();
 												\Aegis\Plugin\Settings\Repository::INTEGRATIONS_OPTION,
 												$tab['brand'] ?? ''
 											);
-											$renderer->render_pattern_control_toggles( $tab['key'], $pattern_options );
 											\Aegis\Plugin\Conditionals\IntegrationsPanel::render( $renderer, $tab['key'] );
 											?>
 										</div>

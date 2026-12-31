@@ -135,17 +135,7 @@ final class AdminPage {
 			array(
 				'type'              => 'array',
 				'sanitize_callback' => array( Settings::class, 'sanitize' ),
-				'default'           => Settings::INTEGRATION_DEFAULTS,
-			)
-		);
-
-		register_setting(
-			'aegis_integrations_group',
-			Settings::PATTERN_CONTROL_OPTION,
-			array(
-				'type'              => 'array',
-				'sanitize_callback' => array( Settings::class, 'sanitize_pattern_control' ),
-				'default'           => Settings::PATTERN_CONTROL_DEFAULTS,
+				'default'           => Settings::integration_defaults(),
 			)
 		);
 
