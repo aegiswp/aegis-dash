@@ -133,6 +133,65 @@ final class UI {
 	}
 
 	/**
+	 * Toolbar above a list screen: search, a Tools menu and the add button.
+	 *
+	 * Every list screen (Modals, Hooks, Code Snippets, Presets) prints this, so they look the same.
+	 * With `locked` true, all three controls stay in place but disabled, for features that need Aegis Pro.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param array{search_id: string, search_label: string, add_label: string, add_url?: string, add_class?: string, tools_html?: string, extra_html?: string, locked?: bool} $args Toolbar settings. `tools_html` and `extra_html` are already-escaped markup: menu items for the Tools menu, and anything printed after the add button.
+	 * @return string Escaped markup.
+	 */
+	public static function list_toolbar( array $args ): string {
+		$locked = ! empty( $args['locked'] );
+		$tools  = (string) ( $args['tools_html'] ?? '' );
+		$label  = (string) $args['search_label'];
+		$id     = (string) $args['search_id'];
+
+		$out  = '<div class="aegis-ui-toolbar">';
+		$out .= '<div class="aegis-ui-scope aegis-ui-scope--search">';
+		$out .= '<label class="screen-reader-text" for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>' . self::icon( 'search' );
+		$out .= '<input type="search" id="' . esc_attr( $id ) . '" class="aegis-ui-input aegis-search-input" placeholder="' . esc_attr( $label ) . '"' . ( $locked ? ' disabled' : '' ) . '>';
+		$out .= '</div><div class="aegis-ui-toolbar-actions">';
+
+		$tools_button = self::icon( 'admin-tools' ) . esc_html__( 'Tools', 'aegis-dash' ) . '<span class="dashicons dashicons-arrow-down-alt2 aegis-ui-caret" aria-hidden="true"></span>';
+
+		if ( $locked || $tools === '' ) {
+			$out .= '<button type="button" class="button aegis-ui-btn" disabled>' . $tools_button . '</button>';
+		} else {
+			$out .= '<div class="aegis-ui-menu-wrap"><button type="button" class="button aegis-ui-btn" data-ui-menu aria-haspopup="true" aria-expanded="false">' . $tools_button . '</button>';
+			$out .= '<div class="aegis-ui-menu" role="menu" hidden>' . $tools . '</div></div>';
+		}
+
+		$out .= self::add_button( (string) $args['add_label'], (string) ( $args['add_url'] ?? '' ), (string) ( $args['add_class'] ?? '' ), $locked );
+		$out .= (string) ( $args['extra_html'] ?? '' );
+
+		return $out . '</div></div>';
+	}
+
+	/**
+	 * Primary "Add …" button, disabled when the feature needs Aegis Pro.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param string $label  Button text.
+	 * @param string $url    Link target. Ignored when locked.
+	 * @param string $class_name Extra classes.
+	 * @param bool   $locked Whether to show it disabled.
+	 * @return string Escaped markup.
+	 */
+	public static function add_button( string $label, string $url = '', string $class_name = '', bool $locked = false ): string {
+		$classes = trim( 'button button-primary aegis-ui-btn ' . $class_name );
+
+		if ( $locked ) {
+			return '<button type="button" class="' . esc_attr( $classes ) . '" disabled>' . self::icon( 'plus-alt2' ) . esc_html( $label ) . '</button>';
+		}
+
+		return '<a href="' . esc_url( $url ) . '" class="' . esc_attr( $classes ) . '">' . self::icon( 'plus-alt2' ) . esc_html( $label ) . '</a>';
+	}
+
+	/**
 	 * Toggle setting row.
 	 *
 	 * @param string $name     Input name.

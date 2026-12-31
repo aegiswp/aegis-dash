@@ -94,8 +94,6 @@ final class AdminPage {
 				 */
 				do_action( 'aegis_admin_visibility_presets_content' );
 			} elseif ( file_exists( $template ) ) {
-				$create_url = admin_url( 'admin.php?page=aegis-license' );
-
 				include $template;
 			}
 			?>
