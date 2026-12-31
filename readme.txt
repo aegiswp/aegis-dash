@@ -130,9 +130,11 @@ The compiled scripts and styles in `assets/*/build` and `src/Blocks` are built f
 
 == Screenshots ==
 
-1. Aegis dashboard with blocks, integrations, and settings tabs
-2. Integrations page with third-party plugin toggles
-3. Block feature settings for accordion and map blocks
+1. The Dashboard overview with block counts, shortcuts, system status and getting started steps
+2. Blocks: switch features on or off for each block
+3. Integrations: connect the other plugins you use
+4. Connectors: Google Maps and analytics providers
+5. Code Snippets: add PHP, HTML, CSS or JavaScript without editing theme files
 
 == Changelog ==
 
