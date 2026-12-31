@@ -139,17 +139,17 @@ The compiled scripts and styles in `assets/*/build` and `src/Blocks` are built f
 == Changelog ==
 
 = 1.2.0 - 2027-01-01 =
-* Changed: features that need Aegis Pro (analytics pixels, Pro block settings, Conditionals extras, Visibility Presets, Hook patterns list, Query Loop Performance, Co-Authors Plus extras and pattern control) are now printed by Aegis Pro through new hooks. Saved settings are kept. Update Aegis Pro together with this version.
+* Changed: features that need Aegis Pro are now printed by Aegis Pro through new hooks. Saved settings are kept. Update Aegis Pro together with this version.
 * Added: a new admin layout on every Aegis Dash screen: a bar across the top with the version, breadcrumbs and links, an icon rail, a section list, a title and note, and a light or dark appearance.
-* Added: Code block editor panels and toolbar (line numbers, wrap, syntax highlighting, language label, highlighted and blurred lines, header style, file name, footer, maximum height, collapse, copy and download buttons), with an editor preview that matches the front end. A Syntax Highlighting site default is under Blocks, Code.
+* Added: Code block editor panels and toolbar (line numbers, wrap, syntax highlighting, language label, tab size, padding and copy button text), with an editor preview that matches the front end. A Syntax Highlighting site default is under Blocks, Code.
 * Added: one set of line icons for admin screens, a shared area chart, more components in the admin UI kit, and the aegis-dash-ui style handle for add-ons.
 * Added: Remove Keys on Connectors, and a text shadow setting for Countdown on WordPress 7.2.
-* Changed: Connectors has one Save Settings button that also saves the Google Maps and BunnyCDN keys. Integrations lists usable integrations first and folds the rest into one list.
+* Changed: Connectors has one Save Settings button that also saves the Google Maps keys. Integrations lists usable integrations first and folds the rest into one list.
 * Changed: more room around page headers, notices and setting rows, larger switches, keyboard-friendly menus and bigger tap targets on phones.
 * Fixed: Google Maps loads asynchronously, marker popups are readable on dark pages, and the editor preview follows the chosen height.
 * Fixed: Tab reaches the buttons in a Modal in Safari, keyboard focus stays on the dark mode toggle, and form fields keep a focus outline in forced-colours mode.
 * Fixed: WordPress 7.2 deprecation warnings, restoring a revision now restores its conditions, and settings search finds matches in every section.
-* Fixed: Pro-only Blocks settings stayed off with an active Aegis Pro licence, saving Connectors no longer switches off Integrations options, and a Plausible domain is saved again.
+* Fixed: settings that an add-on registers are no longer cached before it loads, saving Connectors no longer switches off Integrations options, and a Plausible domain is saved again.
 
 = 1.1.0 - 2026-11-20 =
 * Added: a framework bridge on the new aegis_framework_companion filter, so the Aegis theme asks Dash for integration, block-setting and conditional-visibility answers instead of looking for Dash classes by name. Behaviour is unchanged; it needs Aegis theme 1.1.0 or newer.
