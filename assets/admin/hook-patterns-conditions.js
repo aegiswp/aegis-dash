@@ -18,7 +18,10 @@
 		window.aegisConditionsConfig ||
 		window.aegisSnippetConditionsConfig ||
 		{};
-	const conditions = window.aegisActiveConditions || config.conditions || {};
+	const stored = window.aegisActiveConditions || config.conditions;
+	// PHP encodes an empty list as [], which cannot hold the rule keys.
+	const conditions =
+		stored && ! Array.isArray( stored ) ? stored : {};
 	const roles = config.roles || [];
 	const timezones = config.timezones || [];
 	const settings = config.settings || {};
