@@ -35,35 +35,24 @@ $create_url = static function ( string $starter ): string {
 			<div class="aegis-ui-frame aegis-modals-page">
 				<h1 class="screen-reader-text"><?php esc_html_e( 'Modals', 'aegis-dash' ); ?></h1>
 
-				<div class="aegis-ui-toolbar">
-					<div class="aegis-ui-scope aegis-ui-scope--search">
-						<label class="screen-reader-text" for="aegis-search-modals"><?php esc_html_e( 'Search modals', 'aegis-dash' ); ?></label>
-						<?php echo UI::icon( 'search' ); ?>
-						<input type="search" id="aegis-search-modals" class="aegis-ui-input aegis-search-input" placeholder="<?php esc_attr_e( 'Search modals', 'aegis-dash' ); ?>">
-					</div>
-					<div class="aegis-ui-toolbar-actions">
-						<div class="aegis-ui-menu-wrap">
-							<button type="button" class="button aegis-ui-btn" data-ui-menu aria-haspopup="true" aria-expanded="false">
-								<?php echo UI::icon( 'admin-tools' ); ?><?php esc_html_e( 'Tools', 'aegis-dash' ); ?><span class="dashicons dashicons-arrow-down-alt2 aegis-ui-caret" aria-hidden="true"></span>
-							</button>
-							<div class="aegis-ui-menu" role="menu" hidden>
-								<button type="button" class="aegis-ui-menu-item aegis-export-btn" role="menuitem">
-									<?php echo UI::icon( 'download' ); ?>
-									<span><strong><?php esc_html_e( 'Export', 'aegis-dash' ); ?></strong><small><?php esc_html_e( 'Download every Aegis setting as a .json file.', 'aegis-dash' ); ?></small></span>
-								</button>
-								<button type="button" class="aegis-ui-menu-item aegis-import-btn" role="menuitem">
-									<?php echo UI::icon( 'upload' ); ?>
-									<span><strong><?php esc_html_e( 'Import', 'aegis-dash' ); ?></strong><small><?php esc_html_e( 'Load settings from an Aegis .json file.', 'aegis-dash' ); ?></small></span>
-								</button>
-							</div>
-						</div>
-						<input type="file" id="aegis-import-file" accept=".json" hidden>
-						<a href="<?php echo esc_url( $create_url( 'blank' ) ); ?>" class="button button-primary aegis-ui-btn aegis-modals-add-new">
-							<?php echo UI::icon( 'plus-alt2' ); ?>
-							<?php esc_html_e( 'Add Modal', 'aegis-dash' ); ?>
-						</a>
-					</div>
-				</div>
+				<?php
+				$aegis_tools = '<button type="button" class="aegis-ui-menu-item aegis-export-btn" role="menuitem">' . UI::icon( 'download' )
+					. '<span><strong>' . esc_html__( 'Export', 'aegis-dash' ) . '</strong><small>' . esc_html__( 'Download every Aegis setting as a .json file.', 'aegis-dash' ) . '</small></span></button>'
+					. '<button type="button" class="aegis-ui-menu-item aegis-import-btn" role="menuitem">' . UI::icon( 'upload' )
+					. '<span><strong>' . esc_html__( 'Import', 'aegis-dash' ) . '</strong><small>' . esc_html__( 'Load settings from an Aegis .json file.', 'aegis-dash' ) . '</small></span></button>';
+
+				echo UI::list_toolbar(
+					array(
+						'search_id'    => 'aegis-search-modals',
+						'search_label' => __( 'Search modals', 'aegis-dash' ),
+						'add_label'    => __( 'Add Modal', 'aegis-dash' ),
+						'add_url'      => $create_url( 'blank' ),
+						'add_class'    => 'aegis-modals-add-new',
+						'tools_html'   => $aegis_tools,
+						'extra_html'   => '<input type="file" id="aegis-import-file" accept=".json" hidden>',
+					)
+				);
+				?>
 
 				<div class="aegis-ui-canvas">
 					<?php

@@ -22,6 +22,17 @@ $snippets_url = admin_url( 'admin.php?page=aegis-snippets' );
 			<div class="aegis-ui-frame aegis-hooks-page">
 				<h1 class="screen-reader-text"><?php esc_html_e( 'Hooks', 'aegis-dash' ); ?></h1>
 
+				<?php
+				echo UI::list_toolbar(
+					array(
+						'search_id'    => 'aegis-search-hooks',
+						'search_label' => __( 'Search hook patterns', 'aegis-dash' ),
+						'add_label'    => __( 'Add Hook Pattern', 'aegis-dash' ),
+						'locked'       => true,
+					)
+				);
+				?>
+
 				<div class="aegis-ui-canvas">
 					<div class="aegis-ui-notice aegis-ui-notice--info" role="status">
 						<?php echo UI::icon( 'lock' ); ?>
@@ -43,7 +54,8 @@ $snippets_url = admin_url( 'admin.php?page=aegis-snippets' );
 					echo UI::empty_state(
 						__( 'No hook patterns yet', 'aegis-dash' ),
 						__( 'Install Aegis Pro to inject block patterns at hook locations.', 'aegis-dash' ),
-						'admin-links'
+						'admin-links',
+						UI::add_button( __( 'Add Hook Pattern', 'aegis-dash' ), '', '', true )
 					);
 					?>
 				</div>

@@ -5,7 +5,6 @@
  * Aegis Pro prints the full list and editor through `aegis_admin_visibility_presets_content`.
  *
  * @package Aegis\Plugin\VisibilityPresets
- * @var string $create_url Link to the licence screen.
  */
 
 declare( strict_types=1 );
@@ -22,6 +21,17 @@ $conditionals_url = admin_url( 'admin.php?page=aegis-settings' );
 ?>
 			<div id="visibility-presets" class="aegis-ui-frame aegis-presets-page">
 				<h1 class="screen-reader-text"><?php esc_html_e( 'Visibility Presets', 'aegis-dash' ); ?></h1>
+
+				<?php
+				echo UI::list_toolbar(
+					array(
+						'search_id'    => 'aegis-preset-search',
+						'search_label' => __( 'Search presets', 'aegis-dash' ),
+						'add_label'    => __( 'Add Preset', 'aegis-dash' ),
+						'locked'       => true,
+					)
+				);
+				?>
 
 				<div class="aegis-ui-canvas">
 					<div class="aegis-ui-notice aegis-ui-notice--info" role="status">
@@ -45,7 +55,7 @@ $conditionals_url = admin_url( 'admin.php?page=aegis-settings' );
 						__( 'No presets yet', 'aegis-dash' ),
 						__( 'Install Aegis Pro to save reusable visibility rule sets for the block editor.', 'aegis-dash' ),
 						'visibility',
-						'<a href="' . esc_url( $create_url ) . '" class="button button-primary aegis-ui-btn">' . UI::icon( 'plus-alt2' ) . esc_html__( 'Add Preset', 'aegis-dash' ) . '</a>'
+						UI::add_button( __( 'Add Preset', 'aegis-dash' ), '', '', true )
 					);
 					?>
 				</div>
