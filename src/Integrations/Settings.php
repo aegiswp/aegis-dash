@@ -448,15 +448,25 @@ final class Settings {
 	 * @return array<string, string> Extra key => parent integration key.
 	 */
 	private static function extra_parent_map(): array {
-		return array(
-			'cap_author_schema'          => 'co_authors_plus',
-			'cap_social_links'           => 'co_authors_plus',
-			'cap_role_badges'            => 'co_authors_plus',
-			'bunny_cdn_stream_library'   => 'bunny_cdn',
-			'bunny_cdn_direct_upload'    => 'bunny_cdn',
-			'bunny_cdn_hls_streaming'    => 'bunny_cdn',
-			'bunny_cdn_ai_transcription' => 'bunny_cdn',
-			'bunny_cdn_video_thumbnails' => 'bunny_cdn',
+		/**
+		 * Filters the extras that need their parent integration on.
+		 *
+		 * Aegis Pro adds the Co-Authors Plus extras here.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array<string, string> $parents Extra key => parent integration key.
+		 */
+		return (array) apply_filters(
+			'aegis_integrations_extra_parents',
+			array(
+				'cap_author_schema'          => 'co_authors_plus',
+				'bunny_cdn_stream_library'   => 'bunny_cdn',
+				'bunny_cdn_direct_upload'    => 'bunny_cdn',
+				'bunny_cdn_hls_streaming'    => 'bunny_cdn',
+				'bunny_cdn_ai_transcription' => 'bunny_cdn',
+				'bunny_cdn_video_thumbnails' => 'bunny_cdn',
+			)
 		);
 	}
 
