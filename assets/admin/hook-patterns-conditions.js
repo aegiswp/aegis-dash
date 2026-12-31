@@ -21,9 +21,7 @@
 	const conditions = window.aegisActiveConditions || config.conditions || {};
 	const roles = config.roles || [];
 	const timezones = config.timezones || [];
-	const hasPro = config.hasPro || false;
 	const settings = config.settings || {};
-	const postType = config.postType || '';
 
 	/**
 	 * Check whether a specific condition feature is enabled in admin settings.
@@ -1233,300 +1231,25 @@
 		);
 	}
 
-	// --- Cookie ---
-	if ( isEnabled( 'pro_conditions', 'cookie' ) ) {
-		container.appendChild(
-			buildSection(
-				'cookie',
-				'Cookie',
-				function ( body ) {
-					buildRuleList(
-						body,
-						'cookieRules',
-						'cookieLogic',
-						'cookieRelation',
-						[
-							{
-								key: 'name',
-								type: 'text',
-								label: 'Cookie Name',
-								placeholder: 'cookie_name',
-							},
-							{
-								key: 'operator',
-								type: 'select',
-								label: 'Operator',
-								options: basicOperators,
-							},
-							{
-								key: 'value',
-								type: 'text',
-								label: 'Value',
-								placeholder: 'value',
-							},
-						],
-						{ name: '', operator: 'is', value: '' }
-					);
-				},
-				{ keys: [ 'cookieRules' ] }
-			)
-		);
+	const api = {
+		container,
+		isEnabled,
+		buildSection,
+		buildRuleList,
+		basicOperators,
+		extendedOperators,
+	};
+
+	function runExtension( extension ) {
+		if ( typeof extension === 'function' ) {
+			extension( api );
+			sync();
+		}
 	}
 
-	// --- Referral Source ---
-	if ( isEnabled( 'pro_conditions', 'referral' ) ) {
-		container.appendChild(
-			buildSection(
-				'referral',
-				'Referral Source',
-				function ( body ) {
-					buildRuleList(
-						body,
-						'referralRules',
-						'referralLogic',
-						'referralRelation',
-						[
-							{
-								key: 'domain',
-								type: 'text',
-								label: 'Domain',
-								placeholder: 'example.com',
-							},
-							{
-								key: 'operator',
-								type: 'select',
-								label: 'Operator',
-								options: [
-									{ value: 'is', label: 'Is' },
-									{ value: 'isNot', label: 'Is Not' },
-									{ value: 'contains', label: 'Contains' },
-								],
-							},
-						],
-						{ domain: '', operator: 'is' }
-					);
-				},
-				{ keys: [ 'referralRules' ] }
-			)
-		);
-	}
-
-	// --- ACF Field ---
-	if ( isEnabled( 'pro_conditions', 'acf_field' ) ) {
-		container.appendChild(
-			buildSection(
-				'acf-field',
-				__( 'ACF Field', 'aegis-dash' ),
-				function ( body ) {
-					buildRuleList(
-						body,
-						'acfRules',
-						'acfLogic',
-						'acfRelation',
-						[
-							{
-								key: 'field',
-								type: 'text',
-								label: __( 'Field Name', 'aegis-dash' ),
-								placeholder: 'field_name',
-							},
-							{
-								key: 'operator',
-								type: 'select',
-								label: __( 'Operator', 'aegis-dash' ),
-								options: extendedOperators,
-							},
-							{
-								key: 'value',
-								type: 'text',
-								label: __( 'Value', 'aegis-dash' ),
-								placeholder: 'value',
-							},
-						],
-						{ field: '', operator: 'is', value: '' }
-					);
-				},
-				{ keys: [ 'acfRules' ] }
-			)
-		);
-	}
-
-	// --- MetaBox Field ---
-	if ( isEnabled( 'pro_conditions', 'metabox_field' ) ) {
-		container.appendChild(
-			buildSection(
-				'metabox-field',
-				__( 'Meta Box Field', 'aegis-dash' ),
-				function ( body ) {
-					buildRuleList(
-						body,
-						'metaboxRules',
-						'metaboxLogic',
-						'metaboxRelation',
-						[
-							{
-								key: 'field',
-								type: 'text',
-								label: __( 'Field ID', 'aegis-dash' ),
-								placeholder: 'field_id',
-							},
-							{
-								key: 'operator',
-								type: 'select',
-								label: __( 'Operator', 'aegis-dash' ),
-								options: extendedOperators,
-							},
-							{
-								key: 'value',
-								type: 'text',
-								label: __( 'Value', 'aegis-dash' ),
-								placeholder: 'value',
-							},
-						],
-						{ field: '', operator: 'is', value: '' }
-					);
-				},
-				{ keys: [ 'metaboxRules' ] }
-			)
-		);
-	}
-
-	// --- Post Meta ---
-	if ( isEnabled( 'pro_conditions', 'post_meta' ) ) {
-		container.appendChild(
-			buildSection(
-				'post-meta',
-				'Post Meta',
-				function ( body ) {
-					buildRuleList(
-						body,
-						'postMetaRules',
-						'postMetaLogic',
-						'postMetaRelation',
-						[
-							{
-								key: 'key',
-								type: 'text',
-								label: 'Meta Key',
-								placeholder: 'meta_key',
-							},
-							{
-								key: 'operator',
-								type: 'select',
-								label: 'Operator',
-								options: extendedOperators,
-							},
-							{
-								key: 'value',
-								type: 'text',
-								label: 'Value',
-								placeholder: 'value',
-							},
-						],
-						{ key: '', operator: 'is', value: '' }
-					);
-				},
-				{ keys: [ 'postMetaRules' ] }
-			)
-		);
-	}
-
-	// --- User Meta ---
-	if ( isEnabled( 'pro_conditions', 'user_meta' ) ) {
-		container.appendChild(
-			buildSection(
-				'user-meta',
-				'User Meta',
-				function ( body ) {
-					buildRuleList(
-						body,
-						'userMetaRules',
-						'userMetaLogic',
-						'userMetaRelation',
-						[
-							{
-								key: 'key',
-								type: 'text',
-								label: 'Meta Key',
-								placeholder: 'meta_key',
-							},
-							{
-								key: 'operator',
-								type: 'select',
-								label: 'Operator',
-								options: extendedOperators,
-							},
-							{
-								key: 'value',
-								type: 'text',
-								label: 'Value',
-								placeholder: 'value',
-							},
-						],
-						{ key: '', operator: 'is', value: '' }
-					);
-				},
-				{ keys: [ 'userMetaRules' ] }
-			)
-		);
-	}
-
-	// --- Advanced Location ---
-	if ( isEnabled( 'pro_conditions', 'advanced_location' ) ) {
-		container.appendChild(
-			buildSection(
-				'advanced-location',
-				'Advanced Location',
-				function ( body ) {
-					const typeOptions = [
-						{ value: '', label: 'Select...' },
-						{ value: 'postType', label: 'Post Type' },
-						{ value: 'postIds', label: 'Specific Post IDs' },
-						{ value: 'taxonomyTerm', label: 'Taxonomy Term' },
-						{ value: 'urlPath', label: 'URL Path' },
-						{ value: 'archiveType', label: 'Archive Type' },
-					];
-
-					const pathOperators = [
-						{ value: 'is', label: 'Is' },
-						{ value: 'isNot', label: 'Is Not' },
-						{ value: 'contains', label: 'Contains' },
-						{ value: 'startsWith', label: 'Starts With' },
-					];
-
-					buildRuleList(
-						body,
-						'advancedLocationRules',
-						'advancedLocationLogic',
-						'advancedLocationRelation',
-						[
-							{
-								key: 'type',
-								type: 'select',
-								label: 'Type',
-								options: typeOptions,
-							},
-							{
-								key: 'operator',
-								type: 'select',
-								label: 'Operator',
-								options: pathOperators,
-							},
-							{
-								key: 'value',
-								type: 'text',
-								label: 'Value',
-								placeholder:
-									'post, 1,5,42, taxonomy:term, /path/',
-							},
-						],
-						{ type: '', operator: 'is', value: '' }
-					);
-				},
-				{ keys: [ 'advancedLocationRules' ] }
-			)
-		);
-	}
+	// A queue so add-ons work whether their script loads before or after this one.
+	( window.aegisConditionsEditorExtensions || [] ).forEach( runExtension );
+	window.aegisConditionsEditorExtensions = { push: runExtension };
 
 	// Initial sync.
 	sync();

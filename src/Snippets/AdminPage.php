@@ -1445,7 +1445,6 @@ final class AdminPage {
 		$conditions  = ( is_array( $snippet ) && is_array( $snippet['conditions'] ?? null ) ) ? $snippet['conditions'] : array();
 		$tags        = ( is_array( $snippet ) && is_array( $snippet['tags'] ?? null ) ) ? $snippet['tags'] : array();
 		$location    = (string) ( $snippet['location'] ?? Locations::default_location( $type ) );
-		$has_pro     = defined( 'AEGIS_PRO_VERSION' );
 		$cl_settings = class_exists( '\Aegis\Plugin\Conditionals\Settings' )
 			? \Aegis\Plugin\Conditionals\Settings::get_settings()
 			: array();
@@ -1679,8 +1678,8 @@ final class AdminPage {
 			window.aegisSnippetConditionsConfig = {
 				conditions: <?php echo wp_json_encode( $conditions ); ?>,
 				tags: <?php echo wp_json_encode( $tags ); ?>,
-				hasPro: <?php echo $has_pro ? 'true' : 'false'; ?>,
 				settings: <?php echo wp_json_encode( $cl_settings ); ?>,
+				extraFields: <?php echo wp_json_encode( class_exists( \Aegis\Plugin\Conditionals\Settings::class ) ? \Aegis\Plugin\Conditionals\Settings::smart_field_options() : array() ); ?>,
 				roles: <?php echo wp_json_encode( $roles ); ?>,
 				postTypes: <?php echo wp_json_encode( array_values( get_post_types( array( 'public' => true ), 'names' ) ) ); ?>,
 				wpFusionTags: <?php echo wp_json_encode( class_exists( WPFusion::class ) ? WPFusion::editor_tags() : array() ); ?>,
