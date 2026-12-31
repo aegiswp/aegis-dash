@@ -15,11 +15,11 @@ use function add_action;
 use function add_filter;
 use function add_submenu_page;
 use function admin_url;
-use function class_exists;
 use function defined;
 use function dirname;
 use function do_action;
 use function file_exists;
+use function has_action;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -70,26 +70,32 @@ final class AdminPage {
 	}
 
 	/**
-	 * Renders.
+	 * Renders the page frame; Aegis Pro prints the presets through the content action.
+	 *
+	 * @since 1.0.0
 	 *
 	 * @return void
 	 */
 	public function render(): void {
-		$pro_active = defined( 'AEGIS_PRO_VERSION' );
-		$presets    = array();
-		$create_url = admin_url( 'admin.php?page=aegis-license' );
-
-		if ( $pro_active && class_exists( \AegisPro\Conditionals\Presets::class ) ) {
-			$presets = \AegisPro\Conditionals\Presets::get_presets_for_editor();
-		}
-
 		$template = dirname( __DIR__, 2 ) . '/templates/visibility-presets-admin-page.php';
 
 		?>
 		<div class="wrap aegis-admin-page aegis-ui-page">
 			<?php do_action( 'aegis_admin_before_visibility_presets_page' ); ?>
 			<?php
-			if ( file_exists( $template ) ) {
+			if ( has_action( 'aegis_admin_visibility_presets_content' ) ) {
+				/**
+				 * Prints the Visibility Presets list and editor.
+				 *
+				 * Aegis Pro hooks this to render the page body. Without a listener, Dash shows
+				 * a short notice that presets need Aegis Pro.
+				 *
+				 * @since 1.2.0
+				 */
+				do_action( 'aegis_admin_visibility_presets_content' );
+			} elseif ( file_exists( $template ) ) {
+				$create_url = admin_url( 'admin.php?page=aegis-license' );
+
 				include $template;
 			}
 			?>
