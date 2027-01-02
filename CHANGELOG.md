@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Blocks screen:** settings that an add-on adds for the Code block now appear in the Code section, not under Countdown.
+
 ## [1.2.0] - 2027-01-02
 
 ### Added
