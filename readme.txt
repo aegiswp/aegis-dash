@@ -138,7 +138,7 @@ The compiled scripts and styles in `assets/*/build` and `src/Blocks` are built f
 
 == Changelog ==
 
-= 1.2.0 - 2027-01-01 =
+= 1.2.0 - 2027-01-02 =
 * Changed: features that need Aegis Pro are now printed by Aegis Pro through new hooks. Saved settings are kept. Update Aegis Pro together with this version.
 * Added: a new admin layout on every Aegis Dash screen: a bar across the top with the version, breadcrumbs and links, an icon rail, a section list, a title and note, and a light or dark appearance.
 * Added: Code block editor panels and toolbar (line numbers, wrap, syntax highlighting, language label, tab size, padding and copy button text), with an editor preview that matches the front end. A Syntax Highlighting site default is under Blocks, Code.
